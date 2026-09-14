@@ -30,11 +30,22 @@ Code chia theo **feature**, không phải theo lớp. Mỗi feature trong `mobil
 mobile/lib/
 ├── main.dart                  # bootstrap: observer + DI + runApp
 ├── app/                       # MaterialApp + MainShell
-├── core/                      # cross-cutting (theme, network, exceptions, base UseCase, ...)
+├── core/                      # cross-cutting (theme, network, exceptions, session, base UseCase)
 ├── config/                    # DI, BlocProviders, Router
 ├── shared/widgets/            # widget tái dùng giữa features
 ├── l10n/                      # ARB files
-└── features/                  # nơi mọi business logic sống
+└── features/
+    ├── auth/                  # đăng nhập / đăng ký / quên mật khẩu
+    ├── home/                  # trang chủ (overview dashboard)
+    ├── study/                 # study topics → lessons flow
+    ├── quiz/                  # quiz engine
+    ├── english/               # EN-specific (lessons, vocabulary)
+    ├── japanese/              # JA-specific (lessons, vocabulary, writing)
+    ├── learning_path/         # lộ trình học
+    ├── chat/                  # chat
+    ├── profile/               # hồ sơ + daily progress
+    ├── settings/              # cài đặt + locale
+    └── reminders/             # nhắc nhở học tập
 ```
 
 ### Hướng phụ thuộc một chiều

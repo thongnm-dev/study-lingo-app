@@ -1,0 +1,4 @@
+class ApiEndpoint {
+  ApiEndpoint._();
+
+}
