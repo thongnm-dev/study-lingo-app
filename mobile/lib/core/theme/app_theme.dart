@@ -13,9 +13,28 @@ class AppTheme {
     brightness: Brightness.light,
   );
 
+  // Navy-blue dark scheme. The seed-derived scheme is used as a base, then the
+  // surface family + text + outlines are overridden so dark mode reads as a deep
+  // navy (not Material's default neutral gray). Values are hand-tuned to the
+  // Settings design: near-black navy scaffold, slightly lighter navy cards.
   static final ColorScheme _darkColorScheme = ColorScheme.fromSeed(
     seedColor: AppColors.brandSeed,
     brightness: Brightness.dark,
+  ).copyWith(
+    primary: AppColors.primaryLight,
+    onPrimary: Colors.white,
+    secondaryContainer: const Color(0xFF312E81),
+    onSecondaryContainer: const Color(0xFFC7D2FE),
+    surface: const Color(0xFF0B1322),
+    onSurface: const Color(0xFFEDF1F7),
+    onSurfaceVariant: const Color(0xFF93A0B4),
+    surfaceContainerLowest: const Color(0xFF070D18),
+    surfaceContainerLow: const Color(0xFF111A28),
+    surfaceContainer: const Color(0xFF141D2C),
+    surfaceContainerHigh: const Color(0xFF182334),
+    surfaceContainerHighest: const Color(0xFF1C2838),
+    outline: const Color(0xFF2E3C50),
+    outlineVariant: const Color(0xFF243141),
   );
 
   static final ThemeData lightTheme = ThemeData(

@@ -65,6 +65,13 @@ const _learningLanguages = <LearningLanguage>[
     nativeName: '日本語',
     iconKey: 'vocabulary',
   ),
+  LearningLanguage(
+    code: 'ja',
+    labelEn: 'Chinese',
+    labelVi: 'Tiếng Trung',
+    nativeName: '中国語',
+    iconKey: 'vocabulary',
+  ),
 ];
 
 // ────────────────────────────────────────────────────────────────────────────
