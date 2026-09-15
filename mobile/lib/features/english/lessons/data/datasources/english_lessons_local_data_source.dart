@@ -1,4 +1,3 @@
-import '../../../../../core/constants/learning_skill.dart';
 import '../../../../quiz/domain/entities/quiz_question.dart';
 import '../../domain/entities/english_lesson.dart';
 import '../../domain/entities/english_topic.dart';
@@ -12,7 +11,8 @@ abstract class EnglishLessonsLocalDataSource {
   Future<List<EnglishLesson>> getLessons();
 }
 
-class InMemoryEnglishLessonsDataSource implements EnglishLessonsLocalDataSource {
+class InMemoryEnglishLessonsDataSource
+    implements EnglishLessonsLocalDataSource {
   const InMemoryEnglishLessonsDataSource();
 
   @override
@@ -29,21 +29,21 @@ const _topics = <EnglishTopic>[
   // Từ vựng (vocabulary)
   EnglishTopic(
     id: 't_greetings',
-    skill: LearningSkill.vocabulary,
+    skillCode: 'vocabulary',
     title: 'Greetings',
     emoji: '👋',
     lessonCount: 2,
   ),
   EnglishTopic(
     id: 't_food',
-    skill: LearningSkill.vocabulary,
+    skillCode: 'vocabulary',
     title: 'Food & Drink',
     emoji: '🍜',
     lessonCount: 1,
   ),
   EnglishTopic(
     id: 't_travel',
-    skill: LearningSkill.vocabulary,
+    skillCode: 'vocabulary',
     title: 'Travel',
     emoji: '✈️',
     lessonCount: 1,
@@ -51,7 +51,7 @@ const _topics = <EnglishTopic>[
   // Ngữ pháp (grammar)
   EnglishTopic(
     id: 't_grammar_basics',
-    skill: LearningSkill.grammar,
+    skillCode: 'grammar',
     title: 'Sentence basics',
     emoji: '🧩',
     lessonCount: 1,
@@ -59,7 +59,7 @@ const _topics = <EnglishTopic>[
   // Nghe nói (listening & speaking)
   EnglishTopic(
     id: 't_ls_convo',
-    skill: LearningSkill.listeningSpeaking,
+    skillCode: 'listeningSpeaking',
     title: 'Conversations',
     emoji: '💬',
     lessonCount: 1,
@@ -67,7 +67,7 @@ const _topics = <EnglishTopic>[
   // Đọc (reading)
   EnglishTopic(
     id: 't_read_signs',
-    skill: LearningSkill.reading,
+    skillCode: 'reading',
     title: 'Signs',
     emoji: '🪧',
     lessonCount: 1,
@@ -75,7 +75,7 @@ const _topics = <EnglishTopic>[
   // Viết (writing)
   EnglishTopic(
     id: 't_write_basics',
-    skill: LearningSkill.writing,
+    skillCode: 'writing',
     title: 'Writing basics',
     emoji: '✏️',
     lessonCount: 1,

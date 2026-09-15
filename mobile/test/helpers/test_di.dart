@@ -9,8 +9,11 @@ import 'package:study_lingo/config/di/service_locator.dart';
 /// ```
 ///
 /// Singletons created during a test (LocaleCubit, LanguageCubit, repositories)
-/// must not leak into the next test, hence the registered tearDown.
-void useTestServiceLocator() {
+/// must not leak into the next test, hence the registered tearDown. Also
+/// preloads the reference catalogs (see [loadCatalog]) so pages can read
+/// `getIt<List<LearningSkill>>()` etc. synchronously, same as production.
+Future<void> useTestServiceLocator() async {
   setupServiceLocator();
   addTearDown(resetServiceLocator);
+  await loadCatalog();
 }

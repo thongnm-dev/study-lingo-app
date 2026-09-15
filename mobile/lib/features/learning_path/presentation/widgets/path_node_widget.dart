@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../shared/widgets/pressable_3d.dart';
+import '../../../../core/widgets/pressable_3d.dart';
 import '../../domain/entities/lesson_node.dart';
 
 /// A single node on the learning path: 72px circle with 3D effect,

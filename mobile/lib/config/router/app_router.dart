@@ -3,12 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/main_shell.dart';
-import '../../core/constants/learning_language.dart';
-import '../../core/constants/learning_skill.dart';
 import '../../core/session/current_user.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/catalog/domain/entities/learning_language.dart';
+import '../../features/catalog/domain/entities/learning_skill.dart';
 import '../../features/chat/presentation/pages/chat_page.dart';
 import '../../features/english/lessons/domain/entities/english_topic.dart';
 import '../../features/english/lessons/presentation/pages/english_lessons_page.dart';
@@ -33,7 +33,6 @@ import '../../features/quiz/domain/entities/quiz_question.dart';
 import '../../features/quiz/presentation/bloc/quiz_bloc.dart';
 import '../../features/quiz/presentation/pages/quiz_page.dart';
 import '../../features/reminders/presentation/pages/reminders_page.dart';
-import '../../features/settings/presentation/pages/language_settings_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/settings/presentation/pages/settings_placeholder_page.dart';
 import '../../features/study/domain/entities/study_topic.dart';
@@ -120,14 +119,8 @@ final GoRouter appRouter = GoRouter(
     return null;
   },
   routes: [
-    GoRoute(
-      path: RouteNames.auth,
-      builder: (_, _) => const LoginPage(),
-    ),
-    GoRoute(
-      path: RouteNames.register,
-      builder: (_, _) => const RegisterPage(),
-    ),
+    GoRoute(path: RouteNames.auth, builder: (_, _) => const LoginPage()),
+    GoRoute(path: RouteNames.register, builder: (_, _) => const RegisterPage()),
     GoRoute(
       path: RouteNames.forgotPassword,
       builder: (_, _) => const ForgotPasswordPage(),
@@ -154,10 +147,7 @@ final GoRouter appRouter = GoRouter(
         ),
         StatefulShellBranch(
           routes: [
-            GoRoute(
-              path: RouteNames.chat,
-              builder: (_, _) => const ChatPage(),
-            ),
+            GoRoute(path: RouteNames.chat, builder: (_, _) => const ChatPage()),
           ],
         ),
         StatefulShellBranch(
@@ -225,22 +215,12 @@ final GoRouter appRouter = GoRouter(
         );
       },
     ),
-    GoRoute(
-      path: RouteNames.practice,
-      builder: (_, _) => const PracticePage(),
-    ),
+    GoRoute(path: RouteNames.practice, builder: (_, _) => const PracticePage()),
     GoRoute(
       path: RouteNames.editProfile,
       builder: (_, _) => const EditProfilePage(),
     ),
-    GoRoute(
-      path: RouteNames.settings,
-      builder: (_, _) => const SettingsPage(),
-    ),
-    GoRoute(
-      path: RouteNames.languageSettings,
-      builder: (_, _) => const LanguageSettingsPage(),
-    ),
+    GoRoute(path: RouteNames.settings, builder: (_, _) => const SettingsPage()),
     GoRoute(
       path: RouteNames.settingsPlaceholder,
       builder: (_, state) {

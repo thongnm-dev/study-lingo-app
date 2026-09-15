@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:study_lingo/core/usecases/usecase.dart';
 import 'package:study_lingo/core/utils/failure.dart';
-import 'package:study_lingo/features/settings/domain/entities/app_language.dart';
+import 'package:study_lingo/features/catalog/domain/entities/app_language.dart';
 import 'package:study_lingo/features/settings/domain/usecases/load_locale.dart';
 import 'package:study_lingo/features/settings/domain/usecases/save_locale.dart';
 import 'package:study_lingo/features/settings/presentation/bloc/locale_cubit.dart';
@@ -14,11 +14,27 @@ class MockLoadLocaleUseCase extends Mock implements LoadLocaleUseCase {}
 class MockSaveLocaleUseCase extends Mock implements SaveLocaleUseCase {}
 
 void main() {
+  const vietnamese = AppLanguage(
+    code: 'vi',
+    nativeLabel: 'Tiếng Việt',
+    iconKey: 'language',
+  );
+  const english = AppLanguage(
+    code: 'en',
+    nativeLabel: 'English',
+    iconKey: 'language',
+  );
+  const japanese = AppLanguage(
+    code: 'ja',
+    nativeLabel: '日本語',
+    iconKey: 'language',
+  );
+
   late MockLoadLocaleUseCase loadLocale;
   late MockSaveLocaleUseCase saveLocale;
 
   setUpAll(() {
-    registerFallbackValue(AppLanguage.vietnamese);
+    registerFallbackValue(vietnamese);
     registerFallbackValue(const NoParams());
   });
 
@@ -28,31 +44,34 @@ void main() {
     when(() => saveLocale(any())).thenAnswer((_) async => const Right(null));
   });
 
-  LocaleCubit buildCubit() =>
-      LocaleCubit(loadLocale: loadLocale, saveLocale: saveLocale);
+  LocaleCubit buildCubit() => LocaleCubit(
+    loadLocale: loadLocale,
+    saveLocale: saveLocale,
+    defaultLanguage: vietnamese,
+  );
 
   test('defaults to Vietnamese', () {
     when(
       () => loadLocale(any()),
     ).thenAnswer((_) async => const Right<Failure, AppLanguage?>(null));
-    expect(buildCubit().state, AppLanguage.vietnamese);
+    expect(buildCubit().state, vietnamese);
   });
 
   blocTest<LocaleCubit, AppLanguage>(
     'load emits the saved language',
-    setUp: () => when(() => loadLocale(any())).thenAnswer(
-      (_) async => const Right<Failure, AppLanguage?>(AppLanguage.japanese),
-    ),
+    setUp: () => when(
+      () => loadLocale(any()),
+    ).thenAnswer((_) async => const Right<Failure, AppLanguage?>(japanese)),
     build: buildCubit,
     act: (cubit) => cubit.load(),
-    expect: () => [AppLanguage.japanese],
+    expect: () => [japanese],
   );
 
   blocTest<LocaleCubit, AppLanguage>(
     'load keeps the default when nothing was saved',
-    setUp: () => when(() => loadLocale(any())).thenAnswer(
-      (_) async => const Right<Failure, AppLanguage?>(null),
-    ),
+    setUp: () => when(
+      () => loadLocale(any()),
+    ).thenAnswer((_) async => const Right<Failure, AppLanguage?>(null)),
     build: buildCubit,
     act: (cubit) => cubit.load(),
     expect: () => const <AppLanguage>[],
@@ -61,8 +80,8 @@ void main() {
   blocTest<LocaleCubit, AppLanguage>(
     'select emits the language and persists it',
     build: buildCubit,
-    act: (cubit) => cubit.select(AppLanguage.english),
-    expect: () => [AppLanguage.english],
-    verify: (_) => verify(() => saveLocale(AppLanguage.english)).called(1),
+    act: (cubit) => cubit.select(english),
+    expect: () => [english],
+    verify: (_) => verify(() => saveLocale(english)).called(1),
   );
 }

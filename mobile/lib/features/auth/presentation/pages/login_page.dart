@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/icons/app_icons.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/current_user.dart';
 import '../bloc/auth_bloc.dart';
 import '../widgets/auth_form_widgets.dart';

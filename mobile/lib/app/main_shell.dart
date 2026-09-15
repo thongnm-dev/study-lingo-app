@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/icons/app_icons.dart';
+import '../core/constants/app_icons.dart';
 import '../l10n/app_localizations.dart';
 
 /// Bottom-nav shell. Wraps a [StatefulNavigationShell] (GoRouter's

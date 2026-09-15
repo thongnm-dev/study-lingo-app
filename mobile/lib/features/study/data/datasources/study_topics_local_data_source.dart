@@ -1,4 +1,3 @@
-import '../../../../core/constants/learning_language.dart';
 import '../../../quiz/domain/entities/quiz_question.dart';
 import '../../domain/entities/study_lesson.dart';
 import '../../domain/entities/study_lesson_focus.dart';
@@ -37,7 +36,7 @@ const _topics = <StudyTopic>[
   // English deck
   StudyTopic(
     id: 'en_daily_conversation',
-    language: LearningLanguage.english,
+    languageCode: 'en',
     title: 'Daily Conversation',
     subtitle: 'Hội thoại hằng ngày',
     emoji: '💬',
@@ -45,7 +44,7 @@ const _topics = <StudyTopic>[
   ),
   StudyTopic(
     id: 'en_office',
-    language: LearningLanguage.english,
+    languageCode: 'en',
     title: 'Office',
     subtitle: 'Giao tiếp văn phòng',
     emoji: '💼',
@@ -53,7 +52,7 @@ const _topics = <StudyTopic>[
   ),
   StudyTopic(
     id: 'en_health',
-    language: LearningLanguage.english,
+    languageCode: 'en',
     title: 'Health & Wellness',
     subtitle: 'Sức khỏe & lối sống lành mạnh',
     emoji: '🩺',
@@ -61,7 +60,7 @@ const _topics = <StudyTopic>[
   ),
   StudyTopic(
     id: 'en_travel',
-    language: LearningLanguage.english,
+    languageCode: 'en',
     title: 'Travel',
     subtitle: 'Du lịch',
     emoji: '✈️',
@@ -69,7 +68,7 @@ const _topics = <StudyTopic>[
   ),
   StudyTopic(
     id: 'en_food',
-    language: LearningLanguage.english,
+    languageCode: 'en',
     title: 'Food & Drink',
     subtitle: 'Ăn uống',
     emoji: '🍜',
@@ -78,7 +77,7 @@ const _topics = <StudyTopic>[
   // Japanese deck
   StudyTopic(
     id: 'ja_daily_conversation',
-    language: LearningLanguage.japanese,
+    languageCode: 'ja',
     title: '日常会話',
     subtitle: 'Hội thoại hằng ngày',
     emoji: '💬',
@@ -86,7 +85,7 @@ const _topics = <StudyTopic>[
   ),
   StudyTopic(
     id: 'ja_office',
-    language: LearningLanguage.japanese,
+    languageCode: 'ja',
     title: 'オフィス',
     subtitle: 'Giao tiếp văn phòng',
     emoji: '💼',
@@ -94,7 +93,7 @@ const _topics = <StudyTopic>[
   ),
   StudyTopic(
     id: 'ja_health',
-    language: LearningLanguage.japanese,
+    languageCode: 'ja',
     title: '健康',
     subtitle: 'Sức khỏe',
     emoji: '🩺',
@@ -102,7 +101,7 @@ const _topics = <StudyTopic>[
   ),
   StudyTopic(
     id: 'ja_travel',
-    language: LearningLanguage.japanese,
+    languageCode: 'ja',
     title: '旅行',
     subtitle: 'Du lịch',
     emoji: '✈️',
@@ -110,7 +109,7 @@ const _topics = <StudyTopic>[
   ),
   StudyTopic(
     id: 'ja_food',
-    language: LearningLanguage.japanese,
+    languageCode: 'ja',
     title: '食事',
     subtitle: 'Ăn uống',
     emoji: '🍜',
@@ -418,23 +417,13 @@ const _lessons = <StudyLesson>[
       QuizQuestion(
         id: 'q1',
         prompt: '"Tôi là sinh viên." dịch lịch sự là…',
-        options: [
-          '私は学生です。',
-          '私の学生です。',
-          '私が学生だ。',
-          '学生は私です。',
-        ],
+        options: ['私は学生です。', '私の学生です。', '私が学生だ。', '学生は私です。'],
         correctIndex: 0,
       ),
       QuizQuestion(
         id: 'q2',
         prompt: 'Cách hỏi tên lịch sự là…',
-        options: [
-          'お名前は何ですか。',
-          'お前は名前だ。',
-          '名前を何ですか。',
-          '名前で何ですか。',
-        ],
+        options: ['お名前は何ですか。', 'お前は名前だ。', '名前を何ですか。', '名前で何ですか。'],
         correctIndex: 0,
       ),
     ],
@@ -448,23 +437,13 @@ const _lessons = <StudyLesson>[
       QuizQuestion(
         id: 'q1',
         prompt: '"Chào buổi sáng" trong tiếng Nhật là…',
-        options: [
-          'おはようございます',
-          'こんばんは',
-          'おやすみなさい',
-          'さようなら',
-        ],
+        options: ['おはようございます', 'こんばんは', 'おやすみなさい', 'さようなら'],
         correctIndex: 0,
       ),
       QuizQuestion(
         id: 'q2',
         prompt: '"Cảm ơn" lịch sự trong tiếng Nhật là…',
-        options: [
-          'ありがとうございます',
-          'すみません',
-          'おねがいします',
-          'いただきます',
-        ],
+        options: ['ありがとうございます', 'すみません', 'おねがいします', 'いただきます'],
         correctIndex: 0,
       ),
     ],
@@ -494,12 +473,7 @@ const _lessons = <StudyLesson>[
       QuizQuestion(
         id: 'q1',
         prompt: 'Lịch sự nhất là…',
-        options: [
-          'お名前をお願いします。',
-          '名前をください。',
-          '名前を出して。',
-          '名前は何だ。',
-        ],
+        options: ['お名前をお願いします。', '名前をください。', '名前を出して。', '名前は何だ。'],
         correctIndex: 0,
       ),
     ],
@@ -563,12 +537,7 @@ const _lessons = <StudyLesson>[
       QuizQuestion(
         id: 'q1',
         prompt: '"Bạn nên uống nhiều nước" dịch là…',
-        options: [
-          '水をたくさん飲んだ方がいいです。',
-          '水を飲みたかったです。',
-          '水を飲んでください。',
-          '水が好きです。',
-        ],
+        options: ['水をたくさん飲んだ方がいいです。', '水を飲みたかったです。', '水を飲んでください。', '水が好きです。'],
         correctIndex: 0,
       ),
     ],
@@ -598,12 +567,7 @@ const _lessons = <StudyLesson>[
       QuizQuestion(
         id: 'q1',
         prompt: '"Nhà ga ở đâu?" dịch là…',
-        options: [
-          '駅はどこですか。',
-          '駅で何ですか。',
-          '駅にどうしますか。',
-          '駅をどこですか。',
-        ],
+        options: ['駅はどこですか。', '駅で何ですか。', '駅にどうしますか。', '駅をどこですか。'],
         correctIndex: 0,
       ),
     ],
@@ -633,12 +597,7 @@ const _lessons = <StudyLesson>[
       QuizQuestion(
         id: 'q1',
         prompt: 'Gọi "Cho tôi một cốc cà phê" là…',
-        options: [
-          'コーヒーを一つください。',
-          'コーヒーで一つお願い。',
-          'コーヒーが一つだ。',
-          'コーヒーに一つする。',
-        ],
+        options: ['コーヒーを一つください。', 'コーヒーで一つお願い。', 'コーヒーが一つだ。', 'コーヒーに一つする。'],
         correctIndex: 0,
       ),
     ],

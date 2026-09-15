@@ -1,14 +1,12 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../../core/constants/learning_language.dart';
-
 /// A themed study topic (Daily Conversation, Office, Health & Wellness …). One
-/// topic belongs to one [language] and groups several lessons that review the
+/// topic belongs to one language and groups several lessons that review the
 /// topic from multiple angles (grammar / pronunciation / vocabulary).
 class StudyTopic extends Equatable {
   const StudyTopic({
     required this.id,
-    required this.language,
+    required this.languageCode,
     required this.title,
     required this.subtitle,
     required this.emoji,
@@ -16,7 +14,10 @@ class StudyTopic extends Equatable {
   });
 
   final String id;
-  final LearningLanguage language;
+
+  /// Matches `LearningLanguage.code` from the catalog, not an embedded
+  /// object (learning languages are DB-configured).
+  final String languageCode;
   final String title;
 
   /// Vietnamese-leaning blurb shown beneath the topic title.
@@ -27,5 +28,12 @@ class StudyTopic extends Equatable {
   final int lessonCount;
 
   @override
-  List<Object?> get props => [id, language, title, subtitle, emoji, lessonCount];
+  List<Object?> get props => [
+    id,
+    languageCode,
+    title,
+    subtitle,
+    emoji,
+    lessonCount,
+  ];
 }

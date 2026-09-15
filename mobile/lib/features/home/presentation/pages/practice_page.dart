@@ -4,10 +4,9 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/constants/learning_language.dart';
-import '../../../../core/icons/app_icons.dart';
-import '../../../../core/icons/learning_language_icon.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../../../catalog/domain/entities/learning_language.dart';
 import '../../../english/lessons/domain/usecases/fetch_english_practice_lesson.dart';
 import '../../../japanese/lessons/domain/usecases/fetch_japanese_practice_lesson.dart';
 
@@ -29,9 +28,10 @@ class _PracticePageState extends State<PracticePage> {
   Future<void> _start(LearningLanguage language) async {
     setState(() => _loading = language);
 
-    final args = switch (language) {
-      LearningLanguage.english => await _loadEnglish(),
-      LearningLanguage.japanese => await _loadJapanese(),
+    final args = switch (language.code) {
+      'en' => await _loadEnglish(),
+      'ja' => await _loadJapanese(),
+      _ => const QuizPageArgs(questions: [], lessonTitle: 'Luyện tập'),
     };
     if (!mounted) return;
 
@@ -43,10 +43,8 @@ class _PracticePageState extends State<PracticePage> {
     final result = await getIt<FetchEnglishPracticeLessonUseCase>()(NoParams());
     return result.fold(
       (_) => const QuizPageArgs(questions: [], lessonTitle: 'Luyện tập'),
-      (lesson) => QuizPageArgs(
-        questions: lesson.questions,
-        lessonTitle: 'Luyện tập',
-      ),
+      (lesson) =>
+          QuizPageArgs(questions: lesson.questions, lessonTitle: 'Luyện tập'),
     );
   }
 
@@ -56,10 +54,8 @@ class _PracticePageState extends State<PracticePage> {
     );
     return result.fold(
       (_) => const QuizPageArgs(questions: [], lessonTitle: 'Luyện tập'),
-      (lesson) => QuizPageArgs(
-        questions: lesson.questions,
-        lessonTitle: 'Luyện tập',
-      ),
+      (lesson) =>
+          QuizPageArgs(questions: lesson.questions, lessonTitle: 'Luyện tập'),
     );
   }
 
@@ -81,7 +77,7 @@ class _PracticePageState extends State<PracticePage> {
             ),
           ),
           const SizedBox(height: 24),
-          for (final language in LearningLanguage.values) ...[
+          for (final language in getIt<List<LearningLanguage>>()) ...[
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
@@ -89,7 +85,7 @@ class _PracticePageState extends State<PracticePage> {
                   horizontal: 20,
                   vertical: 12,
                 ),
-                leading: Icon(language.icon, size: 32),
+                leading: Icon(AppIcons.byKey(language.iconKey), size: 32),
                 title: Text('Luyện tập ${language.labelVi}'),
                 subtitle: Text(language.nativeName),
                 trailing: _loading == language

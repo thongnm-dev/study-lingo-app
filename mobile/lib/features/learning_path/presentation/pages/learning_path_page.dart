@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/learning_language.dart';
+import '../../../catalog/domain/entities/learning_language.dart';
 import '../../domain/entities/course_unit.dart';
 import '../../domain/entities/lesson_node.dart';
 import '../bloc/learning_path_cubit.dart';
@@ -33,7 +33,8 @@ class _LearningPathPageState extends State<LearningPathPage> {
   }
 
   (Color, Color) _unitAccent(int index) {
-    final pair = AppColors.unitAccents[(index - 1) % AppColors.unitAccents.length];
+    final pair =
+        AppColors.unitAccents[(index - 1) % AppColors.unitAccents.length];
     return pair;
   }
 
@@ -51,7 +52,9 @@ class _LearningPathPageState extends State<LearningPathPage> {
             ),
           ),
           behavior: SnackBarBehavior.floating,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
           margin: const EdgeInsets.fromLTRB(48, 0, 48, 16),
           duration: const Duration(milliseconds: 2200),
         ),

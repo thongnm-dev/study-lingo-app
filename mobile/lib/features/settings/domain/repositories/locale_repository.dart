@@ -1,4 +1,4 @@
-import '../entities/app_language.dart';
+import '../../../catalog/domain/entities/app_language.dart';
 
 /// Persists the user's chosen display language. In-memory today; back it with
 /// shared_preferences to survive restarts (same contract).

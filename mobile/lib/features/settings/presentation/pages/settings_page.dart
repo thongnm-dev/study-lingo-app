@@ -6,9 +6,11 @@ import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/icons/app_icons.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/current_user.dart';
+import '../../../../core/widgets/app_bottom_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../catalog/domain/entities/app_language.dart';
 import '../bloc/locale_cubit.dart';
 import '../bloc/theme_cubit.dart';
 
@@ -46,7 +48,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 iconColor: AppColors.settingsLanguage,
                 label: l10n.settingsLanguageRow,
                 trailing: language.nativeLabel,
-                onTap: () => context.push(RouteNames.languageSettings),
+                onTap: () => _showLanguagePicker(context),
               ),
               _SwitchTile(
                 icon: AppIcons.darkMode,
@@ -138,6 +140,51 @@ class _SettingsPageState extends State<SettingsPage> {
   void _signOut(BuildContext context) {
     getIt<CurrentUser>().value = null;
     context.go(RouteNames.auth);
+  }
+
+  void _showLanguagePicker(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    AppBottomSheet.show(
+      context: context,
+      title: l10n.settingsLanguage,
+      builder: (context) {
+        final theme = Theme.of(context);
+        return BlocBuilder<LocaleCubit, AppLanguage>(
+          builder: (context, selected) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.languageSettingsDescription,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                for (final language in getIt<List<AppLanguage>>())
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      language.nativeLabel,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    trailing: language == selected
+                        ? Icon(AppIcons.check, color: theme.colorScheme.primary)
+                        : null,
+                    onTap: () {
+                      context.read<LocaleCubit>().select(language);
+                      Navigator.of(context).pop();
+                    },
+                  ),
+              ],
+            );
+          },
+        );
+      },
+    );
   }
 }
 

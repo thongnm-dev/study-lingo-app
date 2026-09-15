@@ -1,4 +1,4 @@
-import '../../domain/entities/app_language.dart';
+import '../../../catalog/domain/entities/app_language.dart';
 import '../../domain/repositories/locale_repository.dart';
 
 /// Keeps the chosen display language in memory only — not persisted across

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../core/icons/app_icons.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../bloc/quiz_bloc.dart';
 
 /// Runs the quiz for one lesson. Expects a [QuizBloc] provided above it (see

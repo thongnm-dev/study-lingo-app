@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../config/router/app_router.dart';
 import '../../../../../config/router/route_names.dart';
-import '../../../../../core/icons/app_icons.dart';
+import '../../../../../core/constants/app_icons.dart';
 import '../../domain/entities/japanese_script.dart';
 
 /// Entry screen for Japanese handwriting practice: pick a script. Hiragana and

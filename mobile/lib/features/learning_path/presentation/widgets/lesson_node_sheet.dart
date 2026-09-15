@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../shared/widgets/pressable_3d.dart';
+import '../../../../core/widgets/pressable_3d.dart';
 import '../../domain/entities/course_unit.dart';
 import '../../domain/entities/lesson_node.dart';
 

@@ -1,6 +1,6 @@
 import 'package:bloc/bloc.dart';
 
-import '../constants/learning_language.dart';
+import '../../features/catalog/domain/entities/learning_language.dart';
 
 /// Holds the study language chosen for the learning session. `null` means the
 /// user hasn't picked yet → the home dashboard shows the language picker first.

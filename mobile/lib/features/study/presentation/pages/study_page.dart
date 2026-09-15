@@ -5,11 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/constants/learning_language.dart';
-import '../../../../core/icons/app_icons.dart';
-import '../../../../core/icons/learning_language_icon.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/language_cubit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../catalog/domain/entities/learning_language.dart';
 import '../../domain/entities/study_topic.dart';
 import '../bloc/study_topics_cubit.dart';
 
@@ -76,7 +75,7 @@ class _LanguagePicker extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          for (final language in LearningLanguage.values) ...[
+          for (final language in getIt<List<LearningLanguage>>()) ...[
             Card(
               clipBehavior: Clip.antiAlias,
               child: ListTile(
@@ -84,12 +83,11 @@ class _LanguagePicker extends StatelessWidget {
                   horizontal: 20,
                   vertical: 12,
                 ),
-                leading: Icon(language.icon, size: 32),
+                leading: Icon(AppIcons.byKey(language.iconKey), size: 32),
                 title: Text(language.labelVi),
                 subtitle: Text(language.nativeName),
                 trailing: const Icon(AppIcons.chevronRight),
-                onTap: () =>
-                    context.read<LanguageCubit>().select(language),
+                onTap: () => context.read<LanguageCubit>().select(language),
               ),
             ),
             const SizedBox(height: 12),
@@ -135,7 +133,10 @@ class _CurrentLanguageHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(language.icon, color: scheme.onPrimaryContainer),
+          Icon(
+            AppIcons.byKey(language.iconKey),
+            color: scheme.onPrimaryContainer,
+          ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -189,8 +190,7 @@ class _TopicsListBody extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
               itemCount: state.topics.length,
               separatorBuilder: (_, _) => const SizedBox(height: 10),
-              itemBuilder: (context, i) =>
-                  _TopicCard(topic: state.topics[i]),
+              itemBuilder: (context, i) => _TopicCard(topic: state.topics[i]),
             );
         }
       },
@@ -229,10 +229,7 @@ class _TopicCard extends StatelessWidget {
                   color: scheme.primaryContainer,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Text(
-                  topic.emoji,
-                  style: const TextStyle(fontSize: 26),
-                ),
+                child: Text(topic.emoji, style: const TextStyle(fontSize: 26)),
               ),
               const SizedBox(width: 14),
               Expanded(

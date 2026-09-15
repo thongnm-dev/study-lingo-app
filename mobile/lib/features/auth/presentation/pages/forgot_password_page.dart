@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/service_locator.dart';
-import '../../../../core/icons/app_icons.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../domain/entities/otp_channel.dart';
 import '../bloc/forgot_password_bloc.dart';
 

@@ -5,7 +5,7 @@ import '../config/provider/bloc_providers.dart';
 import '../config/router/app_router.dart';
 import '../core/constants/app_constants.dart';
 import '../core/theme/app_theme.dart';
-import '../features/settings/domain/entities/app_language.dart';
+import '../features/catalog/domain/entities/app_language.dart';
 import '../features/settings/domain/entities/app_theme_mode.dart';
 import '../features/settings/presentation/bloc/locale_cubit.dart';
 import '../features/settings/presentation/bloc/theme_cubit.dart';

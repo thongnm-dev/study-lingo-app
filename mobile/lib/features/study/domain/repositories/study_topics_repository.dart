@@ -1,4 +1,4 @@
-import '../../../../core/constants/learning_language.dart';
+import '../../../catalog/domain/entities/learning_language.dart';
 import '../entities/study_lesson.dart';
 import '../entities/study_topic.dart';
 

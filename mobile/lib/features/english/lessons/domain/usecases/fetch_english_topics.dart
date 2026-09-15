@@ -1,7 +1,7 @@
 import 'package:dartz/dartz.dart';
 
-import '../../../../../core/constants/learning_skill.dart';
 import '../../../../../core/usecases/usecase.dart';
+import '../../../../catalog/domain/entities/learning_skill.dart';
 import '../../../../../core/utils/failure.dart';
 import '../entities/english_topic.dart';
 import '../repositories/english_lessons_repository.dart';

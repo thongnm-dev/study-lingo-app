@@ -5,20 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../../config/di/service_locator.dart';
 import '../../../../../config/router/app_router.dart';
 import '../../../../../config/router/route_names.dart';
-import '../../../../../core/constants/learning_skill.dart';
-import '../../../../../core/icons/app_icons.dart';
+import '../../../../../core/constants/app_icons.dart';
+import '../../../../catalog/domain/entities/learning_skill.dart';
 import '../../domain/entities/english_topic.dart';
 import '../bloc/english_topics_cubit.dart';
-
-extension on LearningSkill {
-  IconData get icon => switch (this) {
-    LearningSkill.grammar => AppIcons.grammar,
-    LearningSkill.vocabulary => AppIcons.vocabulary,
-    LearningSkill.listeningSpeaking => AppIcons.listening,
-    LearningSkill.reading => AppIcons.reading,
-    LearningSkill.writing => AppIcons.writing,
-  };
-}
 
 IconData _topicIcon(String emoji) =>
     const {
@@ -48,7 +38,7 @@ class EnglishTopicsPage extends StatelessWidget {
           title: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(skill.icon, size: 20),
+              Icon(AppIcons.byKey(skill.iconKey), size: 20),
               const SizedBox(width: 8),
               Text(skill.label),
             ],

@@ -30,11 +30,7 @@ class ErrorRetryView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            Icons.error_outline_rounded,
-            size: 56,
-            color: colors.error,
-          ),
+          Icon(Icons.error_outline_rounded, size: 56, color: colors.error),
           const SizedBox(height: 16),
           Text(
             message,

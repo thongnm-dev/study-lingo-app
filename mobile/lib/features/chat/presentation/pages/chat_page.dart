@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/icons/app_icons.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../l10n/app_localizations.dart';
 
 /// "Trò chuyện" tab — placeholder until conversational practice ships.

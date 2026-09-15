@@ -37,7 +37,7 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   # Platform-neutral icon set used app-wide via `AppIcons`
-  # (see lib/core/icons/app_icons.dart) so the visual style is identical
+  # (see lib/core/constants/app_icons.dart) so the visual style is identical
   # on Android and iOS instead of inheriting Material's Android look.
   # Using the Dart-3-compatible Phosphor fork — upstream phosphor_flutter
   # 2.1.0 extends Flutter's now-`final` `IconData` and fails to compile.

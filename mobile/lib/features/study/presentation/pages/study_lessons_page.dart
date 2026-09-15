@@ -6,7 +6,7 @@ import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/icons/app_icons.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/study_lesson.dart';
 import '../../domain/entities/study_lesson_focus.dart';

@@ -2,8 +2,8 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:study_lingo/core/constants/learning_language.dart';
 import 'package:study_lingo/core/utils/failure.dart';
+import 'package:study_lingo/features/catalog/domain/entities/learning_language.dart';
 import 'package:study_lingo/features/study/domain/entities/study_topic.dart';
 import 'package:study_lingo/features/study/domain/usecases/fetch_study_topics.dart';
 import 'package:study_lingo/features/study/presentation/bloc/study_topics_cubit.dart';
@@ -12,9 +12,24 @@ class MockFetchStudyTopicsUseCase extends Mock
     implements FetchStudyTopicsUseCase {}
 
 void main() {
+  const english = LearningLanguage(
+    code: 'en',
+    labelEn: 'English',
+    labelVi: 'Tiếng Anh',
+    nativeName: 'English',
+    iconKey: 'language',
+  );
+  const japanese = LearningLanguage(
+    code: 'ja',
+    labelEn: 'Japanese',
+    labelVi: 'Tiếng Nhật',
+    nativeName: '日本語',
+    iconKey: 'vocabulary',
+  );
+
   const topic = StudyTopic(
     id: 'en_daily',
-    language: LearningLanguage.english,
+    languageCode: 'en',
     title: 'Daily Conversation',
     subtitle: 'Hội thoại',
     emoji: '💬',
@@ -24,7 +39,7 @@ void main() {
   late MockFetchStudyTopicsUseCase fetchTopics;
 
   setUpAll(() {
-    registerFallbackValue(LearningLanguage.english);
+    registerFallbackValue(english);
   });
 
   setUp(() {
@@ -39,15 +54,15 @@ void main() {
       );
     },
     build: () => StudyTopicsCubit(fetchTopics),
-    act: (cubit) => cubit.load(LearningLanguage.english),
+    act: (cubit) => cubit.load(english),
     expect: () => [
       const StudyTopicsState(
         status: StudyTopicsStatus.loading,
-        language: LearningLanguage.english,
+        language: english,
       ),
       const StudyTopicsState(
         status: StudyTopicsStatus.success,
-        language: LearningLanguage.english,
+        language: english,
         topics: [topic],
       ),
     ],
@@ -61,15 +76,15 @@ void main() {
       );
     },
     build: () => StudyTopicsCubit(fetchTopics),
-    act: (cubit) => cubit.load(LearningLanguage.japanese),
+    act: (cubit) => cubit.load(japanese),
     expect: () => [
       const StudyTopicsState(
         status: StudyTopicsStatus.loading,
-        language: LearningLanguage.japanese,
+        language: japanese,
       ),
       const StudyTopicsState(
         status: StudyTopicsStatus.failure,
-        language: LearningLanguage.japanese,
+        language: japanese,
       ),
     ],
   );

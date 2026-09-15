@@ -1,4 +1,4 @@
-import '../../../../core/constants/learning_language.dart';
+import '../../../catalog/domain/entities/learning_language.dart';
 import '../../domain/entities/study_lesson.dart';
 import '../../domain/entities/study_topic.dart';
 import '../../domain/repositories/study_topics_repository.dart';
@@ -12,7 +12,7 @@ class StudyTopicsRepositoryImpl implements StudyTopicsRepository {
   @override
   Future<List<StudyTopic>> fetchTopics(LearningLanguage language) async {
     final all = await _dataSource.getTopics();
-    return all.where((t) => t.language == language).toList();
+    return all.where((t) => t.languageCode == language.code).toList();
   }
 
   @override

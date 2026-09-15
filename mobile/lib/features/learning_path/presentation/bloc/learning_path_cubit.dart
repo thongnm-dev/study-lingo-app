@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../core/constants/learning_language.dart';
+import '../../../catalog/domain/entities/learning_language.dart';
 import '../../domain/entities/course_unit.dart';
 import '../../domain/usecases/fetch_learning_path.dart';
 
@@ -46,21 +46,20 @@ class LearningPathState extends Equatable {
 class LearningPathCubit extends Cubit<LearningPathState> {
   final FetchLearningPathUseCase _fetchLearningPath;
 
-  LearningPathCubit(this._fetchLearningPath)
-      : super(const LearningPathState());
+  LearningPathCubit(this._fetchLearningPath) : super(const LearningPathState());
 
   Future<void> load(LearningLanguage language) async {
     emit(state.copyWith(status: LearningPathStatus.loading));
     final result = await _fetchLearningPath(language);
     result.fold(
-      (failure) => emit(state.copyWith(
-        status: LearningPathStatus.error,
-        errorMessage: failure.message,
-      )),
-      (units) => emit(state.copyWith(
-        status: LearningPathStatus.loaded,
-        units: units,
-      )),
+      (failure) => emit(
+        state.copyWith(
+          status: LearningPathStatus.error,
+          errorMessage: failure.message,
+        ),
+      ),
+      (units) =>
+          emit(state.copyWith(status: LearningPathStatus.loaded, units: units)),
     );
   }
 }

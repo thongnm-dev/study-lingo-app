@@ -48,8 +48,7 @@ class _Pressable3DState extends State<Pressable3D> {
         width: widget.width,
         height: widget.height,
         alignment: Alignment.center,
-        transform:
-            Matrix4.translationValues(0, _down ? widget.lift - 2 : 0, 0),
+        transform: Matrix4.translationValues(0, _down ? widget.lift - 2 : 0, 0),
         decoration: BoxDecoration(
           color: widget.color,
           shape: widget.shape,

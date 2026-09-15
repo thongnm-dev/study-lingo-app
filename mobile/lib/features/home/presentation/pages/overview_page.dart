@@ -2,15 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/constants/learning_language.dart';
-import '../../../../core/constants/learning_skill.dart';
-import '../../../../core/icons/app_icons.dart';
-import '../../../../core/icons/learning_language_icon.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/language_cubit.dart';
-import '../../../../shared/widgets/pressable_3d.dart';
+import '../../../../core/widgets/pressable_3d.dart';
+import '../../../catalog/domain/entities/learning_language.dart';
+import '../../../catalog/domain/entities/learning_skill.dart';
 
 /// Home tab root, styled as an "Overview" dashboard: a promo banner, the
 /// study-language picker, and the skill tracks for the selected language.
@@ -75,9 +75,9 @@ class _SectionHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       title,
-      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-        fontWeight: FontWeight.bold,
-      ),
+      style: Theme.of(
+        context,
+      ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
     );
   }
 }
@@ -170,9 +170,10 @@ class _LanguageRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final languages = getIt<List<LearningLanguage>>();
     return Row(
       children: [
-        for (final language in LearningLanguage.values) ...[
+        for (final language in languages) ...[
           Expanded(
             child: _LanguageChip(
               language: language,
@@ -180,8 +181,7 @@ class _LanguageRow extends StatelessWidget {
               onTap: () => context.read<LanguageCubit>().select(language),
             ),
           ),
-          if (language != LearningLanguage.values.last)
-            const SizedBox(width: 12),
+          if (language != languages.last) const SizedBox(width: 12),
         ],
       ],
     );
@@ -204,7 +204,9 @@ class _LanguageChip extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     return Material(
-      color: selected ? scheme.primaryContainer : scheme.surfaceContainerHighest,
+      color: selected
+          ? scheme.primaryContainer
+          : scheme.surfaceContainerHighest,
       borderRadius: BorderRadius.circular(20),
       child: InkWell(
         borderRadius: BorderRadius.circular(20),
@@ -222,7 +224,7 @@ class _LanguageChip extends StatelessWidget {
           child: Column(
             children: [
               Icon(
-                language.icon,
+                AppIcons.byKey(language.iconKey),
                 size: 34,
                 color: selected ? scheme.primary : scheme.onSurfaceVariant,
               ),
@@ -317,29 +319,23 @@ class _LearningPathCard extends StatelessWidget {
 }
 
 extension on LearningSkill {
-  IconData get icon => switch (this) {
-    LearningSkill.grammar => AppIcons.grammar,
-    LearningSkill.vocabulary => AppIcons.vocabulary,
-    LearningSkill.listeningSpeaking => AppIcons.listening,
-    LearningSkill.reading => AppIcons.reading,
-    LearningSkill.writing => AppIcons.writing,
-  };
-
   /// Accent color for the skill's card (works on light and dark themes).
-  Color get accent => switch (this) {
-    LearningSkill.grammar => AppColors.skillGrammar,
-    LearningSkill.vocabulary => AppColors.skillVocabulary,
-    LearningSkill.listeningSpeaking => AppColors.skillListeningSpeaking,
-    LearningSkill.reading => AppColors.skillReading,
-    LearningSkill.writing => AppColors.skillWriting,
+  Color get accent => switch (code) {
+    'grammar' => AppColors.skillGrammar,
+    'vocabulary' => AppColors.skillVocabulary,
+    'listeningSpeaking' => AppColors.skillListeningSpeaking,
+    'reading' => AppColors.skillReading,
+    'writing' => AppColors.skillWriting,
+    _ => AppColors.skillGrammar,
   };
 
-  String get blurb => switch (this) {
-    LearningSkill.grammar => 'Cấu trúc & quy tắc',
-    LearningSkill.vocabulary => 'Mở rộng từ vựng',
-    LearningSkill.listeningSpeaking => 'Luyện nghe & nói',
-    LearningSkill.reading => 'Đọc hiểu văn bản',
-    LearningSkill.writing => 'Luyện viết & chữ',
+  String get blurb => switch (code) {
+    'grammar' => 'Cấu trúc & quy tắc',
+    'vocabulary' => 'Mở rộng từ vựng',
+    'listeningSpeaking' => 'Luyện nghe & nói',
+    'reading' => 'Đọc hiểu văn bản',
+    'writing' => 'Luyện viết & chữ',
+    _ => '',
   };
 }
 
@@ -356,9 +352,7 @@ class _SkillsSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SectionHeader(
-          lang == null ? 'Kỹ năng' : 'Kỹ năng · ${lang.labelVi}',
-        ),
+        _SectionHeader(lang == null ? 'Kỹ năng' : 'Kỹ năng · ${lang.labelVi}'),
         const SizedBox(height: 12),
         if (lang == null)
           const _ChooseLanguageHint()
@@ -371,7 +365,7 @@ class _SkillsSection extends StatelessWidget {
                 spacing: spacing,
                 runSpacing: spacing,
                 children: [
-                  for (final skill in LearningSkill.values)
+                  for (final skill in getIt<List<LearningSkill>>())
                     SizedBox(
                       width: itemWidth,
                       child: _SkillCard(skill: skill, language: lang),
@@ -401,11 +395,7 @@ class _ChooseLanguageHint extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(
-            AppIcons.tap,
-            size: 40,
-            color: scheme.onSurfaceVariant,
-          ),
+          Icon(AppIcons.tap, size: 40, color: scheme.onSurfaceVariant),
           const SizedBox(height: 12),
           Text(
             'Chọn một ngôn ngữ phía trên để bắt đầu học.',
@@ -448,7 +438,11 @@ class _SkillCard extends StatelessWidget {
                   color: accent.withValues(alpha: 0.18),
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Icon(skill.icon, color: accent, size: 24),
+                child: Icon(
+                  AppIcons.byKey(skill.iconKey),
+                  color: accent,
+                  size: 24,
+                ),
               ),
               const SizedBox(height: 14),
               Text(
@@ -486,13 +480,13 @@ class _SkillCard extends StatelessWidget {
   }
 
   void _openTopics(BuildContext context) {
-    switch (language) {
-      case LearningLanguage.english:
+    switch (language.code) {
+      case 'en':
         context.push(
           RouteNames.englishTopics,
           extra: EnglishTopicsPageArgs(skill: skill),
         );
-      case LearningLanguage.japanese:
+      case 'ja':
         context.push(
           RouteNames.japaneseTopics,
           extra: JapaneseTopicsPageArgs(skill: skill),

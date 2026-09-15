@@ -33,7 +33,6 @@ abstract class RouteNames {
 
   // Settings
   static const String settings = '/settings';
-  static const String languageSettings = '/settings/language';
   static const String settingsPlaceholder = '/settings/placeholder';
 
   // Learning path

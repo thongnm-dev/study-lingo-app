@@ -5,8 +5,10 @@ import 'app/app.dart';
 import 'config/di/service_locator.dart';
 import 'core/bloc/app_bloc_observer.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   Bloc.observer = const AppBlocObserver();
   setupServiceLocator();
+  await loadCatalog();
   runApp(const StudyLingoApp());
 }

@@ -9,7 +9,6 @@ import 'package:study_lingo/features/reminders/presentation/pages/reminders_page
 import 'package:study_lingo/features/settings/domain/entities/app_theme_mode.dart';
 import 'package:study_lingo/features/settings/presentation/bloc/locale_cubit.dart';
 import 'package:study_lingo/features/settings/presentation/bloc/theme_cubit.dart';
-import 'package:study_lingo/features/settings/presentation/pages/language_settings_page.dart';
 import 'package:study_lingo/features/settings/presentation/pages/settings_page.dart';
 
 import '../../helpers/test_di.dart';
@@ -18,12 +17,13 @@ import '../../helpers/test_router.dart';
 void main() {
   setUp(useTestServiceLocator);
 
-  // "Cài đặt thông báo" routes to RemindersPage and "Ngôn ngữ" to
-  // LanguageSettingsPage — both resolve their dependencies through GetIt.
-  // The display-language LocaleCubit is the app-wide singleton so we wrap
-  // SettingsPage with a BlocProvider.value pointing at that same instance.
-  // The test router wires the destinations Settings can push, plus an /auth
-  // landing for the logout flow.
+  // "Cài đặt thông báo" routes to RemindersPage; "Ngôn ngữ" opens the
+  // language picker as a bottom sheet (AppBottomSheet) instead of a route.
+  // Both resolve their dependencies through GetIt. The display-language
+  // LocaleCubit is the app-wide singleton so we wrap SettingsPage with a
+  // BlocProvider.value pointing at that same instance. The test router wires
+  // the destinations Settings can push, plus an /auth landing for the
+  // logout flow.
   Widget host() => MultiBlocProvider(
     providers: [
       BlocProvider<LocaleCubit>.value(value: getIt<LocaleCubit>()),
@@ -37,14 +37,7 @@ void main() {
             path: RouteNames.reminders,
             builder: (_, _) => const RemindersPage(),
           ),
-          GoRoute(
-            path: RouteNames.languageSettings,
-            builder: (_, _) => const LanguageSettingsPage(),
-          ),
-          GoRoute(
-            path: RouteNames.auth,
-            builder: (_, _) => const LoginPage(),
-          ),
+          GoRoute(path: RouteNames.auth, builder: (_, _) => const LoginPage()),
         ],
       ),
     ),
@@ -99,17 +92,37 @@ void main() {
     expect(find.byType(RemindersPage), findsOneWidget);
   });
 
-  testWidgets('"Ngôn ngữ" opens the language picker', (tester) async {
+  testWidgets('"Ngôn ngữ" opens the language picker as a bottom sheet', (
+    tester,
+  ) async {
     await tester.pumpWidget(host());
 
     await tester.tap(find.text('Ngôn ngữ'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(LanguageSettingsPage), findsOneWidget);
-    expect(find.text('Tiếng Việt'), findsOneWidget);
+    expect(find.byType(BottomSheet), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
     expect(find.text('日本語'), findsOneWidget);
+    // "Tiếng Việt" now appears twice: the settings row's trailing label and
+    // the picker's own entry.
+    expect(find.text('Tiếng Việt'), findsNWidgets(2));
   });
+
+  testWidgets(
+    'picking a language in the sheet re-localizes the UI and closes it',
+    (tester) async {
+      await tester.pumpWidget(host());
+
+      await tester.tap(find.text('Ngôn ngữ'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('English'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(getIt<LocaleCubit>().state.code, 'en');
+    },
+  );
 
   testWidgets('the dark-mode switch toggles the theme cubit', (tester) async {
     await tester.pumpWidget(host());

@@ -4,6 +4,7 @@ import '../../core/constants/app_constants.dart';
 import '../../core/network/dio_client.dart';
 import '../../core/session/current_user.dart';
 import '../../core/session/language_cubit.dart';
+import '../../core/usecases/usecase.dart';
 import '../../features/auth/data/repositories/fake_auth_repository.dart';
 import '../../features/auth/data/repositories/fake_password_reset_repository.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -19,6 +20,15 @@ import '../../features/auth/domain/usecases/sign_up_with_email.dart';
 import '../../features/auth/domain/usecases/verify_otp.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/forgot_password_bloc.dart';
+import '../../features/catalog/data/datasources/catalog_local_data_source.dart';
+import '../../features/catalog/data/repositories/catalog_repository_impl.dart';
+import '../../features/catalog/domain/entities/app_language.dart';
+import '../../features/catalog/domain/entities/learning_language.dart';
+import '../../features/catalog/domain/entities/learning_skill.dart';
+import '../../features/catalog/domain/repositories/catalog_repository.dart';
+import '../../features/catalog/domain/usecases/fetch_app_languages.dart';
+import '../../features/catalog/domain/usecases/fetch_learning_languages.dart';
+import '../../features/catalog/domain/usecases/fetch_learning_skills.dart';
 import '../../features/english/lessons/data/datasources/english_lessons_local_data_source.dart';
 import '../../features/english/lessons/data/repositories/english_lessons_repository_impl.dart';
 import '../../features/english/lessons/domain/repositories/english_lessons_repository.dart';
@@ -136,6 +146,9 @@ void setupServiceLocator() {
   getIt.registerLazySingleton<LearningPathLocalDataSource>(
     () => const InMemoryLearningPathDataSource(),
   );
+  getIt.registerLazySingleton<CatalogLocalDataSource>(
+    () => const MockCatalogDataSource(),
+  );
 
   // ── Repositories (singletons; some hold shared in-memory state) ───────
   getIt.registerLazySingleton<AuthRepository>(() => const FakeAuthRepository());
@@ -184,6 +197,9 @@ void setupServiceLocator() {
   getIt.registerLazySingleton<LearningPathRepository>(
     () => LearningPathRepositoryImpl(getIt<LearningPathLocalDataSource>()),
   );
+  getIt.registerLazySingleton<CatalogRepository>(
+    () => CatalogRepositoryImpl(getIt<CatalogLocalDataSource>()),
+  );
 
   // ── Use cases ──────────────────────────────────────────────────────────
   // auth
@@ -224,13 +240,27 @@ void setupServiceLocator() {
   getIt.registerFactory(() => FetchStudyLessonsUseCase(getIt()));
   // learning path
   getIt.registerFactory(() => FetchLearningPathUseCase(getIt()));
+  // catalog (app languages, learning languages, learning skills)
+  getIt.registerFactory(() => FetchAppLanguagesUseCase(getIt()));
+  getIt.registerFactory(() => FetchLearningLanguagesUseCase(getIt()));
+  getIt.registerFactory(() => FetchLearningSkillsUseCase(getIt()));
 
   // ── App-wide Blocs (single instance for the whole app lifetime) ───────
   // LocaleCubit drives MaterialApp.locale; ThemeCubit drives
   // MaterialApp.themeMode; LanguageCubit is the learning-session language
   // other features (vocabulary deck) filter by.
-  getIt.registerLazySingleton<LocaleCubit>(() => LocaleCubit(loadLocale: getIt(), saveLocale: getIt())..load());
-  getIt.registerLazySingleton<ThemeCubit>(() => ThemeCubit(loadTheme: getIt(), saveTheme: getIt())..load());
+  getIt.registerLazySingleton<LocaleCubit>(
+    () => LocaleCubit(
+      loadLocale: getIt(),
+      saveLocale: getIt(),
+      defaultLanguage: getIt<List<AppLanguage>>().firstWhere(
+        (l) => l.code == 'vi',
+      ),
+    )..load(),
+  );
+  getIt.registerLazySingleton<ThemeCubit>(
+    () => ThemeCubit(loadTheme: getIt(), saveTheme: getIt())..load(),
+  );
   getIt.registerLazySingleton<LanguageCubit>(() => LanguageCubit());
 
   // ── Page-scoped Blocs/Cubits (new instance per page) ──────────────────
@@ -297,6 +327,33 @@ void setupServiceLocator() {
   getIt.registerFactory<StudyTopicsCubit>(() => StudyTopicsCubit(getIt()));
   getIt.registerFactory<StudyLessonsCubit>(() => StudyLessonsCubit(getIt()));
   getIt.registerFactory<LearningPathCubit>(() => LearningPathCubit(getIt()));
+}
+
+/// Fetches the reference catalogs (display languages, learning languages,
+/// skill tracks) once and registers them as eager singletons, so the rest of
+/// the app can read them synchronously — `getIt<List<LearningSkill>>()` —
+/// the same way the old hardcoded enums worked, without a loading state.
+/// Must run after [setupServiceLocator] and be awaited before `runApp`.
+Future<void> loadCatalog() async {
+  final appLanguages = await getIt<FetchAppLanguagesUseCase>()(
+    const NoParams(),
+  );
+  final learningLanguages = await getIt<FetchLearningLanguagesUseCase>()(
+    const NoParams(),
+  );
+  final learningSkills = await getIt<FetchLearningSkillsUseCase>()(
+    const NoParams(),
+  );
+
+  getIt.registerSingleton<List<AppLanguage>>(
+    appLanguages.fold((_) => const [], (v) => v),
+  );
+  getIt.registerSingleton<List<LearningLanguage>>(
+    learningLanguages.fold((_) => const [], (v) => v),
+  );
+  getIt.registerSingleton<List<LearningSkill>>(
+    learningSkills.fold((_) => const [], (v) => v),
+  );
 }
 
 /// Resets the locator between widget tests. Without this, the second test in

@@ -1,14 +1,12 @@
 import 'package:equatable/equatable.dart';
 
-import '../../../../../core/constants/learning_skill.dart';
-
 /// A theme that groups Japanese lessons (e.g. 挨拶, 食べ物, 旅行) within a
-/// [LearningSkill] track. The topics page lists a skill's topics; tapping one
-/// drills into its lessons.
+/// skill track (`LearningSkill.code` — grammar, vocabulary, …). The topics
+/// page lists a skill's topics; tapping one drills into its lessons.
 class JapaneseTopic extends Equatable {
   const JapaneseTopic({
     required this.id,
-    required this.skill,
+    required this.skillCode,
     required this.title,
     required this.emoji,
     required this.lessonCount,
@@ -16,8 +14,9 @@ class JapaneseTopic extends Equatable {
 
   final String id;
 
-  /// Which skill track this topic belongs to.
-  final LearningSkill skill;
+  /// Which skill track this topic belongs to — matches `LearningSkill.code`
+  /// from the catalog, not an embedded object (skills are DB-configured).
+  final String skillCode;
   final String title;
 
   /// A leading glyph for the topic card. Swap for an asset/icon later.
@@ -25,5 +24,5 @@ class JapaneseTopic extends Equatable {
   final int lessonCount;
 
   @override
-  List<Object?> get props => [id, skill, title, emoji, lessonCount];
+  List<Object?> get props => [id, skillCode, title, emoji, lessonCount];
 }

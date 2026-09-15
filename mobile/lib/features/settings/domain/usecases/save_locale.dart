@@ -2,7 +2,7 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../core/usecases/usecase.dart';
 import '../../../../core/utils/failure.dart';
-import '../entities/app_language.dart';
+import '../../../catalog/domain/entities/app_language.dart';
 import '../repositories/locale_repository.dart';
 
 /// Persists the chosen display language.

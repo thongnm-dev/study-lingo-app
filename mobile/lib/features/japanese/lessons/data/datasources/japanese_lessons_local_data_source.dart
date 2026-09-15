@@ -1,4 +1,3 @@
-import '../../../../../core/constants/learning_skill.dart';
 import '../../../../quiz/domain/entities/quiz_question.dart';
 import '../../domain/entities/japanese_lesson.dart';
 import '../../domain/entities/japanese_topic.dart';
@@ -30,21 +29,21 @@ const _topics = <JapaneseTopic>[
   // Từ vựng (vocabulary)
   JapaneseTopic(
     id: 't_greetings',
-    skill: LearningSkill.vocabulary,
+    skillCode: 'vocabulary',
     title: '挨拶',
     emoji: '👋',
     lessonCount: 2,
   ),
   JapaneseTopic(
     id: 't_food',
-    skill: LearningSkill.vocabulary,
+    skillCode: 'vocabulary',
     title: '食べ物',
     emoji: '🍜',
     lessonCount: 1,
   ),
   JapaneseTopic(
     id: 't_travel',
-    skill: LearningSkill.vocabulary,
+    skillCode: 'vocabulary',
     title: '旅行',
     emoji: '✈️',
     lessonCount: 1,
@@ -52,7 +51,7 @@ const _topics = <JapaneseTopic>[
   // Ngữ pháp (grammar)
   JapaneseTopic(
     id: 't_grammar_basics',
-    skill: LearningSkill.grammar,
+    skillCode: 'grammar',
     title: '文の基本',
     emoji: '🧩',
     lessonCount: 1,
@@ -60,7 +59,7 @@ const _topics = <JapaneseTopic>[
   // Nghe nói (listening & speaking)
   JapaneseTopic(
     id: 't_ls_convo',
-    skill: LearningSkill.listeningSpeaking,
+    skillCode: 'listeningSpeaking',
     title: '会話',
     emoji: '💬',
     lessonCount: 1,
@@ -68,7 +67,7 @@ const _topics = <JapaneseTopic>[
   // Đọc (reading)
   JapaneseTopic(
     id: 't_read_signs',
-    skill: LearningSkill.reading,
+    skillCode: 'reading',
     title: '標識',
     emoji: '🪧',
     lessonCount: 1,
@@ -76,7 +75,7 @@ const _topics = <JapaneseTopic>[
   // Viết (writing)
   JapaneseTopic(
     id: 't_write_basics',
-    skill: LearningSkill.writing,
+    skillCode: 'writing',
     title: '書き方',
     emoji: '✏️',
     lessonCount: 1,

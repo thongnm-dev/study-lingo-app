@@ -1,8 +1,8 @@
 import 'package:dartz/dartz.dart';
 
-import '../../../../core/constants/learning_language.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../../core/utils/failure.dart';
+import '../../../catalog/domain/entities/learning_language.dart';
 import '../entities/study_topic.dart';
 import '../repositories/study_topics_repository.dart';
 

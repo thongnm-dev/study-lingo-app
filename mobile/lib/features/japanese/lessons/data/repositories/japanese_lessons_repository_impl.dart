@@ -1,4 +1,4 @@
-import '../../../../../core/constants/learning_skill.dart';
+import '../../../../catalog/domain/entities/learning_skill.dart';
 import '../../domain/entities/japanese_lesson.dart';
 import '../../domain/entities/japanese_topic.dart';
 import '../../domain/repositories/japanese_lessons_repository.dart';
@@ -12,7 +12,7 @@ class JapaneseLessonsRepositoryImpl implements JapaneseLessonsRepository {
   @override
   Future<List<JapaneseTopic>> fetchTopics(LearningSkill skill) async {
     final all = await _dataSource.getTopics();
-    return all.where((t) => t.skill == skill).toList();
+    return all.where((t) => t.skillCode == skill.code).toList();
   }
 
   @override

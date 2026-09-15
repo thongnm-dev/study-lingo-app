@@ -1,7 +1,7 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 
-import '../../../../../core/constants/learning_skill.dart';
+import '../../../../catalog/domain/entities/learning_skill.dart';
 import '../../domain/entities/japanese_topic.dart';
 import '../../domain/usecases/fetch_japanese_topics.dart';
 

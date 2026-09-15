@@ -3,10 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/service_locator.dart';
-import '../../../../core/icons/app_icons.dart';
+import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/current_user.dart';
+import '../../../../core/widgets/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../shared/widgets/unsaved_changes_guard.dart';
 import '../../../auth/domain/entities/auth_user.dart';
 import '../bloc/edit_profile_cubit.dart';
 

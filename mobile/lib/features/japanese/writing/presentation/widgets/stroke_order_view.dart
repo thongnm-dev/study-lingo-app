@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../../core/icons/app_icons.dart';
+import '../../../../../core/constants/app_icons.dart';
 
 /// Animates [strokes] (normalized 0..1 polylines) one after another, numbering
 /// each stroke at its start point, to demonstrate stroke order/direction.

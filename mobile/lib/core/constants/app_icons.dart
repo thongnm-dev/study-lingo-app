@@ -36,6 +36,7 @@ class AppIcons {
   static const IconData checkCircle = PhosphorIconsFill.checkCircle;
   static const IconData cancel = PhosphorIconsFill.xCircle;
   static const IconData errorOutline = PhosphorIconsRegular.warningCircle;
+  static const IconData info = PhosphorIconsRegular.info;
   static const IconData refresh = PhosphorIconsRegular.arrowsClockwise;
   static const IconData replay = PhosphorIconsRegular.arrowCounterClockwise;
 
@@ -99,4 +100,19 @@ class AppIcons {
 
   // Writing practice
   static const IconData gesture = PhosphorIconsRegular.scribble;
+
+  /// Resolves a catalog entity's `iconKey` (e.g. `LearningSkill.iconKey`,
+  /// `LearningLanguage.iconKey`) to its glyph. Centralizes the icon-key ↔
+  /// `IconData` mapping so DB-backed catalog pickers don't each hardcode
+  /// their own switch over the same values.
+  static IconData byKey(String key) => _byKey[key] ?? bookmark;
+
+  static const Map<String, IconData> _byKey = {
+    'language': language,
+    'vocabulary': vocabulary,
+    'grammar': grammar,
+    'listening': listening,
+    'reading': reading,
+    'writing': writing,
+  };
 }
