@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/constants/colors.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/learning_language.dart';
 import '../../../../core/constants/learning_skill.dart';
 import '../../../../core/icons/app_icons.dart';

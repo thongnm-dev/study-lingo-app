@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../l10n/generated/app_localizations.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Wraps a form screen with a discard-confirmation flow when the user has
 /// unsaved changes. Use for create/edit screens where the user could lose

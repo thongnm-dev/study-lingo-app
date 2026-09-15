@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/icons/app_icons.dart';
-import '../l10n/generated/app_localizations.dart';
+import '../l10n/app_localizations.dart';
 
 /// Bottom-nav shell. Wraps a [StatefulNavigationShell] (GoRouter's
 /// `StatefulShellRoute.indexedStack`) so each tab keeps its own navigation

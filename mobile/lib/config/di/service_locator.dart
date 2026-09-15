@@ -138,9 +138,7 @@ void setupServiceLocator() {
   );
 
   // ── Repositories (singletons; some hold shared in-memory state) ───────
-  getIt.registerLazySingleton<AuthRepository>(
-    () => const FakeAuthRepository(),
-  );
+  getIt.registerLazySingleton<AuthRepository>(() => const FakeAuthRepository());
   getIt.registerLazySingleton<PasswordResetRepository>(
     () => FakePasswordResetRepository(),
   );
@@ -163,9 +161,7 @@ void setupServiceLocator() {
   getIt.registerLazySingleton<LocaleRepository>(
     () => InMemoryLocaleRepository(),
   );
-  getIt.registerLazySingleton<ThemeRepository>(
-    () => InMemoryThemeRepository(),
-  );
+  getIt.registerLazySingleton<ThemeRepository>(() => InMemoryThemeRepository());
   getIt.registerLazySingleton<EnglishVocabularyRepository>(
     () => EnglishVocabularyRepositoryImpl(
       getIt<EnglishVocabularyLocalDataSource>(),
@@ -212,9 +208,7 @@ void setupServiceLocator() {
   getIt.registerFactory(() => RecordLessonCompletedUseCase(getIt()));
   // reminders
   getIt.registerFactory(() => LoadReminderSettingsUseCase(getIt()));
-  getIt.registerFactory(
-    () => SaveReminderSettingsUseCase(getIt(), getIt()),
-  );
+  getIt.registerFactory(() => SaveReminderSettingsUseCase(getIt(), getIt()));
   // settings (locale + theme)
   getIt.registerFactory(() => LoadLocaleUseCase(getIt()));
   getIt.registerFactory(() => SaveLocaleUseCase(getIt()));
@@ -235,12 +229,8 @@ void setupServiceLocator() {
   // LocaleCubit drives MaterialApp.locale; ThemeCubit drives
   // MaterialApp.themeMode; LanguageCubit is the learning-session language
   // other features (vocabulary deck) filter by.
-  getIt.registerLazySingleton<LocaleCubit>(
-    () => LocaleCubit(loadLocale: getIt(), saveLocale: getIt())..load(),
-  );
-  getIt.registerLazySingleton<ThemeCubit>(
-    () => ThemeCubit(loadTheme: getIt(), saveTheme: getIt())..load(),
-  );
+  getIt.registerLazySingleton<LocaleCubit>(() => LocaleCubit(loadLocale: getIt(), saveLocale: getIt())..load());
+  getIt.registerLazySingleton<ThemeCubit>(() => ThemeCubit(loadTheme: getIt(), saveTheme: getIt())..load());
   getIt.registerLazySingleton<LanguageCubit>(() => LanguageCubit());
 
   // ── Page-scoped Blocs/Cubits (new instance per page) ──────────────────
@@ -269,9 +259,7 @@ void setupServiceLocator() {
       resetPassword: getIt(),
     ),
   );
-  getIt.registerFactory<EnglishTopicsCubit>(
-    () => EnglishTopicsCubit(getIt()),
-  );
+  getIt.registerFactory<EnglishTopicsCubit>(() => EnglishTopicsCubit(getIt()));
   getIt.registerFactory<EnglishLessonsCubit>(
     () => EnglishLessonsCubit(getIt()),
   );
@@ -284,14 +272,10 @@ void setupServiceLocator() {
   // QuizBloc binds to a specific question list at construction. Use
   // `getIt<QuizBloc>(param1: questions)` from the route builder.
   getIt.registerFactoryParam<QuizBloc, List<QuizQuestion>, void>(
-    (questions, _) => QuizBloc(
-      questions: questions,
-      recordLessonCompleted: getIt(),
-    ),
+    (questions, _) =>
+        QuizBloc(questions: questions, recordLessonCompleted: getIt()),
   );
-  getIt.registerFactory<ProfileStatsCubit>(
-    () => ProfileStatsCubit(getIt()),
-  );
+  getIt.registerFactory<ProfileStatsCubit>(() => ProfileStatsCubit(getIt()));
   // EditProfileCubit seeds its form from the signed-in user. Resolve with
   // `getIt<EditProfileCubit>(param1: user)`.
   getIt.registerFactoryParam<EditProfileCubit, AuthUser, void>(
@@ -312,9 +296,7 @@ void setupServiceLocator() {
   );
   getIt.registerFactory<StudyTopicsCubit>(() => StudyTopicsCubit(getIt()));
   getIt.registerFactory<StudyLessonsCubit>(() => StudyLessonsCubit(getIt()));
-  getIt.registerFactory<LearningPathCubit>(
-    () => LearningPathCubit(getIt()),
-  );
+  getIt.registerFactory<LearningPathCubit>(() => LearningPathCubit(getIt()));
 }
 
 /// Resets the locator between widget tests. Without this, the second test in

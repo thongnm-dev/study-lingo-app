@@ -5,10 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/constants/colors.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../core/icons/app_icons.dart';
 import '../../../../core/session/current_user.dart';
-import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/entities/auth_user.dart';
 import '../bloc/profile_stats_cubit.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:study_lingo/l10n/generated/app_localizations.dart';
+import 'package:study_lingo/l10n/app_localizations.dart';
 
 /// Wraps a widget under test in a `MaterialApp.router` whose router knows
 /// about [extraRoutes] in addition to the entry route. The default route

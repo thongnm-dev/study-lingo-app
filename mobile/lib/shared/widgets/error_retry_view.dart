@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/generated/app_localizations.dart';
+import '../../l10n/app_localizations.dart';
 
 /// Shared empty-state for load failures: icon + message + retry button.
 ///

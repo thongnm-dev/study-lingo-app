@@ -9,7 +9,7 @@ import '../../../../core/constants/learning_language.dart';
 import '../../../../core/icons/app_icons.dart';
 import '../../../../core/icons/learning_language_icon.dart';
 import '../../../../core/session/language_cubit.dart';
-import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/study_topic.dart';
 import '../bloc/study_topics_cubit.dart';
 

@@ -5,6 +5,21 @@ import 'package:flutter/material.dart';
 /// outside that scheme — skill accents, streak/progress badges, social brand
 /// marks — lives here so feature widgets never hardcode hex literals.
 abstract class AppColors {
+  // Primary brand — indigo conveys trust + finance
+  static const Color primary = Color(0xFF4F46E5);
+  static const Color primaryLight = Color(0xFF6366F1);
+  static const Color primaryDark = Color(0xFF3730A3);
+  static const Color primarySoft = Color(0xFFEEF2FF);
+
+  // Secondary / accent
+  static const Color secondary = Color(0xFF10B981);
+  static const Color secondaryLight = Color(0xFF34D399);
+  static const Color secondaryDark = Color(0xFF047857);
+  static const Color secondarySoft = Color(0xFFD1FAE5);
+
+  static const Color accent = Color(0xFFF59E0B);
+  static const Color accentSoft = Color(0xFFFEF3C7);
+
   // ---- Brand --------------------------------------------------------------
 
   static const Color brandSeed = Color(0xFF3A6FF8);

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../l10n/generated/app_localizations.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Generic "coming soon" detail page for settings categories that don't have a
 /// real screen yet (Cá nhân, Khóa học, Quyền riêng tư). Replace per-category as

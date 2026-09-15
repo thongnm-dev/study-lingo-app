@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../../core/constants/colors.dart';
+import '../../../../core/theme/app_colors.dart';
 import '../../../../shared/widgets/pressable_3d.dart';
 import '../../domain/entities/lesson_node.dart';
 

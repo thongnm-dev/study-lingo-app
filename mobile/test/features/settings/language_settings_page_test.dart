@@ -7,7 +7,7 @@ import 'package:study_lingo/features/settings/domain/usecases/load_locale.dart';
 import 'package:study_lingo/features/settings/domain/usecases/save_locale.dart';
 import 'package:study_lingo/features/settings/presentation/bloc/locale_cubit.dart';
 import 'package:study_lingo/features/settings/presentation/pages/language_settings_page.dart';
-import 'package:study_lingo/l10n/generated/app_localizations.dart';
+import 'package:study_lingo/l10n/app_localizations.dart';
 
 void main() {
   late InMemoryLocaleRepository repository;
