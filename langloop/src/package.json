@@ -13,7 +13,7 @@
     "lab": "node tools/stroke-lab/build.mjs",
     "trial": "node tools/stroke-trial/run.ts",
     "build": "pnpm -r build",
-    "migrate": "pnpm --filter @langloop/api migrate"
+    "migrate": "make -C apps/api migrate"
   },
   "devDependencies": {
     "@types/node": "^22",

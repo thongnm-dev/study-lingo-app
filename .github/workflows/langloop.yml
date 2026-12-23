@@ -4,9 +4,9 @@ on:
   pull_request: { paths: ["langloop/**", ".github/workflows/langloop.yml"] }
 permissions: { contents: read }
 jobs:
-  check:
+  backend:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: langloop/src } }
+    defaults: { run: { working-directory: langloop/src/apps/api } }
     services:
       db:
         image: postgres:18
@@ -14,7 +14,19 @@ jobs:
         ports: ["5432:5432"]
         options: --health-cmd "pg_isready -U langloop" --health-interval 5s --health-retries 10
     env:
-      TEST_DATABASE_URL: postgres://langloop:langloop@localhost:5432/langloop
+      TEST_DATABASE_URL: postgres://langloop:langloop@localhost:5432/langloop?sslmode=disable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: langloop/src/apps/api/go.mod, cache-dependency-path: langloop/src/apps/api/go.sum }
+      - run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run ./...
+      - run: go test -race ./...
+      - run: go build ./...
+  clients:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: langloop/src } }
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
