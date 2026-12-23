@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
+import { useEffect, useId, useState, type FormEvent, type InputHTMLAttributes, type ReactNode } from "react";
 import { ApiError } from "./api";
 
 /** Chạy lệnh gọi API, giữ trạng thái đang gửi và lỗi. */
@@ -72,6 +72,23 @@ function CodeField({ busy, onComplete }: { busy: boolean; onComplete: (code: str
 
 interface CodeStepProps { children: ReactNode; verify: (code: string) => Promise<void>; resend: () => Promise<void>; onBack: () => void }
 
+const resendAfter = 45;
+
+/** Nút gửi lại mã, khóa trong lúc chờ để không gửi dồn dập. */
+function ResendButton({ busy, onClick }: { busy: boolean; onClick: () => void }) {
+  const [left, setLeft] = useState(resendAfter);
+  useEffect(() => {
+    const until = Date.now() + resendAfter * 1000;
+    const timer = setInterval(() => setLeft(Math.max(0, Math.ceil((until - Date.now()) / 1000))), 500);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <button type="button" className="link" disabled={busy || left > 0} onClick={onClick}>
+      {left > 0 ? `Gửi lại mã sau 00:${String(left).padStart(2, "0")}` : "Gửi lại mã"}
+    </button>
+  );
+}
+
 /** Bước nhập mã đã gửi qua email, dùng cho đăng ký và đặt lại mật khẩu. */
 export function CodeStep({ children, verify, resend, onBack }: CodeStepProps) {
   const [sent, setSent] = useState(0);
@@ -82,7 +99,7 @@ export function CodeStep({ children, verify, resend, onBack }: CodeStepProps) {
       <CodeField key={sent} busy={busy} onComplete={(code) => void run(() => verify(code))} />
       <FormError error={error} />
       <p className="actions">
-        <button type="button" className="link" disabled={busy} onClick={() => void run(async () => { await resend(); setSent(sent + 1); })}>Gửi lại mã</button>
+        <ResendButton key={sent} busy={busy} onClick={() => void run(async () => { await resend(); setSent(sent + 1); })} />
         <button type="button" className="link" disabled={busy} onClick={onBack}>Đổi email</button>
       </p>
       {sent > 0 && <p role="status">Đã gửi mã mới.</p>}
