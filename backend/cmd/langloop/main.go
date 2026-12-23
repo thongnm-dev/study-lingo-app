@@ -10,13 +10,16 @@ import (
 	"os/signal"
 	"syscall"
 	"time"
+	_ "time/tzdata" // máy chủ có thể không cài sẵn dữ liệu múi giờ
 
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/riverqueue/river"
 	"github.com/rs/zerolog"
 
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/config"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/content"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/identity"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/learning"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/database"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/mail"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/queue"
@@ -74,7 +77,9 @@ func runAPI(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, log zero
 	if err != nil {
 		return err
 	}
-	e := server.New(pool, log, accounts.Routes)
+	catalog := content.New(pool, accounts.SignedIn())
+	study := learning.New(pool, catalog, accounts.SignedIn())
+	e := server.New(pool, log, accounts.Routes, catalog.Routes, study.Routes)
 	failed := make(chan error, 1)
 	go func() { failed <- e.Start(fmt.Sprintf(":%d", cfg.Port)) }()
 	log.Info().Int("port", cfg.Port).Str("env", cfg.Env).Msg("api started")

@@ -189,8 +189,57 @@ func (q *Queries) HitRateLimit(ctx context.Context, arg HitRateLimitParams) (Hit
 	return i, err
 }
 
+const listSessions = `-- name: ListSessions :many
+SELECT id, platform, created_at, last_seen_at FROM identity.session
+WHERE user_id = $1 AND revoked_at IS NULL AND expires_at > now()
+ORDER BY last_seen_at DESC, id
+`
+
+type ListSessionsRow struct {
+	ID         uuid.UUID
+	Platform   string
+	CreatedAt  time.Time
+	LastSeenAt time.Time
+}
+
+func (q *Queries) ListSessions(ctx context.Context, userID uuid.UUID) ([]ListSessionsRow, error) {
+	rows, err := q.db.Query(ctx, listSessions, userID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListSessionsRow
+	for rows.Next() {
+		var i ListSessionsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Platform,
+			&i.CreatedAt,
+			&i.LastSeenAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const passwordHash = `-- name: PasswordHash :one
+SELECT secret_hash FROM identity.auth_identity WHERE user_id = $1 AND provider = 'password'
+`
+
+func (q *Queries) PasswordHash(ctx context.Context, userID uuid.UUID) (pgtype.Text, error) {
+	row := q.db.QueryRow(ctx, passwordHash, userID)
+	var secret_hash pgtype.Text
+	err := row.Scan(&secret_hash)
+	return secret_hash, err
+}
+
 const passwordLogin = `-- name: PasswordLogin :one
-SELECT u.id, u.email, u.display_name, i.secret_hash FROM identity.user_account u
+SELECT u.id, u.email, u.display_name, u.timezone, u.settings, i.secret_hash FROM identity.user_account u
 JOIN identity.auth_identity i ON i.user_id = u.id AND i.provider = 'password'
 WHERE lower(u.email) = $1 AND u.status = 'active'
 `
@@ -199,6 +248,8 @@ type PasswordLoginRow struct {
 	ID          uuid.UUID
 	Email       string
 	DisplayName string
+	Timezone    string
+	Settings    []byte
 	SecretHash  pgtype.Text
 }
 
@@ -209,9 +260,39 @@ func (q *Queries) PasswordLogin(ctx context.Context, email string) (PasswordLogi
 		&i.ID,
 		&i.Email,
 		&i.DisplayName,
+		&i.Timezone,
+		&i.Settings,
 		&i.SecretHash,
 	)
 	return i, err
+}
+
+const renewSession = `-- name: RenewSession :exec
+UPDATE identity.session SET expires_at = $1, last_seen_at = now() WHERE id = $2 AND revoked_at IS NULL
+`
+
+type RenewSessionParams struct {
+	ExpiresAt time.Time
+	ID        uuid.UUID
+}
+
+func (q *Queries) RenewSession(ctx context.Context, arg RenewSessionParams) error {
+	_, err := q.db.Exec(ctx, renewSession, arg.ExpiresAt, arg.ID)
+	return err
+}
+
+const revokeOtherSessions = `-- name: RevokeOtherSessions :exec
+UPDATE identity.session SET revoked_at = now() WHERE user_id = $1 AND id <> $2 AND revoked_at IS NULL
+`
+
+type RevokeOtherSessionsParams struct {
+	UserID uuid.UUID
+	KeepID uuid.UUID
+}
+
+func (q *Queries) RevokeOtherSessions(ctx context.Context, arg RevokeOtherSessionsParams) error {
+	_, err := q.db.Exec(ctx, revokeOtherSessions, arg.UserID, arg.KeepID)
+	return err
 }
 
 const revokeSession = `-- name: RevokeSession :exec
@@ -221,6 +302,23 @@ UPDATE identity.session SET revoked_at = now() WHERE token_hash = $1 AND revoked
 func (q *Queries) RevokeSession(ctx context.Context, tokenHash string) error {
 	_, err := q.db.Exec(ctx, revokeSession, tokenHash)
 	return err
+}
+
+const revokeUserSession = `-- name: RevokeUserSession :execrows
+UPDATE identity.session SET revoked_at = now() WHERE id = $1 AND user_id = $2 AND revoked_at IS NULL
+`
+
+type RevokeUserSessionParams struct {
+	ID     uuid.UUID
+	UserID uuid.UUID
+}
+
+func (q *Queries) RevokeUserSession(ctx context.Context, arg RevokeUserSessionParams) (int64, error) {
+	result, err := q.db.Exec(ctx, revokeUserSession, arg.ID, arg.UserID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const revokeUserSessions = `-- name: RevokeUserSessions :exec
@@ -233,22 +331,48 @@ func (q *Queries) RevokeUserSessions(ctx context.Context, userID uuid.UUID) erro
 }
 
 const sessionUser = `-- name: SessionUser :one
-SELECT u.id, u.email, u.display_name FROM identity.session s
+SELECT s.id AS session_id, s.expires_at, u.id, u.email, u.display_name, u.timezone, u.settings FROM identity.session s
 JOIN identity.user_account u ON u.id = s.user_id
 WHERE s.token_hash = $1 AND s.revoked_at IS NULL AND s.expires_at > now() AND u.status = 'active'
 `
 
 type SessionUserRow struct {
+	SessionID   uuid.UUID
+	ExpiresAt   time.Time
 	ID          uuid.UUID
 	Email       string
 	DisplayName string
+	Timezone    string
+	Settings    []byte
 }
 
 func (q *Queries) SessionUser(ctx context.Context, tokenHash string) (SessionUserRow, error) {
 	row := q.db.QueryRow(ctx, sessionUser, tokenHash)
 	var i SessionUserRow
-	err := row.Scan(&i.ID, &i.Email, &i.DisplayName)
+	err := row.Scan(
+		&i.SessionID,
+		&i.ExpiresAt,
+		&i.ID,
+		&i.Email,
+		&i.DisplayName,
+		&i.Timezone,
+		&i.Settings,
+	)
 	return i, err
+}
+
+const setPassword = `-- name: SetPassword :exec
+UPDATE identity.auth_identity SET secret_hash = $1 WHERE user_id = $2 AND provider = 'password'
+`
+
+type SetPasswordParams struct {
+	SecretHash pgtype.Text
+	UserID     uuid.UUID
+}
+
+func (q *Queries) SetPassword(ctx context.Context, arg SetPasswordParams) error {
+	_, err := q.db.Exec(ctx, setPassword, arg.SecretHash, arg.UserID)
+	return err
 }
 
 const tryChallenge = `-- name: TryChallenge :one
@@ -288,4 +412,38 @@ func (q *Queries) UpdatePassword(ctx context.Context, arg UpdatePasswordParams) 
 	var user_id uuid.UUID
 	err := row.Scan(&user_id)
 	return user_id, err
+}
+
+const updateProfile = `-- name: UpdateProfile :one
+UPDATE identity.user_account SET
+  display_name = coalesce($1, display_name),
+  timezone = coalesce($2, timezone),
+  settings = settings || $3
+WHERE id = $4
+RETURNING display_name, timezone, settings
+`
+
+type UpdateProfileParams struct {
+	DisplayName pgtype.Text
+	Timezone    pgtype.Text
+	Settings    []byte
+	ID          uuid.UUID
+}
+
+type UpdateProfileRow struct {
+	DisplayName string
+	Timezone    string
+	Settings    []byte
+}
+
+func (q *Queries) UpdateProfile(ctx context.Context, arg UpdateProfileParams) (UpdateProfileRow, error) {
+	row := q.db.QueryRow(ctx, updateProfile,
+		arg.DisplayName,
+		arg.Timezone,
+		arg.Settings,
+		arg.ID,
+	)
+	var i UpdateProfileRow
+	err := row.Scan(&i.DisplayName, &i.Timezone, &i.Settings)
+	return i, err
 }

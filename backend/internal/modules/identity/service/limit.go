@@ -17,6 +17,7 @@ const (
 	loginsPerAddress  = 50
 	emailsPerAccount  = 5
 	requestsPerSender = 20
+	passwordChecks    = 10 // số lần nhập mật khẩu hiện tại khi đổi mật khẩu
 )
 
 type rule struct {
