@@ -397,4 +397,25 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get skillWritingHint => 'Luyện viết và chữ';
+
+  @override
+  String get registerAgeConfirm => 'Tôi đủ 16 tuổi';
+
+  @override
+  String get registerAcceptTerms =>
+      'Tôi đồng ý Điều khoản và Chính sách quyền riêng tư';
+
+  @override
+  String get verifyEmailTitle => 'Xác minh email';
+
+  @override
+  String verifyEmailBody(String email) {
+    return 'Nhập mã 6 số đã gửi tới $email.';
+  }
+
+  @override
+  String get verifyEmailResend => 'Gửi lại mã';
+
+  @override
+  String get verifyEmailChange => 'Đổi email';
 }

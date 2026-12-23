@@ -54,6 +54,7 @@ dependencies:
   dartz: ^0.10.1
   formz: ^0.8.0
   dio: ^5.9.0
+  flutter_secure_storage: ^11.2.0
 
 dev_dependencies:
   flutter_test:

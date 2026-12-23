@@ -10,6 +10,7 @@ import '../../domain/usecases/sign_in_with_facebook.dart';
 import '../../domain/usecases/sign_in_with_google.dart';
 import '../../domain/usecases/sign_out.dart';
 import '../../domain/usecases/sign_up_with_email.dart';
+import '../../domain/usecases/verify_email.dart';
 
 part 'auth_event.dart';
 part 'auth_state.dart';
@@ -18,28 +19,48 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   AuthBloc({
     required SignInWithEmailUseCase signInWithEmail,
     required SignUpWithEmailUseCase signUpWithEmail,
+    required VerifyEmailUseCase verifyEmail,
     required SignInWithGoogleUseCase signInWithGoogle,
     required SignInWithFacebookUseCase signInWithFacebook,
     required SignOutUseCase signOut,
     AuthMode initialMode = AuthMode.login,
-    String initialEmail = '',
-    String initialPassword = '',
   }) : _signInWithEmail = signInWithEmail,
        _signUpWithEmail = signUpWithEmail,
+       _verifyEmail = verifyEmail,
        _signInWithGoogle = signInWithGoogle,
        _signInWithFacebook = signInWithFacebook,
        _signOut = signOut,
-       super(
-         AuthState(
-           mode: initialMode,
-           email: initialEmail,
-           password: initialPassword,
-         ),
-       ) {
+       super(AuthState(mode: initialMode)) {
     on<AuthEmailChanged>(_onEmailChanged);
     on<AuthPasswordChanged>(_onPasswordChanged);
     on<AuthConfirmPasswordChanged>(_onConfirmPasswordChanged);
+    on<AuthAgeConfirmedChanged>(
+      (event, emit) => emit(
+        state.copyWith(
+          ageConfirmed: event.confirmed,
+          status: AuthStatus.editing,
+        ),
+      ),
+    );
+    on<AuthTermsAcceptedChanged>(
+      (event, emit) => emit(
+        state.copyWith(
+          termsAccepted: event.accepted,
+          status: AuthStatus.editing,
+        ),
+      ),
+    );
     on<AuthEmailSubmitted>(_onEmailSubmitted);
+    on<AuthCodeChanged>(_onCodeChanged);
+    on<AuthEmailChangeRequested>(
+      (event, emit) => emit(
+        state.copyWith(
+          verificationToken: '',
+          code: '',
+          status: AuthStatus.editing,
+        ),
+      ),
+    );
     on<AuthGooglePressed>(_onGooglePressed);
     on<AuthFacebookPressed>(_onFacebookPressed);
     on<AuthSignOutRequested>(_onSignOutRequested);
@@ -47,6 +68,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   final SignInWithEmailUseCase _signInWithEmail;
   final SignUpWithEmailUseCase _signUpWithEmail;
+  final VerifyEmailUseCase _verifyEmail;
   final SignInWithGoogleUseCase _signInWithGoogle;
   final SignInWithFacebookUseCase _signInWithFacebook;
   final SignOutUseCase _signOut;
@@ -77,14 +99,47 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
   ) async {
     if (!state.canSubmit) return;
     final params = EmailPasswordParams(
-      email: state.email,
+      email: state.email.trim(),
       password: state.password,
     );
+    if (state.isLogin) {
+      await _run(emit, () => _signInWithEmail(params));
+      return;
+    }
+    emit(state.copyWith(status: AuthStatus.submitting));
+    final result = await _signUpWithEmail(params);
+    result.fold(
+      (failure) => emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: failure.message,
+        ),
+      ),
+      (token) => emit(
+        state.copyWith(
+          status: AuthStatus.editing,
+          verificationToken: token,
+          code: '',
+        ),
+      ),
+    );
+  }
+
+  Future<void> _onCodeChanged(
+    AuthCodeChanged event,
+    Emitter<AuthState> emit,
+  ) async {
+    if (state.isSubmitting) return;
+    emit(state.copyWith(code: event.code, status: AuthStatus.editing));
+    if (!state.isCodeComplete) return;
     await _run(
       emit,
-      () => state.isLogin
-          ? _signInWithEmail(params)
-          : _signUpWithEmail(params),
+      () => _verifyEmail(
+        VerifyEmailParams(
+          verificationToken: state.verificationToken,
+          code: state.code,
+        ),
+      ),
     );
   }
 
@@ -115,10 +170,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     emit(state.copyWith(status: AuthStatus.submitting));
     final result = await action();
     result.fold(
-      (failure) =>
-          emit(state.copyWith(status: AuthStatus.failure, errorMessage: failure.message)),
-      (user) =>
-          emit(state.copyWith(status: AuthStatus.success, user: user)),
+      (failure) => emit(
+        state.copyWith(
+          status: AuthStatus.failure,
+          errorMessage: failure.message,
+        ),
+      ),
+      (user) => emit(state.copyWith(status: AuthStatus.success, user: user)),
     );
   }
 }

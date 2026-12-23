@@ -16,7 +16,9 @@ import (
 	"github.com/rs/zerolog"
 
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/config"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/identity"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/database"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/mail"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/queue"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/server"
 )
@@ -52,7 +54,7 @@ func run(ctx context.Context, args []string, log zerolog.Logger) error {
 	case "api":
 		return runAPI(ctx, cfg, pool, log)
 	case "worker":
-		return runWorker(ctx, pool, log)
+		return runWorker(ctx, cfg, pool, log)
 	case "migrate":
 		if err := database.Migrate(cfg.DatabaseURL); err != nil {
 			return err
@@ -64,7 +66,15 @@ func run(ctx context.Context, args []string, log zerolog.Logger) error {
 }
 
 func runAPI(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, log zerolog.Logger) error {
-	e := server.New(pool, log)
+	jobs, err := queue.NewInserter(pool)
+	if err != nil {
+		return err
+	}
+	accounts, err := identity.New(pool, jobs, cfg.Env != "local")
+	if err != nil {
+		return err
+	}
+	e := server.New(pool, log, accounts.Routes)
 	failed := make(chan error, 1)
 	go func() { failed <- e.Start(fmt.Sprintf(":%d", cfg.Port)) }()
 	log.Info().Int("port", cfg.Port).Str("env", cfg.Env).Msg("api started")
@@ -81,9 +91,15 @@ func runAPI(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, log zero
 	return e.Shutdown(stopCtx)
 }
 
-func runWorker(ctx context.Context, pool *pgxpool.Pool, log zerolog.Logger) error {
-	// Việc nền của từng module đăng ký ở đây, bắt đầu từ đợt M2.
-	client, err := queue.New(pool, river.NewWorkers(), log)
+func runWorker(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, log zerolog.Logger) error {
+	// Việc nền của từng module đăng ký ở đây.
+	workers := river.NewWorkers()
+	mailer, err := mail.NewWorker(cfg.Mail)
+	if err != nil {
+		return err
+	}
+	river.AddWorker(workers, mailer)
+	client, err := queue.New(pool, workers, log)
 	if err != nil {
 		return err
 	}

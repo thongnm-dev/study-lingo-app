@@ -3,7 +3,6 @@ import 'package:dartz/dartz.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../../core/utils/failure.dart';
-import '../../domain/entities/otp_channel.dart';
 import '../../domain/usecases/request_otp.dart';
 import '../../domain/usecases/reset_password.dart';
 import '../../domain/usecases/verify_otp.dart';
@@ -11,8 +10,8 @@ import '../../domain/usecases/verify_otp.dart';
 part 'forgot_password_event.dart';
 part 'forgot_password_state.dart';
 
-/// Drives the three-step password recovery flow: pick a channel + enter a
-/// destination → request an OTP → verify the code → set a new password. It is
+/// Drives the three-step password recovery flow: enter an email
+/// → request an OTP → verify the code → set a new password. It is
 /// a [Bloc] (not a Cubit) because it has many distinct triggers across the
 /// steps and an event audit trail is useful for an account-security flow.
 class ForgotPasswordBloc
@@ -55,17 +54,12 @@ class ForgotPasswordBloc
     ForgotOtpRequested event,
     Emitter<ForgotPasswordState> emit,
   ) async {
-    final channel = state.detectedChannel;
-    if (channel == null || !state.canRequest) return;
-    await _run<void>(
+    if (!state.canRequest) return;
+    await _run<String>(
       emit,
-      () => _requestOtp(
-        RequestOtpParams(
-          channel: channel,
-          destination: state.destination.trim(),
-        ),
-      ),
-      onSuccess: (_) => state.copyWith(
+      () => _requestOtp(RequestOtpParams(email: state.destination.trim())),
+      onSuccess: (token) => state.copyWith(
+        verificationToken: token,
         step: ForgotPasswordStep.verify,
         status: ForgotPasswordStatus.editing,
         code: '',
@@ -78,10 +72,7 @@ class ForgotPasswordBloc
     Emitter<ForgotPasswordState> emit,
   ) {
     emit(
-      state.copyWith(
-        code: event.code,
-        status: ForgotPasswordStatus.editing,
-      ),
+      state.copyWith(code: event.code, status: ForgotPasswordStatus.editing),
     );
   }
 
@@ -94,7 +85,7 @@ class ForgotPasswordBloc
       emit,
       () => _verifyOtp(
         VerifyOtpParams(
-          destination: state.destination.trim(),
+          verificationToken: state.verificationToken,
           code: state.code.trim(),
         ),
       ),
@@ -159,9 +150,7 @@ class ForgotPasswordBloc
       ForgotPasswordStep.verify => ForgotPasswordStep.request,
       _ => state.step,
     };
-    emit(
-      state.copyWith(step: previous, status: ForgotPasswordStatus.editing),
-    );
+    emit(state.copyWith(step: previous, status: ForgotPasswordStatus.editing));
   }
 
   /// Shared submit plumbing: flip to submitting, run [action], then either

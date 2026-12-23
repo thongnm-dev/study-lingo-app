@@ -8,8 +8,10 @@ import '../../../../config/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/current_user.dart';
+import '../../../../core/usecases/usecase.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/domain/entities/auth_user.dart';
+import '../../../auth/domain/usecases/sign_out.dart';
 import '../bloc/profile_stats_cubit.dart';
 
 /// "Hồ sơ" screen — the 4th bottom-nav tab. Reads the signed-in user from
@@ -135,6 +137,7 @@ class _ProfileView extends StatelessWidget {
     if (confirmed == true) {
       getIt<CurrentUser>().value = null;
       router.go(RouteNames.auth);
+      await getIt<SignOutUseCase>()(const NoParams());
     }
   }
 }

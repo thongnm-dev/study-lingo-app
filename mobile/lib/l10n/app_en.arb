@@ -123,5 +123,11 @@
   "skillVocabularyHint": "Grow your vocabulary",
   "skillListeningSpeakingHint": "Listening and speaking",
   "skillReadingHint": "Reading comprehension",
-  "skillWritingHint": "Writing and characters"
+  "skillWritingHint": "Writing and characters",
+  "registerAgeConfirm": "I am at least 16 years old",
+  "registerAcceptTerms": "I agree to the Terms and the Privacy Policy",
+  "verifyEmailTitle": "Verify your email",
+  "verifyEmailBody": "Enter the 6-digit code sent to {email}.",
+  "verifyEmailResend": "Send a new code",
+  "verifyEmailChange": "Change email"
 }

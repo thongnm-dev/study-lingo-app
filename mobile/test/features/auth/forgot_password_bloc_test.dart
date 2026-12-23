@@ -3,7 +3,6 @@ import 'package:dartz/dartz.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:study_lingo/core/utils/failure.dart';
-import 'package:study_lingo/features/auth/domain/entities/otp_channel.dart';
 import 'package:study_lingo/features/auth/domain/usecases/request_otp.dart';
 import 'package:study_lingo/features/auth/domain/usecases/reset_password.dart';
 import 'package:study_lingo/features/auth/domain/usecases/verify_otp.dart';
@@ -21,11 +20,10 @@ void main() {
   late MockResetPassword resetPassword;
 
   setUpAll(() {
-    registerFallbackValue(OtpChannel.email);
+    registerFallbackValue(const RequestOtpParams(email: ''));
     registerFallbackValue(
-      const RequestOtpParams(channel: OtpChannel.email, destination: ''),
+      const VerifyOtpParams(verificationToken: '', code: ''),
     );
-    registerFallbackValue(const VerifyOtpParams(destination: '', code: ''));
     registerFallbackValue(
       const ResetPasswordParams(resetToken: '', newPassword: ''),
     );
@@ -47,32 +45,21 @@ void main() {
     test('starts on the request step', () {
       final bloc = build();
       expect(bloc.state.step, ForgotPasswordStep.request);
-      expect(bloc.state.detectedChannel, isNull);
     });
 
-    test('auto-detects an email destination', () {
-      const state = ForgotPasswordState(destination: 'a@b.com');
-      expect(state.detectedChannel, OtpChannel.email);
-      expect(state.isDestinationValid, isTrue);
-    });
-
-    test('auto-detects a phone destination, ignoring spaces/dashes', () {
-      const state = ForgotPasswordState(destination: '+84 90-123 4567');
-      expect(state.detectedChannel, OtpChannel.phone);
-      expect(state.isDestinationValid, isTrue);
-    });
-
-    test('invalid input is detected as neither channel', () {
-      const state = ForgotPasswordState(destination: 'nope');
-      expect(state.detectedChannel, isNull);
-      expect(state.isDestinationValid, isFalse);
+    test('only an email address is a valid destination', () {
+      bool valid(String value) =>
+          ForgotPasswordState(destination: value).isDestinationValid;
+      expect(valid(' a@b.com '), isTrue);
+      expect(valid('+84 90-123 4567'), isFalse);
+      expect(valid('nope'), isFalse);
     });
 
     blocTest<ForgotPasswordBloc, ForgotPasswordState>(
       'requestOtp emits [submitting, verify] on success',
       setUp: () => when(
         () => requestOtp(any()),
-      ).thenAnswer((_) async => const Right<Failure, void>(null)),
+      ).thenAnswer((_) async => const Right<Failure, String>('sent-1')),
       build: build,
       seed: () => const ForgotPasswordState(destination: 'a@b.com'),
       act: (bloc) => bloc.add(const ForgotOtpRequested()),
@@ -82,11 +69,9 @@ void main() {
           'status',
           ForgotPasswordStatus.submitting,
         ),
-        isA<ForgotPasswordState>().having(
-          (s) => s.step,
-          'step',
-          ForgotPasswordStep.verify,
-        ),
+        isA<ForgotPasswordState>()
+            .having((s) => s.step, 'step', ForgotPasswordStep.verify)
+            .having((s) => s.verificationToken, 'token', 'sent-1'),
       ],
     );
 
@@ -126,8 +111,7 @@ void main() {
     blocTest<ForgotPasswordBloc, ForgotPasswordState>(
       'maps a Left failure from verifyOtp to a failure state',
       setUp: () => when(() => verifyOtp(any())).thenAnswer(
-        (_) async =>
-            const Left<Failure, String>(ValidationFailure('Mã sai')),
+        (_) async => const Left<Failure, String>(ValidationFailure('Mã sai')),
       ),
       build: build,
       seed: () => const ForgotPasswordState(

@@ -7,8 +7,7 @@ sealed class ForgotPasswordEvent extends Equatable {
   List<Object?> get props => [];
 }
 
-/// Step 1 — the email address or phone number the code is sent to. The channel
-/// (email vs phone) is auto-detected from this value, not chosen by the user.
+/// Step 1 — the email address the code is sent to.
 class ForgotDestinationChanged extends ForgotPasswordEvent {
   const ForgotDestinationChanged(this.destination);
   final String destination;

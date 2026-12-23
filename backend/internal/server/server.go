@@ -4,12 +4,16 @@ package server
 import (
 	"context"
 	"errors"
+	"math"
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 	"github.com/rs/zerolog"
+
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/apierror"
 )
 
 // Pinger kiểm tra kết nối cơ sở dữ liệu.
@@ -18,16 +22,19 @@ type Pinger interface {
 }
 
 type errorBody struct {
-	Code      string `json:"code"`
-	Message   string `json:"message"`
-	RequestID string `json:"requestId"`
+	Code      string         `json:"code"`
+	Message   string         `json:"message"`
+	Details   map[string]any `json:"details,omitempty"`
+	RequestID string         `json:"requestId"`
 }
 
-// New tạo máy chủ với các đường dẫn đã đăng ký.
-func New(db Pinger, log zerolog.Logger) *echo.Echo {
+// New tạo máy chủ với đường dẫn kiểm tra và đường dẫn của các module.
+func New(db Pinger, log zerolog.Logger, routes ...func(*echo.Echo)) *echo.Echo {
 	e := echo.New()
 	e.HideBanner, e.HidePort = true, true
 	e.Server.ReadHeaderTimeout = 5 * time.Second
+	// Chỉ tin X-Forwarded-For khi yêu cầu tới từ mạng nội bộ, tức là từ Web hoặc bộ cân bằng tải.
+	e.IPExtractor = echo.ExtractIPFromXFFHeader()
 	e.HTTPErrorHandler = handleError(log)
 	e.Use(middleware.RequestID(), middleware.Recover())
 
@@ -43,6 +50,9 @@ func New(db Pinger, log zerolog.Logger) *echo.Echo {
 		}
 		return c.JSON(http.StatusOK, map[string]string{"status": "ok"})
 	})
+	for _, register := range routes {
+		register(e)
+	}
 	return e
 }
 
@@ -54,11 +64,18 @@ func handleError(log zerolog.Logger) echo.HTTPErrorHandler {
 		}
 		status := http.StatusInternalServerError
 		var httpErr *echo.HTTPError
+		var apiErr *apierror.Error
+		body := errorBody{RequestID: c.Response().Header().Get(echo.HeaderXRequestID)}
 		if errors.As(err, &httpErr) {
 			status = httpErr.Code
 		}
-		body := errorBody{RequestID: c.Response().Header().Get(echo.HeaderXRequestID)}
 		switch {
+		case errors.As(err, &apiErr):
+			status = apiErr.Status
+			body.Code, body.Message, body.Details = apiErr.Code, apiErr.Message, apiErr.Details
+			if apiErr.RetryAfter > 0 {
+				c.Response().Header().Set(echo.HeaderRetryAfter, strconv.Itoa(int(math.Ceil(apiErr.RetryAfter.Seconds()))))
+			}
 		case status == http.StatusNotFound:
 			body.Code, body.Message = "NOT_FOUND", "Không tìm thấy nội dung này."
 		case status == http.StatusServiceUnavailable:

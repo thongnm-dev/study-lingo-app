@@ -1,4 +1,3 @@
-import '../entities/otp_channel.dart';
 import 'auth_repository.dart' show AuthException;
 
 /// Contract for the "forgot password" flow, kept separate from [AuthRepository]
@@ -8,19 +7,17 @@ import 'auth_repository.dart' show AuthException;
 /// Every method may throw [AuthException]; its [AuthException.message] is safe
 /// to surface to the user.
 abstract class PasswordResetRepository {
-  /// Send a one-time code to [destination] (an email address or phone number,
-  /// per [channel]). Returns when the backend has accepted the send request.
-  Future<void> requestOtp({
-    required OtpChannel channel,
-    required String destination,
-  });
+  /// Emails a one-time code to [email] and returns the token to pass to
+  /// [verifyOtp]. Succeeds even when no account uses the address, so the app
+  /// can't be used to find out who has one.
+  Future<String> requestOtp({required String email});
 
-  /// Validate the [code] the user received for [destination]. Returns a
+  /// Validate the [code] the user received. Returns a
   /// short-lived reset token to be passed to [resetPassword] — proving the
   /// code was verified without re-sending it. Throws [AuthException] when the
   /// code is wrong or expired.
   Future<String> verifyOtp({
-    required String destination,
+    required String verificationToken,
     required String code,
   });
 

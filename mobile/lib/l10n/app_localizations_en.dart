@@ -396,4 +396,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get skillWritingHint => 'Writing and characters';
+
+  @override
+  String get registerAgeConfirm => 'I am at least 16 years old';
+
+  @override
+  String get registerAcceptTerms =>
+      'I agree to the Terms and the Privacy Policy';
+
+  @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String verifyEmailBody(String email) {
+    return 'Enter the 6-digit code sent to $email.';
+  }
+
+  @override
+  String get verifyEmailResend => 'Send a new code';
+
+  @override
+  String get verifyEmailChange => 'Change email';
 }

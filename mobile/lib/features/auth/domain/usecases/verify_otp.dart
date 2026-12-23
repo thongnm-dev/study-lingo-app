@@ -7,12 +7,12 @@ import '../repositories/auth_repository.dart' show AuthException;
 import '../repositories/password_reset_repository.dart';
 
 class VerifyOtpParams extends Equatable {
-  const VerifyOtpParams({required this.destination, required this.code});
-  final String destination;
+  const VerifyOtpParams({required this.verificationToken, required this.code});
+  final String verificationToken;
   final String code;
 
   @override
-  List<Object?> get props => [destination, code];
+  List<Object?> get props => [verificationToken, code];
 }
 
 class VerifyOtpUseCase extends UseCase<String, VerifyOtpParams> {
@@ -24,7 +24,7 @@ class VerifyOtpUseCase extends UseCase<String, VerifyOtpParams> {
   Future<Either<Failure, String>> call(VerifyOtpParams params) async {
     try {
       final token = await _repository.verifyOtp(
-        destination: params.destination,
+        verificationToken: params.verificationToken,
         code: params.code,
       );
       return Right(token);

@@ -41,3 +41,12 @@ func New(pool *pgxpool.Pool, workers *river.Workers, log zerolog.Logger) (*river
 	}
 	return client, nil
 }
+
+// NewInserter tạo client chỉ thêm việc vào hàng đợi, dùng cho API.
+func NewInserter(pool *pgxpool.Pool) (*river.Client[pgx.Tx], error) {
+	client, err := river.NewClient(riverpgxv5.New(pool), &river.Config{Schema: schema})
+	if err != nil {
+		return nil, fmt.Errorf("create queue inserter: %w", err)
+	}
+	return client, nil
+}

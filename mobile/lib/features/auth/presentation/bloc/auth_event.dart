@@ -31,7 +31,38 @@ class AuthConfirmPasswordChanged extends AuthEvent {
   List<Object?> get props => [confirmPassword];
 }
 
-/// Submit the email/password form (sign in or sign up depending on mode).
+class AuthAgeConfirmedChanged extends AuthEvent {
+  const AuthAgeConfirmedChanged(this.confirmed);
+  final bool confirmed;
+
+  @override
+  List<Object?> get props => [confirmed];
+}
+
+class AuthTermsAcceptedChanged extends AuthEvent {
+  const AuthTermsAcceptedChanged(this.accepted);
+  final bool accepted;
+
+  @override
+  List<Object?> get props => [accepted];
+}
+
+/// The emailed code. Submitted by itself once all 6 digits are in.
+class AuthCodeChanged extends AuthEvent {
+  const AuthCodeChanged(this.code);
+  final String code;
+
+  @override
+  List<Object?> get props => [code];
+}
+
+/// Leave the code step to correct the email address.
+class AuthEmailChangeRequested extends AuthEvent {
+  const AuthEmailChangeRequested();
+}
+
+/// Submit the email/password form (sign in or sign up depending on mode). On
+/// the code step this sends a new code.
 class AuthEmailSubmitted extends AuthEvent {
   const AuthEmailSubmitted();
 }

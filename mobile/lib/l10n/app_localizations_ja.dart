@@ -390,4 +390,24 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get skillWritingHint => '書く練習と文字';
+
+  @override
+  String get registerAgeConfirm => '16歳以上です';
+
+  @override
+  String get registerAcceptTerms => '利用規約とプライバシーポリシーに同意します';
+
+  @override
+  String get verifyEmailTitle => 'メールアドレスの確認';
+
+  @override
+  String verifyEmailBody(String email) {
+    return '$email に送信した6桁のコードを入力してください。';
+  }
+
+  @override
+  String get verifyEmailResend => 'コードを再送信';
+
+  @override
+  String get verifyEmailChange => 'メールアドレスを変更';
 }

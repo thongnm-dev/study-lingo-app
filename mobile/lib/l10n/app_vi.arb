@@ -534,5 +534,14 @@
   "skillWritingHint": "Luyện viết và chữ",
   "@skillWritingHint": {
     "description": "Skill description"
-  }
+  },
+  "registerAgeConfirm": "Tôi đủ 16 tuổi",
+  "registerAcceptTerms": "Tôi đồng ý Điều khoản và Chính sách quyền riêng tư",
+  "verifyEmailTitle": "Xác minh email",
+  "verifyEmailBody": "Nhập mã 6 số đã gửi tới {email}.",
+  "@verifyEmailBody": {
+    "placeholders": { "email": { "type": "String" } }
+  },
+  "verifyEmailResend": "Gửi lại mã",
+  "verifyEmailChange": "Đổi email"
 }

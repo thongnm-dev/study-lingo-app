@@ -123,5 +123,11 @@
   "skillVocabularyHint": "語彙を増やす",
   "skillListeningSpeakingHint": "聞く・話す練習",
   "skillReadingHint": "文章の読解",
-  "skillWritingHint": "書く練習と文字"
+  "skillWritingHint": "書く練習と文字",
+  "registerAgeConfirm": "16歳以上です",
+  "registerAcceptTerms": "利用規約とプライバシーポリシーに同意します",
+  "verifyEmailTitle": "メールアドレスの確認",
+  "verifyEmailBody": "{email} に送信した6桁のコードを入力してください。",
+  "verifyEmailResend": "コードを再送信",
+  "verifyEmailChange": "メールアドレスを変更"
 }

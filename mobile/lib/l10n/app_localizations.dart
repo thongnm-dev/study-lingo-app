@@ -783,6 +783,42 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Luyện viết và chữ'**
   String get skillWritingHint;
+
+  /// No description provided for @registerAgeConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đủ 16 tuổi'**
+  String get registerAgeConfirm;
+
+  /// No description provided for @registerAcceptTerms.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đồng ý Điều khoản và Chính sách quyền riêng tư'**
+  String get registerAcceptTerms;
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh email'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mã 6 số đã gửi tới {email}.'**
+  String verifyEmailBody(String email);
+
+  /// No description provided for @verifyEmailResend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi lại mã'**
+  String get verifyEmailResend;
+
+  /// No description provided for @verifyEmailChange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi email'**
+  String get verifyEmailChange;
 }
 
 class _AppLocalizationsDelegate

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../core/constants/app_constants.dart';
@@ -5,8 +7,8 @@ import '../../core/network/dio_client.dart';
 import '../../core/session/current_user.dart';
 import '../../core/session/language_cubit.dart';
 import '../../core/usecases/usecase.dart';
-import '../../features/auth/data/repositories/fake_auth_repository.dart';
-import '../../features/auth/data/repositories/fake_password_reset_repository.dart';
+import '../../features/auth/data/repositories/api_auth_repository.dart';
+import '../../features/auth/data/repositories/api_password_reset_repository.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/repositories/password_reset_repository.dart';
 import '../../features/auth/domain/usecases/request_otp.dart';
@@ -17,6 +19,7 @@ import '../../features/auth/domain/usecases/sign_in_with_google.dart';
 import '../../features/auth/domain/usecases/sign_out.dart';
 import '../../features/auth/domain/entities/auth_user.dart';
 import '../../features/auth/domain/usecases/sign_up_with_email.dart';
+import '../../features/auth/domain/usecases/verify_email.dart';
 import '../../features/auth/domain/usecases/verify_otp.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/forgot_password_bloc.dart';
@@ -110,13 +113,6 @@ import '../../features/study/presentation/bloc/study_topics_cubit.dart';
 
 final getIt = GetIt.instance;
 
-/// Demo credentials prefilled on the login screen so the fake auth flow can
-/// be smoke-tested with a single tap. Any password other than `'wrong'`
-/// succeeds against [FakeAuthRepository]; remove these when swapping in a
-/// real backend.
-const String kDevLoginEmail = 'demo@langloop.app';
-const String kDevLoginPassword = 'password123';
-
 /// Wires every cross-cutting service. Called once from `main()` before
 /// `runApp`. Stub/in-memory implementations are registered today — swap a
 /// single line here to point at a live API or persistence layer.
@@ -158,9 +154,15 @@ void setupServiceLocator() {
   );
 
   // ── Repositories (singletons; some hold shared in-memory state) ───────
-  getIt.registerLazySingleton<AuthRepository>(() => const FakeAuthRepository());
+  getIt.registerLazySingleton<AuthRepository>(
+    () => ApiAuthRepository(
+      getIt<DioClient>().dio,
+      const FlutterSecureStorage(),
+      platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+    ),
+  );
   getIt.registerLazySingleton<PasswordResetRepository>(
-    () => FakePasswordResetRepository(),
+    () => ApiPasswordResetRepository(getIt<DioClient>().dio),
   );
   getIt.registerLazySingleton<EnglishLessonsRepository>(
     () => EnglishLessonsRepositoryImpl(getIt<EnglishLessonsLocalDataSource>()),
@@ -218,6 +220,7 @@ void setupServiceLocator() {
   // auth
   getIt.registerFactory(() => SignInWithEmailUseCase(getIt()));
   getIt.registerFactory(() => SignUpWithEmailUseCase(getIt()));
+  getIt.registerFactory(() => VerifyEmailUseCase(getIt()));
   getIt.registerFactory(() => SignInWithGoogleUseCase(getIt()));
   getIt.registerFactory(() => SignInWithFacebookUseCase(getIt()));
   getIt.registerFactory(() => SignOutUseCase(getIt()));
@@ -280,19 +283,16 @@ void setupServiceLocator() {
   // AuthBloc is mode-scoped: LoginPage resolves with `AuthMode.login`,
   // RegisterPage with `AuthMode.register`. The mode picks which submit
   // path runs (signInWithEmail vs signUpWithEmail) and enables the
-  // confirm-password gate in `canSubmit`. Login mode is seeded with demo
-  // creds so the fake auth flow can be exercised with a single tap; strip
-  // the defaults when wiring a real backend.
+  // confirm-password and consent gates in `canSubmit`.
   getIt.registerFactoryParam<AuthBloc, AuthMode, void>(
     (mode, _) => AuthBloc(
       signInWithEmail: getIt(),
       signUpWithEmail: getIt(),
+      verifyEmail: getIt(),
       signInWithGoogle: getIt(),
       signInWithFacebook: getIt(),
       signOut: getIt(),
       initialMode: mode,
-      initialEmail: mode == AuthMode.login ? kDevLoginEmail : '',
-      initialPassword: mode == AuthMode.login ? kDevLoginPassword : '',
     ),
   );
   getIt.registerFactory<ForgotPasswordBloc>(

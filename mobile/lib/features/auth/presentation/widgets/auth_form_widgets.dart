@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/widgets/mascot.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../bloc/auth_bloc.dart';
 import 'social_sign_in_button.dart';
 
@@ -113,9 +115,7 @@ class AuthEmailField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Seed the TextFormField's internal controller from the bloc's *initial*
-    // state once — that's what surfaces the prefilled demo creds. Later
-    // rebuilds preserve the user's typing.
+    // Keeps the address when the user comes back from the code step.
     final initialEmail = context.read<AuthBloc>().state.email;
     return BlocBuilder<AuthBloc, AuthState>(
       buildWhen: (a, b) =>
@@ -187,9 +187,9 @@ class _AuthPasswordFieldState extends State<AuthPasswordField> {
                   context.read<AuthBloc>().add(const AuthEmailSubmitted()),
               decoration: authFieldDecoration(
                 context,
-                hint: 'Ít nhất 6 ký tự',
+                hint: state.isLogin ? 'Nhập mật khẩu' : 'Ít nhất 8 ký tự',
                 icon: AppIcons.lock,
-                errorText: showError ? 'Tối thiểu 6 ký tự' : null,
+                errorText: showError ? 'Tối thiểu 8 ký tự' : null,
                 suffixIcon: IconButton(
                   tooltip: _obscure ? 'Hiện mật khẩu' : 'Ẩn mật khẩu',
                   icon: Icon(
@@ -253,6 +253,120 @@ class _AuthConfirmPasswordFieldState extends State<AuthConfirmPasswordField> {
                 ),
               ),
             ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Age and terms checkboxes. Both are required before an account is created.
+class AuthConsentFields extends StatelessWidget {
+  const AuthConsentFields({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return BlocBuilder<AuthBloc, AuthState>(
+      buildWhen: (a, b) =>
+          a.ageConfirmed != b.ageConfirmed ||
+          a.termsAccepted != b.termsAccepted ||
+          a.isSubmitting != b.isSubmitting,
+      builder: (context, state) {
+        final bloc = context.read<AuthBloc>();
+        return Column(
+          children: [
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: state.ageConfirmed,
+              onChanged: state.isSubmitting
+                  ? null
+                  : (v) => bloc.add(AuthAgeConfirmedChanged(v ?? false)),
+              title: Text(l10n.registerAgeConfirm),
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: state.termsAccepted,
+              onChanged: state.isSubmitting
+                  ? null
+                  : (v) => bloc.add(AuthTermsAcceptedChanged(v ?? false)),
+              title: Text(l10n.registerAcceptTerms),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Second step of sign-up: the 6-digit code sent by email. The code is checked
+/// as soon as the last digit is typed or pasted.
+class AuthVerifyEmailStep extends StatelessWidget {
+  const AuthVerifyEmailStep({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return BlocBuilder<AuthBloc, AuthState>(
+      builder: (context, state) {
+        final bloc = context.read<AuthBloc>();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.verifyEmailTitle,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.verifyEmailBody(state.email.trim())),
+            const SizedBox(height: 24),
+            TextField(
+              // A new code starts with an empty field.
+              key: ValueKey(state.verificationToken),
+              autofocus: true,
+              readOnly: state.isSubmitting,
+              keyboardType: TextInputType.number,
+              textAlign: TextAlign.center,
+              autofillHints: const [AutofillHints.oneTimeCode],
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(6),
+              ],
+              style: theme.textTheme.headlineSmall?.copyWith(
+                letterSpacing: 8,
+                fontWeight: FontWeight.w600,
+              ),
+              onChanged: (v) => bloc.add(AuthCodeChanged(v)),
+              decoration: authFieldDecoration(
+                context,
+                hint: '••••••',
+                icon: AppIcons.password,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                TextButton(
+                  onPressed: state.isSubmitting
+                      ? null
+                      : () => bloc.add(const AuthEmailSubmitted()),
+                  child: Text(l10n.verifyEmailResend),
+                ),
+                TextButton(
+                  onPressed: state.isSubmitting
+                      ? null
+                      : () => bloc.add(const AuthEmailChangeRequested()),
+                  child: Text(l10n.verifyEmailChange),
+                ),
+              ],
+            ),
+            if (state.isSubmitting) const LinearProgressIndicator(),
           ],
         );
       },

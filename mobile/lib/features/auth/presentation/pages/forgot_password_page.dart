@@ -5,13 +5,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/service_locator.dart';
 import '../../../../core/constants/app_icons.dart';
-import '../../domain/entities/otp_channel.dart';
 import '../bloc/forgot_password_bloc.dart';
 
-/// Password recovery: choose a delivery channel + destination → receive and
+/// Password recovery: enter an email → receive and
 /// enter a one-time code → set a new password. Owns its [BlocProvider] so the
-/// flow's state is scoped here; swap [FakePasswordResetRepository] for a live
-/// implementation when going to production (see that class's docs).
+/// flow's state is scoped here.
 class ForgotPasswordPage extends StatelessWidget {
   const ForgotPasswordPage({super.key});
 
@@ -206,7 +204,7 @@ class _RequestStep extends StatelessWidget {
         const _StepHeader(
           title: 'Quên mật khẩu?',
           subtitle:
-              'Nhập email hoặc số điện thoại của bạn. Chúng tôi sẽ gửi một mã '
+              'Nhập email của bạn. Chúng tôi sẽ gửi một mã '
               'gồm 6 chữ số để xác minh đó là bạn.',
         ),
         const _DestinationField(),
@@ -239,24 +237,15 @@ class _DestinationField extends StatelessWidget {
       builder: (context, state) {
         final showError =
             state.destination.isNotEmpty && !state.isDestinationValid;
-        // The icon hints which channel was detected once the input is valid.
-        final icon = switch (state.detectedChannel) {
-          OtpChannel.email => AppIcons.email,
-          OtpChannel.phone => AppIcons.phone,
-          null => AppIcons.at,
-        };
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _FieldLabel('Email hoặc số điện thoại'),
+            const _FieldLabel('Email'),
             TextField(
               enabled: !state.isSubmitting,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.done,
-              autofillHints: const [
-                AutofillHints.email,
-                AutofillHints.telephoneNumber,
-              ],
+              autofillHints: const [AutofillHints.email],
               onChanged: (v) => context.read<ForgotPasswordBloc>().add(
                 ForgotDestinationChanged(v),
               ),
@@ -269,11 +258,9 @@ class _DestinationField extends StatelessWidget {
               },
               decoration: _fieldDecoration(
                 context,
-                hint: 'Nhập email hoặc số điện thoại',
-                icon: icon,
-                errorText: showError
-                    ? 'Vui lòng nhập email hoặc số điện thoại hợp lệ'
-                    : null,
+                hint: 'Nhập email',
+                icon: AppIcons.email,
+                errorText: showError ? 'Vui lòng nhập email hợp lệ' : null,
               ),
             ),
           ],
@@ -292,15 +279,14 @@ class _VerifyStep extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
       builder: (context, state) {
-        final via = state.isEmailDestination ? 'email' : 'số điện thoại';
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _StepHeader(
               title: 'Nhập mã xác nhận',
               subtitle:
-                  'Chúng tôi đã gửi mã gồm 6 chữ số tới $via '
-                  '${state.destination.trim()}. (Bản demo: mã là 123456.)',
+                  'Nếu ${state.destination.trim()} có tài khoản, bạn sẽ nhận '
+                  'được thư chứa mã gồm 6 chữ số.',
             ),
             const _CodeField(),
             const SizedBox(height: 12),
@@ -450,7 +436,7 @@ class _NewPasswordFieldState extends State<_NewPasswordField> {
                 context,
                 hint: 'Nhập mật khẩu mới',
                 icon: AppIcons.lock,
-                errorText: showError ? 'Tối thiểu 6 ký tự' : null,
+                errorText: showError ? 'Tối thiểu 8 ký tự' : null,
                 suffixIcon: _ObscureToggle(
                   obscure: _obscure,
                   onPressed: () => setState(() => _obscure = !_obscure),

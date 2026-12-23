@@ -18,12 +18,16 @@ Cần Go 1.27, Flutter 3.47, Node.js 22 trở lên, pnpm và Docker. Chạy các
 docker compose -f deploy/compose.yaml up -d
 make -C backend migrate
 make -C backend run                  # http://localhost:4000/health/ready
+make -C backend worker               # cửa sổ khác, gửi email trong hàng đợi
 
 pnpm -C web install
 pnpm -C web --filter @langloop/web dev # http://localhost:3000
 
+adb reverse tcp:4000 tcp:4000        # chỉ cần cho Android
 cd mobile && flutter run             # app trên máy thật hoặc máy ảo
 ```
+
+Email không gửi ra ngoài. Mở http://localhost:8025 để lấy mã xác minh. iPhone thật không dùng được `localhost` của máy tính, nên chạy với `--dart-define=API_BASE_URL=http://<địa chỉ máy tính>:4000`.
 
 ## Kiểm tra
 
@@ -40,7 +44,11 @@ cd mobile && flutter run             # app trên máy thật hoặc máy ảo
 
 ## Môi trường
 
-`APP_ENV` là `local`, `staging` hoặc `production`. Ngoài máy cá nhân, API dừng ngay nếu thiếu `DATABASE_URL`.
+`APP_ENV` là `local`, `staging` hoặc `production`. Ngoài máy cá nhân, backend dừng ngay nếu thiếu `DATABASE_URL`, `SMTP_ADDR`, `SMTP_USERNAME`, `SMTP_PASSWORD` hoặc `MAIL_FROM`. Web đọc địa chỉ backend từ `API_URL` lúc dựng.
+
+## Đăng nhập
+
+Mới có đăng nhập bằng email. Nút Google và Facebook tạm ẩn trong app. Web giữ phiên trong cookie HttpOnly, app giữ trong vùng bảo mật của hệ điều hành. Sửa câu lệnh SQL ở `backend/internal/modules/identity/repository/queries.sql` rồi chạy `make -C backend sqlc`.
 
 ## Hai bản bộ chấm nét
 
