@@ -1,0 +1,28 @@
+name: LangLoop CI
+on:
+  push: { paths: ["langloop/**", ".github/workflows/langloop.yml"] }
+  pull_request: { paths: ["langloop/**", ".github/workflows/langloop.yml"] }
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: langloop/src } }
+    services:
+      db:
+        image: postgres:18
+        env: { POSTGRES_USER: langloop, POSTGRES_PASSWORD: langloop, POSTGRES_DB: langloop }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U langloop" --health-interval 5s --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://langloop:langloop@localhost:5432/langloop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: langloop/src/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: langloop/src/pnpm-lock.yaml }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm boundaries
+      - run: pnpm test
+      - run: pnpm build

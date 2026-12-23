@@ -1,0 +1,29 @@
+{
+  "name": "langloop",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.24.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tools && pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "boundaries": "node tools/check-boundaries.mjs",
+    "lab": "node tools/stroke-lab/build.mjs",
+    "trial": "node tools/stroke-trial/run.ts",
+    "build": "pnpm -r build",
+    "migrate": "pnpm --filter @langloop/api migrate"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "esbuild": "^0.28.2",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

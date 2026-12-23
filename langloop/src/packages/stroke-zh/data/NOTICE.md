@@ -1,0 +1,1 @@
+`trial.json` được chuyển đổi từ [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data) 2.0.1, dựa trên Make Me a Hanzi và phông Arphic PL KaitiM GB, Arphic PL UKai (© Arphic Technology Co., Ltd.). Giấy phép: Arphic Public License, xem `ARPHICPL.TXT`. Thay đổi: chọn 18 chữ, chỉ giữ đường tâm nét và đưa về khung 0 đến 1.

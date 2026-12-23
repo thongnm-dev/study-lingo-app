@@ -1,0 +1,1 @@
+{ "extends": "../tsconfig.base.json", "compilerOptions": { "types": ["node"], "lib": ["ES2023", "DOM", "DOM.Iterable"], "resolveJsonModule": true, "paths": { "@langloop/stroke-core": ["../packages/stroke-core/src/index.ts"] } }, "include": ["**/*.ts"] }

@@ -1,0 +1,9 @@
+# Cơ sở dữ liệu cho máy cá nhân: docker compose up -d
+services:
+  db:
+    image: postgres:18
+    environment: { POSTGRES_USER: langloop, POSTGRES_PASSWORD: langloop, POSTGRES_DB: langloop }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [db:/var/lib/postgresql]
+volumes:
+  db: {}
