@@ -1,0 +1,74 @@
+# Mẫu bài tiếng Nhật. Chép tệp này, thay phần sau dấu hai chấm, giữ nguyên tên trường.
+# Câu có dấu phẩy, dấu hai chấm hoặc dấu hỏi thì đặt trong dấu nháy kép.
+schema: 1
+language: ja
+slug: ja-n5-mau # mã riêng của bài, chữ thường không dấu, không đổi sau khi phát hành
+level: N5
+framework: { code: JLPT, version: "2010" }
+title_vi: Tên bài
+goal_vi: Học xong bài này người học làm được gì
+minutes: 5
+status: draft # draft, in_review hoặc published
+author: Tên người soạn
+reviewer: "" # phải khác người soạn, bắt buộc khi published
+requires: [] # slug của các bài cần học trước
+
+sources: # nguồn cho thấy nội dung đúng cấp
+  - { claim: Điều đã đối chiếu, url: "https://example.org", checked: 2026-12-23 }
+assumptions: [] # điều chưa chắc, để người duyệt chú ý
+
+audio: # text là chữ hiện trên màn hình, không có furigana
+  - { id: w-hon, text: 本, voice: Tokyo, file: "", license: "" }
+  - { id: s-hon, text: これは本です。, voice: Tokyo, file: "", license: "" }
+
+stage: ja-n5-chang-mau
+track: grammar # script, vocabulary, grammar, skill, level_test
+ordinal: 1
+
+kana: [] # bài chữ viết: { slug, script: hiragana hoặc katakana, symbol, romaji, audio, mnemonic_vi }
+kanji: # bài chữ viết
+  - { slug: kanji-hon, symbol: 本, vi: "sách, gốc", han_viet: bản, radical: 木, stroke_count: 5, on: [ホン], kun: [もと] }
+
+vocab:
+  - slug: hon
+    written: 本
+    kana: ほん
+    pos: danh từ
+    pitch_accent: 1 # số từ điển trọng âm, bỏ dòng này nếu chưa tra
+    han_viet: bản # bắt buộc khi từ có Kanji
+    vi: quyển sách
+    audio: w-hon
+    examples: [{ text: "これは{本|ほん}です。", vi: Đây là quyển sách., audio: s-hon }]
+
+grammar:
+  - slug: kore-wa
+    pattern: これは〜です
+    vi: Đây là ...
+    connection: ["これは [Danh từ] です"]
+    politeness: polite # plain, polite, honorific, humble
+    explanation_vi: "Giải thích. Mọi Kanji cần furigana: {本|ほん}"
+    examples: [{ text: "これは{本|ほん}です。", vi: Đây là quyển sách., audio: s-hon }]
+    mistakes: [{ wrong: "これはです{本|ほん}。", right: "これは{本|ほん}です。", why_vi: Vì sao sai }]
+
+practice: # có gợi ý. Dạng câu: choice, fill, match, order, speak
+  - id: p1
+    skill: grammar # listening, speaking, reading, writing, grammar, vocabulary, script, sound
+    type: choice
+    items: [kore-wa] # câu này luyện mục nào ở trên
+    prompt_vi: Chọn chữ đúng
+    text: "これ____{本|ほん}です。"
+    options: [は, です]
+    answer: は
+    hint_vi: Gợi ý, không nói thẳng đáp án
+    explain_vi: Vì sao đáp án đúng
+
+quiz: # không có gợi ý, đạt từ 80%
+  - id: q1
+    skill: listening
+    type: choice
+    items: [kore-wa, hon]
+    prompt_vi: Nghe và chọn nghĩa đúng
+    audio: s-hon
+    options: [Đây là quyển sách., Đây là cái bút.]
+    answer: Đây là quyển sách.
+    explain_vi: Vì sao đáp án đúng

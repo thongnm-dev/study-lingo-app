@@ -34,6 +34,7 @@ Email không gửi ra ngoài. Mở http://localhost:8025 để lấy mã xác mi
 | Lệnh | Việc |
 |---|---|
 | `make -C backend test lint` | Kiểm thử và soát lỗi backend. Đặt `TEST_DATABASE_URL` để chạy thêm phần cần PostgreSQL |
+| `make -C backend lessons FILES="đường dẫn tuyệt đối"` | Kiểm tra tệp bài học, báo lỗi theo dòng. Mẫu của ba ngôn ngữ ở `backend/internal/lessonfile/testdata/` |
 | `flutter analyze`, `flutter test` | Soát lỗi và kiểm thử app, chạy trong `mobile/` |
 | `pnpm -C web typecheck` | Kiểm tra kiểu |
 | `pnpm -C web test` | Kiểm thử phần TypeScript |

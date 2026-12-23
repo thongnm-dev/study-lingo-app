@@ -1,4 +1,4 @@
-.PHONY: run worker migrate sqlc test lint build
+.PHONY: run worker migrate sqlc lessons test lint build
 
 run:
 	go run ./cmd/langloop api
@@ -11,6 +11,9 @@ migrate:
 
 sqlc:
 	go run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate
+
+lessons:
+	go run ./cmd/lessoncheck $(FILES)
 
 test:
 	go test -race ./...
