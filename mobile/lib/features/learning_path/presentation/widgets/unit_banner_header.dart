@@ -45,13 +45,10 @@ class UnitBannerHeader extends SliverPersistentHeaderDelegate {
               height: 42,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.22),
+                color: theme.colorScheme.onPrimary.withValues(alpha: 0.22),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Text(
-                unit.emoji,
-                style: const TextStyle(fontSize: 23),
-              ),
+              child: Text(unit.emoji, style: const TextStyle(fontSize: 23)),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -64,7 +61,7 @@ class UnitBannerHeader extends SliverPersistentHeaderDelegate {
                     style: theme.textTheme.labelSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                       letterSpacing: 1,
-                      color: Colors.white.withValues(alpha: 0.9),
+                      color: theme.colorScheme.onPrimary.withValues(alpha: 0.9),
                     ),
                   ),
                   Text(
@@ -74,7 +71,7 @@ class UnitBannerHeader extends SliverPersistentHeaderDelegate {
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
                       height: 1.15,
-                      color: Colors.white,
+                      color: theme.colorScheme.onPrimary,
                     ),
                   ),
                 ],
@@ -86,7 +83,7 @@ class UnitBannerHeader extends SliverPersistentHeaderDelegate {
               height: 40,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.22),
+                color: theme.colorScheme.onPrimary.withValues(alpha: 0.22),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: const Text('📖', style: TextStyle(fontSize: 19)),

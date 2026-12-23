@@ -9,7 +9,7 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle => 'StudyLingo';
+  String get appTitle => 'LangLoop';
 
   @override
   String get navLessons => 'Tổng quan';
@@ -339,4 +339,62 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get contentComingSoon => 'Phần này chưa có nội dung';
+
+  @override
+  String get homeNotifications => 'Thông báo';
+
+  @override
+  String get homeNoNotifications => 'Chưa có thông báo mới.';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Chào $name! Hôm nay bạn muốn học gì?';
+  }
+
+  @override
+  String get homeGreetingGuest => 'Chào bạn! Hôm nay bạn muốn học gì?';
+
+  @override
+  String get homePractise => 'Luyện tập ngay';
+
+  @override
+  String get homeChooseLanguage => 'Chọn ngôn ngữ';
+
+  @override
+  String get homePath => 'Lộ trình học';
+
+  @override
+  String homePathSubtitle(String language) {
+    return 'Tiếp tục hành trình $language';
+  }
+
+  @override
+  String get homeSkills => 'Kỹ năng';
+
+  @override
+  String homeSkillsFor(String language) {
+    return 'Kỹ năng · $language';
+  }
+
+  @override
+  String get homeChooseLanguageHint =>
+      'Chọn một ngôn ngữ phía trên để bắt đầu học.';
+
+  @override
+  String get homeStart => 'Bắt đầu';
+
+  @override
+  String get skillGrammarHint => 'Cấu trúc và quy tắc';
+
+  @override
+  String get skillVocabularyHint => 'Mở rộng từ vựng';
+
+  @override
+  String get skillListeningSpeakingHint => 'Luyện nghe và nói';
+
+  @override
+  String get skillReadingHint => 'Đọc hiểu văn bản';
+
+  @override
+  String get skillWritingHint => 'Luyện viết và chữ';
 }

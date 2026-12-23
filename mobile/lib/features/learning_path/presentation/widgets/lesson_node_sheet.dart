@@ -56,7 +56,10 @@ class LessonNodeSheet extends StatelessWidget {
                   ),
                   child: Text(
                     icon,
-                    style: const TextStyle(fontSize: 26, color: Colors.white),
+                    style: TextStyle(
+                      fontSize: 26,
+                      color: theme.colorScheme.onPrimary,
+                    ),
                   ),
                 ),
                 const SizedBox(width: 14),
@@ -98,7 +101,7 @@ class LessonNodeSheet extends StatelessWidget {
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w800,
                   letterSpacing: .5,
-                  color: Colors.white,
+                  color: theme.colorScheme.onPrimary,
                 ),
               ),
             ),

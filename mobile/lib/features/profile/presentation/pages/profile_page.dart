@@ -164,17 +164,13 @@ class _ProfileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
-    final primaryDark = Color.lerp(primary, Colors.black, 0.22)!;
+    final onPrimary = theme.colorScheme.onPrimary;
     final l10n = AppLocalizations.of(context);
     final photoUrl = user.photoUrl;
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [primary, primaryDark],
-        ),
+        color: primary,
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
@@ -190,10 +186,10 @@ class _ProfileCard extends StatelessWidget {
             width: 64,
             height: 64,
             decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.22),
+              color: onPrimary.withValues(alpha: 0.22),
               shape: BoxShape.circle,
               border: Border.all(
-                color: Colors.white.withValues(alpha: 0.4),
+                color: onPrimary.withValues(alpha: 0.4),
                 width: 2,
               ),
             ),
@@ -205,9 +201,9 @@ class _ProfileCard extends StatelessWidget {
                       width: 64,
                       height: 64,
                       fit: BoxFit.cover,
-                      errorBuilder: (_, _, _) => _initialsText(),
+                      errorBuilder: (_, _, _) => _initialsText(onPrimary),
                     )
-                  : _initialsText(),
+                  : _initialsText(onPrimary),
             ),
           ),
           const SizedBox(width: 16),
@@ -219,21 +215,20 @@ class _ProfileCard extends StatelessWidget {
                   _displayName,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    color: Colors.white,
+                  style: TextStyle(
+                    color: onPrimary,
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  user.email ?? l10n.profileSignedInWith(
-                    _providerLabels[user.provider]!,
-                  ),
+                  user.email ??
+                      l10n.profileSignedInWith(_providerLabels[user.provider]!),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: Colors.white.withValues(alpha: 0.85),
+                    color: onPrimary.withValues(alpha: 0.85),
                     fontSize: 13,
                   ),
                 ),
@@ -244,25 +239,21 @@ class _ProfileCard extends StatelessWidget {
                     vertical: 4,
                   ),
                   decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.18),
+                    color: onPrimary.withValues(alpha: 0.18),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(
-                        AppIcons.verified,
-                        size: 12,
-                        color: Colors.white,
-                      ),
+                      Icon(AppIcons.verified, size: 12, color: onPrimary),
                       const SizedBox(width: 4),
                       Text(
                         l10n.profileSignedInWith(
                           _providerLabels[user.provider]!,
                         ),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 11,
+                        style: TextStyle(
+                          color: onPrimary,
+                          fontSize: 13,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -277,16 +268,16 @@ class _ProfileCard extends StatelessWidget {
     );
   }
 
-  Widget _initialsText() => Center(
-        child: Text(
-          _initials,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 22,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-      );
+  Widget _initialsText(Color onPrimary) => Center(
+    child: Text(
+      _initials,
+      style: TextStyle(
+        color: onPrimary,
+        fontSize: 22,
+        fontWeight: FontWeight.w700,
+      ),
+    ),
+  );
 }
 
 class _StatsRow extends StatelessWidget {
@@ -322,7 +313,7 @@ class _StatsRow extends StatelessWidget {
                 icon: AppIcons.star,
                 value: '${stats.totalXp}',
                 label: l10n.profileTotalXpLabel,
-                color: theme.colorScheme.primary,
+                color: theme.colorScheme.onPrimaryContainer,
               ),
             ),
             const SizedBox(width: 12),
@@ -396,7 +387,7 @@ class _StatTile extends StatelessWidget {
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
-              fontSize: 11,
+              fontSize: 13,
               color: theme.colorScheme.onSurfaceVariant,
               fontWeight: FontWeight.w500,
             ),
@@ -530,11 +521,7 @@ class _OptionItem extends StatelessWidget {
                   color: theme.colorScheme.surfaceContainerHighest,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Icon(
-                  icon,
-                  size: 20,
-                  color: theme.colorScheme.onSurface,
-                ),
+                child: Icon(icon, size: 20, color: theme.colorScheme.onSurface),
               ),
               const SizedBox(width: 12),
               Expanded(

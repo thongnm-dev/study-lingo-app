@@ -1,6 +1,6 @@
 {
   "@@locale": "vi",
-  "appTitle": "StudyLingo",
+  "appTitle": "LangLoop",
   "@appTitle": {
     "description": "Application title"
   },
@@ -451,5 +451,88 @@
   "contentComingSoon": "Phần này chưa có nội dung",
   "@contentComingSoon": {
     "description": "Shown when a track has no content yet"
+  },
+  "homeNotifications": "Thông báo",
+  "@homeNotifications": {
+    "description": "Tooltip of the bell"
+  },
+  "homeNoNotifications": "Chưa có thông báo mới.",
+  "@homeNoNotifications": {
+    "description": "Shown when the bell is tapped"
+  },
+  "homeGreeting": "Chào {name}! Hôm nay bạn muốn học gì?",
+  "@homeGreeting": {
+    "description": "Home greeting for a signed-in user",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingGuest": "Chào bạn! Hôm nay bạn muốn học gì?",
+  "@homeGreetingGuest": {
+    "description": "Home greeting without a name"
+  },
+  "homePractise": "Luyện tập ngay",
+  "@homePractise": {
+    "description": "Hero button"
+  },
+  "homeChooseLanguage": "Chọn ngôn ngữ",
+  "@homeChooseLanguage": {
+    "description": "Language section title"
+  },
+  "homePath": "Lộ trình học",
+  "@homePath": {
+    "description": "Learning path card title"
+  },
+  "homePathSubtitle": "Tiếp tục hành trình {language}",
+  "@homePathSubtitle": {
+    "description": "Learning path card subtitle",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSkills": "Kỹ năng",
+  "@homeSkills": {
+    "description": "Skills section title"
+  },
+  "homeSkillsFor": "Kỹ năng · {language}",
+  "@homeSkillsFor": {
+    "description": "Skills section title with the language",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "homeChooseLanguageHint": "Chọn một ngôn ngữ phía trên để bắt đầu học.",
+  "@homeChooseLanguageHint": {
+    "description": "Shown before a language is chosen"
+  },
+  "homeStart": "Bắt đầu",
+  "@homeStart": {
+    "description": "Skill card action"
+  },
+  "skillGrammarHint": "Cấu trúc và quy tắc",
+  "@skillGrammarHint": {
+    "description": "Skill description"
+  },
+  "skillVocabularyHint": "Mở rộng từ vựng",
+  "@skillVocabularyHint": {
+    "description": "Skill description"
+  },
+  "skillListeningSpeakingHint": "Luyện nghe và nói",
+  "@skillListeningSpeakingHint": {
+    "description": "Skill description"
+  },
+  "skillReadingHint": "Đọc hiểu văn bản",
+  "@skillReadingHint": {
+    "description": "Skill description"
+  },
+  "skillWritingHint": "Luyện viết và chữ",
+  "@skillWritingHint": {
+    "description": "Skill description"
   }
 }

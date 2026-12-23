@@ -61,7 +61,7 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
                   guideColor: theme.colorScheme.onSurface.withValues(
                     alpha: 0.10,
                   ),
-                  inkColor: theme.colorScheme.primary,
+                  inkColor: theme.colorScheme.onPrimaryContainer,
                   numberColor: theme.colorScheme.error,
                 ),
                 size: Size.infinite,

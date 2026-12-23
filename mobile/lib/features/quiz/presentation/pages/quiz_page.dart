@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/theme/app_palette.dart';
 import '../bloc/quiz_bloc.dart';
 
 /// Runs the quiz for one lesson. Expects a [QuizBloc] provided above it (see
@@ -107,8 +108,8 @@ class _OptionTile extends StatelessWidget {
     Widget? trailing;
     if (state.isAnswered) {
       if (isCorrect) {
-        bg = theme.colorScheme.primaryContainer;
-        trailing = Icon(AppIcons.checkCircle, color: theme.colorScheme.primary);
+        bg = context.palette.successSoft;
+        trailing = Icon(AppIcons.checkCircle, color: context.palette.success);
       } else if (isSelected) {
         bg = theme.colorScheme.errorContainer;
         trailing = Icon(AppIcons.cancel, color: theme.colorScheme.error);
@@ -148,7 +149,7 @@ class _QuizResult extends StatelessWidget {
             Icon(
               AppIcons.trophy,
               size: 72,
-              color: theme.colorScheme.primary,
+              color: theme.colorScheme.onPrimaryContainer,
             ),
             const SizedBox(height: 16),
             Text('Hoàn thành bài học!', style: theme.textTheme.headlineSmall),

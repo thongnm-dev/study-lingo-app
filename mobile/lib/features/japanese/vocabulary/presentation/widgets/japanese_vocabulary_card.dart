@@ -71,7 +71,7 @@ class _JapaneseWithFurigana extends StatelessWidget {
           Text(
             word.furigana!,
             style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.primary,
+              color: theme.colorScheme.onPrimaryContainer,
             ),
           ),
         Text(word.japanese, style: theme.textTheme.headlineSmall),

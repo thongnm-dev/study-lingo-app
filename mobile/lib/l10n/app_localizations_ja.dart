@@ -9,7 +9,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'StudyLingo';
+  String get appTitle => 'LangLoop';
 
   @override
   String get navLessons => '概要';
@@ -333,4 +333,61 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get contentComingSoon => 'まだ内容がありません';
+
+  @override
+  String get homeNotifications => 'お知らせ';
+
+  @override
+  String get homeNoNotifications => '新しいお知らせはありません。';
+
+  @override
+  String homeGreeting(String name) {
+    return '$nameさん、今日は何を学びますか？';
+  }
+
+  @override
+  String get homeGreetingGuest => 'こんにちは！今日は何を学びますか？';
+
+  @override
+  String get homePractise => '今すぐ練習';
+
+  @override
+  String get homeChooseLanguage => '言語を選ぶ';
+
+  @override
+  String get homePath => '学習コース';
+
+  @override
+  String homePathSubtitle(String language) {
+    return '$languageの学習を続ける';
+  }
+
+  @override
+  String get homeSkills => 'スキル';
+
+  @override
+  String homeSkillsFor(String language) {
+    return 'スキル · $language';
+  }
+
+  @override
+  String get homeChooseLanguageHint => '上の言語を選んで学習を始めましょう。';
+
+  @override
+  String get homeStart => '始める';
+
+  @override
+  String get skillGrammarHint => '文型とルール';
+
+  @override
+  String get skillVocabularyHint => '語彙を増やす';
+
+  @override
+  String get skillListeningSpeakingHint => '聞く・話す練習';
+
+  @override
+  String get skillReadingHint => '文章の読解';
+
+  @override
+  String get skillWritingHint => '書く練習と文字';
 }

@@ -70,8 +70,7 @@ class _RegisterView extends StatelessWidget {
                   ),
                 ),
               );
-          } else if (state.status == AuthStatus.success &&
-              state.user != null) {
+          } else if (state.status == AuthStatus.success && state.user != null) {
             getIt<CurrentUser>().value = state.user;
             context.go(RouteNames.overview);
           }
@@ -142,7 +141,7 @@ class _GoToLoginLink extends StatelessWidget {
           child: Text(
             'Đăng nhập',
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.primary,
+              color: theme.colorScheme.onPrimaryContainer,
               fontWeight: FontWeight.bold,
             ),
           ),

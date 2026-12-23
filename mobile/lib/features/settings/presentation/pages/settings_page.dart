@@ -172,7 +172,10 @@ class _SettingsPageState extends State<SettingsPage> {
                       ),
                     ),
                     trailing: language == selected
-                        ? Icon(AppIcons.check, color: theme.colorScheme.primary)
+                        ? Icon(
+                            AppIcons.check,
+                            color: theme.colorScheme.onPrimaryContainer,
+                          )
                         : null,
                     onTap: () {
                       context.read<LocaleCubit>().select(language);

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../constants/app_icons.dart';
 import '../stroke/writing_result.dart';
+import '../theme/app_palette.dart';
 
 /// Verdict on a handwritten character with at most two things to fix, so the
 /// learner is not faced with a long list.
@@ -16,7 +17,7 @@ class WritingFeedback extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     final color = result.accepted
-        ? theme.colorScheme.primary
+        ? context.palette.success
         : theme.colorScheme.error;
     return Semantics(
       liveRegion: true,

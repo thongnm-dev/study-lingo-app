@@ -5,16 +5,20 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/session/current_user.dart';
 import '../../../../core/session/language_cubit.dart';
+import '../../../../core/theme/brand.dart';
 import '../../../../core/widgets/app_toast.dart';
+import '../../../../core/widgets/brand_theme.dart';
+import '../../../../core/widgets/mascot.dart';
 import '../../../../core/widgets/pressable_3d.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/learning_language.dart';
 import '../../../catalog/domain/entities/learning_skill.dart';
 
-/// Home tab root, styled as an "Overview" dashboard: a promo banner, the
+/// Home tab root, styled as an "Overview" dashboard: a greeting hero, the
 /// study-language picker, and the skill tracks for the selected language.
 ///
 /// Owns the language picker that drives the app-wide [LanguageCubit] (shared
@@ -26,19 +30,26 @@ class OverviewPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tổng quan'),
+        title: Text(
+          AppConstants.appName,
+          style: theme.textTheme.titleLarge?.copyWith(
+            color: theme.colorScheme.onPrimaryContainer,
+          ),
+        ),
         actions: [
           IconButton(
-            tooltip: 'Thông báo',
+            tooltip: l10n.homeNotifications,
             icon: const Icon(AppIcons.notifications),
             onPressed: () => ScaffoldMessenger.of(context)
               ..hideCurrentSnackBar()
               ..showSnackBar(
-                const SnackBar(
+                SnackBar(
                   behavior: SnackBarBehavior.floating,
-                  content: Text('Chưa có thông báo mới.'),
+                  content: Text(l10n.homeNoNotifications),
                 ),
               ),
           ),
@@ -49,17 +60,25 @@ class OverviewPage extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
             children: [
-              const _PromoBanner(),
+              const _HeroBanner(),
               const SizedBox(height: 28),
-              const _SectionHeader('Chọn ngôn ngữ'),
+              _SectionHeader(l10n.homeChooseLanguage),
               const SizedBox(height: 12),
               _LanguageRow(selected: language),
-              if (language != null) ...[
-                const SizedBox(height: 20),
-                _LearningPathCard(language: language),
-              ],
-              const SizedBox(height: 28),
-              _SkillsSection(language: language),
+              BrandTheme(
+                languageCode: language?.code,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (language != null) ...[
+                      const SizedBox(height: 20),
+                      _LearningPathCard(language: language),
+                    ],
+                    const SizedBox(height: 28),
+                    _SkillsSection(language: language),
+                  ],
+                ),
+              ),
             ],
           );
         },
@@ -84,83 +103,92 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-/// Gradient hero banner with a quick-practice call to action.
-class _PromoBanner extends StatelessWidget {
-  const _PromoBanner();
+/// Purple hero with the three mascots and a quick-practice call to action.
+class _HeroBanner extends StatelessWidget {
+  const _HeroBanner();
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [scheme.primary, scheme.tertiary],
-        ),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: [
-          BoxShadow(
-            color: scheme.primary.withValues(alpha: 0.3),
-            blurRadius: 20,
-            offset: const Offset(0, 10),
-          ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'HỌC MỖI NGÀY',
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: Colors.white.withValues(alpha: 0.85),
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  'Cách tốt nhất để\nhọc ngôn ngữ',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                    height: 1.2,
-                  ),
-                ),
-                const SizedBox(height: 16),
-                FilledButton(
-                  onPressed: () => context.push(RouteNames.practice),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: Colors.white,
-                    foregroundColor: scheme.primary,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 12,
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
+    final colors = Brand.common.light;
+    final l10n = AppLocalizations.of(context);
+    final name = getIt<CurrentUser>().value?.displayName;
+    // Stays purple in dark mode, like the approved mockup.
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: ColoredBox(
+        color: theme.brightness == Brightness.light
+            ? colors.primary
+            : theme.colorScheme.primaryContainer,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name == null
+                        ? l10n.homeGreetingGuest
+                        : l10n.homeGreeting(name),
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      color: colors.onPrimary,
                     ),
                   ),
-                  child: const Text('Luyện tập ngay'),
-                ),
-              ],
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: () => context.push(RouteNames.practice),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: colors.onPrimary,
+                      foregroundColor: colors.text,
+                    ),
+                    child: Text(l10n.homePractise),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Icon(
-            AppIcons.stories,
-            size: 72,
-            color: Colors.white.withValues(alpha: 0.85),
-          ),
-        ],
+            CustomPaint(
+              painter: _HillPainter(Colors.white.withValues(alpha: 0.1)),
+              // The mascots stand on the bottom edge, which crops their feet.
+              child: const SizedBox(
+                height: 92,
+                width: double.infinity,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    Mascot(languageCode: 'en', size: 92),
+                    Mascot(languageCode: 'ja', size: 92),
+                    Mascot(languageCode: 'zh', size: 92),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
+}
+
+class _HillPainter extends CustomPainter {
+  const _HillPainter(this.color);
+
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) => canvas.drawOval(
+    Rect.fromLTWH(
+      -size.width * 0.1,
+      size.height * 0.35,
+      size.width * 1.2,
+      size.height * 1.6,
+    ),
+    Paint()..color = color,
+  );
+
+  @override
+  bool shouldRepaint(_HillPainter oldDelegate) => oldDelegate.color != color;
 }
 
 /// The study-language picker chips. Tapping one drives [LanguageCubit] (shared
@@ -190,6 +218,8 @@ class _LanguageRow extends StatelessWidget {
   }
 }
 
+/// A language card: mascot on the language's brand color, name below. The
+/// chosen card gets a brand-colored outline and a check mark.
 class _LanguageChip extends StatelessWidget {
   const _LanguageChip({
     required this.language,
@@ -205,43 +235,78 @@ class _LanguageChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    return Material(
-      color: selected
-          ? scheme.primaryContainer
-          : scheme.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(20),
-      child: InkWell(
-        borderRadius: BorderRadius.circular(20),
-        onTap: onTap,
-        child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: selected ? scheme.primary : Colors.transparent,
-              width: 2,
-            ),
+    final brand = Brand.forLanguage(language.code);
+    final colors = brand.of(theme.brightness);
+    final light = theme.brightness == Brightness.light;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: Clip.antiAlias,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(
+            color: selected ? colors.text : scheme.outlineVariant,
+            width: selected ? 3 : 1,
           ),
+        ),
+        child: InkWell(
+          onTap: onTap,
           child: Column(
             children: [
-              Icon(
-                AppIcons.byKey(language.iconKey),
-                size: 34,
-                color: selected ? scheme.primary : scheme.onSurfaceVariant,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                language.labelVi,
-                style: theme.textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w600,
-                  color: selected ? scheme.onPrimaryContainer : null,
+              Container(
+                height: 84,
+                width: double.infinity,
+                color: light ? colors.primary : colors.soft,
+                alignment: Alignment.bottomCenter,
+                child: Stack(
+                  alignment: Alignment.bottomCenter,
+                  children: [
+                    Container(
+                      width: 76,
+                      height: 76,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Colors.white.withValues(
+                          alpha: light ? 0.45 : 0.12,
+                        ),
+                      ),
+                    ),
+                    Mascot(languageCode: language.code, size: 72),
+                  ],
                 ),
               ),
-              Text(
-                language.nativeName,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: scheme.onSurfaceVariant,
+              Padding(
+                padding: const EdgeInsets.fromLTRB(6, 10, 6, 12),
+                child: Column(
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (selected) ...[
+                            Icon(AppIcons.check, size: 16, color: colors.text),
+                            const SizedBox(width: 4),
+                          ],
+                          Text(
+                            language.labelVi,
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              color: selected ? colors.text : null,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      language.nativeName,
+                      locale: Locale(language.code),
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
@@ -261,10 +326,11 @@ class _LearningPathCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final accent = AppColors.unitAccents[0];
+    final scheme = theme.colorScheme;
+    final l10n = AppLocalizations.of(context);
     return Pressable3D(
-      color: accent.$1,
-      darkColor: accent.$2,
+      color: scheme.primary,
+      darkColor: Color.lerp(scheme.primary, Colors.black, 0.22)!,
       lift: 5,
       borderRadius: BorderRadius.circular(20),
       onTap: () => context.push(
@@ -280,7 +346,7 @@ class _LearningPathCard extends StatelessWidget {
               height: 48,
               alignment: Alignment.center,
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.22),
+                color: scheme.onPrimary.withValues(alpha: 0.16),
                 borderRadius: BorderRadius.circular(14),
               ),
               child: const Text('🗺️', style: TextStyle(fontSize: 24)),
@@ -291,26 +357,26 @@ class _LearningPathCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Lộ trình học',
+                    l10n.homePath,
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w700,
-                      color: Colors.white,
+                      color: scheme.onPrimary,
                     ),
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Tiếp tục hành trình ${language.labelVi}',
+                    l10n.homePathSubtitle(language.labelVi),
                     style: theme.textTheme.bodySmall?.copyWith(
-                      color: Colors.white.withValues(alpha: 0.85),
+                      color: scheme.onPrimary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
                 ],
               ),
             ),
-            const Icon(
+            Icon(
               Icons.arrow_forward_rounded,
-              color: Colors.white,
+              color: scheme.onPrimary,
               size: 22,
             ),
           ],
@@ -321,22 +387,12 @@ class _LearningPathCard extends StatelessWidget {
 }
 
 extension on LearningSkill {
-  /// Accent color for the skill's card (works on light and dark themes).
-  Color get accent => switch (code) {
-    'grammar' => AppColors.skillGrammar,
-    'vocabulary' => AppColors.skillVocabulary,
-    'listeningSpeaking' => AppColors.skillListeningSpeaking,
-    'reading' => AppColors.skillReading,
-    'writing' => AppColors.skillWriting,
-    _ => AppColors.skillGrammar,
-  };
-
-  String get blurb => switch (code) {
-    'grammar' => 'Cấu trúc & quy tắc',
-    'vocabulary' => 'Mở rộng từ vựng',
-    'listeningSpeaking' => 'Luyện nghe & nói',
-    'reading' => 'Đọc hiểu văn bản',
-    'writing' => 'Luyện viết & chữ',
+  String blurb(AppLocalizations l10n) => switch (code) {
+    'grammar' => l10n.skillGrammarHint,
+    'vocabulary' => l10n.skillVocabularyHint,
+    'listeningSpeaking' => l10n.skillListeningSpeakingHint,
+    'reading' => l10n.skillReadingHint,
+    'writing' => l10n.skillWritingHint,
     _ => '',
   };
 }
@@ -351,10 +407,13 @@ class _SkillsSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final lang = language;
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _SectionHeader(lang == null ? 'Kỹ năng' : 'Kỹ năng · ${lang.labelVi}'),
+        _SectionHeader(
+          lang == null ? l10n.homeSkills : l10n.homeSkillsFor(lang.labelVi),
+        ),
         const SizedBox(height: 12),
         if (lang == null)
           const _ChooseLanguageHint()
@@ -391,7 +450,7 @@ class _ChooseLanguageHint extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 28),
       decoration: BoxDecoration(
-        color: scheme.surfaceContainerHighest.withValues(alpha: 0.5),
+        color: scheme.surfaceContainer,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(color: scheme.outlineVariant),
       ),
@@ -400,7 +459,7 @@ class _ChooseLanguageHint extends StatelessWidget {
           Icon(AppIcons.tap, size: 40, color: scheme.onSurfaceVariant),
           const SizedBox(height: 12),
           Text(
-            'Chọn một ngôn ngữ phía trên để bắt đầu học.',
+            AppLocalizations.of(context).homeChooseLanguageHint,
             textAlign: TextAlign.center,
             style: theme.textTheme.bodyMedium?.copyWith(
               color: scheme.onSurfaceVariant,
@@ -421,12 +480,12 @@ class _SkillCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final accent = skill.accent;
-    return Material(
-      color: accent.withValues(alpha: 0.12),
-      borderRadius: BorderRadius.circular(20),
+    final accent = theme.colorScheme.onPrimaryContainer;
+    final l10n = AppLocalizations.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
         onTap: () => _openTopics(context),
         child: Padding(
           padding: const EdgeInsets.all(16),
@@ -437,7 +496,7 @@ class _SkillCard extends StatelessWidget {
                 height: 44,
                 width: 44,
                 decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.18),
+                  color: theme.colorScheme.primaryContainer,
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(
@@ -455,7 +514,7 @@ class _SkillCard extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                skill.blurb,
+                skill.blurb(l10n),
                 style: theme.textTheme.bodySmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
@@ -464,7 +523,7 @@ class _SkillCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Bắt đầu',
+                    l10n.homeStart,
                     style: theme.textTheme.labelLarge?.copyWith(
                       color: accent,
                       fontWeight: FontWeight.w700,

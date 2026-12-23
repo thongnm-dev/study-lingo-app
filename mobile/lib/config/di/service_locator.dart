@@ -114,7 +114,7 @@ final getIt = GetIt.instance;
 /// be smoke-tested with a single tap. Any password other than `'wrong'`
 /// succeeds against [FakeAuthRepository]; remove these when swapping in a
 /// real backend.
-const String kDevLoginEmail = 'demo@studylingo.app';
+const String kDevLoginEmail = 'demo@langloop.app';
 const String kDevLoginPassword = 'password123';
 
 /// Wires every cross-cutting service. Called once from `main()` before

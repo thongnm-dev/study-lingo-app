@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// Application title
   ///
   /// In vi, this message translates to:
-  /// **'StudyLingo'**
+  /// **'LangLoop'**
   String get appTitle;
 
   /// Bottom-nav label for the Overview (lessons) tab
@@ -681,6 +681,108 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Phần này chưa có nội dung'**
   String get contentComingSoon;
+
+  /// Tooltip of the bell
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo'**
+  String get homeNotifications;
+
+  /// Shown when the bell is tapped
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thông báo mới.'**
+  String get homeNoNotifications;
+
+  /// Home greeting for a signed-in user
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào {name}! Hôm nay bạn muốn học gì?'**
+  String homeGreeting(String name);
+
+  /// Home greeting without a name
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào bạn! Hôm nay bạn muốn học gì?'**
+  String get homeGreetingGuest;
+
+  /// Hero button
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện tập ngay'**
+  String get homePractise;
+
+  /// Language section title
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ngôn ngữ'**
+  String get homeChooseLanguage;
+
+  /// Learning path card title
+  ///
+  /// In vi, this message translates to:
+  /// **'Lộ trình học'**
+  String get homePath;
+
+  /// Learning path card subtitle
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục hành trình {language}'**
+  String homePathSubtitle(String language);
+
+  /// Skills section title
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỹ năng'**
+  String get homeSkills;
+
+  /// Skills section title with the language
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỹ năng · {language}'**
+  String homeSkillsFor(String language);
+
+  /// Shown before a language is chosen
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một ngôn ngữ phía trên để bắt đầu học.'**
+  String get homeChooseLanguageHint;
+
+  /// Skill card action
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu'**
+  String get homeStart;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Cấu trúc và quy tắc'**
+  String get skillGrammarHint;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở rộng từ vựng'**
+  String get skillVocabularyHint;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện nghe và nói'**
+  String get skillListeningSpeakingHint;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc hiểu văn bản'**
+  String get skillReadingHint;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết và chữ'**
+  String get skillWritingHint;
 }
 
 class _AppLocalizationsDelegate

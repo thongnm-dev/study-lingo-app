@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:study_lingo/core/theme/app_theme.dart';
 import 'package:study_lingo/l10n/app_localizations.dart';
 
 /// Wraps a widget under test in a `MaterialApp.router` whose router knows
@@ -31,6 +32,7 @@ MaterialApp materialAppRouter({
   Locale locale = const Locale('vi'),
 }) {
   return MaterialApp.router(
+    theme: AppTheme.lightTheme,
     locale: locale,
     localizationsDelegates: AppLocalizations.localizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,

@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'StudyLingo';
+  String get appTitle => 'LangLoop';
 
   @override
   String get navLessons => 'Overview';
@@ -338,4 +338,62 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get contentComingSoon => 'No content here yet';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String get homeNoNotifications => 'No new notifications.';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hi $name! What would you like to learn today?';
+  }
+
+  @override
+  String get homeGreetingGuest => 'Hi! What would you like to learn today?';
+
+  @override
+  String get homePractise => 'Practise now';
+
+  @override
+  String get homeChooseLanguage => 'Choose a language';
+
+  @override
+  String get homePath => 'Learning path';
+
+  @override
+  String homePathSubtitle(String language) {
+    return 'Continue your $language journey';
+  }
+
+  @override
+  String get homeSkills => 'Skills';
+
+  @override
+  String homeSkillsFor(String language) {
+    return 'Skills · $language';
+  }
+
+  @override
+  String get homeChooseLanguageHint =>
+      'Choose a language above to start learning.';
+
+  @override
+  String get homeStart => 'Start';
+
+  @override
+  String get skillGrammarHint => 'Structures and rules';
+
+  @override
+  String get skillVocabularyHint => 'Grow your vocabulary';
+
+  @override
+  String get skillListeningSpeakingHint => 'Listening and speaking';
+
+  @override
+  String get skillReadingHint => 'Reading comprehension';
+
+  @override
+  String get skillWritingHint => 'Writing and characters';
 }

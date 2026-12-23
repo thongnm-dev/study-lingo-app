@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "StudyLingo",
+  "appTitle": "LangLoop",
   "navLessons": "Overview",
   "navStudy": "Study",
   "navChat": "Chat",
@@ -106,5 +106,22 @@
   "writingIssueShape": "Stroke {strokes} does not match the model",
   "writingIssueLookalike": "This looks more like {char}",
   "writingIssueOffset": "Stroke {strokes} is slightly out of place",
-  "contentComingSoon": "No content here yet"
+  "contentComingSoon": "No content here yet",
+  "homeNotifications": "Notifications",
+  "homeNoNotifications": "No new notifications.",
+  "homeGreeting": "Hi {name}! What would you like to learn today?",
+  "homeGreetingGuest": "Hi! What would you like to learn today?",
+  "homePractise": "Practise now",
+  "homeChooseLanguage": "Choose a language",
+  "homePath": "Learning path",
+  "homePathSubtitle": "Continue your {language} journey",
+  "homeSkills": "Skills",
+  "homeSkillsFor": "Skills · {language}",
+  "homeChooseLanguageHint": "Choose a language above to start learning.",
+  "homeStart": "Start",
+  "skillGrammarHint": "Structures and rules",
+  "skillVocabularyHint": "Grow your vocabulary",
+  "skillListeningSpeakingHint": "Listening and speaking",
+  "skillReadingHint": "Reading comprehension",
+  "skillWritingHint": "Writing and characters"
 }

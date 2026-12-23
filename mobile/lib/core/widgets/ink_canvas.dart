@@ -67,7 +67,7 @@ class _InkCanvasState extends State<InkCanvas> {
                   painter: widget.guide,
                   foregroundPainter: _InkPainter(
                     strokes: widget.strokes,
-                    color: theme.colorScheme.primary,
+                    color: theme.colorScheme.onPrimaryContainer,
                   ),
                   size: Size.infinite,
                 ),

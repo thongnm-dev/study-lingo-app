@@ -139,7 +139,7 @@ class _AvatarPreview extends StatelessWidget {
     child: Text(
       _initials,
       style: TextStyle(
-        color: scheme.primary,
+        color: scheme.onPrimaryContainer,
         fontSize: 30,
         fontWeight: FontWeight.w700,
       ),
@@ -156,8 +156,9 @@ class _NameField extends StatefulWidget {
 }
 
 class _NameFieldState extends State<_NameField> {
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.initial);
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial,
+  );
 
   @override
   void dispose() {
@@ -190,8 +191,9 @@ class _PhotoField extends StatefulWidget {
 }
 
 class _PhotoFieldState extends State<_PhotoField> {
-  late final TextEditingController _controller =
-      TextEditingController(text: widget.initial);
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial,
+  );
 
   @override
   void dispose() {
@@ -237,9 +239,9 @@ class _GenderPicker extends StatelessWidget {
             label: Text(option.label),
             selected: selected == option.value,
             onSelected: (picked) {
-              context
-                  .read<EditProfileCubit>()
-                  .genderChanged(picked ? option.value : null);
+              context.read<EditProfileCubit>().genderChanged(
+                picked ? option.value : null,
+              );
             },
           ),
       ],
@@ -265,7 +267,7 @@ class _SaveButton extends StatelessWidget {
       opacity: enabled ? 1 : 0.5,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [scheme.primary, scheme.tertiary]),
+          color: scheme.primary,
           borderRadius: BorderRadius.circular(18),
           boxShadow: enabled
               ? [
@@ -288,7 +290,7 @@ class _SaveButton extends StatelessWidget {
                 child: Text(
                   l10n.editProfileSave,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: Colors.white,
+                    color: scheme.onPrimary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -318,9 +320,9 @@ class _FieldLabel extends StatelessWidget {
       padding: const EdgeInsets.only(left: 4),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -342,8 +344,8 @@ InputDecoration _fieldDecoration(
     prefixIcon: Icon(icon),
     filled: true,
     fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
-    border: border(Colors.transparent),
-    enabledBorder: border(Colors.transparent),
+    border: border(scheme.outline),
+    enabledBorder: border(scheme.outline),
     focusedBorder: border(scheme.primary, 1.6),
   );
 }

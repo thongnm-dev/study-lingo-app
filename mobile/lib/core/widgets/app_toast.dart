@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../constants/app_icons.dart';
-import '../theme/app_colors.dart';
+import '../theme/app_palette.dart';
 
 /// Semantic variants for [AppToast]; each maps to a leading icon and an accent
 /// color drawn from the app's status palette.
@@ -118,7 +118,7 @@ class _AppToastViewState extends State<_AppToastView>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final config = _AppToastConfig.of(widget.type, theme.colorScheme);
+    final config = _AppToastConfig.of(widget.type, context);
     final animation = CurvedAnimation(
       parent: _controller,
       curve: Curves.easeOutCubic,
@@ -150,7 +150,7 @@ class _AppToastViewState extends State<_AppToastView>
                       vertical: 12,
                     ),
                     decoration: BoxDecoration(
-                      color: theme.colorScheme.surface,
+                      color: theme.colorScheme.surfaceContainer,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: config.color.withValues(alpha: 0.3),
@@ -196,16 +196,17 @@ class _AppToastConfig {
 
   const _AppToastConfig(this.icon, this.color);
 
-  static _AppToastConfig of(AppToastType type, ColorScheme colorScheme) {
+  static _AppToastConfig of(AppToastType type, BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
     switch (type) {
       case AppToastType.success:
-        return const _AppToastConfig(AppIcons.checkCircle, AppColors.secondary);
+        return _AppToastConfig(AppIcons.checkCircle, context.palette.success);
       case AppToastType.error:
         return _AppToastConfig(AppIcons.cancel, colorScheme.error);
       case AppToastType.warning:
-        return const _AppToastConfig(AppIcons.errorOutline, AppColors.accent);
+        return _AppToastConfig(AppIcons.errorOutline, context.palette.warning);
       case AppToastType.info:
-        return _AppToastConfig(AppIcons.info, colorScheme.primary);
+        return _AppToastConfig(AppIcons.info, colorScheme.onPrimaryContainer);
     }
   }
 }

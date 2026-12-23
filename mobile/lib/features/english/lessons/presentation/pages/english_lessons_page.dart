@@ -75,6 +75,7 @@ class _LessonTile extends StatelessWidget {
           extra: QuizPageArgs(
             questions: lesson.questions,
             lessonTitle: lesson.title,
+            languageCode: 'en',
           ),
         ),
       ),

@@ -60,8 +60,7 @@ class _LoginView extends StatelessWidget {
                   ),
                 ),
               );
-          } else if (state.status == AuthStatus.success &&
-              state.user != null) {
+          } else if (state.status == AuthStatus.success && state.user != null) {
             getIt<CurrentUser>().value = state.user;
             context.go(RouteNames.overview);
           }
@@ -131,8 +130,7 @@ class _OptionsRowState extends State<_OptionsRow> {
                   width: 24,
                   child: Checkbox(
                     value: _remember,
-                    onChanged: (v) =>
-                        setState(() => _remember = v ?? false),
+                    onChanged: (v) => setState(() => _remember = v ?? false),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(6),
                     ),
@@ -159,7 +157,7 @@ class _OptionsRowState extends State<_OptionsRow> {
             child: Text(
               'Quên mật khẩu?',
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.error,
+                color: theme.colorScheme.onPrimaryContainer,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -190,7 +188,7 @@ class _GoToRegisterLink extends StatelessWidget {
           child: Text(
             'Đăng ký',
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.primary,
+              color: theme.colorScheme.onPrimaryContainer,
               fontWeight: FontWeight.bold,
             ),
           ),
