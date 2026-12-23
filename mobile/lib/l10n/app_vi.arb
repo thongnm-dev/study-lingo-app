@@ -337,5 +337,119 @@
   "editProfileSaved": "Đã lưu hồ sơ",
   "@editProfileSaved": {
     "description": "Snackbar shown after the edit-profile form saves successfully"
+  },
+  "writingTitle": "Luyện viết",
+  "@writingTitle": {
+    "description": "Handwriting page title"
+  },
+  "writingProgress": "Chữ {index}/{total}",
+  "@writingProgress": {
+    "description": "Position in the practice set",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "writingStrokeOrder": "Thứ tự nét",
+  "@writingStrokeOrder": {
+    "description": "Opens the stroke order animation"
+  },
+  "writingClear": "Xóa",
+  "@writingClear": {
+    "description": "Clears the drawing"
+  },
+  "writingCheck": "Kiểm tra",
+  "@writingCheck": {
+    "description": "Scores the drawing"
+  },
+  "writingNext": "Tiếp",
+  "@writingNext": {
+    "description": "Goes to the next character"
+  },
+  "writingFinish": "Hoàn thành",
+  "@writingFinish": {
+    "description": "Ends the practice"
+  },
+  "writingAccepted": "Viết đúng rồi",
+  "@writingAccepted": {
+    "description": "Verdict when the character passes"
+  },
+  "writingTryAgain": "Cần sửa một chút",
+  "@writingTryAgain": {
+    "description": "Verdict when the character does not pass"
+  },
+  "writingIssueMissing": "Còn thiếu nét số {strokes}",
+  "@writingIssueMissing": {
+    "description": "Strokes not written",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueExtra": "Nét thứ {strokes} bị thừa",
+  "@writingIssueExtra": {
+    "description": "Strokes that do not belong",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueOrder": "Nét bạn viết thứ {written} phải là nét số {expected}",
+  "@writingIssueOrder": {
+    "description": "Stroke written in the wrong order",
+    "placeholders": {
+      "written": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueReversed": "Nét thứ {strokes} viết ngược hướng",
+  "@writingIssueReversed": {
+    "description": "Stroke drawn in the opposite direction",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueShape": "Nét thứ {strokes} chưa giống mẫu",
+  "@writingIssueShape": {
+    "description": "Stroke shape is off",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueLookalike": "Chữ này giống chữ {char} hơn",
+  "@writingIssueLookalike": {
+    "description": "Drawing resembles another character",
+    "placeholders": {
+      "char": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueOffset": "Nét thứ {strokes} hơi lệch vị trí",
+  "@writingIssueOffset": {
+    "description": "Advice about stroke position",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "contentComingSoon": "Phần này chưa có nội dung",
+  "@contentComingSoon": {
+    "description": "Shown when a track has no content yet"
   }
 }

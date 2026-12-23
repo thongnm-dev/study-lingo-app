@@ -89,5 +89,22 @@
   "editProfileGenderFemale": "Female",
   "editProfileGenderOther": "Other",
   "editProfileSave": "Save changes",
-  "editProfileSaved": "Profile saved"
+  "editProfileSaved": "Profile saved",
+  "writingTitle": "Writing practice",
+  "writingProgress": "Character {index}/{total}",
+  "writingStrokeOrder": "Stroke order",
+  "writingClear": "Clear",
+  "writingCheck": "Check",
+  "writingNext": "Next",
+  "writingFinish": "Finish",
+  "writingAccepted": "Well written",
+  "writingTryAgain": "Needs a small fix",
+  "writingIssueMissing": "Missing stroke {strokes}",
+  "writingIssueExtra": "Stroke {strokes} is extra",
+  "writingIssueOrder": "Your stroke {written} should be stroke {expected}",
+  "writingIssueReversed": "Stroke {strokes} goes the wrong way",
+  "writingIssueShape": "Stroke {strokes} does not match the model",
+  "writingIssueLookalike": "This looks more like {char}",
+  "writingIssueOffset": "Stroke {strokes} is slightly out of place",
+  "contentComingSoon": "No content here yet"
 }

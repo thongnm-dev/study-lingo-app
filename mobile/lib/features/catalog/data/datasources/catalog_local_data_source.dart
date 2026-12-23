@@ -66,10 +66,10 @@ const _learningLanguages = <LearningLanguage>[
     iconKey: 'vocabulary',
   ),
   LearningLanguage(
-    code: 'ja',
+    code: 'zh',
     labelEn: 'Chinese',
     labelVi: 'Tiếng Trung',
-    nativeName: '中国語',
+    nativeName: '中文',
     iconKey: 'vocabulary',
   ),
 ];

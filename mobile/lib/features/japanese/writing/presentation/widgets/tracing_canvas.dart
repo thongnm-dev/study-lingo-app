@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
-/// A square drawing surface that shows [glyph] faintly as a guide and lets the
-/// user trace over it with a finger. Stroke points are owned by the parent (so
-/// it can clear them on "Next"); this widget just reports gestures and paints.
+import '../../../../../core/widgets/ink_canvas.dart';
+
+/// Drawing surface that shows [glyph] faintly over a centre cross, for the user
+/// to trace. Stroke points are owned by the parent (so it can clear them on
+/// "Next") and run from 0 to 1.
 class TracingCanvas extends StatelessWidget {
   const TracingCanvas({
     super.key,
@@ -14,52 +16,37 @@ class TracingCanvas extends StatelessWidget {
 
   final String glyph;
 
-  /// Completed + in-progress strokes, each a list of local-coordinate points.
+  /// Completed + in-progress strokes.
   final List<List<Offset>> strokes;
   final ValueChanged<Offset> onStrokeStart;
   final ValueChanged<Offset> onStrokePoint;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return AspectRatio(
-      aspectRatio: 1,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        color: theme.colorScheme.surfaceContainerHighest,
-        child: GestureDetector(
-          onPanStart: (d) => onStrokeStart(d.localPosition),
-          onPanUpdate: (d) => onStrokePoint(d.localPosition),
-          child: CustomPaint(
-            painter: _TracingPainter(
-              glyph: glyph,
-              strokes: strokes,
-              guideColor: theme.colorScheme.onSurface.withValues(alpha: 0.12),
-              gridColor: theme.colorScheme.outlineVariant,
-              inkColor: theme.colorScheme.primary,
-            ),
-            size: Size.infinite,
-          ),
-        ),
+    final scheme = Theme.of(context).colorScheme;
+    return InkCanvas(
+      guide: _GuidePainter(
+        glyph: glyph,
+        guideColor: scheme.onSurface.withValues(alpha: 0.12),
+        gridColor: scheme.outlineVariant,
       ),
+      strokes: strokes,
+      onStrokeStart: onStrokeStart,
+      onStrokePoint: onStrokePoint,
     );
   }
 }
 
-class _TracingPainter extends CustomPainter {
-  _TracingPainter({
+class _GuidePainter extends CustomPainter {
+  _GuidePainter({
     required this.glyph,
-    required this.strokes,
     required this.guideColor,
     required this.gridColor,
-    required this.inkColor,
   });
 
   final String glyph;
-  final List<List<Offset>> strokes;
   final Color guideColor;
   final Color gridColor;
-  final Color inkColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -78,11 +65,16 @@ class _TracingPainter extends CustomPainter {
       gridPaint,
     );
 
-    // The faint character guide, centered.
+    // The faint character guide, centered. The locale picks Japanese glyph
+    // forms for characters that Chinese fonts draw differently.
     final tp = TextPainter(
       text: TextSpan(
         text: glyph,
-        style: TextStyle(fontSize: size.height * 0.7, color: guideColor),
+        style: TextStyle(
+          fontSize: size.height * 0.7,
+          color: guideColor,
+          locale: const Locale('ja'),
+        ),
       ),
       textDirection: TextDirection.ltr,
     )..layout();
@@ -90,29 +82,11 @@ class _TracingPainter extends CustomPainter {
       canvas,
       Offset((size.width - tp.width) / 2, (size.height - tp.height) / 2),
     );
-
-    // The user's ink.
-    final inkPaint = Paint()
-      ..color = inkColor
-      ..strokeWidth = 10
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-    final dotPaint = Paint()..color = inkColor;
-    for (final stroke in strokes) {
-      if (stroke.length == 1) {
-        // A tap with no drag — draw a dot.
-        canvas.drawCircle(stroke.first, inkPaint.strokeWidth / 2, dotPaint);
-        continue;
-      }
-      final path = Path()..moveTo(stroke.first.dx, stroke.first.dy);
-      for (final point in stroke.skip(1)) {
-        path.lineTo(point.dx, point.dy);
-      }
-      canvas.drawPath(path, inkPaint);
-    }
   }
 
   @override
-  bool shouldRepaint(_TracingPainter oldDelegate) => true;
+  bool shouldRepaint(_GuidePainter oldDelegate) =>
+      oldDelegate.glyph != glyph ||
+      oldDelegate.guideColor != guideColor ||
+      oldDelegate.gridColor != gridColor;
 }

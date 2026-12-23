@@ -29,6 +29,10 @@ import '../../features/catalog/domain/repositories/catalog_repository.dart';
 import '../../features/catalog/domain/usecases/fetch_app_languages.dart';
 import '../../features/catalog/domain/usecases/fetch_learning_languages.dart';
 import '../../features/catalog/domain/usecases/fetch_learning_skills.dart';
+import '../../features/chinese/writing/data/repositories/asset_chinese_writing_repository.dart';
+import '../../features/chinese/writing/domain/repositories/chinese_writing_repository.dart';
+import '../../features/chinese/writing/presentation/bloc/chinese_writing_check_cubit.dart';
+import '../../features/chinese/writing/presentation/bloc/chinese_writing_cubit.dart';
 import '../../features/english/lessons/data/datasources/english_lessons_local_data_source.dart';
 import '../../features/english/lessons/data/repositories/english_lessons_repository_impl.dart';
 import '../../features/english/lessons/domain/repositories/english_lessons_repository.dart';
@@ -55,12 +59,15 @@ import '../../features/japanese/vocabulary/data/repositories/japanese_vocabulary
 import '../../features/japanese/vocabulary/domain/repositories/japanese_vocabulary_repository.dart';
 import '../../features/japanese/vocabulary/domain/usecases/fetch_japanese_vocabulary_words.dart';
 import '../../features/japanese/vocabulary/presentation/bloc/japanese_vocabulary_bloc.dart';
+import '../../features/japanese/writing/data/repositories/asset_japanese_stroke_repository.dart';
 import '../../features/japanese/writing/data/repositories/in_memory_kanji_repository.dart';
 import '../../features/japanese/writing/data/repositories/in_memory_writing_repository.dart';
+import '../../features/japanese/writing/domain/repositories/japanese_stroke_repository.dart';
 import '../../features/japanese/writing/domain/repositories/kanji_repository.dart';
 import '../../features/japanese/writing/domain/repositories/writing_repository.dart';
 import '../../features/japanese/writing/domain/usecases/fetch_kanji_list.dart';
 import '../../features/japanese/writing/domain/usecases/fetch_writing_characters.dart';
+import '../../features/japanese/writing/presentation/bloc/japanese_writing_check_cubit.dart';
 import '../../features/japanese/writing/presentation/bloc/kanji_list_cubit.dart';
 import '../../features/japanese/writing/presentation/bloc/writing_practice_cubit.dart';
 import '../../features/profile/data/repositories/in_memory_progress_repository.dart';
@@ -190,6 +197,12 @@ void setupServiceLocator() {
   );
   getIt.registerLazySingleton<WritingRepository>(
     () => const InMemoryWritingRepository(),
+  );
+  getIt.registerLazySingleton<JapaneseStrokeRepository>(
+    () => const AssetJapaneseStrokeRepository(),
+  );
+  getIt.registerLazySingleton<ChineseWritingRepository>(
+    () => const AssetChineseWritingRepository(),
   );
   getIt.registerLazySingleton<StudyTopicsRepository>(
     () => StudyTopicsRepositoryImpl(getIt<StudyTopicsLocalDataSource>()),
@@ -323,6 +336,15 @@ void setupServiceLocator() {
   getIt.registerFactory<KanjiListCubit>(() => KanjiListCubit(getIt()));
   getIt.registerFactory<WritingPracticeCubit>(
     () => WritingPracticeCubit(getIt()),
+  );
+  getIt.registerFactory<JapaneseWritingCheckCubit>(
+    () => JapaneseWritingCheckCubit(getIt()),
+  );
+  getIt.registerFactory<ChineseWritingCubit>(
+    () => ChineseWritingCubit(getIt()),
+  );
+  getIt.registerFactory<ChineseWritingCheckCubit>(
+    () => ChineseWritingCheckCubit(getIt()),
   );
   getIt.registerFactory<StudyTopicsCubit>(() => StudyTopicsCubit(getIt()));
   getIt.registerFactory<StudyLessonsCubit>(() => StudyLessonsCubit(getIt()));

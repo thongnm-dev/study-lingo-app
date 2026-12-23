@@ -4,8 +4,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../config/di/service_locator.dart';
 import '../../../../../core/constants/app_icons.dart';
+import '../../../../../core/widgets/writing_check_area.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../domain/entities/japanese_script.dart';
 import '../../domain/entities/writing_character.dart';
+import '../bloc/japanese_writing_check_cubit.dart';
 import '../bloc/writing_practice_cubit.dart';
 import '../widgets/stroke_order_data.dart';
 import '../widgets/stroke_order_view.dart';
@@ -13,8 +16,8 @@ import '../widgets/tracing_canvas.dart';
 
 /// Tracing practice. Either walks a whole [script] (via the repository) or a
 /// fixed [characters] list (e.g. a single kanji from its detail page). Shows the
-/// character as a faint guide; the user traces it, can view stroke order, clears
-/// and moves on. The character list/index lives in [WritingPracticeCubit]; the
+/// character as a faint guide; the user traces it, can view stroke order, have
+/// the drawing checked (for characters with stroke data), clears and moves on. The character list/index lives in [WritingPracticeCubit]; the
 /// drawn strokes are local UI state.
 class CharacterTracingPage extends StatelessWidget {
   const CharacterTracingPage({
@@ -33,19 +36,24 @@ class CharacterTracingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final writing = AppLocalizations.of(context).writingTitle;
     final appTitle =
-        title ??
-        (script != null ? 'Luyện viết · ${script!.label}' : 'Luyện viết');
-    return BlocProvider(
-      create: (_) {
-        final cubit = getIt<WritingPracticeCubit>();
-        if (characters != null) {
-          cubit.setCharacters(characters!);
-        } else {
-          cubit.load(script!);
-        }
-        return cubit;
-      },
+        title ?? (script != null ? '$writing · ${script!.label}' : writing);
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) {
+            final cubit = getIt<WritingPracticeCubit>();
+            if (characters != null) {
+              cubit.setCharacters(characters!);
+            } else {
+              cubit.load(script!);
+            }
+            return cubit;
+          },
+        ),
+        BlocProvider(create: (_) => getIt<JapaneseWritingCheckCubit>()..load()),
+      ],
       child: _TracingView(title: appTitle),
     );
   }
@@ -64,9 +72,17 @@ class _TracingViewState extends State<_TracingView> {
   // Transient drawing state: completed strokes + the one in progress.
   final List<List<Offset>> _strokes = [];
 
-  void _startStroke(Offset p) => setState(() => _strokes.add([p]));
+  void _startStroke(Offset p) {
+    context.read<JapaneseWritingCheckCubit>().reset();
+    setState(() => _strokes.add([p]));
+  }
+
   void _appendPoint(Offset p) => setState(() => _strokes.last.add(p));
-  void _clear() => setState(_strokes.clear);
+
+  void _clear() {
+    context.read<JapaneseWritingCheckCubit>().reset();
+    setState(_strokes.clear);
+  }
 
   void _showStrokeOrder(String glyph, List<List<Offset>> strokes) {
     showModalBottomSheet<void>(
@@ -82,6 +98,8 @@ class _TracingViewState extends State<_TracingView> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final check = context.watch<JapaneseWritingCheckCubit>().state;
     return Scaffold(
       appBar: AppBar(title: Text(widget.title)),
       body: BlocConsumer<WritingPracticeCubit, WritingPracticeState>(
@@ -103,7 +121,7 @@ class _TracingViewState extends State<_TracingView> {
                 child: Column(
                   children: [
                     Text(
-                      'Chữ ${state.index + 1}/${state.total}',
+                      l10n.writingProgress(state.index + 1, state.total),
                       style: theme.textTheme.labelMedium?.copyWith(
                         color: theme.colorScheme.onSurfaceVariant,
                       ),
@@ -125,7 +143,7 @@ class _TracingViewState extends State<_TracingView> {
                         onPressed: () =>
                             _showStrokeOrder(character.glyph, strokeOrder),
                         icon: const Icon(AppIcons.gesture),
-                        label: const Text('Thứ tự nét'),
+                        label: Text(l10n.writingStrokeOrder),
                       ),
                   ],
                 ),
@@ -143,6 +161,16 @@ class _TracingViewState extends State<_TracingView> {
                   ),
                 ),
               ),
+              if (check.templates.containsKey(character.glyph))
+                WritingCheckArea(
+                  state: check,
+                  onCheck: _strokes.isEmpty
+                      ? null
+                      : () => context.read<JapaneseWritingCheckCubit>().check(
+                          character.glyph,
+                          _strokes,
+                        ),
+                ),
               SafeArea(
                 child: Padding(
                   padding: const EdgeInsets.all(16),
@@ -152,7 +180,7 @@ class _TracingViewState extends State<_TracingView> {
                         child: OutlinedButton.icon(
                           onPressed: _clear,
                           icon: const Icon(AppIcons.refresh),
-                          label: const Text('Xóa'),
+                          label: Text(l10n.writingClear),
                           style: OutlinedButton.styleFrom(
                             minimumSize: const Size.fromHeight(52),
                           ),
@@ -165,9 +193,15 @@ class _TracingViewState extends State<_TracingView> {
                               ? () => context.pop()
                               : cubit.next,
                           icon: Icon(
-                            state.isLast ? AppIcons.check : AppIcons.arrowForward,
+                            state.isLast
+                                ? AppIcons.check
+                                : AppIcons.arrowForward,
                           ),
-                          label: Text(state.isLast ? 'Hoàn thành' : 'Tiếp'),
+                          label: Text(
+                            state.isLast
+                                ? l10n.writingFinish
+                                : l10n.writingNext,
+                          ),
                           style: FilledButton.styleFrom(
                             minimumSize: const Size.fromHeight(52),
                           ),

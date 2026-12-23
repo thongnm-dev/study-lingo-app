@@ -579,6 +579,108 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã lưu hồ sơ'**
   String get editProfileSaved;
+
+  /// Handwriting page title
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết'**
+  String get writingTitle;
+
+  /// Position in the practice set
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ {index}/{total}'**
+  String writingProgress(int index, int total);
+
+  /// Opens the stroke order animation
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ tự nét'**
+  String get writingStrokeOrder;
+
+  /// Clears the drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa'**
+  String get writingClear;
+
+  /// Scores the drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra'**
+  String get writingCheck;
+
+  /// Goes to the next character
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp'**
+  String get writingNext;
+
+  /// Ends the practice
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn thành'**
+  String get writingFinish;
+
+  /// Verdict when the character passes
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết đúng rồi'**
+  String get writingAccepted;
+
+  /// Verdict when the character does not pass
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần sửa một chút'**
+  String get writingTryAgain;
+
+  /// Strokes not written
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn thiếu nét số {strokes}'**
+  String writingIssueMissing(String strokes);
+
+  /// Strokes that do not belong
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét thứ {strokes} bị thừa'**
+  String writingIssueExtra(String strokes);
+
+  /// Stroke written in the wrong order
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét bạn viết thứ {written} phải là nét số {expected}'**
+  String writingIssueOrder(String written, String expected);
+
+  /// Stroke drawn in the opposite direction
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét thứ {strokes} viết ngược hướng'**
+  String writingIssueReversed(String strokes);
+
+  /// Stroke shape is off
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét thứ {strokes} chưa giống mẫu'**
+  String writingIssueShape(String strokes);
+
+  /// Drawing resembles another character
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ này giống chữ {char} hơn'**
+  String writingIssueLookalike(String char);
+
+  /// Advice about stroke position
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét thứ {strokes} hơi lệch vị trí'**
+  String writingIssueOffset(String strokes);
+
+  /// Shown when a track has no content yet
+  ///
+  /// In vi, this message translates to:
+  /// **'Phần này chưa có nội dung'**
+  String get contentComingSoon;
 }
 
 class _AppLocalizationsDelegate

@@ -89,5 +89,22 @@
   "editProfileGenderFemale": "女性",
   "editProfileGenderOther": "その他",
   "editProfileSave": "変更を保存",
-  "editProfileSaved": "プロフィールを保存しました"
+  "editProfileSaved": "プロフィールを保存しました",
+  "writingTitle": "書く練習",
+  "writingProgress": "{index}/{total}文字目",
+  "writingStrokeOrder": "書き順",
+  "writingClear": "消す",
+  "writingCheck": "チェック",
+  "writingNext": "次へ",
+  "writingFinish": "完了",
+  "writingAccepted": "よく書けました",
+  "writingTryAgain": "もう少しです",
+  "writingIssueMissing": "{strokes}画目が足りません",
+  "writingIssueExtra": "{strokes}画目が余分です",
+  "writingIssueOrder": "{written}番目に書いた線は{expected}画目です",
+  "writingIssueReversed": "{strokes}画目の向きが逆です",
+  "writingIssueShape": "{strokes}画目の形が手本と違います",
+  "writingIssueLookalike": "「{char}」に見えます",
+  "writingIssueOffset": "{strokes}画目の位置が少しずれています",
+  "contentComingSoon": "まだ内容がありません"
 }

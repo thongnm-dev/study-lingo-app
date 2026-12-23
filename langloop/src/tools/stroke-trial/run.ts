@@ -10,11 +10,12 @@ const load = (l: string): Record<string, Stroke[]> => {
   return Object.fromEntries(Object.entries(raw as Record<string, number[][][]>).map(([c, ss]) => [c, ss.map((s) => s.map(([x, y]) => ({ x: x!, y: y! })))]));
 };
 const ja = load("ja"), zh = load("zh");
+export const templates = { ja, zh };
 const TRIAL = { ja: [..."あきさぬねわれはほるシツソナネ日本人山学"], zh: [..."你好我是叫名字学习人"] };
-const LOOKALIKE: [string, string][] = [..."シツ,ツシ,ソン,ンソ,ねわ,ねれ,れわ,われ,ぬめ,めぬ,さち,ちさ,本未,未末,末未".split(",")].map((p) => [p[0]!, p[1]!]);
-const LOOKZH: [string, string][] = [..."人入,入人,人八,天夫,夫天".split(",")].map((p) => [p[0]!, p[1]!]);
-type Lang = "ja" | "zh";
-const score = (l: Lang, c: string, w: Stroke[], t: Stroke[]): Result => {
+export const LOOKALIKE: [string, string][] = [..."シツ,ツシ,ソン,ンソ,ねわ,ねれ,れわ,われ,ぬめ,めぬ,さち,ちさ,本未,未末,末未".split(",")].map((p) => [p[0]!, p[1]!]);
+export const LOOKZH: [string, string][] = [..."人入,入人,人八,天夫,夫天".split(",")].map((p) => [p[0]!, p[1]!]);
+export type Lang = "ja" | "zh";
+export const score = (l: Lang, c: string, w: Stroke[], t: Stroke[]): Result => {
   const data = l === "ja" ? ja : zh;
   const rivals = Object.fromEntries((l === "ja" ? LOOKALIKE : LOOKZH).filter(([a]) => a === c).map(([, b]) => [b, data[b]!]));
   return l === "ja" ? scoreJa(c, w, t, rivals) : scoreZh(w, t, rivals);

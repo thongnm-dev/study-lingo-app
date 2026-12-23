@@ -1,7 +1,7 @@
 name: LangLoop CI
 on:
-  push: { paths: ["langloop/**", ".github/workflows/langloop.yml"] }
-  pull_request: { paths: ["langloop/**", ".github/workflows/langloop.yml"] }
+  push: { paths: ["langloop/**", "mobile/**", ".github/workflows/langloop.yml"] }
+  pull_request: { paths: ["langloop/**", "mobile/**", ".github/workflows/langloop.yml"] }
 permissions: { contents: read }
 jobs:
   backend:
@@ -38,3 +38,16 @@ jobs:
       - run: pnpm boundaries
       - run: pnpm test
       - run: pnpm build
+  mobile:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: mobile } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: 3.47.9, cache: true }
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build apk --debug

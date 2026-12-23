@@ -266,4 +266,71 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get editProfileSaved => 'プロフィールを保存しました';
+
+  @override
+  String get writingTitle => '書く練習';
+
+  @override
+  String writingProgress(int index, int total) {
+    return '$index/$total文字目';
+  }
+
+  @override
+  String get writingStrokeOrder => '書き順';
+
+  @override
+  String get writingClear => '消す';
+
+  @override
+  String get writingCheck => 'チェック';
+
+  @override
+  String get writingNext => '次へ';
+
+  @override
+  String get writingFinish => '完了';
+
+  @override
+  String get writingAccepted => 'よく書けました';
+
+  @override
+  String get writingTryAgain => 'もう少しです';
+
+  @override
+  String writingIssueMissing(String strokes) {
+    return '$strokes画目が足りません';
+  }
+
+  @override
+  String writingIssueExtra(String strokes) {
+    return '$strokes画目が余分です';
+  }
+
+  @override
+  String writingIssueOrder(String written, String expected) {
+    return '$written番目に書いた線は$expected画目です';
+  }
+
+  @override
+  String writingIssueReversed(String strokes) {
+    return '$strokes画目の向きが逆です';
+  }
+
+  @override
+  String writingIssueShape(String strokes) {
+    return '$strokes画目の形が手本と違います';
+  }
+
+  @override
+  String writingIssueLookalike(String char) {
+    return '「$char」に見えます';
+  }
+
+  @override
+  String writingIssueOffset(String strokes) {
+    return '$strokes画目の位置が少しずれています';
+  }
+
+  @override
+  String get contentComingSoon => 'まだ内容がありません';
 }

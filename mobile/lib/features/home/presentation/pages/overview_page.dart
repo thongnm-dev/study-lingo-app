@@ -8,7 +8,9 @@ import '../../../../config/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/language_cubit.dart';
+import '../../../../core/widgets/app_toast.dart';
 import '../../../../core/widgets/pressable_3d.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/learning_language.dart';
 import '../../../catalog/domain/entities/learning_skill.dart';
 
@@ -17,8 +19,8 @@ import '../../../catalog/domain/entities/learning_skill.dart';
 ///
 /// Owns the language picker that drives the app-wide [LanguageCubit] (shared
 /// with the vocabulary deck filter). Picking a language highlights it here and
-/// reveals its skill tracks; tapping a skill drills into either the english or
-/// japanese topics page depending on the selected language.
+/// reveals its skill tracks; tapping a skill drills into the pages of the
+/// selected language.
 class OverviewPage extends StatelessWidget {
   const OverviewPage({super.key});
 
@@ -491,6 +493,11 @@ class _SkillCard extends StatelessWidget {
           RouteNames.japaneseTopics,
           extra: JapaneseTopicsPageArgs(skill: skill),
         );
+      // Only the handwriting trial exists for Chinese so far.
+      case 'zh' when skill.code == 'writing':
+        context.push(RouteNames.chineseTracing);
+      default:
+        AppToast.info(context, AppLocalizations.of(context).contentComingSoon);
     }
   }
 }

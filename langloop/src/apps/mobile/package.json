@@ -1,4 +1,0 @@
-{ "name": "@langloop/mobile", "version": "0.0.0", "private": true, "main": "index.ts",
-  "scripts": { "typecheck": "tsc -p .", "start": "expo start", "build": "expo export --platform ios --platform android" },
-  "dependencies": { "@langloop/design-tokens": "workspace:*", "expo": "~58.1.5", "expo-status-bar": "~58.0.6", "react": "19.3.0", "react-native": "0.88.2" },
-  "devDependencies": { "@types/react": "~19.3.0" } }

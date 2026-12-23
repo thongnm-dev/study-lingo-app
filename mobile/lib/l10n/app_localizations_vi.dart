@@ -272,4 +272,71 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get editProfileSaved => 'Đã lưu hồ sơ';
+
+  @override
+  String get writingTitle => 'Luyện viết';
+
+  @override
+  String writingProgress(int index, int total) {
+    return 'Chữ $index/$total';
+  }
+
+  @override
+  String get writingStrokeOrder => 'Thứ tự nét';
+
+  @override
+  String get writingClear => 'Xóa';
+
+  @override
+  String get writingCheck => 'Kiểm tra';
+
+  @override
+  String get writingNext => 'Tiếp';
+
+  @override
+  String get writingFinish => 'Hoàn thành';
+
+  @override
+  String get writingAccepted => 'Viết đúng rồi';
+
+  @override
+  String get writingTryAgain => 'Cần sửa một chút';
+
+  @override
+  String writingIssueMissing(String strokes) {
+    return 'Còn thiếu nét số $strokes';
+  }
+
+  @override
+  String writingIssueExtra(String strokes) {
+    return 'Nét thứ $strokes bị thừa';
+  }
+
+  @override
+  String writingIssueOrder(String written, String expected) {
+    return 'Nét bạn viết thứ $written phải là nét số $expected';
+  }
+
+  @override
+  String writingIssueReversed(String strokes) {
+    return 'Nét thứ $strokes viết ngược hướng';
+  }
+
+  @override
+  String writingIssueShape(String strokes) {
+    return 'Nét thứ $strokes chưa giống mẫu';
+  }
+
+  @override
+  String writingIssueLookalike(String char) {
+    return 'Chữ này giống chữ $char hơn';
+  }
+
+  @override
+  String writingIssueOffset(String strokes) {
+    return 'Nét thứ $strokes hơi lệch vị trí';
+  }
+
+  @override
+  String get contentComingSoon => 'Phần này chưa có nội dung';
 }

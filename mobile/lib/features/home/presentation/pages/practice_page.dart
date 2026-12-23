@@ -6,6 +6,8 @@ import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/usecases/usecase.dart';
+import '../../../../core/widgets/app_toast.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/learning_language.dart';
 import '../../../english/lessons/domain/usecases/fetch_english_practice_lesson.dart';
 import '../../../japanese/lessons/domain/usecases/fetch_japanese_practice_lesson.dart';
@@ -34,6 +36,11 @@ class _PracticePageState extends State<PracticePage> {
       _ => const QuizPageArgs(questions: [], lessonTitle: 'Luyện tập'),
     };
     if (!mounted) return;
+    if (args.questions.isEmpty) {
+      setState(() => _loading = null);
+      AppToast.info(context, AppLocalizations.of(context).contentComingSoon);
+      return;
+    }
 
     await context.push(RouteNames.quiz, extra: args);
     if (mounted) setState(() => _loading = null);

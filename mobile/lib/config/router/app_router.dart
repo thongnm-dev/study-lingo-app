@@ -10,6 +10,7 @@ import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/catalog/domain/entities/learning_language.dart';
 import '../../features/catalog/domain/entities/learning_skill.dart';
 import '../../features/chat/presentation/pages/chat_page.dart';
+import '../../features/chinese/writing/presentation/pages/chinese_tracing_page.dart';
 import '../../features/english/lessons/domain/entities/english_topic.dart';
 import '../../features/english/lessons/presentation/pages/english_lessons_page.dart';
 import '../../features/english/lessons/presentation/pages/english_topics_page.dart';
@@ -257,6 +258,10 @@ final GoRouter appRouter = GoRouter(
         final kanji = state.extra! as Kanji;
         return KanjiDetailPage(kanji: kanji);
       },
+    ),
+    GoRoute(
+      path: RouteNames.chineseTracing,
+      builder: (_, _) => const ChineseTracingPage(),
     ),
   ],
 );

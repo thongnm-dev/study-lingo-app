@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/learning_language.dart';
 import '../../domain/entities/course_unit.dart';
 import '../../domain/entities/lesson_node.dart';
@@ -109,6 +110,11 @@ class _LearningPathPageState extends State<LearningPathPage> {
                 state.errorMessage ?? 'Đã xảy ra lỗi',
                 style: theme.textTheme.bodyLarge,
               ),
+            );
+          }
+          if (state.units.isEmpty) {
+            return Center(
+              child: Text(AppLocalizations.of(context).contentComingSoon),
             );
           }
           return _buildPath(state.units, theme);
