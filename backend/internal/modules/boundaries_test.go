@@ -11,7 +11,7 @@ import (
 	"testing"
 )
 
-const root = "github.com/thongnm-dev/study-lingo-app/langloop/src/apps/api/internal/modules/"
+const root = "github.com/thongnm-dev/study-lingo-app/backend/internal/modules/"
 
 // allowed là chiều phụ thuộc giữa các module, theo mục 5 của docs/06-architecture/system-architecture.md.
 var allowed = map[string][]string{

@@ -1,4 +1,5 @@
-# Cơ sở dữ liệu cho máy cá nhân: docker compose up -d
+# Cơ sở dữ liệu cho máy cá nhân: docker compose -f deploy/compose.yaml up -d
+name: langloop
 services:
   db:
     image: postgres:18

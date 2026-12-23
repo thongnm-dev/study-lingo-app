@@ -1,12 +1,12 @@
 name: LangLoop CI
 on:
-  push: { paths: ["langloop/**", "mobile/**", ".github/workflows/langloop.yml"] }
-  pull_request: { paths: ["langloop/**", "mobile/**", ".github/workflows/langloop.yml"] }
+  push: { paths: ["backend/**", "web/**", "mobile/**", "deploy/**", ".github/workflows/langloop.yml"] }
+  pull_request: { paths: ["backend/**", "web/**", "mobile/**", "deploy/**", ".github/workflows/langloop.yml"] }
 permissions: { contents: read }
 jobs:
   backend:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: langloop/src/apps/api } }
+    defaults: { run: { working-directory: backend } }
     services:
       db:
         image: postgres:18
@@ -18,21 +18,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
-        with: { go-version-file: langloop/src/apps/api/go.mod, cache-dependency-path: langloop/src/apps/api/go.sum }
+        with: { go-version-file: backend/go.mod, cache-dependency-path: backend/go.sum }
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
       - run: go run github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0 run ./...
       - run: go test -race ./...
       - run: go build ./...
-  clients:
+  web:
     runs-on: ubuntu-latest
-    defaults: { run: { working-directory: langloop/src } }
+    defaults: { run: { working-directory: web } }
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
-        with: { package_json_file: langloop/src/package.json }
+        with: { package_json_file: web/package.json }
       - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: pnpm, cache-dependency-path: langloop/src/pnpm-lock.yaml }
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: web/pnpm-lock.yaml }
       - run: pnpm install --frozen-lockfile
       - run: pnpm typecheck
       - run: pnpm boundaries

@@ -11,7 +11,7 @@ import 'package:study_lingo/features/japanese/writing/domain/services/japanese_s
 
 /// The web scores handwriting in TypeScript, the app in Dart. These cases come
 /// from the TypeScript side: `node tools/stroke-trial/export-cases.ts` in
-/// `langloop/src`.
+/// `web`.
 const _kinds = {
   'thieu-net': WritingIssueKind.missing,
   'thua-net': WritingIssueKind.extra,
@@ -83,7 +83,7 @@ void main() {
       expect(
         File('assets/strokes/$lang/trial.json').readAsStringSync(),
         File(
-          '../langloop/src/packages/stroke-$lang/data/trial.json',
+          '../web/packages/stroke-$lang/data/trial.json',
         ).readAsStringSync(),
       );
     }

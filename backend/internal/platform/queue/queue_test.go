@@ -11,8 +11,8 @@ import (
 	"github.com/riverqueue/river"
 	"github.com/rs/zerolog"
 
-	"github.com/thongnm-dev/study-lingo-app/langloop/src/apps/api/internal/platform/database"
-	"github.com/thongnm-dev/study-lingo-app/langloop/src/apps/api/internal/platform/queue"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/database"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/queue"
 )
 
 type pingArgs struct{}

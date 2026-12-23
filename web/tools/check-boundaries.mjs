@@ -1,4 +1,4 @@
-// Chặn việc nhập sai chiều giữa các gói TypeScript. Backend Go có kiểm tra riêng ở apps/api/internal/modules/boundaries_test.go, app Flutter ở mobile/test/core/language_boundaries_test.dart.
+// Chặn việc nhập sai chiều giữa các gói TypeScript. Backend Go có kiểm tra riêng ở backend/internal/modules/boundaries_test.go, app Flutter ở mobile/test/core/language_boundaries_test.dart.
 import { readdirSync, readFileSync, statSync, existsSync } from "node:fs";
 import { join, relative, resolve, dirname } from "node:path";
 
@@ -10,7 +10,7 @@ const walk = (d) => !existsSync(d) ? [] : readdirSync(d).flatMap((f) => {
   return statSync(p).isDirectory() ? walk(p) : /\.(ts|tsx|mts|js|mjs)$/.test(f) ? [p] : [];
 });
 const errors = [];
-for (const file of [...walk(join(root, "apps")), ...walk(join(root, "packages"))]) {
+for (const file of [...walk(join(root, "site")), ...walk(join(root, "packages"))]) {
   const rel = relative(root, file);
   const imports = [...readFileSync(file, "utf8").matchAll(/(?:from|import)\s*\(?\s*["']([^"']+)["']/g)].map((m) => m[1]);
   for (const spec of imports) {

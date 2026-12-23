@@ -10,7 +10,7 @@ import (
 
 	"github.com/rs/zerolog"
 
-	"github.com/thongnm-dev/study-lingo-app/langloop/src/apps/api/internal/server"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/server"
 )
 
 type stubDB struct{ err error }

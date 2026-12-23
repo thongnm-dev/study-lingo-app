@@ -1,4 +1,4 @@
-module github.com/thongnm-dev/study-lingo-app/langloop/src/apps/api
+module github.com/thongnm-dev/study-lingo-app/backend
 
 go 1.27.5
 

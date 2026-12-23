@@ -1,4 +1,4 @@
-{ "extends": "../../tsconfig.base.json",
+{ "extends": "../tsconfig.base.json",
   "compilerOptions": { "lib": ["ES2023", "DOM", "DOM.Iterable"], "jsx": "react-jsx", "types": ["node"], "incremental": true,
     "plugins": [{ "name": "next" }], "esModuleInterop": true, "resolveJsonModule": true, "isolatedModules": true, "erasableSyntaxOnly": false },
   "include": ["next-env.d.ts", "src", ".next/types/**/*.ts"], "exclude": ["node_modules"] }

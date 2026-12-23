@@ -47,7 +47,7 @@ void main() {
 
   test('brand colors match the web design tokens', () {
     final tokens = File(
-      '../langloop/src/packages/design-tokens/src/index.ts',
+      '../web/packages/design-tokens/src/index.ts',
     ).readAsStringSync();
     for (final (brand, key) in [
       (Brand.common, 'common'),

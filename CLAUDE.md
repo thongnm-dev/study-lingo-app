@@ -71,7 +71,7 @@ A mobile app for learning **English and Japanese**. The two languages are first-
 | Module | Path | Stack | References |
 |--------|------|-------|-------|
 | Mobile | `mobile/` | Flutter (iOS/Android/Web) |[`be-tech-decisions.md`](./docs/backend/architecture/tech-decisions.md)|
-| Backend | `golang-services/` | Go + PostgreSQL |[`mobile-tech-decisions.md`](./docs/mobile/architecture/tech-decisions.md)|
+| Backend | `backend/` | Go + PostgreSQL |[`mobile-tech-decisions.md`](./docs/mobile/architecture/tech-decisions.md)|
 
 ## Documentation
 

@@ -12,8 +12,7 @@
     "boundaries": "node tools/check-boundaries.mjs",
     "lab": "node tools/stroke-lab/build.mjs",
     "trial": "node tools/stroke-trial/run.ts",
-    "build": "pnpm -r build",
-    "migrate": "make -C apps/api migrate"
+    "build": "pnpm -r build"
   },
   "devDependencies": {
     "@types/node": "^22",

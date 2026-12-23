@@ -3,7 +3,7 @@ package config_test
 import (
 	"testing"
 
-	"github.com/thongnm-dev/study-lingo-app/langloop/src/apps/api/internal/config"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/config"
 )
 
 func TestLoad(t *testing.T) {

@@ -21,11 +21,11 @@ importers:
         specifier: 5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(vite@8.4.5(@types/node@22.20.8)(esbuild@0.28.2)(terser@5.51.4))
 
-  apps/web:
+  site:
     dependencies:
       '@langloop/design-tokens':
         specifier: workspace:*
-        version: link:../../packages/design-tokens
+        version: link:../packages/design-tokens
       next:
         specifier: 16.5.3
         version: 16.5.3(@opentelemetry/api@1.10.0)(@types/node@22.20.8)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
