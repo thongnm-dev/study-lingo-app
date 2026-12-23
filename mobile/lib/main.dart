@@ -5,6 +5,7 @@ import 'app/app.dart';
 import 'app/session_restore.dart';
 import 'config/di/service_locator.dart';
 import 'core/bloc/app_bloc_observer.dart';
+import 'features/account/presentation/bloc/account_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,4 +15,5 @@ Future<void> main() async {
   await restoreSession();
   runApp(const StudyLingoApp());
   await signOutIfRevoked();
+  await getIt<AccountCubit>().load();
 }

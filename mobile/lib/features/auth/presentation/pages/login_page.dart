@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/session_restore.dart';
 import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/constants/app_icons.dart';
-import '../../../../core/session/current_user.dart';
 import '../bloc/auth_bloc.dart';
 import '../widgets/auth_form_widgets.dart';
 
@@ -34,7 +34,7 @@ class _LoginView extends StatelessWidget {
     return Scaffold(
       body: BlocListener<AuthBloc, AuthState>(
         listenWhen: (a, b) => a.status != b.status,
-        listener: (context, state) {
+        listener: (context, state) async {
           final messenger = ScaffoldMessenger.of(context);
           if (state.status == AuthStatus.failure) {
             messenger
@@ -61,8 +61,8 @@ class _LoginView extends StatelessWidget {
                 ),
               );
           } else if (state.status == AuthStatus.success && state.user != null) {
-            getIt<CurrentUser>().value = state.user;
-            context.go(RouteNames.overview);
+            final next = await startSession(state.user!);
+            if (context.mounted) context.go(next);
           }
         },
         child: SingleChildScrollView(
@@ -126,8 +126,8 @@ class _GoToRegisterLink extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
       children: [
         Text(
           'Chưa có tài khoản? ',

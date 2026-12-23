@@ -8,14 +8,6 @@
   "@navLessons": {
     "description": "Bottom-nav label for the Overview (lessons) tab"
   },
-  "navStudy": "Học",
-  "@navStudy": {
-    "description": "Bottom-nav label for the Study tab (pick language → topics)"
-  },
-  "navChat": "Trò chuyện",
-  "@navChat": {
-    "description": "Bottom-nav label for the Chat tab"
-  },
   "navProfile": "Hồ sơ",
   "@navProfile": {
     "description": "Bottom-nav label for the Profile tab"
@@ -90,10 +82,6 @@
   "@settingsPersonal": {
     "description": "Settings category: personal/account"
   },
-  "settingsNotifications": "Thông báo",
-  "@settingsNotifications": {
-    "description": "Settings category: notifications (study reminders)"
-  },
   "settingsCourses": "Khóa học",
   "@settingsCourses": {
     "description": "Settings category: courses"
@@ -110,41 +98,9 @@
   "@settingsLogout": {
     "description": "Settings action: sign out"
   },
-  "settingsSectionAppearanceLanguage": "Giao diện & ngôn ngữ",
-  "@settingsSectionAppearanceLanguage": {
-    "description": "Settings section header grouping language + theme tiles"
-  },
   "settingsSectionOther": "Khác",
   "@settingsSectionOther": {
     "description": "Settings section header grouping privacy/terms/rate tiles"
-  },
-  "settingsLanguageRow": "Ngôn ngữ",
-  "@settingsLanguageRow": {
-    "description": "Language row label inside the settings list (the dedicated screen still uses settingsLanguage as its title)"
-  },
-  "settingsDarkMode": "Chế độ tối",
-  "@settingsDarkMode": {
-    "description": "Dark-mode switch label"
-  },
-  "settingsDarkModeSubtitle": "Sử dụng giao diện tối",
-  "@settingsDarkModeSubtitle": {
-    "description": "Dark-mode switch helper text"
-  },
-  "settingsNotificationSettings": "Cài đặt thông báo",
-  "@settingsNotificationSettings": {
-    "description": "Tile that opens the reminders screen"
-  },
-  "settingsNotificationSettingsSubtitle": "Nhắc nhở học tập hằng ngày",
-  "@settingsNotificationSettingsSubtitle": {
-    "description": "Subtitle for the notification-settings tile"
-  },
-  "settingsEmailSummary": "Email tổng kết",
-  "@settingsEmailSummary": {
-    "description": "Email-summary switch label"
-  },
-  "settingsEmailSummarySubtitle": "Nhận email tổng kết tiến độ học",
-  "@settingsEmailSummarySubtitle": {
-    "description": "Email-summary switch helper text"
   },
   "settingsPrivacyPolicy": "Chính sách bảo mật",
   "@settingsPrivacyPolicy": {
@@ -154,27 +110,9 @@
   "@settingsTermsOfService": {
     "description": "Tile that opens the terms-of-service page"
   },
-  "settingsRateApp": "Đánh giá ứng dụng",
-  "@settingsRateApp": {
-    "description": "Tile that prompts the user to rate the app"
-  },
-  "languageSettingsDescription": "Chọn ngôn ngữ hiển thị của ứng dụng. Nội dung bài học không bị ảnh hưởng.",
-  "@languageSettingsDescription": {
-    "description": "Explanatory text on the display-language screen"
-  },
   "profileTitle": "Hồ sơ",
   "@profileTitle": {
     "description": "Profile screen title"
-  },
-  "profileSignedInWith": "Đăng nhập bằng {provider}",
-  "@profileSignedInWith": {
-    "description": "Chip on the profile screen showing the auth provider",
-    "placeholders": {
-      "provider": {
-        "type": "String",
-        "example": "Google"
-      }
-    }
   },
   "vocabularyTitle": "Từ vựng",
   "@vocabularyTitle": {
@@ -210,61 +148,13 @@
   "@learningLanguageJapanese": {
     "description": "Display name of the Japanese study language"
   },
-  "profileStreakLabel": "Chuỗi ngày",
-  "@profileStreakLabel": {
-    "description": "Profile stat label: daily streak"
-  },
-  "profileTotalXpLabel": "Tổng XP",
-  "@profileTotalXpLabel": {
-    "description": "Profile stat label: lifetime XP"
-  },
-  "profileLessonsLabel": "Bài học",
-  "@profileLessonsLabel": {
-    "description": "Profile stat label: lessons completed"
-  },
   "profileVerified": "Đã xác minh",
   "@profileVerified": {
     "description": "Verified badge on the profile header card"
   },
-  "profileSectionAccount": "Tài khoản",
-  "@profileSectionAccount": {
-    "description": "Profile section title: account options"
-  },
-  "profileSectionOther": "Khác",
-  "@profileSectionOther": {
-    "description": "Profile section title: other options (help, privacy)"
-  },
   "profileEditProfile": "Chỉnh sửa hồ sơ",
   "@profileEditProfile": {
     "description": "Profile option: edit profile"
-  },
-  "profileEditProfileSubtitle": "Cập nhật thông tin cá nhân của bạn",
-  "@profileEditProfileSubtitle": {
-    "description": "Subtitle for the edit-profile option"
-  },
-  "profileChangePassword": "Đổi mật khẩu",
-  "@profileChangePassword": {
-    "description": "Profile option: change password"
-  },
-  "profileChangePasswordSubtitle": "Bảo mật tài khoản của bạn",
-  "@profileChangePasswordSubtitle": {
-    "description": "Subtitle for the change-password option"
-  },
-  "profileCoursesList": "Danh sách khóa học",
-  "@profileCoursesList": {
-    "description": "Profile option: courses list"
-  },
-  "profileCoursesListSubtitle": "Quản lý các khóa học của bạn",
-  "@profileCoursesListSubtitle": {
-    "description": "Subtitle for the courses-list option"
-  },
-  "profileHelpSupport": "Trợ giúp & Hỗ trợ",
-  "@profileHelpSupport": {
-    "description": "Profile option: help and support"
-  },
-  "profilePrivacyPolicy": "Chính sách bảo mật",
-  "@profilePrivacyPolicy": {
-    "description": "Profile option: privacy policy"
   },
   "profileLogoutConfirm": "Bạn có chắc chắn muốn đăng xuất?",
   "@profileLogoutConfirm": {
@@ -301,34 +191,6 @@
   "editProfileNameLabel": "Tên hiển thị",
   "@editProfileNameLabel": {
     "description": "Display-name field label on the edit-profile screen"
-  },
-  "editProfileNameHint": "Nhập tên hiển thị",
-  "@editProfileNameHint": {
-    "description": "Display-name field placeholder"
-  },
-  "editProfilePhotoLabel": "Ảnh đại diện (URL)",
-  "@editProfilePhotoLabel": {
-    "description": "Avatar-URL field label on the edit-profile screen"
-  },
-  "editProfilePhotoHint": "Dán đường dẫn ảnh",
-  "@editProfilePhotoHint": {
-    "description": "Avatar-URL field placeholder"
-  },
-  "editProfileGenderLabel": "Giới tính",
-  "@editProfileGenderLabel": {
-    "description": "Gender field label on the edit-profile screen"
-  },
-  "editProfileGenderMale": "Nam",
-  "@editProfileGenderMale": {
-    "description": "Gender choice: male"
-  },
-  "editProfileGenderFemale": "Nữ",
-  "@editProfileGenderFemale": {
-    "description": "Gender choice: female"
-  },
-  "editProfileGenderOther": "Khác",
-  "@editProfileGenderOther": {
-    "description": "Gender choice: other / prefer not to say"
   },
   "editProfileSave": "Lưu thay đổi",
   "@editProfileSave": {
@@ -452,89 +314,6 @@
   "@contentComingSoon": {
     "description": "Shown when a track has no content yet"
   },
-  "homeNotifications": "Thông báo",
-  "@homeNotifications": {
-    "description": "Tooltip of the bell"
-  },
-  "homeNoNotifications": "Chưa có thông báo mới.",
-  "@homeNoNotifications": {
-    "description": "Shown when the bell is tapped"
-  },
-  "homeGreeting": "Chào {name}! Hôm nay bạn muốn học gì?",
-  "@homeGreeting": {
-    "description": "Home greeting for a signed-in user",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
-  "homeGreetingGuest": "Chào bạn! Hôm nay bạn muốn học gì?",
-  "@homeGreetingGuest": {
-    "description": "Home greeting without a name"
-  },
-  "homePractise": "Luyện tập ngay",
-  "@homePractise": {
-    "description": "Hero button"
-  },
-  "homeChooseLanguage": "Chọn ngôn ngữ",
-  "@homeChooseLanguage": {
-    "description": "Language section title"
-  },
-  "homePath": "Lộ trình học",
-  "@homePath": {
-    "description": "Learning path card title"
-  },
-  "homePathSubtitle": "Tiếp tục hành trình {language}",
-  "@homePathSubtitle": {
-    "description": "Learning path card subtitle",
-    "placeholders": {
-      "language": {
-        "type": "String"
-      }
-    }
-  },
-  "homeSkills": "Kỹ năng",
-  "@homeSkills": {
-    "description": "Skills section title"
-  },
-  "homeSkillsFor": "Kỹ năng · {language}",
-  "@homeSkillsFor": {
-    "description": "Skills section title with the language",
-    "placeholders": {
-      "language": {
-        "type": "String"
-      }
-    }
-  },
-  "homeChooseLanguageHint": "Chọn một ngôn ngữ phía trên để bắt đầu học.",
-  "@homeChooseLanguageHint": {
-    "description": "Shown before a language is chosen"
-  },
-  "homeStart": "Bắt đầu",
-  "@homeStart": {
-    "description": "Skill card action"
-  },
-  "skillGrammarHint": "Cấu trúc và quy tắc",
-  "@skillGrammarHint": {
-    "description": "Skill description"
-  },
-  "skillVocabularyHint": "Mở rộng từ vựng",
-  "@skillVocabularyHint": {
-    "description": "Skill description"
-  },
-  "skillListeningSpeakingHint": "Luyện nghe và nói",
-  "@skillListeningSpeakingHint": {
-    "description": "Skill description"
-  },
-  "skillReadingHint": "Đọc hiểu văn bản",
-  "@skillReadingHint": {
-    "description": "Skill description"
-  },
-  "skillWritingHint": "Luyện viết và chữ",
-  "@skillWritingHint": {
-    "description": "Skill description"
-  },
   "registerAgeConfirm": "Tôi đủ 16 tuổi",
   "registerAcceptTerms": "Tôi đồng ý Điều khoản và Chính sách quyền riêng tư",
   "verifyEmailTitle": "Xác minh email",
@@ -543,5 +322,595 @@
     "placeholders": { "email": { "type": "String" } }
   },
   "verifyEmailResend": "Gửi lại mã",
-  "verifyEmailChange": "Đổi email"
+  "verifyEmailChange": "Đổi email",
+  "navRewards": "Thành tích",
+  "@navRewards": {
+    "description": "Account tab: achievements"
+  },
+  "navCenterHome": "Trang chủ",
+  "@navCenterHome": {
+    "description": "Language center tab: home"
+  },
+  "navMore": "Thêm",
+  "@navMore": {
+    "description": "Language center tab that opens the sheet with the other sections"
+  },
+  "navBackToOverview": "Về Tổng quan",
+  "@navBackToOverview": {
+    "description": "Leaves a language center"
+  },
+  "navSwitchLanguage": "Đổi ngôn ngữ đang học",
+  "@navSwitchLanguage": {
+    "description": "Tooltip of the language switcher"
+  },
+  "learningLanguageChinese": "Tiếng Trung",
+  "@learningLanguageChinese": {
+    "description": "Name of the Chinese learning language"
+  },
+  "buildingTitle": "Phần này đang được xây",
+  "@buildingTitle": {
+    "description": "Title of a section without content yet"
+  },
+  "rewardsBuilding": "XP, chuỗi ngày và nhiệm vụ sẽ hiện ở đây khi bạn học bài đầu tiên.",
+  "@rewardsBuilding": {
+    "description": "Achievements tab before there are lessons"
+  },
+  "welcomeTitle": "Học tiếng Anh, Nhật, Trung theo cách của từng ngôn ngữ",
+  "@welcomeTitle": {
+    "description": "Welcome screen headline"
+  },
+  "welcomeStructureTitle": "Ba ngôn ngữ, ba cách học riêng",
+  "@welcomeStructureTitle": {
+    "description": "Welcome point 1"
+  },
+  "welcomeStructureBody": "Tiếng Anh cân bằng bốn kỹ năng, tiếng Nhật bắt đầu từ chữ viết, tiếng Trung bắt đầu từ thanh điệu.",
+  "@welcomeStructureBody": {
+    "description": "Welcome point 1 text"
+  },
+  "welcomeShortTitle": "Học ngắn, ôn đúng lúc",
+  "@welcomeShortTitle": {
+    "description": "Welcome point 2"
+  },
+  "welcomeShortBody": "Chọn 5, 10 hoặc 20 phút mỗi ngày.",
+  "@welcomeShortBody": {
+    "description": "Welcome point 2 text"
+  },
+  "welcomeVietnameseTitle": "Giải thích bằng tiếng Việt",
+  "@welcomeVietnameseTitle": {
+    "description": "Welcome point 3"
+  },
+  "welcomeVietnameseBody": "Kanji và Hán tự có âm Hán Việt để dễ nhớ.",
+  "@welcomeVietnameseBody": {
+    "description": "Welcome point 3 text"
+  },
+  "welcomeStart": "Bắt đầu",
+  "@welcomeStart": {
+    "description": "Opens sign-up"
+  },
+  "welcomeHaveAccount": "Tôi đã có tài khoản",
+  "@welcomeHaveAccount": {
+    "description": "Opens the login page"
+  },
+  "chooseLanguageTitle": "Bạn muốn học ngôn ngữ nào?",
+  "@chooseLanguageTitle": {
+    "description": "Language choice headline"
+  },
+  "chooseLanguageLater": "Bạn có thể thêm ngôn ngữ khác sau.",
+  "@chooseLanguageLater": {
+    "description": "Hint under the language choice"
+  },
+  "chooseLanguageSkip": "Để sau",
+  "@chooseLanguageSkip": {
+    "description": "Leaves the language choice"
+  },
+  "chooseLanguageContinue": "Tiếp tục",
+  "@chooseLanguageContinue": {
+    "description": "Goes on to the goal screen"
+  },
+  "studyingTag": "Đang học",
+  "@studyingTag": {
+    "description": "Tag on a language the user already studies"
+  },
+  "pitchEnglish": "Từ A1, cân bằng 4 kỹ năng",
+  "@pitchEnglish": {
+    "description": "One-line description of the English center"
+  },
+  "pitchJapanese": "Từ bảng chữ, hướng tới JLPT",
+  "@pitchJapanese": {
+    "description": "One-line description of the Japanese center"
+  },
+  "pitchChinese": "Từ thanh điệu, hướng tới HSK",
+  "@pitchChinese": {
+    "description": "One-line description of the Chinese center"
+  },
+  "goalTitle": "Mục tiêu: {language}",
+  "@goalTitle": {
+    "description": "Goal screen headline",
+    "placeholders": {
+      "language": {"type": "String"}
+    }
+  },
+  "goalReason": "Vì sao bạn học?",
+  "@goalReason": {
+    "description": "Goal question 1"
+  },
+  "reasonTravel": "Du lịch",
+  "@reasonTravel": {
+    "description": "Study reason"
+  },
+  "reasonWork": "Công việc",
+  "@reasonWork": {
+    "description": "Study reason"
+  },
+  "reasonExam": "Thi",
+  "@reasonExam": {
+    "description": "Study reason"
+  },
+  "reasonHobby": "Sở thích",
+  "@reasonHobby": {
+    "description": "Study reason"
+  },
+  "goalMinutes": "Mỗi ngày bạn học bao lâu?",
+  "@goalMinutes": {
+    "description": "Goal question 2"
+  },
+  "goalMinutesOption": "{minutes} phút",
+  "@goalMinutesOption": {
+    "description": "Daily minutes choice",
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "goalStart": "Bạn đã biết gì chưa?",
+  "@goalStart": {
+    "description": "Goal question 3, Japanese only"
+  },
+  "goalStartNew": "Mới bắt đầu, học từ Hiragana",
+  "@goalStartNew": {
+    "description": "Start at Kana"
+  },
+  "goalStartKana": "Tôi đã biết Kana",
+  "@goalStartKana": {
+    "description": "Skip Kana"
+  },
+  "goalLevelNote": "Bạn bắt đầu ở cấp {level}. Các cấp cao hơn sẽ mở khi có bài học.",
+  "@goalLevelNote": {
+    "description": "Note about the starting level",
+    "placeholders": {
+      "level": {"type": "String"}
+    }
+  },
+  "goalSave": "Lưu mục tiêu",
+  "@goalSave": {
+    "description": "Saves an existing goal"
+  },
+  "goalEnter": "Vào học",
+  "@goalEnter": {
+    "description": "Enters a language center"
+  },
+  "goalChange": "Đổi mục tiêu",
+  "@goalChange": {
+    "description": "Opens the goal screen"
+  },
+  "overviewGreeting": "Chào {name}! Hôm nay mình học {minutes} phút nhé.",
+  "@overviewGreeting": {
+    "description": "Overview greeting with the total daily goal",
+    "placeholders": {
+      "name": {"type": "String"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "overviewGoalTotal": "Tổng mục tiêu của {count} ngôn ngữ bạn đang học.",
+  "@overviewGoalTotal": {
+    "description": "Shown when the user studies several languages",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "overviewEmptyTitle": "Bạn muốn bắt đầu với ngôn ngữ nào?",
+  "@overviewEmptyTitle": {
+    "description": "Overview without languages"
+  },
+  "overviewEmptyBody": "Mỗi ngôn ngữ có lộ trình và cách học riêng.",
+  "@overviewEmptyBody": {
+    "description": "Overview without languages, text"
+  },
+  "overviewChooseLanguage": "Chọn ngôn ngữ",
+  "@overviewChooseLanguage": {
+    "description": "Opens the language choice"
+  },
+  "addLanguage": "Thêm ngôn ngữ",
+  "@addLanguage": {
+    "description": "Opens the language choice"
+  },
+  "enrollmentSummary": "Cấp {level}, {minutes} phút mỗi ngày",
+  "@enrollmentSummary": {
+    "description": "Level and daily goal of a language",
+    "placeholders": {
+      "level": {"type": "String"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "enrollmentHidden": "Đang ẩn, mục tiêu vẫn được giữ",
+  "@enrollmentHidden": {
+    "description": "A hidden language in Settings"
+  },
+  "centerHeadline": "{language}, cấp {level}",
+  "@centerHeadline": {
+    "description": "Language center headline",
+    "placeholders": {
+      "language": {"type": "String"},
+      "level": {"type": "String"}
+    }
+  },
+  "centerFirstLesson": "Mục tiêu {minutes} phút mỗi ngày. Bài học đầu tiên đang được soạn và sẽ hiện ở đây.",
+  "@centerFirstLesson": {
+    "description": "Language center before there are lessons",
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "levelHere": "Bắt đầu ở đây",
+  "@levelHere": {
+    "description": "The level the user starts at"
+  },
+  "levelKnown": "Đã biết",
+  "@levelKnown": {
+    "description": "A stage the user already knows"
+  },
+  "levelAfterKana": "Sau Kana",
+  "@levelAfterKana": {
+    "description": "N5 while the user learns Kana"
+  },
+  "levelSoon": "Sắp có",
+  "@levelSoon": {
+    "description": "A level without lessons yet"
+  },
+  "sectionRoadmap": "Lộ trình",
+  "@sectionRoadmap": {
+    "description": "Section name"
+  },
+  "sectionSkills": "Kỹ năng",
+  "@sectionSkills": {
+    "description": "Section name"
+  },
+  "sectionGrammar": "Ngữ pháp",
+  "@sectionGrammar": {
+    "description": "Section name"
+  },
+  "sectionVocabulary": "Từ vựng",
+  "@sectionVocabulary": {
+    "description": "Section name"
+  },
+  "skillListening": "Nghe",
+  "@skillListening": {
+    "description": "Skill"
+  },
+  "skillSpeaking": "Nói",
+  "@skillSpeaking": {
+    "description": "Skill"
+  },
+  "skillReading": "Đọc",
+  "@skillReading": {
+    "description": "Skill"
+  },
+  "skillWriting": "Viết",
+  "@skillWriting": {
+    "description": "Skill"
+  },
+  "enSkillsTitle": "Bốn kỹ năng",
+  "@enSkillsTitle": {
+    "description": "English home"
+  },
+  "enSkillsOpen": "Mở kỹ năng",
+  "@enSkillsOpen": {
+    "description": "English home link"
+  },
+  "enListeningAbout": "Hội thoại ngắn, nghe lại và đổi tốc độ",
+  "@enListeningAbout": {
+    "description": "English skill"
+  },
+  "enSpeakingAbout": "Ghi âm rồi so với giọng mẫu",
+  "@enSpeakingAbout": {
+    "description": "English skill"
+  },
+  "enReadingAbout": "Chạm vào từ để tra nghĩa",
+  "@enReadingAbout": {
+    "description": "English skill"
+  },
+  "enWritingAbout": "Sắp xếp và dựng câu",
+  "@enWritingAbout": {
+    "description": "English skill"
+  },
+  "enLevels": "Lộ trình CEFR",
+  "@enLevels": {
+    "description": "English level list"
+  },
+  "enRoadmapAbout": "Lộ trình A1 chia theo chương, mỗi chương là một tình huống thật như chào hỏi hay đi mua sắm.",
+  "@enRoadmapAbout": {
+    "description": "English section"
+  },
+  "enSkillsAbout": "Luyện riêng nghe, nói, đọc, viết và xem kỹ năng nào đang chậm hơn.",
+  "@enSkillsAbout": {
+    "description": "English section"
+  },
+  "enGrammarAbout": "Tra và học từng điểm ngữ pháp mà không cần đi theo lộ trình.",
+  "@enGrammarAbout": {
+    "description": "English section"
+  },
+  "enVocabularyAbout": "Từ theo cấp và theo bài, có phiên âm, ví dụ và lịch ôn.",
+  "@enVocabularyAbout": {
+    "description": "English section"
+  },
+  "jaScriptGroup": "Chữ viết",
+  "@jaScriptGroup": {
+    "description": "Japanese section group and tab"
+  },
+  "jaScriptHouse": "Nhà chữ viết",
+  "@jaScriptHouse": {
+    "description": "Japanese home"
+  },
+  "jaHiraganaAbout": "46 chữ cơ bản, học đầu tiên",
+  "@jaHiraganaAbout": {
+    "description": "Japanese script"
+  },
+  "jaKatakanaAbout": "46 chữ, dùng cho từ mượn",
+  "@jaKatakanaAbout": {
+    "description": "Japanese script"
+  },
+  "jaKanjiAbout": "Nghĩa, âm On, âm Kun và luyện viết",
+  "@jaKanjiAbout": {
+    "description": "Japanese script"
+  },
+  "jaLevels": "Đường lên JLPT",
+  "@jaLevels": {
+    "description": "Japanese level list"
+  },
+  "jaRoadmapAbout": "Bắt đầu từ chặng Kana, rồi lên N5 theo từng mục tiêu.",
+  "@jaRoadmapAbout": {
+    "description": "Japanese section"
+  },
+  "jaGrammarAbout": "Từng mẫu câu N5, có cách ghép và ví dụ kèm furigana.",
+  "@jaGrammarAbout": {
+    "description": "Japanese section"
+  },
+  "jaVocabularyAbout": "Từ N5 theo bài, có cách đọc, ví dụ và lịch ôn.",
+  "@jaVocabularyAbout": {
+    "description": "Japanese section"
+  },
+  "cjkSkillsAbout": "Luyện nghe, nói, đọc và viết câu.",
+  "@cjkSkillsAbout": {
+    "description": "Japanese and Chinese section"
+  },
+  "zhSoundGroup": "Âm và Chữ",
+  "@zhSoundGroup": {
+    "description": "Chinese section group and tab"
+  },
+  "zhSoundAbout": "Lối vào Pinyin, bốn thanh và Hán tự.",
+  "@zhSoundAbout": {
+    "description": "Chinese section"
+  },
+  "zhTonesTitle": "Tai nghe thanh điệu",
+  "@zhTonesTitle": {
+    "description": "Chinese home"
+  },
+  "zhTonesIntro": "Cùng âm “ma”, đổi thanh là đổi nghĩa.",
+  "@zhTonesIntro": {
+    "description": "Chinese home"
+  },
+  "zhTonesOpen": "Mở phần 4 thanh",
+  "@zhTonesOpen": {
+    "description": "Chinese home link"
+  },
+  "zhTone": "Thanh {number}",
+  "@zhTone": {
+    "description": "Tone name",
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "zhTone1": "ngang, cao",
+  "@zhTone1": {
+    "description": "Shape of tone 1"
+  },
+  "zhTone2": "đi lên",
+  "@zhTone2": {
+    "description": "Shape of tone 2"
+  },
+  "zhTone3": "thấp, xuống rồi lên",
+  "@zhTone3": {
+    "description": "Shape of tone 3"
+  },
+  "zhTone4": "đi xuống",
+  "@zhTone4": {
+    "description": "Shape of tone 4"
+  },
+  "zhLevels": "Lộ trình HSK",
+  "@zhLevels": {
+    "description": "Chinese level list"
+  },
+  "zhRoadmapAbout": "Lộ trình HSK 1 theo bài khóa. Mỗi bài có 5 bước: nghe, từ mới, mẫu câu, Hán tự, nói lại.",
+  "@zhRoadmapAbout": {
+    "description": "Chinese section"
+  },
+  "zhPinyin": "Pinyin",
+  "@zhPinyin": {
+    "description": "Section name"
+  },
+  "zhPinyinAbout": "Bảng thanh mẫu, vận mẫu và các âm tiết, nghe được đủ các thanh có thật.",
+  "@zhPinyinAbout": {
+    "description": "Chinese section"
+  },
+  "zhTones": "4 thanh",
+  "@zhTones": {
+    "description": "Section name"
+  },
+  "zhTonesAbout": "Luyện tai phân biệt bốn thanh, ưu tiên cặp thanh bạn hay nhầm.",
+  "@zhTonesAbout": {
+    "description": "Chinese section"
+  },
+  "zhHanzi": "Hán tự",
+  "@zhHanzi": {
+    "description": "Section name"
+  },
+  "zhHanziAbout": "Tập viết 10 chữ đầu tiên theo đúng thứ tự nét.",
+  "@zhHanziAbout": {
+    "description": "Chinese section"
+  },
+  "zhVocabularyAbout": "Từ HSK 1 theo bài khóa, có pinyin, ví dụ và lịch ôn.",
+  "@zhVocabularyAbout": {
+    "description": "Chinese section"
+  },
+  "zhGrammarAbout": "Từng mẫu câu HSK 1, so sánh với tiếng Việt.",
+  "@zhGrammarAbout": {
+    "description": "Chinese section"
+  },
+  "settingsAccount": "Tài khoản",
+  "@settingsAccount": {
+    "description": "Settings section"
+  },
+  "settingsSecurity": "Mật khẩu và thiết bị",
+  "@settingsSecurity": {
+    "description": "Settings row and page title"
+  },
+  "settingsTimezone": "Múi giờ",
+  "@settingsTimezone": {
+    "description": "Settings row"
+  },
+  "settingsTimezoneNote": "{timezone}, dùng để tính ngày học",
+  "@settingsTimezoneNote": {
+    "description": "Settings row note",
+    "placeholders": {
+      "timezone": {"type": "String"}
+    }
+  },
+  "settingsTimezoneUse": "Đổi sang {timezone}",
+  "@settingsTimezoneUse": {
+    "description": "Uses the time zone of the device",
+    "placeholders": {
+      "timezone": {"type": "String"}
+    }
+  },
+  "settingsDisplay": "Hiển thị",
+  "@settingsDisplay": {
+    "description": "Settings section"
+  },
+  "settingsTheme": "Giao diện",
+  "@settingsTheme": {
+    "description": "Settings row"
+  },
+  "themeSystem": "Theo thiết bị",
+  "@themeSystem": {
+    "description": "Theme choice"
+  },
+  "themeLight": "Sáng",
+  "@themeLight": {
+    "description": "Theme choice"
+  },
+  "themeDark": "Tối",
+  "@themeDark": {
+    "description": "Theme choice"
+  },
+  "settingsTextSize": "Cỡ chữ",
+  "@settingsTextSize": {
+    "description": "Settings row"
+  },
+  "textMedium": "Vừa",
+  "@textMedium": {
+    "description": "Text size choice"
+  },
+  "textLarge": "Lớn",
+  "@textLarge": {
+    "description": "Text size choice"
+  },
+  "textXlarge": "Rất lớn",
+  "@textXlarge": {
+    "description": "Text size choice"
+  },
+  "settingsReduceMotion": "Giảm chuyển động",
+  "@settingsReduceMotion": {
+    "description": "Settings row"
+  },
+  "settingsMyLanguages": "Ngôn ngữ của tôi",
+  "@settingsMyLanguages": {
+    "description": "Settings section"
+  },
+  "languageHide": "Ẩn",
+  "@languageHide": {
+    "description": "Hides a language from the overview"
+  },
+  "languageShow": "Hiện lại",
+  "@languageShow": {
+    "description": "Shows a hidden language again"
+  },
+  "languageHideTitle": "Ẩn {language}?",
+  "@languageHideTitle": {
+    "description": "Confirmation title",
+    "placeholders": {
+      "language": {"type": "String"}
+    }
+  },
+  "languageHideBody": "{language} sẽ không hiện ở Tổng quan. Tiến độ và mục tiêu vẫn được giữ.",
+  "@languageHideBody": {
+    "description": "Confirmation text",
+    "placeholders": {
+      "language": {"type": "String"}
+    }
+  },
+  "languageHideCancel": "Giữ lại",
+  "@languageHideCancel": {
+    "description": "Keeps the language"
+  },
+  "passwordCurrent": "Mật khẩu hiện tại",
+  "@passwordCurrent": {
+    "description": "Password field"
+  },
+  "passwordNew": "Mật khẩu mới (ít nhất 8 ký tự)",
+  "@passwordNew": {
+    "description": "Password field"
+  },
+  "passwordShow": "Hiện mật khẩu",
+  "@passwordShow": {
+    "description": "Tooltip"
+  },
+  "passwordHide": "Ẩn mật khẩu",
+  "@passwordHide": {
+    "description": "Tooltip"
+  },
+  "passwordChanged": "Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.",
+  "@passwordChanged": {
+    "description": "After changing the password"
+  },
+  "devicesTitle": "Thiết bị đang đăng nhập",
+  "@devicesTitle": {
+    "description": "Heading of the device list"
+  },
+  "deviceWeb": "Trình duyệt Web",
+  "@deviceWeb": {
+    "description": "Device type"
+  },
+  "deviceIos": "App trên iPhone, iPad",
+  "@deviceIos": {
+    "description": "Device type"
+  },
+  "deviceAndroid": "App trên Android",
+  "@deviceAndroid": {
+    "description": "Device type"
+  },
+  "deviceCurrent": "Thiết bị này",
+  "@deviceCurrent": {
+    "description": "The device in use"
+  },
+  "deviceDates": "Đăng nhập ngày {created}, dùng gần nhất ngày {seen}",
+  "@deviceDates": {
+    "description": "Dates of a device",
+    "placeholders": {
+      "created": {"type": "String"},
+      "seen": {"type": "String"}
+    }
+  },
+  "passwordSave": "Đổi mật khẩu",
+  "@passwordSave": {
+    "description": "Saves the new password"
+  }
 }

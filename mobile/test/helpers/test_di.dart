@@ -1,12 +1,17 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_lingo/config/di/service_locator.dart';
+import 'package:study_lingo/core/session/current_user.dart';
+import 'package:study_lingo/features/account/domain/repositories/account_repository.dart';
+import 'package:study_lingo/features/account/presentation/bloc/account_cubit.dart';
 import 'package:study_lingo/features/auth/domain/repositories/auth_repository.dart';
 
+import 'fake_account_repository.dart';
 import 'fake_auth_repository.dart';
 
 /// Wires up the production stub/in-memory dependencies for widget tests so
-/// pages can resolve `getIt<T>()` calls. Sign-in uses [FakeAuthRepository]
-/// because the real one needs the API. Use in setUp/tearDown:
+/// pages can resolve `getIt<T>()` calls. Sign-in and the account use
+/// fakes because the real ones need the API. Use in setUp/tearDown:
 ///
 /// ```dart
 /// setUp(useTestServiceLocator);
@@ -20,6 +25,22 @@ Future<void> useTestServiceLocator() async {
   setupServiceLocator();
   getIt.unregister<AuthRepository>();
   getIt.registerSingleton<AuthRepository>(FakeAuthRepository());
+  getIt.unregister<AccountRepository>();
+  getIt.registerSingleton<AccountRepository>(FakeAccountRepository());
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(
+        const MethodChannel('flutter_timezone'),
+        (_) async => 'Asia/Tokyo',
+      );
   addTearDown(resetServiceLocator);
   await loadCatalog();
 }
+
+/// Signs in with the fake account and loads it.
+Future<void> signInForTest() async {
+  getIt<CurrentUser>().value = FakeAuthRepository.user;
+  await getIt<AccountCubit>().load();
+}
+
+FakeAccountRepository get fakeAccount =>
+    getIt<AccountRepository>() as FakeAccountRepository;

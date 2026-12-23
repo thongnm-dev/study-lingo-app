@@ -27,8 +27,26 @@ class AppIcons {
   static const IconData chatOutlined = PhosphorIconsRegular.chatCircle;
   static const IconData chatFilled = PhosphorIconsFill.chatCircle;
   static const IconData more = PhosphorIconsRegular.dotsThree;
+  static const IconData moreFilled = PhosphorIconsFill.dotsThree;
+  static const IconData trophyOutlined = PhosphorIconsRegular.trophy;
+
+  // Language centers
+  static const IconData roadmap = PhosphorIconsRegular.path;
+  static const IconData roadmapFilled = PhosphorIconsFill.path;
+  static const IconData skills = PhosphorIconsRegular.squaresFour;
+  static const IconData skillsFilled = PhosphorIconsFill.squaresFour;
+  static const IconData brush = PhosphorIconsRegular.paintBrush;
+  static const IconData brushFilled = PhosphorIconsFill.paintBrush;
+  static const IconData sound = PhosphorIconsRegular.speakerHigh;
+  static const IconData soundFilled = PhosphorIconsFill.speakerHigh;
+  static const IconData tones = PhosphorIconsRegular.waveform;
+  static const IconData grammarText = PhosphorIconsRegular.textT;
+  static const IconData cards = PhosphorIconsRegular.cards;
+  static const IconData microphone = PhosphorIconsRegular.microphone;
 
   // Common chrome
+  static const IconData chevronDown = PhosphorIconsRegular.caretDown;
+  static const IconData add = PhosphorIconsRegular.plus;
   static const IconData chevronRight = PhosphorIconsRegular.caretRight;
   static const IconData arrowBack = PhosphorIconsRegular.arrowLeft;
   static const IconData arrowForward = PhosphorIconsRegular.arrowRight;
@@ -63,6 +81,10 @@ class AppIcons {
   static const IconData verified = PhosphorIconsFill.sealCheck;
   static const IconData schedule = PhosphorIconsRegular.clock;
   static const IconData darkMode = PhosphorIconsRegular.moon;
+  static const IconData computer = PhosphorIconsRegular.monitor;
+  static const IconData mobile = PhosphorIconsRegular.deviceMobile;
+  static const IconData textSize = PhosphorIconsRegular.textAa;
+  static const IconData motion = PhosphorIconsRegular.wind;
   static const IconData shield = PhosphorIconsRegular.shield;
   static const IconData fileText = PhosphorIconsRegular.fileText;
   static const IconData starOutline = PhosphorIconsRegular.star;

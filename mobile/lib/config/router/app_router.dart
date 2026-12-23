@@ -5,13 +5,23 @@ import 'package:go_router/go_router.dart';
 import '../../app/main_shell.dart';
 import '../../core/session/current_user.dart';
 import '../../core/widgets/brand_theme.dart';
+import '../../features/account/presentation/bloc/account_cubit.dart';
+import '../../features/account/presentation/pages/choose_language_page.dart';
+import '../../features/account/presentation/pages/goal_page.dart';
+import '../../features/account/presentation/pages/security_page.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
+import '../../features/auth/presentation/pages/welcome_page.dart';
 import '../../features/catalog/domain/entities/learning_language.dart';
 import '../../features/catalog/domain/entities/learning_skill.dart';
-import '../../features/chat/presentation/pages/chat_page.dart';
+import '../../features/center/presentation/center_menu.dart';
+import '../../features/center/presentation/center_shell.dart';
+import '../../features/center/presentation/pages/center_home_page.dart';
+import '../../features/center/presentation/pages/section_page.dart';
+import '../../features/chinese/center/chinese_center.dart';
 import '../../features/chinese/writing/presentation/pages/chinese_tracing_page.dart';
+import '../../features/english/center/english_center.dart';
 import '../../features/english/lessons/domain/entities/english_topic.dart';
 import '../../features/english/lessons/presentation/pages/english_lessons_page.dart';
 import '../../features/english/lessons/presentation/pages/english_topics_page.dart';
@@ -19,6 +29,7 @@ import '../../features/home/presentation/pages/overview_page.dart';
 import '../../features/home/presentation/pages/practice_page.dart';
 import '../../features/learning_path/presentation/bloc/learning_path_cubit.dart';
 import '../../features/learning_path/presentation/pages/learning_path_page.dart';
+import '../../features/japanese/center/japanese_center.dart';
 import '../../features/japanese/lessons/domain/entities/japanese_topic.dart';
 import '../../features/japanese/lessons/presentation/pages/japanese_lessons_page.dart';
 import '../../features/japanese/lessons/presentation/pages/japanese_topics_page.dart';
@@ -34,12 +45,12 @@ import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/quiz/domain/entities/quiz_question.dart';
 import '../../features/quiz/presentation/bloc/quiz_bloc.dart';
 import '../../features/quiz/presentation/pages/quiz_page.dart';
+import '../../features/rewards/presentation/pages/rewards_page.dart';
 import '../../features/reminders/presentation/pages/reminders_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import '../../features/settings/presentation/pages/settings_placeholder_page.dart';
 import '../../features/study/domain/entities/study_topic.dart';
 import '../../features/study/presentation/pages/study_lessons_page.dart';
-import '../../features/study/presentation/pages/study_page.dart';
 import '../di/service_locator.dart';
 import 'route_names.dart';
 
@@ -110,24 +121,60 @@ class QuizPageArgs {
   final String? languageCode;
 }
 
-/// App-wide router. Auth gate via `redirect`: routes under `/home/*` (and the
-/// page-stack pushed on top of the shell) require a signed-in user; otherwise
-/// the user is bounced back to `/auth`.
+/// Navigation of one language center. It opens only for a language the user
+/// studies; any other leads to the language choice.
+ShellRoute _center(CenterMenu menu) => ShellRoute(
+  builder: (_, state, child) => CenterShell(
+    key: ValueKey(menu.lang),
+    menu: menu,
+    location: state.uri.path,
+    child: child,
+  ),
+  routes: [
+    GoRoute(
+      path: menu.path,
+      redirect: (_, _) {
+        final state = getIt<AccountCubit>().state;
+        if (state.account == null) return RouteNames.overview;
+        return state.studies(menu.lang)
+            ? null
+            : '${RouteNames.chooseLanguage}?lang=${menu.lang}';
+      },
+      pageBuilder: (_, state) => NoTransitionPage(
+        key: state.pageKey,
+        child: CenterHomePage(menu: menu),
+      ),
+      routes: [
+        for (final section in menu.sections)
+          GoRoute(
+            path: section.slug,
+            pageBuilder: (_, state) => NoTransitionPage(
+              key: state.pageKey,
+              child: SectionPage(menu: menu, section: section),
+            ),
+          ),
+      ],
+    ),
+  ],
+);
+
+/// App-wide router. Auth gate via `redirect`: every route except the welcome
+/// and sign-in pages requires a signed-in user; otherwise the user is sent to
+/// the welcome page.
 final GoRouter appRouter = GoRouter(
-  initialLocation: RouteNames.auth,
+  initialLocation: RouteNames.overview,
   redirect: (context, state) {
     final isSignedIn = getIt<CurrentUser>().value != null;
     final goingToAuth =
+        state.matchedLocation == RouteNames.welcome ||
         state.matchedLocation == RouteNames.auth ||
         state.matchedLocation == RouteNames.register ||
         state.matchedLocation == RouteNames.forgotPassword;
-    if (!isSignedIn && !goingToAuth) return RouteNames.auth;
-    if (isSignedIn && state.matchedLocation == RouteNames.auth) {
-      return RouteNames.overview;
-    }
+    if (!isSignedIn && !goingToAuth) return RouteNames.welcome;
     return null;
   },
   routes: [
+    GoRoute(path: RouteNames.welcome, builder: (_, _) => const WelcomePage()),
     GoRoute(path: RouteNames.auth, builder: (_, _) => const LoginPage()),
     GoRoute(path: RouteNames.register, builder: (_, _) => const RegisterPage()),
     GoRoute(
@@ -149,14 +196,9 @@ final GoRouter appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
-              path: RouteNames.study,
-              builder: (_, _) => const StudyPage(),
+              path: RouteNames.rewards,
+              builder: (_, _) => const RewardsPage(),
             ),
-          ],
-        ),
-        StatefulShellBranch(
-          routes: [
-            GoRoute(path: RouteNames.chat, builder: (_, _) => const ChatPage()),
           ],
         ),
         StatefulShellBranch(
@@ -169,6 +211,24 @@ final GoRouter appRouter = GoRouter(
         ),
       ],
     ),
+    for (final menu in [englishCenter, japaneseCenter, chineseCenter])
+      _center(menu),
+    GoRoute(
+      path: RouteNames.chooseLanguage,
+      builder: (_, state) =>
+          ChooseLanguagePage(initial: state.uri.queryParameters['lang']),
+    ),
+    GoRoute(
+      path: RouteNames.goal(':lang'),
+      builder: (_, state) {
+        final lang = state.pathParameters['lang']!;
+        return BrandTheme(
+          languageCode: lang,
+          child: GoalPage(lang: lang),
+        );
+      },
+    ),
+    GoRoute(path: RouteNames.security, builder: (_, _) => const SecurityPage()),
     GoRoute(
       path: RouteNames.englishTopics,
       builder: (_, state) {

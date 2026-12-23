@@ -15,12 +15,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get navLessons => 'Tổng quan';
 
   @override
-  String get navStudy => 'Học';
-
-  @override
-  String get navChat => 'Trò chuyện';
-
-  @override
   String get navProfile => 'Hồ sơ';
 
   @override
@@ -90,9 +84,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsPersonal => 'Cá nhân';
 
   @override
-  String get settingsNotifications => 'Thông báo';
-
-  @override
   String get settingsCourses => 'Khóa học';
 
   @override
@@ -105,32 +96,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsLogout => 'Đăng xuất';
 
   @override
-  String get settingsSectionAppearanceLanguage => 'Giao diện & ngôn ngữ';
-
-  @override
   String get settingsSectionOther => 'Khác';
-
-  @override
-  String get settingsLanguageRow => 'Ngôn ngữ';
-
-  @override
-  String get settingsDarkMode => 'Chế độ tối';
-
-  @override
-  String get settingsDarkModeSubtitle => 'Sử dụng giao diện tối';
-
-  @override
-  String get settingsNotificationSettings => 'Cài đặt thông báo';
-
-  @override
-  String get settingsNotificationSettingsSubtitle =>
-      'Nhắc nhở học tập hằng ngày';
-
-  @override
-  String get settingsEmailSummary => 'Email tổng kết';
-
-  @override
-  String get settingsEmailSummarySubtitle => 'Nhận email tổng kết tiến độ học';
 
   @override
   String get settingsPrivacyPolicy => 'Chính sách bảo mật';
@@ -139,19 +105,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsTermsOfService => 'Điều khoản dịch vụ';
 
   @override
-  String get settingsRateApp => 'Đánh giá ứng dụng';
-
-  @override
-  String get languageSettingsDescription =>
-      'Chọn ngôn ngữ hiển thị của ứng dụng. Nội dung bài học không bị ảnh hưởng.';
-
-  @override
   String get profileTitle => 'Hồ sơ';
-
-  @override
-  String profileSignedInWith(String provider) {
-    return 'Đăng nhập bằng $provider';
-  }
 
   @override
   String get vocabularyTitle => 'Từ vựng';
@@ -177,46 +131,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learningLanguageJapanese => 'Tiếng Nhật';
 
   @override
-  String get profileStreakLabel => 'Chuỗi ngày';
-
-  @override
-  String get profileTotalXpLabel => 'Tổng XP';
-
-  @override
-  String get profileLessonsLabel => 'Bài học';
-
-  @override
   String get profileVerified => 'Đã xác minh';
 
   @override
-  String get profileSectionAccount => 'Tài khoản';
-
-  @override
-  String get profileSectionOther => 'Khác';
-
-  @override
   String get profileEditProfile => 'Chỉnh sửa hồ sơ';
-
-  @override
-  String get profileEditProfileSubtitle => 'Cập nhật thông tin cá nhân của bạn';
-
-  @override
-  String get profileChangePassword => 'Đổi mật khẩu';
-
-  @override
-  String get profileChangePasswordSubtitle => 'Bảo mật tài khoản của bạn';
-
-  @override
-  String get profileCoursesList => 'Danh sách khóa học';
-
-  @override
-  String get profileCoursesListSubtitle => 'Quản lý các khóa học của bạn';
-
-  @override
-  String get profileHelpSupport => 'Trợ giúp & Hỗ trợ';
-
-  @override
-  String get profilePrivacyPolicy => 'Chính sách bảo mật';
 
   @override
   String get profileLogoutConfirm => 'Bạn có chắc chắn muốn đăng xuất?';
@@ -245,27 +163,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get editProfileNameLabel => 'Tên hiển thị';
-
-  @override
-  String get editProfileNameHint => 'Nhập tên hiển thị';
-
-  @override
-  String get editProfilePhotoLabel => 'Ảnh đại diện (URL)';
-
-  @override
-  String get editProfilePhotoHint => 'Dán đường dẫn ảnh';
-
-  @override
-  String get editProfileGenderLabel => 'Giới tính';
-
-  @override
-  String get editProfileGenderMale => 'Nam';
-
-  @override
-  String get editProfileGenderFemale => 'Nữ';
-
-  @override
-  String get editProfileGenderOther => 'Khác';
 
   @override
   String get editProfileSave => 'Lưu thay đổi';
@@ -341,64 +238,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get contentComingSoon => 'Phần này chưa có nội dung';
 
   @override
-  String get homeNotifications => 'Thông báo';
-
-  @override
-  String get homeNoNotifications => 'Chưa có thông báo mới.';
-
-  @override
-  String homeGreeting(String name) {
-    return 'Chào $name! Hôm nay bạn muốn học gì?';
-  }
-
-  @override
-  String get homeGreetingGuest => 'Chào bạn! Hôm nay bạn muốn học gì?';
-
-  @override
-  String get homePractise => 'Luyện tập ngay';
-
-  @override
-  String get homeChooseLanguage => 'Chọn ngôn ngữ';
-
-  @override
-  String get homePath => 'Lộ trình học';
-
-  @override
-  String homePathSubtitle(String language) {
-    return 'Tiếp tục hành trình $language';
-  }
-
-  @override
-  String get homeSkills => 'Kỹ năng';
-
-  @override
-  String homeSkillsFor(String language) {
-    return 'Kỹ năng · $language';
-  }
-
-  @override
-  String get homeChooseLanguageHint =>
-      'Chọn một ngôn ngữ phía trên để bắt đầu học.';
-
-  @override
-  String get homeStart => 'Bắt đầu';
-
-  @override
-  String get skillGrammarHint => 'Cấu trúc và quy tắc';
-
-  @override
-  String get skillVocabularyHint => 'Mở rộng từ vựng';
-
-  @override
-  String get skillListeningSpeakingHint => 'Luyện nghe và nói';
-
-  @override
-  String get skillReadingHint => 'Đọc hiểu văn bản';
-
-  @override
-  String get skillWritingHint => 'Luyện viết và chữ';
-
-  @override
   String get registerAgeConfirm => 'Tôi đủ 16 tuổi';
 
   @override
@@ -418,4 +257,456 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get verifyEmailChange => 'Đổi email';
+
+  @override
+  String get navRewards => 'Thành tích';
+
+  @override
+  String get navCenterHome => 'Trang chủ';
+
+  @override
+  String get navMore => 'Thêm';
+
+  @override
+  String get navBackToOverview => 'Về Tổng quan';
+
+  @override
+  String get navSwitchLanguage => 'Đổi ngôn ngữ đang học';
+
+  @override
+  String get learningLanguageChinese => 'Tiếng Trung';
+
+  @override
+  String get buildingTitle => 'Phần này đang được xây';
+
+  @override
+  String get rewardsBuilding =>
+      'XP, chuỗi ngày và nhiệm vụ sẽ hiện ở đây khi bạn học bài đầu tiên.';
+
+  @override
+  String get welcomeTitle =>
+      'Học tiếng Anh, Nhật, Trung theo cách của từng ngôn ngữ';
+
+  @override
+  String get welcomeStructureTitle => 'Ba ngôn ngữ, ba cách học riêng';
+
+  @override
+  String get welcomeStructureBody =>
+      'Tiếng Anh cân bằng bốn kỹ năng, tiếng Nhật bắt đầu từ chữ viết, tiếng Trung bắt đầu từ thanh điệu.';
+
+  @override
+  String get welcomeShortTitle => 'Học ngắn, ôn đúng lúc';
+
+  @override
+  String get welcomeShortBody => 'Chọn 5, 10 hoặc 20 phút mỗi ngày.';
+
+  @override
+  String get welcomeVietnameseTitle => 'Giải thích bằng tiếng Việt';
+
+  @override
+  String get welcomeVietnameseBody =>
+      'Kanji và Hán tự có âm Hán Việt để dễ nhớ.';
+
+  @override
+  String get welcomeStart => 'Bắt đầu';
+
+  @override
+  String get welcomeHaveAccount => 'Tôi đã có tài khoản';
+
+  @override
+  String get chooseLanguageTitle => 'Bạn muốn học ngôn ngữ nào?';
+
+  @override
+  String get chooseLanguageLater => 'Bạn có thể thêm ngôn ngữ khác sau.';
+
+  @override
+  String get chooseLanguageSkip => 'Để sau';
+
+  @override
+  String get chooseLanguageContinue => 'Tiếp tục';
+
+  @override
+  String get studyingTag => 'Đang học';
+
+  @override
+  String get pitchEnglish => 'Từ A1, cân bằng 4 kỹ năng';
+
+  @override
+  String get pitchJapanese => 'Từ bảng chữ, hướng tới JLPT';
+
+  @override
+  String get pitchChinese => 'Từ thanh điệu, hướng tới HSK';
+
+  @override
+  String goalTitle(String language) {
+    return 'Mục tiêu: $language';
+  }
+
+  @override
+  String get goalReason => 'Vì sao bạn học?';
+
+  @override
+  String get reasonTravel => 'Du lịch';
+
+  @override
+  String get reasonWork => 'Công việc';
+
+  @override
+  String get reasonExam => 'Thi';
+
+  @override
+  String get reasonHobby => 'Sở thích';
+
+  @override
+  String get goalMinutes => 'Mỗi ngày bạn học bao lâu?';
+
+  @override
+  String goalMinutesOption(int minutes) {
+    return '$minutes phút';
+  }
+
+  @override
+  String get goalStart => 'Bạn đã biết gì chưa?';
+
+  @override
+  String get goalStartNew => 'Mới bắt đầu, học từ Hiragana';
+
+  @override
+  String get goalStartKana => 'Tôi đã biết Kana';
+
+  @override
+  String goalLevelNote(String level) {
+    return 'Bạn bắt đầu ở cấp $level. Các cấp cao hơn sẽ mở khi có bài học.';
+  }
+
+  @override
+  String get goalSave => 'Lưu mục tiêu';
+
+  @override
+  String get goalEnter => 'Vào học';
+
+  @override
+  String get goalChange => 'Đổi mục tiêu';
+
+  @override
+  String overviewGreeting(String name, int minutes) {
+    return 'Chào $name! Hôm nay mình học $minutes phút nhé.';
+  }
+
+  @override
+  String overviewGoalTotal(int count) {
+    return 'Tổng mục tiêu của $count ngôn ngữ bạn đang học.';
+  }
+
+  @override
+  String get overviewEmptyTitle => 'Bạn muốn bắt đầu với ngôn ngữ nào?';
+
+  @override
+  String get overviewEmptyBody => 'Mỗi ngôn ngữ có lộ trình và cách học riêng.';
+
+  @override
+  String get overviewChooseLanguage => 'Chọn ngôn ngữ';
+
+  @override
+  String get addLanguage => 'Thêm ngôn ngữ';
+
+  @override
+  String enrollmentSummary(String level, int minutes) {
+    return 'Cấp $level, $minutes phút mỗi ngày';
+  }
+
+  @override
+  String get enrollmentHidden => 'Đang ẩn, mục tiêu vẫn được giữ';
+
+  @override
+  String centerHeadline(String language, String level) {
+    return '$language, cấp $level';
+  }
+
+  @override
+  String centerFirstLesson(int minutes) {
+    return 'Mục tiêu $minutes phút mỗi ngày. Bài học đầu tiên đang được soạn và sẽ hiện ở đây.';
+  }
+
+  @override
+  String get levelHere => 'Bắt đầu ở đây';
+
+  @override
+  String get levelKnown => 'Đã biết';
+
+  @override
+  String get levelAfterKana => 'Sau Kana';
+
+  @override
+  String get levelSoon => 'Sắp có';
+
+  @override
+  String get sectionRoadmap => 'Lộ trình';
+
+  @override
+  String get sectionSkills => 'Kỹ năng';
+
+  @override
+  String get sectionGrammar => 'Ngữ pháp';
+
+  @override
+  String get sectionVocabulary => 'Từ vựng';
+
+  @override
+  String get skillListening => 'Nghe';
+
+  @override
+  String get skillSpeaking => 'Nói';
+
+  @override
+  String get skillReading => 'Đọc';
+
+  @override
+  String get skillWriting => 'Viết';
+
+  @override
+  String get enSkillsTitle => 'Bốn kỹ năng';
+
+  @override
+  String get enSkillsOpen => 'Mở kỹ năng';
+
+  @override
+  String get enListeningAbout => 'Hội thoại ngắn, nghe lại và đổi tốc độ';
+
+  @override
+  String get enSpeakingAbout => 'Ghi âm rồi so với giọng mẫu';
+
+  @override
+  String get enReadingAbout => 'Chạm vào từ để tra nghĩa';
+
+  @override
+  String get enWritingAbout => 'Sắp xếp và dựng câu';
+
+  @override
+  String get enLevels => 'Lộ trình CEFR';
+
+  @override
+  String get enRoadmapAbout =>
+      'Lộ trình A1 chia theo chương, mỗi chương là một tình huống thật như chào hỏi hay đi mua sắm.';
+
+  @override
+  String get enSkillsAbout =>
+      'Luyện riêng nghe, nói, đọc, viết và xem kỹ năng nào đang chậm hơn.';
+
+  @override
+  String get enGrammarAbout =>
+      'Tra và học từng điểm ngữ pháp mà không cần đi theo lộ trình.';
+
+  @override
+  String get enVocabularyAbout =>
+      'Từ theo cấp và theo bài, có phiên âm, ví dụ và lịch ôn.';
+
+  @override
+  String get jaScriptGroup => 'Chữ viết';
+
+  @override
+  String get jaScriptHouse => 'Nhà chữ viết';
+
+  @override
+  String get jaHiraganaAbout => '46 chữ cơ bản, học đầu tiên';
+
+  @override
+  String get jaKatakanaAbout => '46 chữ, dùng cho từ mượn';
+
+  @override
+  String get jaKanjiAbout => 'Nghĩa, âm On, âm Kun và luyện viết';
+
+  @override
+  String get jaLevels => 'Đường lên JLPT';
+
+  @override
+  String get jaRoadmapAbout =>
+      'Bắt đầu từ chặng Kana, rồi lên N5 theo từng mục tiêu.';
+
+  @override
+  String get jaGrammarAbout =>
+      'Từng mẫu câu N5, có cách ghép và ví dụ kèm furigana.';
+
+  @override
+  String get jaVocabularyAbout =>
+      'Từ N5 theo bài, có cách đọc, ví dụ và lịch ôn.';
+
+  @override
+  String get cjkSkillsAbout => 'Luyện nghe, nói, đọc và viết câu.';
+
+  @override
+  String get zhSoundGroup => 'Âm và Chữ';
+
+  @override
+  String get zhSoundAbout => 'Lối vào Pinyin, bốn thanh và Hán tự.';
+
+  @override
+  String get zhTonesTitle => 'Tai nghe thanh điệu';
+
+  @override
+  String get zhTonesIntro => 'Cùng âm “ma”, đổi thanh là đổi nghĩa.';
+
+  @override
+  String get zhTonesOpen => 'Mở phần 4 thanh';
+
+  @override
+  String zhTone(int number) {
+    return 'Thanh $number';
+  }
+
+  @override
+  String get zhTone1 => 'ngang, cao';
+
+  @override
+  String get zhTone2 => 'đi lên';
+
+  @override
+  String get zhTone3 => 'thấp, xuống rồi lên';
+
+  @override
+  String get zhTone4 => 'đi xuống';
+
+  @override
+  String get zhLevels => 'Lộ trình HSK';
+
+  @override
+  String get zhRoadmapAbout =>
+      'Lộ trình HSK 1 theo bài khóa. Mỗi bài có 5 bước: nghe, từ mới, mẫu câu, Hán tự, nói lại.';
+
+  @override
+  String get zhPinyin => 'Pinyin';
+
+  @override
+  String get zhPinyinAbout =>
+      'Bảng thanh mẫu, vận mẫu và các âm tiết, nghe được đủ các thanh có thật.';
+
+  @override
+  String get zhTones => '4 thanh';
+
+  @override
+  String get zhTonesAbout =>
+      'Luyện tai phân biệt bốn thanh, ưu tiên cặp thanh bạn hay nhầm.';
+
+  @override
+  String get zhHanzi => 'Hán tự';
+
+  @override
+  String get zhHanziAbout => 'Tập viết 10 chữ đầu tiên theo đúng thứ tự nét.';
+
+  @override
+  String get zhVocabularyAbout =>
+      'Từ HSK 1 theo bài khóa, có pinyin, ví dụ và lịch ôn.';
+
+  @override
+  String get zhGrammarAbout => 'Từng mẫu câu HSK 1, so sánh với tiếng Việt.';
+
+  @override
+  String get settingsAccount => 'Tài khoản';
+
+  @override
+  String get settingsSecurity => 'Mật khẩu và thiết bị';
+
+  @override
+  String get settingsTimezone => 'Múi giờ';
+
+  @override
+  String settingsTimezoneNote(String timezone) {
+    return '$timezone, dùng để tính ngày học';
+  }
+
+  @override
+  String settingsTimezoneUse(String timezone) {
+    return 'Đổi sang $timezone';
+  }
+
+  @override
+  String get settingsDisplay => 'Hiển thị';
+
+  @override
+  String get settingsTheme => 'Giao diện';
+
+  @override
+  String get themeSystem => 'Theo thiết bị';
+
+  @override
+  String get themeLight => 'Sáng';
+
+  @override
+  String get themeDark => 'Tối';
+
+  @override
+  String get settingsTextSize => 'Cỡ chữ';
+
+  @override
+  String get textMedium => 'Vừa';
+
+  @override
+  String get textLarge => 'Lớn';
+
+  @override
+  String get textXlarge => 'Rất lớn';
+
+  @override
+  String get settingsReduceMotion => 'Giảm chuyển động';
+
+  @override
+  String get settingsMyLanguages => 'Ngôn ngữ của tôi';
+
+  @override
+  String get languageHide => 'Ẩn';
+
+  @override
+  String get languageShow => 'Hiện lại';
+
+  @override
+  String languageHideTitle(String language) {
+    return 'Ẩn $language?';
+  }
+
+  @override
+  String languageHideBody(String language) {
+    return '$language sẽ không hiện ở Tổng quan. Tiến độ và mục tiêu vẫn được giữ.';
+  }
+
+  @override
+  String get languageHideCancel => 'Giữ lại';
+
+  @override
+  String get passwordCurrent => 'Mật khẩu hiện tại';
+
+  @override
+  String get passwordNew => 'Mật khẩu mới (ít nhất 8 ký tự)';
+
+  @override
+  String get passwordShow => 'Hiện mật khẩu';
+
+  @override
+  String get passwordHide => 'Ẩn mật khẩu';
+
+  @override
+  String get passwordChanged =>
+      'Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.';
+
+  @override
+  String get devicesTitle => 'Thiết bị đang đăng nhập';
+
+  @override
+  String get deviceWeb => 'Trình duyệt Web';
+
+  @override
+  String get deviceIos => 'App trên iPhone, iPad';
+
+  @override
+  String get deviceAndroid => 'App trên Android';
+
+  @override
+  String get deviceCurrent => 'Thiết bị này';
+
+  @override
+  String deviceDates(String created, String seen) {
+    return 'Đăng nhập ngày $created, dùng gần nhất ngày $seen';
+  }
+
+  @override
+  String get passwordSave => 'Đổi mật khẩu';
 }

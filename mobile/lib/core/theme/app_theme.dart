@@ -158,4 +158,25 @@ class AppTheme {
           TargetPlatform.iOS: FadeForwardsPageTransitionsBuilder(),
         },
       );
+
+  /// For people who asked to reduce motion.
+  static const PageTransitionsTheme noTransitions = PageTransitionsTheme(
+    builders: {
+      TargetPlatform.android: _NoTransition(),
+      TargetPlatform.iOS: _NoTransition(),
+    },
+  );
+}
+
+class _NoTransition extends PageTransitionsBuilder {
+  const _NoTransition();
+
+  @override
+  Widget buildTransitions<T>(
+    PageRoute<T> route,
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => child;
 }

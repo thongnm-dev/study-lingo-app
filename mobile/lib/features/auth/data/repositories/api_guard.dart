@@ -11,7 +11,16 @@ Future<T> guardApi<T>(Future<T> Function() call) async {
   } on DioException catch (e) {
     final body = e.response?.data;
     if (body case {'error': {'message': final String message}}) {
-      throw AuthException(message);
+      throw AuthException(
+        message,
+        fields: switch (body) {
+          {
+            'error': {'details': {'fields': final Map<String, dynamic> fields}},
+          } =>
+            fields.cast<String, String>(),
+          _ => const {},
+        },
+      );
     }
     throw AuthException(
       e.response == null

@@ -15,12 +15,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navLessons => '概要';
 
   @override
-  String get navStudy => '学習';
-
-  @override
-  String get navChat => 'チャット';
-
-  @override
   String get navProfile => 'プロフィール';
 
   @override
@@ -86,9 +80,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsPersonal => 'アカウント';
 
   @override
-  String get settingsNotifications => '通知';
-
-  @override
   String get settingsCourses => 'コース';
 
   @override
@@ -101,31 +92,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLogout => 'ログアウト';
 
   @override
-  String get settingsSectionAppearanceLanguage => '外観と言語';
-
-  @override
   String get settingsSectionOther => 'その他';
-
-  @override
-  String get settingsLanguageRow => '言語';
-
-  @override
-  String get settingsDarkMode => 'ダークモード';
-
-  @override
-  String get settingsDarkModeSubtitle => 'ダークテーマを使用する';
-
-  @override
-  String get settingsNotificationSettings => '通知設定';
-
-  @override
-  String get settingsNotificationSettingsSubtitle => '毎日の学習リマインダー';
-
-  @override
-  String get settingsEmailSummary => 'メール要約';
-
-  @override
-  String get settingsEmailSummarySubtitle => '週次の進捗メールを受け取る';
 
   @override
   String get settingsPrivacyPolicy => 'プライバシーポリシー';
@@ -134,19 +101,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsTermsOfService => '利用規約';
 
   @override
-  String get settingsRateApp => 'アプリを評価する';
-
-  @override
-  String get languageSettingsDescription =>
-      'アプリの表示言語を選択してください。学習コンテンツには影響しません。';
-
-  @override
   String get profileTitle => 'プロフィール';
-
-  @override
-  String profileSignedInWith(String provider) {
-    return '$providerでログイン中';
-  }
 
   @override
   String get vocabularyTitle => '単語';
@@ -172,46 +127,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get learningLanguageJapanese => '日本語';
 
   @override
-  String get profileStreakLabel => '連続日数';
-
-  @override
-  String get profileTotalXpLabel => '合計XP';
-
-  @override
-  String get profileLessonsLabel => 'レッスン';
-
-  @override
   String get profileVerified => '認証済み';
 
   @override
-  String get profileSectionAccount => 'アカウント';
-
-  @override
-  String get profileSectionOther => 'その他';
-
-  @override
   String get profileEditProfile => 'プロフィールを編集';
-
-  @override
-  String get profileEditProfileSubtitle => '個人情報を更新する';
-
-  @override
-  String get profileChangePassword => 'パスワードを変更';
-
-  @override
-  String get profileChangePasswordSubtitle => 'アカウントを安全に保つ';
-
-  @override
-  String get profileCoursesList => 'コース一覧';
-
-  @override
-  String get profileCoursesListSubtitle => '受講中のコースを管理する';
-
-  @override
-  String get profileHelpSupport => 'ヘルプ＆サポート';
-
-  @override
-  String get profilePrivacyPolicy => 'プライバシーポリシー';
 
   @override
   String get profileLogoutConfirm => 'ログアウトしてもよろしいですか？';
@@ -239,27 +158,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get editProfileNameLabel => '表示名';
-
-  @override
-  String get editProfileNameHint => '表示名を入力';
-
-  @override
-  String get editProfilePhotoLabel => 'アバター（URL）';
-
-  @override
-  String get editProfilePhotoHint => '画像URLを貼り付け';
-
-  @override
-  String get editProfileGenderLabel => '性別';
-
-  @override
-  String get editProfileGenderMale => '男性';
-
-  @override
-  String get editProfileGenderFemale => '女性';
-
-  @override
-  String get editProfileGenderOther => 'その他';
 
   @override
   String get editProfileSave => '変更を保存';
@@ -335,63 +233,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get contentComingSoon => 'まだ内容がありません';
 
   @override
-  String get homeNotifications => 'お知らせ';
-
-  @override
-  String get homeNoNotifications => '新しいお知らせはありません。';
-
-  @override
-  String homeGreeting(String name) {
-    return '$nameさん、今日は何を学びますか？';
-  }
-
-  @override
-  String get homeGreetingGuest => 'こんにちは！今日は何を学びますか？';
-
-  @override
-  String get homePractise => '今すぐ練習';
-
-  @override
-  String get homeChooseLanguage => '言語を選ぶ';
-
-  @override
-  String get homePath => '学習コース';
-
-  @override
-  String homePathSubtitle(String language) {
-    return '$languageの学習を続ける';
-  }
-
-  @override
-  String get homeSkills => 'スキル';
-
-  @override
-  String homeSkillsFor(String language) {
-    return 'スキル · $language';
-  }
-
-  @override
-  String get homeChooseLanguageHint => '上の言語を選んで学習を始めましょう。';
-
-  @override
-  String get homeStart => '始める';
-
-  @override
-  String get skillGrammarHint => '文型とルール';
-
-  @override
-  String get skillVocabularyHint => '語彙を増やす';
-
-  @override
-  String get skillListeningSpeakingHint => '聞く・話す練習';
-
-  @override
-  String get skillReadingHint => '文章の読解';
-
-  @override
-  String get skillWritingHint => '書く練習と文字';
-
-  @override
   String get registerAgeConfirm => '16歳以上です';
 
   @override
@@ -410,4 +251,440 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get verifyEmailChange => 'メールアドレスを変更';
+
+  @override
+  String get navRewards => '実績';
+
+  @override
+  String get navCenterHome => 'ホーム';
+
+  @override
+  String get navMore => 'その他';
+
+  @override
+  String get navBackToOverview => '概要に戻る';
+
+  @override
+  String get navSwitchLanguage => '学習言語を切り替える';
+
+  @override
+  String get learningLanguageChinese => '中国語';
+
+  @override
+  String get buildingTitle => 'この部分は準備中です';
+
+  @override
+  String get rewardsBuilding => '最初のレッスンを学ぶと、XP、連続日数、クエストがここに表示されます。';
+
+  @override
+  String get welcomeTitle => '英語、日本語、中国語を、それぞれに合った方法で';
+
+  @override
+  String get welcomeStructureTitle => '三つの言語、三つの学び方';
+
+  @override
+  String get welcomeStructureBody => '英語は四技能をバランスよく、日本語は文字から、中国語は声調から始めます。';
+
+  @override
+  String get welcomeShortTitle => '短く学び、ちょうどよく復習';
+
+  @override
+  String get welcomeShortBody => '1日5分、10分、20分から選べます。';
+
+  @override
+  String get welcomeVietnameseTitle => 'ベトナム語で解説';
+
+  @override
+  String get welcomeVietnameseBody => '漢字には覚えやすいように漢越音が付きます。';
+
+  @override
+  String get welcomeStart => 'はじめる';
+
+  @override
+  String get welcomeHaveAccount => 'アカウントを持っています';
+
+  @override
+  String get chooseLanguageTitle => 'どの言語を学びますか？';
+
+  @override
+  String get chooseLanguageLater => '他の言語は後から追加できます。';
+
+  @override
+  String get chooseLanguageSkip => 'あとで';
+
+  @override
+  String get chooseLanguageContinue => '続ける';
+
+  @override
+  String get studyingTag => '学習中';
+
+  @override
+  String get pitchEnglish => 'A1から、四技能をバランスよく';
+
+  @override
+  String get pitchJapanese => '文字から、JLPTを目指して';
+
+  @override
+  String get pitchChinese => '声調から、HSKを目指して';
+
+  @override
+  String goalTitle(String language) {
+    return '目標：$language';
+  }
+
+  @override
+  String get goalReason => '学ぶ理由は？';
+
+  @override
+  String get reasonTravel => '旅行';
+
+  @override
+  String get reasonWork => '仕事';
+
+  @override
+  String get reasonExam => '試験';
+
+  @override
+  String get reasonHobby => '趣味';
+
+  @override
+  String get goalMinutes => '1日にどのくらい学びますか？';
+
+  @override
+  String goalMinutesOption(int minutes) {
+    return '$minutes分';
+  }
+
+  @override
+  String get goalStart => 'もう知っていますか？';
+
+  @override
+  String get goalStartNew => '初めてなので、ひらがなから';
+
+  @override
+  String get goalStartKana => 'かなはもう知っています';
+
+  @override
+  String goalLevelNote(String level) {
+    return 'レベル$levelから始めます。上のレベルはレッスンが整うと開きます。';
+  }
+
+  @override
+  String get goalSave => '目標を保存';
+
+  @override
+  String get goalEnter => '学習を始める';
+
+  @override
+  String get goalChange => '目標を変更';
+
+  @override
+  String overviewGreeting(String name, int minutes) {
+    return '$nameさん、こんにちは！今日は$minutes分学びましょう。';
+  }
+
+  @override
+  String overviewGoalTotal(int count) {
+    return '学習中の$count言語の合計目標です。';
+  }
+
+  @override
+  String get overviewEmptyTitle => 'どの言語から始めますか？';
+
+  @override
+  String get overviewEmptyBody => '言語ごとに学習の流れが違います。';
+
+  @override
+  String get overviewChooseLanguage => '言語を選ぶ';
+
+  @override
+  String get addLanguage => '言語を追加';
+
+  @override
+  String enrollmentSummary(String level, int minutes) {
+    return 'レベル$level、1日$minutes分';
+  }
+
+  @override
+  String get enrollmentHidden => '非表示中、目標は残っています';
+
+  @override
+  String centerHeadline(String language, String level) {
+    return '$language、レベル$level';
+  }
+
+  @override
+  String centerFirstLesson(int minutes) {
+    return '目標は1日$minutes分です。最初のレッスンは作成中で、ここに表示されます。';
+  }
+
+  @override
+  String get levelHere => 'ここから';
+
+  @override
+  String get levelKnown => '習得済み';
+
+  @override
+  String get levelAfterKana => 'かなの後';
+
+  @override
+  String get levelSoon => '近日公開';
+
+  @override
+  String get sectionRoadmap => '学習の流れ';
+
+  @override
+  String get sectionSkills => '技能';
+
+  @override
+  String get sectionGrammar => '文法';
+
+  @override
+  String get sectionVocabulary => '語彙';
+
+  @override
+  String get skillListening => '聞く';
+
+  @override
+  String get skillSpeaking => '話す';
+
+  @override
+  String get skillReading => '読む';
+
+  @override
+  String get skillWriting => '書く';
+
+  @override
+  String get enSkillsTitle => '四技能';
+
+  @override
+  String get enSkillsOpen => '技能を開く';
+
+  @override
+  String get enListeningAbout => '短い会話を、くり返しや速度変更で';
+
+  @override
+  String get enSpeakingAbout => '録音してお手本と比べる';
+
+  @override
+  String get enReadingAbout => '単語をタップして意味を調べる';
+
+  @override
+  String get enWritingAbout => '並べ替えて文を作る';
+
+  @override
+  String get enLevels => 'CEFRレベル';
+
+  @override
+  String get enRoadmapAbout => 'A1は章に分かれ、挨拶や買い物など実際の場面を扱います。';
+
+  @override
+  String get enSkillsAbout => '四技能を個別に練習し、遅れている技能を確認できます。';
+
+  @override
+  String get enGrammarAbout => '学習の流れと別に、文法を一つずつ学べます。';
+
+  @override
+  String get enVocabularyAbout => 'レベルやレッスンごとの単語。発音、例文、復習付き。';
+
+  @override
+  String get jaScriptGroup => '文字';
+
+  @override
+  String get jaScriptHouse => '文字の家';
+
+  @override
+  String get jaHiraganaAbout => '基本の46文字、最初に学びます';
+
+  @override
+  String get jaKatakanaAbout => '46文字、外来語に使います';
+
+  @override
+  String get jaKanjiAbout => '意味、音読み、訓読み、書く練習';
+
+  @override
+  String get jaLevels => 'JLPTへの道';
+
+  @override
+  String get jaRoadmapAbout => 'かなから始め、目標ごとにN5へ進みます。';
+
+  @override
+  String get jaGrammarAbout => 'N5の文型を、作り方とふりがな付きの例文で。';
+
+  @override
+  String get jaVocabularyAbout => 'レッスンごとのN5単語。読み方、例文、復習付き。';
+
+  @override
+  String get cjkSkillsAbout => '聞く、話す、読む、文を書く練習。';
+
+  @override
+  String get zhSoundGroup => '音と文字';
+
+  @override
+  String get zhSoundAbout => 'ピンイン、四声、漢字への入り口。';
+
+  @override
+  String get zhTonesTitle => '声調を聞き分ける';
+
+  @override
+  String get zhTonesIntro => '同じ「ma」でも声調で意味が変わります。';
+
+  @override
+  String get zhTonesOpen => '四声を開く';
+
+  @override
+  String zhTone(int number) {
+    return '第$number声';
+  }
+
+  @override
+  String get zhTone1 => '高く平ら';
+
+  @override
+  String get zhTone2 => '上がる';
+
+  @override
+  String get zhTone3 => '低く、下がって上がる';
+
+  @override
+  String get zhTone4 => '下がる';
+
+  @override
+  String get zhLevels => 'HSKレベル';
+
+  @override
+  String get zhRoadmapAbout => 'HSK1は本文に沿って進みます。各課は、聞く、新出単語、文型、漢字、言い直しの5段階。';
+
+  @override
+  String get zhPinyin => 'ピンイン';
+
+  @override
+  String get zhPinyinAbout => '声母、韻母、音節の表。実在する声調をすべて聞けます。';
+
+  @override
+  String get zhTones => '四声';
+
+  @override
+  String get zhTonesAbout => '四声を聞き分ける練習。間違えやすい組を優先します。';
+
+  @override
+  String get zhHanzi => '漢字';
+
+  @override
+  String get zhHanziAbout => '最初の10字を正しい筆順で書く練習。';
+
+  @override
+  String get zhVocabularyAbout => '課ごとのHSK1単語。ピンイン、例文、復習付き。';
+
+  @override
+  String get zhGrammarAbout => 'HSK1の文型を、ベトナム語と比べながら。';
+
+  @override
+  String get settingsAccount => 'アカウント';
+
+  @override
+  String get settingsSecurity => 'パスワードと端末';
+
+  @override
+  String get settingsTimezone => 'タイムゾーン';
+
+  @override
+  String settingsTimezoneNote(String timezone) {
+    return '$timezone、学習日の計算に使います';
+  }
+
+  @override
+  String settingsTimezoneUse(String timezone) {
+    return '$timezoneに変更';
+  }
+
+  @override
+  String get settingsDisplay => '表示';
+
+  @override
+  String get settingsTheme => 'テーマ';
+
+  @override
+  String get themeSystem => '端末に合わせる';
+
+  @override
+  String get themeLight => 'ライト';
+
+  @override
+  String get themeDark => 'ダーク';
+
+  @override
+  String get settingsTextSize => '文字サイズ';
+
+  @override
+  String get textMedium => '標準';
+
+  @override
+  String get textLarge => '大';
+
+  @override
+  String get textXlarge => '特大';
+
+  @override
+  String get settingsReduceMotion => '動きを減らす';
+
+  @override
+  String get settingsMyLanguages => '学習中の言語';
+
+  @override
+  String get languageHide => '非表示';
+
+  @override
+  String get languageShow => '再表示';
+
+  @override
+  String languageHideTitle(String language) {
+    return '$languageを非表示にしますか？';
+  }
+
+  @override
+  String languageHideBody(String language) {
+    return '$languageは概要に表示されなくなります。進捗と目標は残ります。';
+  }
+
+  @override
+  String get languageHideCancel => '残す';
+
+  @override
+  String get passwordCurrent => '現在のパスワード';
+
+  @override
+  String get passwordNew => '新しいパスワード（8文字以上）';
+
+  @override
+  String get passwordShow => 'パスワードを表示';
+
+  @override
+  String get passwordHide => 'パスワードを隠す';
+
+  @override
+  String get passwordChanged => 'パスワードを変更しました。他の端末はログアウトされました。';
+
+  @override
+  String get devicesTitle => 'ログイン中の端末';
+
+  @override
+  String get deviceWeb => 'ウェブブラウザ';
+
+  @override
+  String get deviceIos => 'iPhone・iPadのアプリ';
+
+  @override
+  String get deviceAndroid => 'Androidのアプリ';
+
+  @override
+  String get deviceCurrent => 'この端末';
+
+  @override
+  String deviceDates(String created, String seen) {
+    return 'ログイン：$created、最終利用：$seen';
+  }
+
+  @override
+  String get passwordSave => 'パスワードを変更';
 }

@@ -15,12 +15,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get navLessons => 'Overview';
 
   @override
-  String get navStudy => 'Study';
-
-  @override
-  String get navChat => 'Chat';
-
-  @override
   String get navProfile => 'Profile';
 
   @override
@@ -90,9 +84,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsPersonal => 'Personal';
 
   @override
-  String get settingsNotifications => 'Notifications';
-
-  @override
   String get settingsCourses => 'Courses';
 
   @override
@@ -105,31 +96,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsLogout => 'Sign out';
 
   @override
-  String get settingsSectionAppearanceLanguage => 'Appearance & Language';
-
-  @override
   String get settingsSectionOther => 'Other';
-
-  @override
-  String get settingsLanguageRow => 'Language';
-
-  @override
-  String get settingsDarkMode => 'Dark mode';
-
-  @override
-  String get settingsDarkModeSubtitle => 'Use the dark theme';
-
-  @override
-  String get settingsNotificationSettings => 'Notification settings';
-
-  @override
-  String get settingsNotificationSettingsSubtitle => 'Daily study reminders';
-
-  @override
-  String get settingsEmailSummary => 'Email summary';
-
-  @override
-  String get settingsEmailSummarySubtitle => 'Receive a weekly progress email';
 
   @override
   String get settingsPrivacyPolicy => 'Privacy policy';
@@ -138,19 +105,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsTermsOfService => 'Terms of service';
 
   @override
-  String get settingsRateApp => 'Rate the app';
-
-  @override
-  String get languageSettingsDescription =>
-      'Choose the app\'s display language. Lesson content is not affected.';
-
-  @override
   String get profileTitle => 'Profile';
-
-  @override
-  String profileSignedInWith(String provider) {
-    return 'Signed in with $provider';
-  }
 
   @override
   String get vocabularyTitle => 'Vocabulary';
@@ -176,46 +131,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get learningLanguageJapanese => 'Japanese';
 
   @override
-  String get profileStreakLabel => 'Day streak';
-
-  @override
-  String get profileTotalXpLabel => 'Total XP';
-
-  @override
-  String get profileLessonsLabel => 'Lessons';
-
-  @override
   String get profileVerified => 'Verified';
 
   @override
-  String get profileSectionAccount => 'Account';
-
-  @override
-  String get profileSectionOther => 'Other';
-
-  @override
   String get profileEditProfile => 'Edit profile';
-
-  @override
-  String get profileEditProfileSubtitle => 'Update your personal information';
-
-  @override
-  String get profileChangePassword => 'Change password';
-
-  @override
-  String get profileChangePasswordSubtitle => 'Keep your account secure';
-
-  @override
-  String get profileCoursesList => 'My courses';
-
-  @override
-  String get profileCoursesListSubtitle => 'Manage your enrolled courses';
-
-  @override
-  String get profileHelpSupport => 'Help & Support';
-
-  @override
-  String get profilePrivacyPolicy => 'Privacy policy';
 
   @override
   String get profileLogoutConfirm => 'Are you sure you want to sign out?';
@@ -244,27 +163,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editProfileNameLabel => 'Display name';
-
-  @override
-  String get editProfileNameHint => 'Enter your display name';
-
-  @override
-  String get editProfilePhotoLabel => 'Avatar (URL)';
-
-  @override
-  String get editProfilePhotoHint => 'Paste an image URL';
-
-  @override
-  String get editProfileGenderLabel => 'Gender';
-
-  @override
-  String get editProfileGenderMale => 'Male';
-
-  @override
-  String get editProfileGenderFemale => 'Female';
-
-  @override
-  String get editProfileGenderOther => 'Other';
 
   @override
   String get editProfileSave => 'Save changes';
@@ -340,64 +238,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contentComingSoon => 'No content here yet';
 
   @override
-  String get homeNotifications => 'Notifications';
-
-  @override
-  String get homeNoNotifications => 'No new notifications.';
-
-  @override
-  String homeGreeting(String name) {
-    return 'Hi $name! What would you like to learn today?';
-  }
-
-  @override
-  String get homeGreetingGuest => 'Hi! What would you like to learn today?';
-
-  @override
-  String get homePractise => 'Practise now';
-
-  @override
-  String get homeChooseLanguage => 'Choose a language';
-
-  @override
-  String get homePath => 'Learning path';
-
-  @override
-  String homePathSubtitle(String language) {
-    return 'Continue your $language journey';
-  }
-
-  @override
-  String get homeSkills => 'Skills';
-
-  @override
-  String homeSkillsFor(String language) {
-    return 'Skills · $language';
-  }
-
-  @override
-  String get homeChooseLanguageHint =>
-      'Choose a language above to start learning.';
-
-  @override
-  String get homeStart => 'Start';
-
-  @override
-  String get skillGrammarHint => 'Structures and rules';
-
-  @override
-  String get skillVocabularyHint => 'Grow your vocabulary';
-
-  @override
-  String get skillListeningSpeakingHint => 'Listening and speaking';
-
-  @override
-  String get skillReadingHint => 'Reading comprehension';
-
-  @override
-  String get skillWritingHint => 'Writing and characters';
-
-  @override
   String get registerAgeConfirm => 'I am at least 16 years old';
 
   @override
@@ -417,4 +257,459 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifyEmailChange => 'Change email';
+
+  @override
+  String get navRewards => 'Achievements';
+
+  @override
+  String get navCenterHome => 'Home';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get navBackToOverview => 'Back to overview';
+
+  @override
+  String get navSwitchLanguage => 'Switch language';
+
+  @override
+  String get learningLanguageChinese => 'Chinese';
+
+  @override
+  String get buildingTitle => 'This part is being built';
+
+  @override
+  String get rewardsBuilding =>
+      'XP, streaks and quests will appear here once you study your first lesson.';
+
+  @override
+  String get welcomeTitle =>
+      'Learn English, Japanese and Chinese, each in its own way';
+
+  @override
+  String get welcomeStructureTitle => 'Three languages, three ways to learn';
+
+  @override
+  String get welcomeStructureBody =>
+      'English balances four skills, Japanese starts from its scripts, Chinese starts from its tones.';
+
+  @override
+  String get welcomeShortTitle => 'Short lessons, timely review';
+
+  @override
+  String get welcomeShortBody => 'Pick 5, 10 or 20 minutes a day.';
+
+  @override
+  String get welcomeVietnameseTitle => 'Explained in Vietnamese';
+
+  @override
+  String get welcomeVietnameseBody =>
+      'Kanji and Hanzi come with Sino-Vietnamese readings to help you remember.';
+
+  @override
+  String get welcomeStart => 'Get started';
+
+  @override
+  String get welcomeHaveAccount => 'I already have an account';
+
+  @override
+  String get chooseLanguageTitle => 'Which language do you want to learn?';
+
+  @override
+  String get chooseLanguageLater => 'You can add another language later.';
+
+  @override
+  String get chooseLanguageSkip => 'Not now';
+
+  @override
+  String get chooseLanguageContinue => 'Continue';
+
+  @override
+  String get studyingTag => 'Learning';
+
+  @override
+  String get pitchEnglish => 'From A1, four balanced skills';
+
+  @override
+  String get pitchJapanese => 'From the scripts, towards JLPT';
+
+  @override
+  String get pitchChinese => 'From the tones, towards HSK';
+
+  @override
+  String goalTitle(String language) {
+    return 'Goal: $language';
+  }
+
+  @override
+  String get goalReason => 'Why are you learning?';
+
+  @override
+  String get reasonTravel => 'Travel';
+
+  @override
+  String get reasonWork => 'Work';
+
+  @override
+  String get reasonExam => 'Exam';
+
+  @override
+  String get reasonHobby => 'Hobby';
+
+  @override
+  String get goalMinutes => 'How long will you study each day?';
+
+  @override
+  String goalMinutesOption(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get goalStart => 'Do you know any yet?';
+
+  @override
+  String get goalStartNew => 'I\'m new, start with Hiragana';
+
+  @override
+  String get goalStartKana => 'I already know Kana';
+
+  @override
+  String goalLevelNote(String level) {
+    return 'You start at level $level. Higher levels open when their lessons are ready.';
+  }
+
+  @override
+  String get goalSave => 'Save goal';
+
+  @override
+  String get goalEnter => 'Start learning';
+
+  @override
+  String get goalChange => 'Change goal';
+
+  @override
+  String overviewGreeting(String name, int minutes) {
+    return 'Hi $name! Let\'s study $minutes minutes today.';
+  }
+
+  @override
+  String overviewGoalTotal(int count) {
+    return 'The total goal of the $count languages you study.';
+  }
+
+  @override
+  String get overviewEmptyTitle => 'Which language do you want to start with?';
+
+  @override
+  String get overviewEmptyBody =>
+      'Each language has its own path and way of learning.';
+
+  @override
+  String get overviewChooseLanguage => 'Choose a language';
+
+  @override
+  String get addLanguage => 'Add a language';
+
+  @override
+  String enrollmentSummary(String level, int minutes) {
+    return 'Level $level, $minutes minutes a day';
+  }
+
+  @override
+  String get enrollmentHidden => 'Hidden, your goal is kept';
+
+  @override
+  String centerHeadline(String language, String level) {
+    return '$language, level $level';
+  }
+
+  @override
+  String centerFirstLesson(int minutes) {
+    return 'Your goal is $minutes minutes a day. The first lesson is being written and will appear here.';
+  }
+
+  @override
+  String get levelHere => 'Start here';
+
+  @override
+  String get levelKnown => 'Known';
+
+  @override
+  String get levelAfterKana => 'After Kana';
+
+  @override
+  String get levelSoon => 'Coming soon';
+
+  @override
+  String get sectionRoadmap => 'Path';
+
+  @override
+  String get sectionSkills => 'Skills';
+
+  @override
+  String get sectionGrammar => 'Grammar';
+
+  @override
+  String get sectionVocabulary => 'Vocabulary';
+
+  @override
+  String get skillListening => 'Listening';
+
+  @override
+  String get skillSpeaking => 'Speaking';
+
+  @override
+  String get skillReading => 'Reading';
+
+  @override
+  String get skillWriting => 'Writing';
+
+  @override
+  String get enSkillsTitle => 'Four skills';
+
+  @override
+  String get enSkillsOpen => 'Open skills';
+
+  @override
+  String get enListeningAbout => 'Short dialogues, replay and change speed';
+
+  @override
+  String get enSpeakingAbout => 'Record and compare with a model voice';
+
+  @override
+  String get enReadingAbout => 'Tap a word to look it up';
+
+  @override
+  String get enWritingAbout => 'Order words and build sentences';
+
+  @override
+  String get enLevels => 'CEFR levels';
+
+  @override
+  String get enRoadmapAbout =>
+      'The A1 path is split into chapters, each a real situation such as greetings or shopping.';
+
+  @override
+  String get enSkillsAbout =>
+      'Practise listening, speaking, reading and writing separately and see which one lags behind.';
+
+  @override
+  String get enGrammarAbout =>
+      'Look up and learn single grammar points outside the path.';
+
+  @override
+  String get enVocabularyAbout =>
+      'Words by level and lesson, with pronunciation, examples and reviews.';
+
+  @override
+  String get jaScriptGroup => 'Scripts';
+
+  @override
+  String get jaScriptHouse => 'House of scripts';
+
+  @override
+  String get jaHiraganaAbout => '46 basic characters, learned first';
+
+  @override
+  String get jaKatakanaAbout => '46 characters, for loanwords';
+
+  @override
+  String get jaKanjiAbout => 'Meaning, On and Kun readings, writing';
+
+  @override
+  String get jaLevels => 'The way to JLPT';
+
+  @override
+  String get jaRoadmapAbout => 'Start with Kana, then reach N5 goal by goal.';
+
+  @override
+  String get jaGrammarAbout =>
+      'N5 patterns one by one, with how to form them and examples with furigana.';
+
+  @override
+  String get jaVocabularyAbout =>
+      'N5 words by lesson, with readings, examples and reviews.';
+
+  @override
+  String get cjkSkillsAbout =>
+      'Practise listening, speaking, reading and writing sentences.';
+
+  @override
+  String get zhSoundGroup => 'Sounds and characters';
+
+  @override
+  String get zhSoundAbout => 'The way into Pinyin, the four tones and Hanzi.';
+
+  @override
+  String get zhTonesTitle => 'An ear for tones';
+
+  @override
+  String get zhTonesIntro => 'The same “ma” changes meaning with its tone.';
+
+  @override
+  String get zhTonesOpen => 'Open the four tones';
+
+  @override
+  String zhTone(int number) {
+    return 'Tone $number';
+  }
+
+  @override
+  String get zhTone1 => 'high and level';
+
+  @override
+  String get zhTone2 => 'rising';
+
+  @override
+  String get zhTone3 => 'low, falling then rising';
+
+  @override
+  String get zhTone4 => 'falling';
+
+  @override
+  String get zhLevels => 'HSK levels';
+
+  @override
+  String get zhRoadmapAbout =>
+      'The HSK 1 path follows texts. Each lesson has 5 steps: listen, new words, patterns, Hanzi, retell.';
+
+  @override
+  String get zhPinyin => 'Pinyin';
+
+  @override
+  String get zhPinyinAbout =>
+      'Initials, finals and syllables, with every tone that really exists.';
+
+  @override
+  String get zhTones => '4 tones';
+
+  @override
+  String get zhTonesAbout =>
+      'Train your ear on the four tones, starting with the pairs you mix up.';
+
+  @override
+  String get zhHanzi => 'Hanzi';
+
+  @override
+  String get zhHanziAbout =>
+      'Practise writing the first 10 characters in stroke order.';
+
+  @override
+  String get zhVocabularyAbout =>
+      'HSK 1 words by lesson, with pinyin, examples and reviews.';
+
+  @override
+  String get zhGrammarAbout =>
+      'HSK 1 patterns one by one, compared with Vietnamese.';
+
+  @override
+  String get settingsAccount => 'Account';
+
+  @override
+  String get settingsSecurity => 'Password and devices';
+
+  @override
+  String get settingsTimezone => 'Time zone';
+
+  @override
+  String settingsTimezoneNote(String timezone) {
+    return '$timezone, used to count study days';
+  }
+
+  @override
+  String settingsTimezoneUse(String timezone) {
+    return 'Change to $timezone';
+  }
+
+  @override
+  String get settingsDisplay => 'Display';
+
+  @override
+  String get settingsTheme => 'Theme';
+
+  @override
+  String get themeSystem => 'Same as device';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get settingsTextSize => 'Text size';
+
+  @override
+  String get textMedium => 'Medium';
+
+  @override
+  String get textLarge => 'Large';
+
+  @override
+  String get textXlarge => 'Extra large';
+
+  @override
+  String get settingsReduceMotion => 'Reduce motion';
+
+  @override
+  String get settingsMyLanguages => 'My languages';
+
+  @override
+  String get languageHide => 'Hide';
+
+  @override
+  String get languageShow => 'Show again';
+
+  @override
+  String languageHideTitle(String language) {
+    return 'Hide $language?';
+  }
+
+  @override
+  String languageHideBody(String language) {
+    return '$language will not show on the overview. Your progress and goal are kept.';
+  }
+
+  @override
+  String get languageHideCancel => 'Keep';
+
+  @override
+  String get passwordCurrent => 'Current password';
+
+  @override
+  String get passwordNew => 'New password (at least 8 characters)';
+
+  @override
+  String get passwordShow => 'Show password';
+
+  @override
+  String get passwordHide => 'Hide password';
+
+  @override
+  String get passwordChanged =>
+      'Password changed. Your other devices were signed out.';
+
+  @override
+  String get devicesTitle => 'Signed-in devices';
+
+  @override
+  String get deviceWeb => 'Web browser';
+
+  @override
+  String get deviceIos => 'App on iPhone or iPad';
+
+  @override
+  String get deviceAndroid => 'App on Android';
+
+  @override
+  String get deviceCurrent => 'This device';
+
+  @override
+  String deviceDates(String created, String seen) {
+    return 'Signed in $created, last used $seen';
+  }
+
+  @override
+  String get passwordSave => 'Change password';
 }

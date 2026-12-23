@@ -112,18 +112,6 @@ abstract class AppLocalizations {
   /// **'Tổng quan'**
   String get navLessons;
 
-  /// Bottom-nav label for the Study tab (pick language → topics)
-  ///
-  /// In vi, this message translates to:
-  /// **'Học'**
-  String get navStudy;
-
-  /// Bottom-nav label for the Chat tab
-  ///
-  /// In vi, this message translates to:
-  /// **'Trò chuyện'**
-  String get navChat;
-
   /// Bottom-nav label for the Profile tab
   ///
   /// In vi, this message translates to:
@@ -226,12 +214,6 @@ abstract class AppLocalizations {
   /// **'Cá nhân'**
   String get settingsPersonal;
 
-  /// Settings category: notifications (study reminders)
-  ///
-  /// In vi, this message translates to:
-  /// **'Thông báo'**
-  String get settingsNotifications;
-
   /// Settings category: courses
   ///
   /// In vi, this message translates to:
@@ -256,59 +238,11 @@ abstract class AppLocalizations {
   /// **'Đăng xuất'**
   String get settingsLogout;
 
-  /// Settings section header grouping language + theme tiles
-  ///
-  /// In vi, this message translates to:
-  /// **'Giao diện & ngôn ngữ'**
-  String get settingsSectionAppearanceLanguage;
-
   /// Settings section header grouping privacy/terms/rate tiles
   ///
   /// In vi, this message translates to:
   /// **'Khác'**
   String get settingsSectionOther;
-
-  /// Language row label inside the settings list (the dedicated screen still uses settingsLanguage as its title)
-  ///
-  /// In vi, this message translates to:
-  /// **'Ngôn ngữ'**
-  String get settingsLanguageRow;
-
-  /// Dark-mode switch label
-  ///
-  /// In vi, this message translates to:
-  /// **'Chế độ tối'**
-  String get settingsDarkMode;
-
-  /// Dark-mode switch helper text
-  ///
-  /// In vi, this message translates to:
-  /// **'Sử dụng giao diện tối'**
-  String get settingsDarkModeSubtitle;
-
-  /// Tile that opens the reminders screen
-  ///
-  /// In vi, this message translates to:
-  /// **'Cài đặt thông báo'**
-  String get settingsNotificationSettings;
-
-  /// Subtitle for the notification-settings tile
-  ///
-  /// In vi, this message translates to:
-  /// **'Nhắc nhở học tập hằng ngày'**
-  String get settingsNotificationSettingsSubtitle;
-
-  /// Email-summary switch label
-  ///
-  /// In vi, this message translates to:
-  /// **'Email tổng kết'**
-  String get settingsEmailSummary;
-
-  /// Email-summary switch helper text
-  ///
-  /// In vi, this message translates to:
-  /// **'Nhận email tổng kết tiến độ học'**
-  String get settingsEmailSummarySubtitle;
 
   /// Tile that opens the privacy-policy page
   ///
@@ -322,29 +256,11 @@ abstract class AppLocalizations {
   /// **'Điều khoản dịch vụ'**
   String get settingsTermsOfService;
 
-  /// Tile that prompts the user to rate the app
-  ///
-  /// In vi, this message translates to:
-  /// **'Đánh giá ứng dụng'**
-  String get settingsRateApp;
-
-  /// Explanatory text on the display-language screen
-  ///
-  /// In vi, this message translates to:
-  /// **'Chọn ngôn ngữ hiển thị của ứng dụng. Nội dung bài học không bị ảnh hưởng.'**
-  String get languageSettingsDescription;
-
   /// Profile screen title
   ///
   /// In vi, this message translates to:
   /// **'Hồ sơ'**
   String get profileTitle;
-
-  /// Chip on the profile screen showing the auth provider
-  ///
-  /// In vi, this message translates to:
-  /// **'Đăng nhập bằng {provider}'**
-  String profileSignedInWith(String provider);
 
   /// Vocabulary screen title
   ///
@@ -388,89 +304,17 @@ abstract class AppLocalizations {
   /// **'Tiếng Nhật'**
   String get learningLanguageJapanese;
 
-  /// Profile stat label: daily streak
-  ///
-  /// In vi, this message translates to:
-  /// **'Chuỗi ngày'**
-  String get profileStreakLabel;
-
-  /// Profile stat label: lifetime XP
-  ///
-  /// In vi, this message translates to:
-  /// **'Tổng XP'**
-  String get profileTotalXpLabel;
-
-  /// Profile stat label: lessons completed
-  ///
-  /// In vi, this message translates to:
-  /// **'Bài học'**
-  String get profileLessonsLabel;
-
   /// Verified badge on the profile header card
   ///
   /// In vi, this message translates to:
   /// **'Đã xác minh'**
   String get profileVerified;
 
-  /// Profile section title: account options
-  ///
-  /// In vi, this message translates to:
-  /// **'Tài khoản'**
-  String get profileSectionAccount;
-
-  /// Profile section title: other options (help, privacy)
-  ///
-  /// In vi, this message translates to:
-  /// **'Khác'**
-  String get profileSectionOther;
-
   /// Profile option: edit profile
   ///
   /// In vi, this message translates to:
   /// **'Chỉnh sửa hồ sơ'**
   String get profileEditProfile;
-
-  /// Subtitle for the edit-profile option
-  ///
-  /// In vi, this message translates to:
-  /// **'Cập nhật thông tin cá nhân của bạn'**
-  String get profileEditProfileSubtitle;
-
-  /// Profile option: change password
-  ///
-  /// In vi, this message translates to:
-  /// **'Đổi mật khẩu'**
-  String get profileChangePassword;
-
-  /// Subtitle for the change-password option
-  ///
-  /// In vi, this message translates to:
-  /// **'Bảo mật tài khoản của bạn'**
-  String get profileChangePasswordSubtitle;
-
-  /// Profile option: courses list
-  ///
-  /// In vi, this message translates to:
-  /// **'Danh sách khóa học'**
-  String get profileCoursesList;
-
-  /// Subtitle for the courses-list option
-  ///
-  /// In vi, this message translates to:
-  /// **'Quản lý các khóa học của bạn'**
-  String get profileCoursesListSubtitle;
-
-  /// Profile option: help and support
-  ///
-  /// In vi, this message translates to:
-  /// **'Trợ giúp & Hỗ trợ'**
-  String get profileHelpSupport;
-
-  /// Profile option: privacy policy
-  ///
-  /// In vi, this message translates to:
-  /// **'Chính sách bảo mật'**
-  String get profilePrivacyPolicy;
 
   /// Confirmation message in the logout dialog
   ///
@@ -525,48 +369,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Tên hiển thị'**
   String get editProfileNameLabel;
-
-  /// Display-name field placeholder
-  ///
-  /// In vi, this message translates to:
-  /// **'Nhập tên hiển thị'**
-  String get editProfileNameHint;
-
-  /// Avatar-URL field label on the edit-profile screen
-  ///
-  /// In vi, this message translates to:
-  /// **'Ảnh đại diện (URL)'**
-  String get editProfilePhotoLabel;
-
-  /// Avatar-URL field placeholder
-  ///
-  /// In vi, this message translates to:
-  /// **'Dán đường dẫn ảnh'**
-  String get editProfilePhotoHint;
-
-  /// Gender field label on the edit-profile screen
-  ///
-  /// In vi, this message translates to:
-  /// **'Giới tính'**
-  String get editProfileGenderLabel;
-
-  /// Gender choice: male
-  ///
-  /// In vi, this message translates to:
-  /// **'Nam'**
-  String get editProfileGenderMale;
-
-  /// Gender choice: female
-  ///
-  /// In vi, this message translates to:
-  /// **'Nữ'**
-  String get editProfileGenderFemale;
-
-  /// Gender choice: other / prefer not to say
-  ///
-  /// In vi, this message translates to:
-  /// **'Khác'**
-  String get editProfileGenderOther;
 
   /// Edit-profile save button
   ///
@@ -682,108 +484,6 @@ abstract class AppLocalizations {
   /// **'Phần này chưa có nội dung'**
   String get contentComingSoon;
 
-  /// Tooltip of the bell
-  ///
-  /// In vi, this message translates to:
-  /// **'Thông báo'**
-  String get homeNotifications;
-
-  /// Shown when the bell is tapped
-  ///
-  /// In vi, this message translates to:
-  /// **'Chưa có thông báo mới.'**
-  String get homeNoNotifications;
-
-  /// Home greeting for a signed-in user
-  ///
-  /// In vi, this message translates to:
-  /// **'Chào {name}! Hôm nay bạn muốn học gì?'**
-  String homeGreeting(String name);
-
-  /// Home greeting without a name
-  ///
-  /// In vi, this message translates to:
-  /// **'Chào bạn! Hôm nay bạn muốn học gì?'**
-  String get homeGreetingGuest;
-
-  /// Hero button
-  ///
-  /// In vi, this message translates to:
-  /// **'Luyện tập ngay'**
-  String get homePractise;
-
-  /// Language section title
-  ///
-  /// In vi, this message translates to:
-  /// **'Chọn ngôn ngữ'**
-  String get homeChooseLanguage;
-
-  /// Learning path card title
-  ///
-  /// In vi, this message translates to:
-  /// **'Lộ trình học'**
-  String get homePath;
-
-  /// Learning path card subtitle
-  ///
-  /// In vi, this message translates to:
-  /// **'Tiếp tục hành trình {language}'**
-  String homePathSubtitle(String language);
-
-  /// Skills section title
-  ///
-  /// In vi, this message translates to:
-  /// **'Kỹ năng'**
-  String get homeSkills;
-
-  /// Skills section title with the language
-  ///
-  /// In vi, this message translates to:
-  /// **'Kỹ năng · {language}'**
-  String homeSkillsFor(String language);
-
-  /// Shown before a language is chosen
-  ///
-  /// In vi, this message translates to:
-  /// **'Chọn một ngôn ngữ phía trên để bắt đầu học.'**
-  String get homeChooseLanguageHint;
-
-  /// Skill card action
-  ///
-  /// In vi, this message translates to:
-  /// **'Bắt đầu'**
-  String get homeStart;
-
-  /// Skill description
-  ///
-  /// In vi, this message translates to:
-  /// **'Cấu trúc và quy tắc'**
-  String get skillGrammarHint;
-
-  /// Skill description
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở rộng từ vựng'**
-  String get skillVocabularyHint;
-
-  /// Skill description
-  ///
-  /// In vi, this message translates to:
-  /// **'Luyện nghe và nói'**
-  String get skillListeningSpeakingHint;
-
-  /// Skill description
-  ///
-  /// In vi, this message translates to:
-  /// **'Đọc hiểu văn bản'**
-  String get skillReadingHint;
-
-  /// Skill description
-  ///
-  /// In vi, this message translates to:
-  /// **'Luyện viết và chữ'**
-  String get skillWritingHint;
-
   /// No description provided for @registerAgeConfirm.
   ///
   /// In vi, this message translates to:
@@ -819,6 +519,822 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đổi email'**
   String get verifyEmailChange;
+
+  /// Account tab: achievements
+  ///
+  /// In vi, this message translates to:
+  /// **'Thành tích'**
+  String get navRewards;
+
+  /// Language center tab: home
+  ///
+  /// In vi, this message translates to:
+  /// **'Trang chủ'**
+  String get navCenterHome;
+
+  /// Language center tab that opens the sheet with the other sections
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm'**
+  String get navMore;
+
+  /// Leaves a language center
+  ///
+  /// In vi, this message translates to:
+  /// **'Về Tổng quan'**
+  String get navBackToOverview;
+
+  /// Tooltip of the language switcher
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi ngôn ngữ đang học'**
+  String get navSwitchLanguage;
+
+  /// Name of the Chinese learning language
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếng Trung'**
+  String get learningLanguageChinese;
+
+  /// Title of a section without content yet
+  ///
+  /// In vi, this message translates to:
+  /// **'Phần này đang được xây'**
+  String get buildingTitle;
+
+  /// Achievements tab before there are lessons
+  ///
+  /// In vi, this message translates to:
+  /// **'XP, chuỗi ngày và nhiệm vụ sẽ hiện ở đây khi bạn học bài đầu tiên.'**
+  String get rewardsBuilding;
+
+  /// Welcome screen headline
+  ///
+  /// In vi, this message translates to:
+  /// **'Học tiếng Anh, Nhật, Trung theo cách của từng ngôn ngữ'**
+  String get welcomeTitle;
+
+  /// Welcome point 1
+  ///
+  /// In vi, this message translates to:
+  /// **'Ba ngôn ngữ, ba cách học riêng'**
+  String get welcomeStructureTitle;
+
+  /// Welcome point 1 text
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếng Anh cân bằng bốn kỹ năng, tiếng Nhật bắt đầu từ chữ viết, tiếng Trung bắt đầu từ thanh điệu.'**
+  String get welcomeStructureBody;
+
+  /// Welcome point 2
+  ///
+  /// In vi, this message translates to:
+  /// **'Học ngắn, ôn đúng lúc'**
+  String get welcomeShortTitle;
+
+  /// Welcome point 2 text
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn 5, 10 hoặc 20 phút mỗi ngày.'**
+  String get welcomeShortBody;
+
+  /// Welcome point 3
+  ///
+  /// In vi, this message translates to:
+  /// **'Giải thích bằng tiếng Việt'**
+  String get welcomeVietnameseTitle;
+
+  /// Welcome point 3 text
+  ///
+  /// In vi, this message translates to:
+  /// **'Kanji và Hán tự có âm Hán Việt để dễ nhớ.'**
+  String get welcomeVietnameseBody;
+
+  /// Opens sign-up
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu'**
+  String get welcomeStart;
+
+  /// Opens the login page
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã có tài khoản'**
+  String get welcomeHaveAccount;
+
+  /// Language choice headline
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn muốn học ngôn ngữ nào?'**
+  String get chooseLanguageTitle;
+
+  /// Hint under the language choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn có thể thêm ngôn ngữ khác sau.'**
+  String get chooseLanguageLater;
+
+  /// Leaves the language choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Để sau'**
+  String get chooseLanguageSkip;
+
+  /// Goes on to the goal screen
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục'**
+  String get chooseLanguageContinue;
+
+  /// Tag on a language the user already studies
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang học'**
+  String get studyingTag;
+
+  /// One-line description of the English center
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ A1, cân bằng 4 kỹ năng'**
+  String get pitchEnglish;
+
+  /// One-line description of the Japanese center
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ bảng chữ, hướng tới JLPT'**
+  String get pitchJapanese;
+
+  /// One-line description of the Chinese center
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ thanh điệu, hướng tới HSK'**
+  String get pitchChinese;
+
+  /// Goal screen headline
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục tiêu: {language}'**
+  String goalTitle(String language);
+
+  /// Goal question 1
+  ///
+  /// In vi, this message translates to:
+  /// **'Vì sao bạn học?'**
+  String get goalReason;
+
+  /// Study reason
+  ///
+  /// In vi, this message translates to:
+  /// **'Du lịch'**
+  String get reasonTravel;
+
+  /// Study reason
+  ///
+  /// In vi, this message translates to:
+  /// **'Công việc'**
+  String get reasonWork;
+
+  /// Study reason
+  ///
+  /// In vi, this message translates to:
+  /// **'Thi'**
+  String get reasonExam;
+
+  /// Study reason
+  ///
+  /// In vi, this message translates to:
+  /// **'Sở thích'**
+  String get reasonHobby;
+
+  /// Goal question 2
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi ngày bạn học bao lâu?'**
+  String get goalMinutes;
+
+  /// Daily minutes choice
+  ///
+  /// In vi, this message translates to:
+  /// **'{minutes} phút'**
+  String goalMinutesOption(int minutes);
+
+  /// Goal question 3, Japanese only
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã biết gì chưa?'**
+  String get goalStart;
+
+  /// Start at Kana
+  ///
+  /// In vi, this message translates to:
+  /// **'Mới bắt đầu, học từ Hiragana'**
+  String get goalStartNew;
+
+  /// Skip Kana
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã biết Kana'**
+  String get goalStartKana;
+
+  /// Note about the starting level
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn bắt đầu ở cấp {level}. Các cấp cao hơn sẽ mở khi có bài học.'**
+  String goalLevelNote(String level);
+
+  /// Saves an existing goal
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu mục tiêu'**
+  String get goalSave;
+
+  /// Enters a language center
+  ///
+  /// In vi, this message translates to:
+  /// **'Vào học'**
+  String get goalEnter;
+
+  /// Opens the goal screen
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi mục tiêu'**
+  String get goalChange;
+
+  /// Overview greeting with the total daily goal
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào {name}! Hôm nay mình học {minutes} phút nhé.'**
+  String overviewGreeting(String name, int minutes);
+
+  /// Shown when the user studies several languages
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng mục tiêu của {count} ngôn ngữ bạn đang học.'**
+  String overviewGoalTotal(int count);
+
+  /// Overview without languages
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn muốn bắt đầu với ngôn ngữ nào?'**
+  String get overviewEmptyTitle;
+
+  /// Overview without languages, text
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi ngôn ngữ có lộ trình và cách học riêng.'**
+  String get overviewEmptyBody;
+
+  /// Opens the language choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ngôn ngữ'**
+  String get overviewChooseLanguage;
+
+  /// Opens the language choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm ngôn ngữ'**
+  String get addLanguage;
+
+  /// Level and daily goal of a language
+  ///
+  /// In vi, this message translates to:
+  /// **'Cấp {level}, {minutes} phút mỗi ngày'**
+  String enrollmentSummary(String level, int minutes);
+
+  /// A hidden language in Settings
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang ẩn, mục tiêu vẫn được giữ'**
+  String get enrollmentHidden;
+
+  /// Language center headline
+  ///
+  /// In vi, this message translates to:
+  /// **'{language}, cấp {level}'**
+  String centerHeadline(String language, String level);
+
+  /// Language center before there are lessons
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục tiêu {minutes} phút mỗi ngày. Bài học đầu tiên đang được soạn và sẽ hiện ở đây.'**
+  String centerFirstLesson(int minutes);
+
+  /// The level the user starts at
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu ở đây'**
+  String get levelHere;
+
+  /// A stage the user already knows
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã biết'**
+  String get levelKnown;
+
+  /// N5 while the user learns Kana
+  ///
+  /// In vi, this message translates to:
+  /// **'Sau Kana'**
+  String get levelAfterKana;
+
+  /// A level without lessons yet
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp có'**
+  String get levelSoon;
+
+  /// Section name
+  ///
+  /// In vi, this message translates to:
+  /// **'Lộ trình'**
+  String get sectionRoadmap;
+
+  /// Section name
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỹ năng'**
+  String get sectionSkills;
+
+  /// Section name
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngữ pháp'**
+  String get sectionGrammar;
+
+  /// Section name
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ vựng'**
+  String get sectionVocabulary;
+
+  /// Skill
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe'**
+  String get skillListening;
+
+  /// Skill
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói'**
+  String get skillSpeaking;
+
+  /// Skill
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc'**
+  String get skillReading;
+
+  /// Skill
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết'**
+  String get skillWriting;
+
+  /// English home
+  ///
+  /// In vi, this message translates to:
+  /// **'Bốn kỹ năng'**
+  String get enSkillsTitle;
+
+  /// English home link
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở kỹ năng'**
+  String get enSkillsOpen;
+
+  /// English skill
+  ///
+  /// In vi, this message translates to:
+  /// **'Hội thoại ngắn, nghe lại và đổi tốc độ'**
+  String get enListeningAbout;
+
+  /// English skill
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi âm rồi so với giọng mẫu'**
+  String get enSpeakingAbout;
+
+  /// English skill
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào từ để tra nghĩa'**
+  String get enReadingAbout;
+
+  /// English skill
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp xếp và dựng câu'**
+  String get enWritingAbout;
+
+  /// English level list
+  ///
+  /// In vi, this message translates to:
+  /// **'Lộ trình CEFR'**
+  String get enLevels;
+
+  /// English section
+  ///
+  /// In vi, this message translates to:
+  /// **'Lộ trình A1 chia theo chương, mỗi chương là một tình huống thật như chào hỏi hay đi mua sắm.'**
+  String get enRoadmapAbout;
+
+  /// English section
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện riêng nghe, nói, đọc, viết và xem kỹ năng nào đang chậm hơn.'**
+  String get enSkillsAbout;
+
+  /// English section
+  ///
+  /// In vi, this message translates to:
+  /// **'Tra và học từng điểm ngữ pháp mà không cần đi theo lộ trình.'**
+  String get enGrammarAbout;
+
+  /// English section
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ theo cấp và theo bài, có phiên âm, ví dụ và lịch ôn.'**
+  String get enVocabularyAbout;
+
+  /// Japanese section group and tab
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ viết'**
+  String get jaScriptGroup;
+
+  /// Japanese home
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhà chữ viết'**
+  String get jaScriptHouse;
+
+  /// Japanese script
+  ///
+  /// In vi, this message translates to:
+  /// **'46 chữ cơ bản, học đầu tiên'**
+  String get jaHiraganaAbout;
+
+  /// Japanese script
+  ///
+  /// In vi, this message translates to:
+  /// **'46 chữ, dùng cho từ mượn'**
+  String get jaKatakanaAbout;
+
+  /// Japanese script
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghĩa, âm On, âm Kun và luyện viết'**
+  String get jaKanjiAbout;
+
+  /// Japanese level list
+  ///
+  /// In vi, this message translates to:
+  /// **'Đường lên JLPT'**
+  String get jaLevels;
+
+  /// Japanese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu từ chặng Kana, rồi lên N5 theo từng mục tiêu.'**
+  String get jaRoadmapAbout;
+
+  /// Japanese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Từng mẫu câu N5, có cách ghép và ví dụ kèm furigana.'**
+  String get jaGrammarAbout;
+
+  /// Japanese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ N5 theo bài, có cách đọc, ví dụ và lịch ôn.'**
+  String get jaVocabularyAbout;
+
+  /// Japanese and Chinese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện nghe, nói, đọc và viết câu.'**
+  String get cjkSkillsAbout;
+
+  /// Chinese section group and tab
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm và Chữ'**
+  String get zhSoundGroup;
+
+  /// Chinese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Lối vào Pinyin, bốn thanh và Hán tự.'**
+  String get zhSoundAbout;
+
+  /// Chinese home
+  ///
+  /// In vi, this message translates to:
+  /// **'Tai nghe thanh điệu'**
+  String get zhTonesTitle;
+
+  /// Chinese home
+  ///
+  /// In vi, this message translates to:
+  /// **'Cùng âm “ma”, đổi thanh là đổi nghĩa.'**
+  String get zhTonesIntro;
+
+  /// Chinese home link
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở phần 4 thanh'**
+  String get zhTonesOpen;
+
+  /// Tone name
+  ///
+  /// In vi, this message translates to:
+  /// **'Thanh {number}'**
+  String zhTone(int number);
+
+  /// Shape of tone 1
+  ///
+  /// In vi, this message translates to:
+  /// **'ngang, cao'**
+  String get zhTone1;
+
+  /// Shape of tone 2
+  ///
+  /// In vi, this message translates to:
+  /// **'đi lên'**
+  String get zhTone2;
+
+  /// Shape of tone 3
+  ///
+  /// In vi, this message translates to:
+  /// **'thấp, xuống rồi lên'**
+  String get zhTone3;
+
+  /// Shape of tone 4
+  ///
+  /// In vi, this message translates to:
+  /// **'đi xuống'**
+  String get zhTone4;
+
+  /// Chinese level list
+  ///
+  /// In vi, this message translates to:
+  /// **'Lộ trình HSK'**
+  String get zhLevels;
+
+  /// Chinese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Lộ trình HSK 1 theo bài khóa. Mỗi bài có 5 bước: nghe, từ mới, mẫu câu, Hán tự, nói lại.'**
+  String get zhRoadmapAbout;
+
+  /// Section name
+  ///
+  /// In vi, this message translates to:
+  /// **'Pinyin'**
+  String get zhPinyin;
+
+  /// Chinese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng thanh mẫu, vận mẫu và các âm tiết, nghe được đủ các thanh có thật.'**
+  String get zhPinyinAbout;
+
+  /// Section name
+  ///
+  /// In vi, this message translates to:
+  /// **'4 thanh'**
+  String get zhTones;
+
+  /// Chinese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện tai phân biệt bốn thanh, ưu tiên cặp thanh bạn hay nhầm.'**
+  String get zhTonesAbout;
+
+  /// Section name
+  ///
+  /// In vi, this message translates to:
+  /// **'Hán tự'**
+  String get zhHanzi;
+
+  /// Chinese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Tập viết 10 chữ đầu tiên theo đúng thứ tự nét.'**
+  String get zhHanziAbout;
+
+  /// Chinese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ HSK 1 theo bài khóa, có pinyin, ví dụ và lịch ôn.'**
+  String get zhVocabularyAbout;
+
+  /// Chinese section
+  ///
+  /// In vi, this message translates to:
+  /// **'Từng mẫu câu HSK 1, so sánh với tiếng Việt.'**
+  String get zhGrammarAbout;
+
+  /// Settings section
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài khoản'**
+  String get settingsAccount;
+
+  /// Settings row and page title
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu và thiết bị'**
+  String get settingsSecurity;
+
+  /// Settings row
+  ///
+  /// In vi, this message translates to:
+  /// **'Múi giờ'**
+  String get settingsTimezone;
+
+  /// Settings row note
+  ///
+  /// In vi, this message translates to:
+  /// **'{timezone}, dùng để tính ngày học'**
+  String settingsTimezoneNote(String timezone);
+
+  /// Uses the time zone of the device
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi sang {timezone}'**
+  String settingsTimezoneUse(String timezone);
+
+  /// Settings section
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiển thị'**
+  String get settingsDisplay;
+
+  /// Settings row
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao diện'**
+  String get settingsTheme;
+
+  /// Theme choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo thiết bị'**
+  String get themeSystem;
+
+  /// Theme choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Sáng'**
+  String get themeLight;
+
+  /// Theme choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối'**
+  String get themeDark;
+
+  /// Settings row
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ'**
+  String get settingsTextSize;
+
+  /// Text size choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Vừa'**
+  String get textMedium;
+
+  /// Text size choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Lớn'**
+  String get textLarge;
+
+  /// Text size choice
+  ///
+  /// In vi, this message translates to:
+  /// **'Rất lớn'**
+  String get textXlarge;
+
+  /// Settings row
+  ///
+  /// In vi, this message translates to:
+  /// **'Giảm chuyển động'**
+  String get settingsReduceMotion;
+
+  /// Settings section
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ của tôi'**
+  String get settingsMyLanguages;
+
+  /// Hides a language from the overview
+  ///
+  /// In vi, this message translates to:
+  /// **'Ẩn'**
+  String get languageHide;
+
+  /// Shows a hidden language again
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện lại'**
+  String get languageShow;
+
+  /// Confirmation title
+  ///
+  /// In vi, this message translates to:
+  /// **'Ẩn {language}?'**
+  String languageHideTitle(String language);
+
+  /// Confirmation text
+  ///
+  /// In vi, this message translates to:
+  /// **'{language} sẽ không hiện ở Tổng quan. Tiến độ và mục tiêu vẫn được giữ.'**
+  String languageHideBody(String language);
+
+  /// Keeps the language
+  ///
+  /// In vi, this message translates to:
+  /// **'Giữ lại'**
+  String get languageHideCancel;
+
+  /// Password field
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu hiện tại'**
+  String get passwordCurrent;
+
+  /// Password field
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu mới (ít nhất 8 ký tự)'**
+  String get passwordNew;
+
+  /// Tooltip
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện mật khẩu'**
+  String get passwordShow;
+
+  /// Tooltip
+  ///
+  /// In vi, this message translates to:
+  /// **'Ẩn mật khẩu'**
+  String get passwordHide;
+
+  /// After changing the password
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã đổi mật khẩu. Các thiết bị khác đã được đăng xuất.'**
+  String get passwordChanged;
+
+  /// Heading of the device list
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiết bị đang đăng nhập'**
+  String get devicesTitle;
+
+  /// Device type
+  ///
+  /// In vi, this message translates to:
+  /// **'Trình duyệt Web'**
+  String get deviceWeb;
+
+  /// Device type
+  ///
+  /// In vi, this message translates to:
+  /// **'App trên iPhone, iPad'**
+  String get deviceIos;
+
+  /// Device type
+  ///
+  /// In vi, this message translates to:
+  /// **'App trên Android'**
+  String get deviceAndroid;
+
+  /// The device in use
+  ///
+  /// In vi, this message translates to:
+  /// **'Thiết bị này'**
+  String get deviceCurrent;
+
+  /// Dates of a device
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập ngày {created}, dùng gần nhất ngày {seen}'**
+  String deviceDates(String created, String seen);
+
+  /// Saves the new password
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi mật khẩu'**
+  String get passwordSave;
 }
 
 class _AppLocalizationsDelegate

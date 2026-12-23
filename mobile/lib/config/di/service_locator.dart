@@ -7,6 +7,10 @@ import '../../core/network/dio_client.dart';
 import '../../core/session/current_user.dart';
 import '../../core/session/language_cubit.dart';
 import '../../core/usecases/usecase.dart';
+import '../../app/session_restore.dart';
+import '../../features/account/data/repositories/api_account_repository.dart';
+import '../../features/account/domain/repositories/account_repository.dart';
+import '../../features/account/presentation/bloc/account_cubit.dart';
 import '../../features/auth/data/repositories/api_auth_repository.dart';
 import '../../features/auth/data/repositories/api_password_reset_repository.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
@@ -17,7 +21,6 @@ import '../../features/auth/domain/usecases/sign_in_with_email.dart';
 import '../../features/auth/domain/usecases/sign_in_with_facebook.dart';
 import '../../features/auth/domain/usecases/sign_in_with_google.dart';
 import '../../features/auth/domain/usecases/sign_out.dart';
-import '../../features/auth/domain/entities/auth_user.dart';
 import '../../features/auth/domain/usecases/sign_up_with_email.dart';
 import '../../features/auth/domain/usecases/verify_email.dart';
 import '../../features/auth/domain/usecases/verify_otp.dart';
@@ -75,9 +78,6 @@ import '../../features/japanese/writing/presentation/bloc/kanji_list_cubit.dart'
 import '../../features/japanese/writing/presentation/bloc/writing_practice_cubit.dart';
 import '../../features/profile/data/repositories/in_memory_progress_repository.dart';
 import '../../features/profile/domain/repositories/progress_repository.dart';
-import '../../features/profile/domain/usecases/watch_progress.dart';
-import '../../features/profile/presentation/bloc/edit_profile_cubit.dart';
-import '../../features/profile/presentation/bloc/profile_stats_cubit.dart';
 import '../../features/quiz/domain/entities/quiz_question.dart';
 import '../../features/quiz/domain/usecases/record_lesson_completed.dart';
 import '../../features/quiz/presentation/bloc/quiz_bloc.dart';
@@ -89,15 +89,10 @@ import '../../features/reminders/domain/usecases/load_reminder_settings.dart';
 import '../../features/reminders/domain/usecases/save_reminder_settings.dart';
 import '../../features/reminders/presentation/bloc/reminders_cubit.dart';
 import '../../features/settings/data/repositories/in_memory_locale_repository.dart';
-import '../../features/settings/data/repositories/in_memory_theme_repository.dart';
 import '../../features/settings/domain/repositories/locale_repository.dart';
-import '../../features/settings/domain/repositories/theme_repository.dart';
 import '../../features/settings/domain/usecases/load_locale.dart';
-import '../../features/settings/domain/usecases/load_theme.dart';
 import '../../features/settings/domain/usecases/save_locale.dart';
-import '../../features/settings/domain/usecases/save_theme.dart';
 import '../../features/settings/presentation/bloc/locale_cubit.dart';
-import '../../features/settings/presentation/bloc/theme_cubit.dart';
 import '../../features/learning_path/data/datasources/learning_path_local_data_source.dart';
 import '../../features/learning_path/data/repositories/learning_path_repository_impl.dart';
 import '../../features/learning_path/domain/repositories/learning_path_repository.dart';
@@ -119,8 +114,8 @@ final getIt = GetIt.instance;
 ///
 /// Repositories are **singletons** (not factories) because some of them hold
 /// state that must be shared app-wide: a single `ProgressRepository` instance
-/// is what keeps the quiz flow and the Profile stats in sync via its `watch()`
-/// stream. Treat that constraint as load-bearing.
+/// is what keeps the results of every quiz together. Treat that constraint as
+/// load-bearing.
 void setupServiceLocator() {
   // ── Session ────────────────────────────────────────────────────────────
   getIt.registerLazySingleton<CurrentUser>(() => CurrentUser());
@@ -161,6 +156,13 @@ void setupServiceLocator() {
       platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
     ),
   );
+  getIt.registerLazySingleton<AccountRepository>(
+    () => ApiAccountRepository(
+      getIt<DioClient>().dio,
+      const FlutterSecureStorage(),
+      onSessionExpired: signOutIfRevoked,
+    ),
+  );
   getIt.registerLazySingleton<PasswordResetRepository>(
     () => ApiPasswordResetRepository(getIt<DioClient>().dio),
   );
@@ -183,7 +185,6 @@ void setupServiceLocator() {
   getIt.registerLazySingleton<LocaleRepository>(
     () => InMemoryLocaleRepository(),
   );
-  getIt.registerLazySingleton<ThemeRepository>(() => InMemoryThemeRepository());
   getIt.registerLazySingleton<EnglishVocabularyRepository>(
     () => EnglishVocabularyRepositoryImpl(
       getIt<EnglishVocabularyLocalDataSource>(),
@@ -235,17 +236,14 @@ void setupServiceLocator() {
   getIt.registerFactory(() => FetchJapaneseTopicsUseCase(getIt()));
   getIt.registerFactory(() => FetchJapaneseLessonsUseCase(getIt()));
   getIt.registerFactory(() => FetchJapanesePracticeLessonUseCase(getIt()));
-  // progress (profile reads, quiz writes — both backed by the singleton repo)
-  getIt.registerFactory(() => WatchProgressUseCase(getIt()));
+  // progress (written by the quiz)
   getIt.registerFactory(() => RecordLessonCompletedUseCase(getIt()));
   // reminders
   getIt.registerFactory(() => LoadReminderSettingsUseCase(getIt()));
   getIt.registerFactory(() => SaveReminderSettingsUseCase(getIt(), getIt()));
-  // settings (locale + theme)
+  // settings (locale)
   getIt.registerFactory(() => LoadLocaleUseCase(getIt()));
   getIt.registerFactory(() => SaveLocaleUseCase(getIt()));
-  getIt.registerFactory(() => LoadThemeUseCase(getIt()));
-  getIt.registerFactory(() => SaveThemeUseCase(getIt()));
   // vocabulary / kanji / writing
   getIt.registerFactory(() => FetchEnglishVocabularyWordsUseCase(getIt()));
   getIt.registerFactory(() => FetchJapaneseVocabularyWordsUseCase(getIt()));
@@ -262,8 +260,8 @@ void setupServiceLocator() {
   getIt.registerFactory(() => FetchLearningSkillsUseCase(getIt()));
 
   // ── App-wide Blocs (single instance for the whole app lifetime) ───────
-  // LocaleCubit drives MaterialApp.locale; ThemeCubit drives
-  // MaterialApp.themeMode; LanguageCubit is the learning-session language
+  // LocaleCubit drives MaterialApp.locale; AccountCubit drives the theme and
+  // the study languages; LanguageCubit is the learning-session language
   // other features (vocabulary deck) filter by.
   getIt.registerLazySingleton<LocaleCubit>(
     () => LocaleCubit(
@@ -274,8 +272,9 @@ void setupServiceLocator() {
       ),
     )..load(),
   );
-  getIt.registerLazySingleton<ThemeCubit>(
-    () => ThemeCubit(loadTheme: getIt(), saveTheme: getIt())..load(),
+  getIt.registerLazySingleton<AccountCubit>(
+    () => AccountCubit(getIt(), getIt()),
+    dispose: (cubit) => cubit.close(),
   );
   getIt.registerLazySingleton<LanguageCubit>(() => LanguageCubit());
 
@@ -317,12 +316,6 @@ void setupServiceLocator() {
   getIt.registerFactoryParam<QuizBloc, List<QuizQuestion>, void>(
     (questions, _) =>
         QuizBloc(questions: questions, recordLessonCompleted: getIt()),
-  );
-  getIt.registerFactory<ProfileStatsCubit>(() => ProfileStatsCubit(getIt()));
-  // EditProfileCubit seeds its form from the signed-in user. Resolve with
-  // `getIt<EditProfileCubit>(param1: user)`.
-  getIt.registerFactoryParam<EditProfileCubit, AuthUser, void>(
-    (user, _) => EditProfileCubit(user),
   );
   getIt.registerFactory<EnglishVocabularyBloc>(
     () => EnglishVocabularyBloc(getIt()),

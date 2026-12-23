@@ -35,7 +35,10 @@ class AuthState extends Equatable {
 
   bool get isAwaitingCode => verificationToken.isNotEmpty;
   bool get isLogin => mode == AuthMode.login;
-  bool get isSubmitting => status == AuthStatus.submitting;
+
+  /// Also true after success, while the account loads and the app moves on.
+  bool get isSubmitting =>
+      status == AuthStatus.submitting || status == AuthStatus.success;
 
   // Lightweight client-side validation. The repository/backend is still the
   // source of truth — this only gates the submit button and inline hints.

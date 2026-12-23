@@ -1,6 +1,6 @@
 # LangLoop
 
-Nền tảng học tiếng Anh, tiếng Nhật và tiếng Trung. Đang ở Giai đoạn 0: khung dự án và thử nghiệm kỹ thuật.
+Nền tảng học tiếng Anh, tiếng Nhật và tiếng Trung. Đang ở đợt M1 của MVP: tài khoản, chọn ngôn ngữ, giao diện và khung điều hướng. Bài học bắt đầu từ đợt M2, nên các mục chưa có nội dung ghi rõ "đang được xây".
 
 | Thư mục | Nội dung |
 |---|---|
@@ -50,6 +50,19 @@ Email không gửi ra ngoài. Mở http://localhost:8025 để lấy mã xác mi
 ## Đăng nhập
 
 Mới có đăng nhập bằng email. Nút Google và Facebook tạm ẩn trong app. Web giữ phiên trong cookie HttpOnly, app giữ trong vùng bảo mật của hệ điều hành. Sửa câu lệnh SQL ở `backend/internal/modules/identity/repository/queries.sql` rồi chạy `make -C backend sqlc`.
+
+Phiên đăng nhập dài 30 ngày và tự gia hạn khi còn dùng. Đổi mật khẩu sẽ đăng xuất mọi thiết bị khác.
+
+## Ba trung tâm học
+
+Tiếng Anh, tiếng Nhật và tiếng Trung có menu và trang chủ riêng, không dùng chung một cấu trúc:
+
+| | Web | App |
+|---|---|---|
+| Menu và trang chủ riêng | `web/site/src/centers/{en,ja,zh}/` | `mobile/lib/features/{english,japanese,chinese}/center/` |
+| Khung chung | `web/site/src/shell/`, `web/site/src/centers/center.tsx` | `mobile/lib/features/center/` |
+
+App không còn dẫn tới bài học mẫu, tab Học, Trò chuyện và nhắc học của bản đầu, vì đó là dữ liệu giả. Mã của các phần này vẫn được giữ để dùng lại từ đợt M2.
 
 ## Hai bản bộ chấm nét
 
