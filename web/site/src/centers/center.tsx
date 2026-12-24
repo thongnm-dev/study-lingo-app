@@ -6,14 +6,15 @@ import { useEffect, useState, type ReactNode } from "react";
 import { api, ApiError, type Language } from "../account/api";
 import { useSession } from "../account/session";
 import { CenterShell } from "../shell/nav";
+import { ReviewCard } from "../study/library";
 import { PendingSync } from "../study/pending";
 import type { Progress } from "../study/types";
 import { percent } from "../study/unit";
 import { Empty, ErrorCard, Mascot } from "../ui/state";
 import { languages, type CenterMenu } from "./languages";
 
-/** Đường dẫn của màn học: một bài tiếng Anh, tiếng Nhật hoặc một bước tiếng Trung. */
-const playing = /^\/(en|ja)\/lessons\/|^\/zh\/units\/[^/]+\/steps\//;
+/** Đường dẫn của màn học: một bài tiếng Anh, tiếng Nhật, một bước tiếng Trung, phần luyện mẫu câu và màn ôn. */
+const playing = /^\/(en|ja)\/lessons\/|^\/zh\/units\/[^/]+\/steps\/|^\/(en|ja|zh)\/(review$|grammar\/[^/]+\/practice$)/;
 
 /** Chỉ mở trung tâm đã thêm. Chưa thêm thì tới màn chọn với ngôn ngữ này được chọn sẵn. */
 export function Center({ menu, children }: { menu: CenterMenu; children: ReactNode }) {
@@ -69,6 +70,7 @@ export function CenterHome({ menu, roadmap, study, next, children }: CenterHomeP
         </div>
         <span className="halo"><Mascot lang={menu.lang} size={190} /></span>
       </section>
+      <ReviewCard lang={menu.lang} onlyDue />
       {children}
       <section className="card">
         <h2>{roadmap}</h2>

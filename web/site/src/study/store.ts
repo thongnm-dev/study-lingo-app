@@ -1,6 +1,6 @@
 import { ApiError, call } from "../account/api";
 import type { Lang } from "../centers/languages";
-import type { Attempt, Outgoing, Position } from "./types";
+import type { Attempt, Outgoing, Position, Review } from "./types";
 
 /** Bài học lưu ở trình duyệt trước rồi mới gửi đi, nên mất mạng không làm mất bài. */
 type Storage = Pick<globalThis.Storage, "getItem" | "setItem" | "removeItem">;
@@ -33,8 +33,22 @@ export const loadDraft = (user: string, unit: string, storage: Storage = localSt
 export const pending = (user: string, storage: Storage = localStorage) => read<Outgoing[]>(storage, outboxKey(user)) ?? [];
 export const enqueue = (user: string, item: Outgoing, storage: Storage = localStorage) => write(storage, outboxKey(user), [...pending(user, storage), item]);
 
-type Send = (lang: Lang, attempt: Attempt) => Promise<unknown>;
-export const sendAttempt: Send = (lang, attempt) => call("POST", `/${lang}/attempts`, attempt);
+type Send = (lang: Lang, body: Attempt | { reviews: Review[] }) => Promise<unknown>;
+const post: Send = (lang, body) => call("POST", `/${lang}/${"reviews" in body ? "reviews" : "attempts"}`, body);
+
+/** Số lần ôn gửi trong một yêu cầu. */
+const batchSize = 50;
+const idOf = (o: Outgoing) => ("review" in o ? o.review.id : o.attempt.id);
+/** Lấy việc kế tiếp. Các lần ôn liền nhau của một ngôn ngữ đi chung một yêu cầu. */
+function nextBatch(queue: Outgoing[]): Outgoing[] {
+  const first = queue[0]!;
+  if (!("review" in first)) return [first];
+  const end = queue.findIndex((o) => !("review" in o) || o.lang !== first.lang);
+  return queue.slice(0, Math.min(end < 0 ? queue.length : end, batchSize));
+}
+/** Mã các thẻ đã ôn nhưng máy chủ chưa biết. */
+export const reviewedCards = (user: string, storage: Storage = localStorage) =>
+  new Set(pending(user, storage).flatMap((o) => ("review" in o ? [o.review.cardId] : [])));
 
 /** Máy chủ sẽ từ chối mãi: bài đã gỡ, sai định dạng hoặc trùng mã. Giữ lại chỉ làm kẹt các lượt sau. */
 const hopeless = (e: unknown) => e instanceof ApiError && [400, 404, 409].includes(e.status);
@@ -42,17 +56,19 @@ const hopeless = (e: unknown) => e instanceof ApiError && [400, 404, 409].includ
 const skippable = (e: unknown) => e instanceof ApiError && e.status === 403;
 
 let running: Promise<void> | null = null;
-/** Gửi các lượt đang chờ theo thứ tự làm bài. Mã lượt không đổi nên gửi trùng vẫn an toàn. */
-export function flush(user: string, send: Send = sendAttempt, storage: Storage = localStorage): Promise<void> {
+/** Gửi các việc đang chờ theo thứ tự làm. Mã không đổi nên gửi trùng vẫn an toàn. */
+export function flush(user: string, send: Send = post, storage: Storage = localStorage): Promise<void> {
   running ??= (async () => {
-    for (const { lang, attempt } of pending(user, storage)) {
+    for (let queue = pending(user, storage); queue.length > 0;) {
+      const batch = nextBatch(queue), sent = new Set(batch.map(idOf)), first = batch[0]!;
+      queue = queue.slice(batch.length);
       try {
-        await send(lang, attempt);
+        await send(first.lang, "attempt" in first ? first.attempt : { reviews: batch.flatMap((o) => ("review" in o ? [o.review] : [])) });
       } catch (e) {
         if (skippable(e)) continue;
         if (!hopeless(e)) return;
       }
-      write(storage, outboxKey(user), pending(user, storage).filter((o) => o.attempt.id !== attempt.id));
+      write(storage, outboxKey(user), pending(user, storage).filter((o) => !sent.has(idOf(o))));
     }
   })().finally(() => { running = null; });
   return running;

@@ -265,6 +265,31 @@ ruby rt { font-size: .55em; color: var(--muted); font-weight: 400; }
 .bubble { max-width: 88%; padding: 10px 16px; border-radius: 4px 20px 20px 20px; background: var(--surface); box-shadow: var(--shadow); }
 .dialogue li[data-side=right] .bubble { border-radius: 20px 4px 20px 20px; background: var(--brand-soft); }
 
+/* Tra cứu và ôn tập */
+.review-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.review-card > div { flex: 1 1 200px; }
+.review-card h2 { margin: 0; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.search { flex: 1 1 240px; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border: 1px solid var(--control); border-radius: 12px; background: var(--surface); }
+.search:focus-within { outline: 3px solid var(--brand-text); outline-offset: 2px; }
+.search input { flex: 1; min-width: 0; min-height: 46px; border: 0; background: none; color: inherit; font: inherit; }
+.search input:focus { outline: none; }
+.entry { font-size: 1.125rem; }
+.strength { flex: none !important; display: flex; gap: 4px; }
+.strength i { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.strength i[data-on] { background: var(--brand-primary); }
+.entry-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; width: 100%; max-width: 720px; }
+.schedule { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--brand-soft); color: var(--brand-text); }
+.entry-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.characters { display: grid; gap: 8px; }
+.characters li { display: flex; align-items: center; gap: 16px; padding: 8px 16px; border-radius: 12px; background: var(--surface); box-shadow: var(--shadow); }
+.characters .glyph { font-size: 2rem; font-weight: 400; }
+.flashcard { flex: 1; display: grid; align-content: center; justify-items: center; gap: 16px; text-align: center; overflow-wrap: anywhere; }
+.flashcard h1 { font-size: 2.5rem; line-height: 1.4; }
+.ratings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ratings .button { padding: 8px 4px; }
+.ratings small { font-weight: 400; }
+
 /* Màn tập trung: chọn ngôn ngữ, đặt mục tiêu */
 .center-page { display: grid; place-items: center; min-height: 100dvh; padding: 16px; }
 .focus { max-width: 480px; margin: 0 auto; padding: 24px 16px 48px; }
