@@ -1,8 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_lingo/config/di/service_locator.dart';
+import 'package:study_lingo/features/auth/domain/repositories/auth_repository.dart';
+
+import 'fake_auth_repository.dart';
 
 /// Wires up the production stub/in-memory dependencies for widget tests so
-/// pages can resolve `getIt<T>()` calls. Use in setUp/tearDown:
+/// pages can resolve `getIt<T>()` calls. Sign-in uses [FakeAuthRepository]
+/// because the real one needs the API. Use in setUp/tearDown:
 ///
 /// ```dart
 /// setUp(useTestServiceLocator);
@@ -14,6 +18,8 @@ import 'package:study_lingo/config/di/service_locator.dart';
 /// `getIt<List<LearningSkill>>()` etc. synchronously, same as production.
 Future<void> useTestServiceLocator() async {
   setupServiceLocator();
+  getIt.unregister<AuthRepository>();
+  getIt.registerSingleton<AuthRepository>(FakeAuthRepository());
   addTearDown(resetServiceLocator);
   await loadCatalog();
 }

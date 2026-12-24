@@ -9,7 +9,7 @@ class AppLocalizationsJa extends AppLocalizations {
   AppLocalizationsJa([String locale = 'ja']) : super(locale);
 
   @override
-  String get appTitle => 'StudyLingo';
+  String get appTitle => 'LangLoop';
 
   @override
   String get navLessons => '概要';
@@ -266,4 +266,148 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get editProfileSaved => 'プロフィールを保存しました';
+
+  @override
+  String get writingTitle => '書く練習';
+
+  @override
+  String writingProgress(int index, int total) {
+    return '$index/$total文字目';
+  }
+
+  @override
+  String get writingStrokeOrder => '書き順';
+
+  @override
+  String get writingClear => '消す';
+
+  @override
+  String get writingCheck => 'チェック';
+
+  @override
+  String get writingNext => '次へ';
+
+  @override
+  String get writingFinish => '完了';
+
+  @override
+  String get writingAccepted => 'よく書けました';
+
+  @override
+  String get writingTryAgain => 'もう少しです';
+
+  @override
+  String writingIssueMissing(String strokes) {
+    return '$strokes画目が足りません';
+  }
+
+  @override
+  String writingIssueExtra(String strokes) {
+    return '$strokes画目が余分です';
+  }
+
+  @override
+  String writingIssueOrder(String written, String expected) {
+    return '$written番目に書いた線は$expected画目です';
+  }
+
+  @override
+  String writingIssueReversed(String strokes) {
+    return '$strokes画目の向きが逆です';
+  }
+
+  @override
+  String writingIssueShape(String strokes) {
+    return '$strokes画目の形が手本と違います';
+  }
+
+  @override
+  String writingIssueLookalike(String char) {
+    return '「$char」に見えます';
+  }
+
+  @override
+  String writingIssueOffset(String strokes) {
+    return '$strokes画目の位置が少しずれています';
+  }
+
+  @override
+  String get contentComingSoon => 'まだ内容がありません';
+
+  @override
+  String get homeNotifications => 'お知らせ';
+
+  @override
+  String get homeNoNotifications => '新しいお知らせはありません。';
+
+  @override
+  String homeGreeting(String name) {
+    return '$nameさん、今日は何を学びますか？';
+  }
+
+  @override
+  String get homeGreetingGuest => 'こんにちは！今日は何を学びますか？';
+
+  @override
+  String get homePractise => '今すぐ練習';
+
+  @override
+  String get homeChooseLanguage => '言語を選ぶ';
+
+  @override
+  String get homePath => '学習コース';
+
+  @override
+  String homePathSubtitle(String language) {
+    return '$languageの学習を続ける';
+  }
+
+  @override
+  String get homeSkills => 'スキル';
+
+  @override
+  String homeSkillsFor(String language) {
+    return 'スキル · $language';
+  }
+
+  @override
+  String get homeChooseLanguageHint => '上の言語を選んで学習を始めましょう。';
+
+  @override
+  String get homeStart => '始める';
+
+  @override
+  String get skillGrammarHint => '文型とルール';
+
+  @override
+  String get skillVocabularyHint => '語彙を増やす';
+
+  @override
+  String get skillListeningSpeakingHint => '聞く・話す練習';
+
+  @override
+  String get skillReadingHint => '文章の読解';
+
+  @override
+  String get skillWritingHint => '書く練習と文字';
+
+  @override
+  String get registerAgeConfirm => '16歳以上です';
+
+  @override
+  String get registerAcceptTerms => '利用規約とプライバシーポリシーに同意します';
+
+  @override
+  String get verifyEmailTitle => 'メールアドレスの確認';
+
+  @override
+  String verifyEmailBody(String email) {
+    return '$email に送信した6桁のコードを入力してください。';
+  }
+
+  @override
+  String get verifyEmailResend => 'コードを再送信';
+
+  @override
+  String get verifyEmailChange => 'メールアドレスを変更';
 }

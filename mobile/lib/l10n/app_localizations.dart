@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// Application title
   ///
   /// In vi, this message translates to:
-  /// **'StudyLingo'**
+  /// **'LangLoop'**
   String get appTitle;
 
   /// Bottom-nav label for the Overview (lessons) tab
@@ -579,6 +579,246 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đã lưu hồ sơ'**
   String get editProfileSaved;
+
+  /// Handwriting page title
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết'**
+  String get writingTitle;
+
+  /// Position in the practice set
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ {index}/{total}'**
+  String writingProgress(int index, int total);
+
+  /// Opens the stroke order animation
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ tự nét'**
+  String get writingStrokeOrder;
+
+  /// Clears the drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa'**
+  String get writingClear;
+
+  /// Scores the drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra'**
+  String get writingCheck;
+
+  /// Goes to the next character
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp'**
+  String get writingNext;
+
+  /// Ends the practice
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn thành'**
+  String get writingFinish;
+
+  /// Verdict when the character passes
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết đúng rồi'**
+  String get writingAccepted;
+
+  /// Verdict when the character does not pass
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần sửa một chút'**
+  String get writingTryAgain;
+
+  /// Strokes not written
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn thiếu nét số {strokes}'**
+  String writingIssueMissing(String strokes);
+
+  /// Strokes that do not belong
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét thứ {strokes} bị thừa'**
+  String writingIssueExtra(String strokes);
+
+  /// Stroke written in the wrong order
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét bạn viết thứ {written} phải là nét số {expected}'**
+  String writingIssueOrder(String written, String expected);
+
+  /// Stroke drawn in the opposite direction
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét thứ {strokes} viết ngược hướng'**
+  String writingIssueReversed(String strokes);
+
+  /// Stroke shape is off
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét thứ {strokes} chưa giống mẫu'**
+  String writingIssueShape(String strokes);
+
+  /// Drawing resembles another character
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ này giống chữ {char} hơn'**
+  String writingIssueLookalike(String char);
+
+  /// Advice about stroke position
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét thứ {strokes} hơi lệch vị trí'**
+  String writingIssueOffset(String strokes);
+
+  /// Shown when a track has no content yet
+  ///
+  /// In vi, this message translates to:
+  /// **'Phần này chưa có nội dung'**
+  String get contentComingSoon;
+
+  /// Tooltip of the bell
+  ///
+  /// In vi, this message translates to:
+  /// **'Thông báo'**
+  String get homeNotifications;
+
+  /// Shown when the bell is tapped
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có thông báo mới.'**
+  String get homeNoNotifications;
+
+  /// Home greeting for a signed-in user
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào {name}! Hôm nay bạn muốn học gì?'**
+  String homeGreeting(String name);
+
+  /// Home greeting without a name
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào bạn! Hôm nay bạn muốn học gì?'**
+  String get homeGreetingGuest;
+
+  /// Hero button
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện tập ngay'**
+  String get homePractise;
+
+  /// Language section title
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ngôn ngữ'**
+  String get homeChooseLanguage;
+
+  /// Learning path card title
+  ///
+  /// In vi, this message translates to:
+  /// **'Lộ trình học'**
+  String get homePath;
+
+  /// Learning path card subtitle
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục hành trình {language}'**
+  String homePathSubtitle(String language);
+
+  /// Skills section title
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỹ năng'**
+  String get homeSkills;
+
+  /// Skills section title with the language
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỹ năng · {language}'**
+  String homeSkillsFor(String language);
+
+  /// Shown before a language is chosen
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một ngôn ngữ phía trên để bắt đầu học.'**
+  String get homeChooseLanguageHint;
+
+  /// Skill card action
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu'**
+  String get homeStart;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Cấu trúc và quy tắc'**
+  String get skillGrammarHint;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở rộng từ vựng'**
+  String get skillVocabularyHint;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện nghe và nói'**
+  String get skillListeningSpeakingHint;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc hiểu văn bản'**
+  String get skillReadingHint;
+
+  /// Skill description
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết và chữ'**
+  String get skillWritingHint;
+
+  /// No description provided for @registerAgeConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đủ 16 tuổi'**
+  String get registerAgeConfirm;
+
+  /// No description provided for @registerAcceptTerms.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đồng ý Điều khoản và Chính sách quyền riêng tư'**
+  String get registerAcceptTerms;
+
+  /// No description provided for @verifyEmailTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác minh email'**
+  String get verifyEmailTitle;
+
+  /// No description provided for @verifyEmailBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mã 6 số đã gửi tới {email}.'**
+  String verifyEmailBody(String email);
+
+  /// No description provided for @verifyEmailResend.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi lại mã'**
+  String get verifyEmailResend;
+
+  /// No description provided for @verifyEmailChange.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi email'**
+  String get verifyEmailChange;
 }
 
 class _AppLocalizationsDelegate

@@ -66,10 +66,18 @@ class _PathNodeWidgetState extends State<PathNodeWidget>
         );
       case NodeKind.lesson:
         if (n.isDone) {
-          return const Icon(Icons.check_rounded, color: Colors.white, size: 36);
+          return Icon(
+            Icons.check_rounded,
+            color: theme.colorScheme.onPrimary,
+            size: 36,
+          );
         }
         if (n.isCurrent) {
-          return const Icon(Icons.star_rounded, color: Colors.white, size: 40);
+          return Icon(
+            Icons.star_rounded,
+            color: theme.colorScheme.onPrimary,
+            size: 40,
+          );
         }
         return Icon(
           Icons.lock_rounded,
@@ -124,7 +132,7 @@ class _PathNodeWidgetState extends State<PathNodeWidget>
               top: -48,
               left: -60,
               right: -60,
-              child: Center(child: _StartLabel(color: widget.color)),
+              child: Center(child: _StartLabel()),
             ),
         ],
       ),
@@ -143,8 +151,7 @@ class _PathNodeWidgetState extends State<PathNodeWidget>
 }
 
 class _StartLabel extends StatelessWidget {
-  final Color color;
-  const _StartLabel({required this.color});
+  const _StartLabel();
 
   @override
   Widget build(BuildContext context) {
@@ -156,7 +163,7 @@ class _StartLabel extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 7),
           decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
+            color: theme.colorScheme.surfaceContainer,
             borderRadius: BorderRadius.circular(13),
             boxShadow: [
               BoxShadow(
@@ -171,7 +178,7 @@ class _StartLabel extends StatelessWidget {
             style: theme.textTheme.labelMedium?.copyWith(
               fontWeight: FontWeight.w800,
               letterSpacing: .6,
-              color: color,
+              color: theme.colorScheme.onPrimaryContainer,
             ),
           ),
         ),
@@ -182,7 +189,7 @@ class _StartLabel extends StatelessWidget {
             child: Container(
               width: 9,
               height: 9,
-              color: theme.colorScheme.surface,
+              color: theme.colorScheme.surfaceContainer,
             ),
           ),
         ),

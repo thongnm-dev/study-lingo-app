@@ -11,8 +11,8 @@ import '../widgets/auth_form_widgets.dart';
 
 /// Registration screen. Pairs with [LoginPage] — the "Đăng nhập" link at the
 /// bottom pops back (or jumps to login if there's nothing to pop). Owns its
-/// own AuthBloc (scoped to register mode) so the form's submit dispatches
-/// `signUpWithEmail`.
+/// own AuthBloc (scoped to register mode): the form emails a code, then the
+/// code step creates the account.
 class RegisterPage extends StatelessWidget {
   const RegisterPage({super.key});
 
@@ -70,8 +70,7 @@ class _RegisterView extends StatelessWidget {
                   ),
                 ),
               );
-          } else if (state.status == AuthStatus.success &&
-              state.user != null) {
+          } else if (state.status == AuthStatus.success && state.user != null) {
             getIt<CurrentUser>().value = state.user;
             context.go(RouteNames.overview);
           }
@@ -85,25 +84,11 @@ class _RegisterView extends StatelessWidget {
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 440),
-                    child: const Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        AuthEmailField(),
-                        SizedBox(height: 18),
-                        AuthPasswordField(
-                          textInputAction: TextInputAction.next,
-                        ),
-                        SizedBox(height: 18),
-                        AuthConfirmPasswordField(),
-                        SizedBox(height: 24),
-                        AuthSubmitButton(label: 'Tạo tài khoản'),
-                        SizedBox(height: 24),
-                        AuthOrDivider(),
-                        SizedBox(height: 20),
-                        AuthSocialButtons(),
-                        SizedBox(height: 20),
-                        _GoToLoginLink(),
-                      ],
+                    child: BlocSelector<AuthBloc, AuthState, bool>(
+                      selector: (state) => state.isAwaitingCode,
+                      builder: (context, isAwaitingCode) => isAwaitingCode
+                          ? const AuthVerifyEmailStep()
+                          : const _RegisterForm(),
                     ),
                   ),
                 ),
@@ -112,6 +97,30 @@ class _RegisterView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _RegisterForm extends StatelessWidget {
+  const _RegisterForm();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AuthEmailField(),
+        SizedBox(height: 18),
+        AuthPasswordField(textInputAction: TextInputAction.next),
+        SizedBox(height: 18),
+        AuthConfirmPasswordField(),
+        SizedBox(height: 12),
+        AuthConsentFields(),
+        SizedBox(height: 16),
+        AuthSubmitButton(label: 'Tạo tài khoản'),
+        SizedBox(height: 20),
+        _GoToLoginLink(),
+      ],
     );
   }
 }
@@ -142,7 +151,7 @@ class _GoToLoginLink extends StatelessWidget {
           child: Text(
             'Đăng nhập',
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.colorScheme.primary,
+              color: theme.colorScheme.onPrimaryContainer,
               fontWeight: FontWeight.bold,
             ),
           ),

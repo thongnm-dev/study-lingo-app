@@ -46,4 +46,7 @@ abstract class RouteNames {
   static const String japaneseTracing = '/japanese/writing/tracing';
   static const String japaneseKanjiList = '/japanese/writing/kanji';
   static const String japaneseKanjiDetail = '/japanese/writing/kanji/detail';
+
+  // Chinese writing (simplified characters)
+  static const String chineseTracing = '/chinese/writing/tracing';
 }

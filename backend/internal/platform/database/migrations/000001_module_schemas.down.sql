@@ -1,0 +1,10 @@
+DROP SCHEMA queue;
+DROP SCHEMA lang_zh;
+DROP SCHEMA lang_ja;
+DROP SCHEMA lang_en;
+DROP SCHEMA notification;
+DROP SCHEMA exam;
+DROP SCHEMA gamification;
+DROP SCHEMA learning;
+DROP SCHEMA content;
+DROP SCHEMA identity;

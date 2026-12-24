@@ -1,49 +1,39 @@
 import 'package:flutter/material.dart';
 
-import 'app_colors.dart';
-
-/// Brightness-dependent soft tint colors.
-///
-/// Brand colors ([AppColors.primary], [AppColors.secondary],
-/// [AppColors.accent], skill/progress/settings accents, social brand marks)
-/// are brightness-independent and stay in [AppColors]. Read these via
-/// `context.palette.<name>` so they follow the active light/dark theme.
+/// Status colors that Material's [ColorScheme] has no slot for. Read them via
+/// `context.palette.<name>` so they follow the active light/dark theme. Always
+/// pair them with an icon and text: the Japanese and Chinese brand colors are
+/// close to the error and warning colors.
 @immutable
 class AppPalette extends ThemeExtension<AppPalette> {
-  final Color primarySoft;
-  final Color secondarySoft;
-  final Color accentSoft;
+  final Color success;
+  final Color successSoft;
+  final Color warning;
 
   const AppPalette({
-    required this.primarySoft,
-    required this.secondarySoft,
-    required this.accentSoft,
+    required this.success,
+    required this.successSoft,
+    required this.warning,
   });
 
-  /// Light palette — mirrors the original [AppColors] values.
   static const AppPalette light = AppPalette(
-    primarySoft: AppColors.primarySoft,
-    secondarySoft: AppColors.secondarySoft,
-    accentSoft: AppColors.accentSoft,
+    success: Color(0xFF14683D),
+    successSoft: Color(0xFFE6F6EC),
+    warning: Color(0xFF6B4E00),
   );
 
-  /// Dark palette — muted tints appropriate for dark surfaces.
   static const AppPalette dark = AppPalette(
-    primarySoft: Color(0xFF312E81),
-    secondarySoft: Color(0xFF064E3B),
-    accentSoft: Color(0xFF78350F),
+    success: Color(0xFF7FE0A7),
+    successSoft: Color(0xFF173324),
+    warning: Color(0xFFFFE08A),
   );
 
   @override
-  AppPalette copyWith({
-    Color? primarySoft,
-    Color? secondarySoft,
-    Color? accentSoft,
-  }) {
+  AppPalette copyWith({Color? success, Color? successSoft, Color? warning}) {
     return AppPalette(
-      primarySoft: primarySoft ?? this.primarySoft,
-      secondarySoft: secondarySoft ?? this.secondarySoft,
-      accentSoft: accentSoft ?? this.accentSoft,
+      success: success ?? this.success,
+      successSoft: successSoft ?? this.successSoft,
+      warning: warning ?? this.warning,
     );
   }
 
@@ -51,14 +41,14 @@ class AppPalette extends ThemeExtension<AppPalette> {
   AppPalette lerp(ThemeExtension<AppPalette>? other, double t) {
     if (other is! AppPalette) return this;
     return AppPalette(
-      primarySoft: Color.lerp(primarySoft, other.primarySoft, t)!,
-      secondarySoft: Color.lerp(secondarySoft, other.secondarySoft, t)!,
-      accentSoft: Color.lerp(accentSoft, other.accentSoft, t)!,
+      success: Color.lerp(success, other.success, t)!,
+      successSoft: Color.lerp(successSoft, other.successSoft, t)!,
+      warning: Color.lerp(warning, other.warning, t)!,
     );
   }
 }
 
-/// Convenience accessor: `context.palette.primarySoft`.
+/// Convenience accessor: `context.palette.success`.
 extension AppPaletteX on BuildContext {
   AppPalette get palette => Theme.of(this).extension<AppPalette>()!;
 }

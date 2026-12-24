@@ -24,7 +24,7 @@ class SettingsPlaceholderPage extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 72, color: theme.colorScheme.primary),
+            Icon(icon, size: 72, color: theme.colorScheme.onPrimaryContainer),
             const SizedBox(height: 16),
             Text(title, style: theme.textTheme.headlineSmall),
             const SizedBox(height: 8),

@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/learning_language.dart';
 import '../../domain/entities/course_unit.dart';
 import '../../domain/entities/lesson_node.dart';
@@ -32,11 +32,9 @@ class _LearningPathPageState extends State<LearningPathPage> {
     context.read<LearningPathCubit>().load(widget.language);
   }
 
-  (Color, Color) _unitAccent(int index) {
-    final pair =
-        AppColors.unitAccents[(index - 1) % AppColors.unitAccents.length];
-    return pair;
-  }
+  /// Fill and 3D edge in the language's brand color.
+  (Color, Color) _accent(ColorScheme scheme) =>
+      (scheme.primary, Color.lerp(scheme.primary, Colors.black, 0.22)!);
 
   void _showLockedToast() {
     ScaffoldMessenger.of(context)
@@ -46,10 +44,9 @@ class _LearningPathPageState extends State<LearningPathPage> {
           content: Text(
             '🔒  Hoàn thành các bài trước để mở khoá!',
             textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w700,
-              color: Colors.white,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w700),
           ),
           behavior: SnackBarBehavior.floating,
           shape: RoundedRectangleBorder(
@@ -84,6 +81,7 @@ class _LearningPathPageState extends State<LearningPathPage> {
               extra: QuizPageArgs(
                 questions: node.questions,
                 lessonTitle: node.title,
+                languageCode: widget.language.code,
               ),
             );
           }
@@ -111,6 +109,11 @@ class _LearningPathPageState extends State<LearningPathPage> {
               ),
             );
           }
+          if (state.units.isEmpty) {
+            return Center(
+              child: Text(AppLocalizations.of(context).contentComingSoon),
+            );
+          }
           return _buildPath(state.units, theme);
         },
       ),
@@ -122,7 +125,7 @@ class _LearningPathPageState extends State<LearningPathPage> {
     final slivers = <Widget>[];
 
     for (final unit in units) {
-      final (color, dark) = _unitAccent(unit.index);
+      final (color, dark) = _accent(theme.colorScheme);
       final nodes = <Widget>[];
 
       for (final node in unit.nodes) {

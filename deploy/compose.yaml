@@ -1,0 +1,14 @@
+# Cơ sở dữ liệu và hộp thư thử cho máy cá nhân: docker compose -f deploy/compose.yaml up -d
+name: langloop
+services:
+  db:
+    image: postgres:18
+    environment: { POSTGRES_USER: langloop, POSTGRES_PASSWORD: langloop, POSTGRES_DB: langloop }
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: [db:/var/lib/postgresql]
+  # Giữ lại mọi email thay vì gửi thật. Xem ở http://localhost:8025
+  mail:
+    image: axllent/mailpit:v1.35
+    ports: ["127.0.0.1:1025:1025", "127.0.0.1:8025:8025"]
+volumes:
+  db: {}

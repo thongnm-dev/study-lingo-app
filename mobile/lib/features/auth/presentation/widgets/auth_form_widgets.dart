@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/constants/app_constants.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/widgets/mascot.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../bloc/auth_bloc.dart';
 import 'social_sign_in_button.dart';
 
 /// Gradient hero at the top of the auth screens. Currently shows a styled
-/// placeholder (gradient school-icon tile + "StudyLingo" wordmark); when a
+/// placeholder (three mascots + wordmark); when a
 /// real banner asset is ready, drop it in at the marked spot below — declare
 /// the asset in `pubspec.yaml` and swap the placeholder block for
 /// `Image.asset(...)` (or `Image.network`/`SvgPicture` as appropriate).
@@ -32,52 +36,21 @@ class AuthBannerHeader extends StatelessWidget {
             scheme.primaryContainer.withValues(alpha: 0.35),
           ],
         ),
-        borderRadius: const BorderRadius.vertical(
-          bottom: Radius.circular(32),
-        ),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
       ),
       child: Column(
         children: [
-          // ── Banner image slot ──────────────────────────────────────────────
-          // TODO: replace this placeholder with the real banner, e.g.
-          //   Image.asset(
-          //     'assets/banners/auth_banner.png',
-          //     height: 120,
-          //     fit: BoxFit.contain,
-          //   ),
-          // Keep the surrounding ConstrainedBox so the gradient hero stays a
-          // consistent height across screens until the asset is wired up.
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxHeight: 120),
-            child: AspectRatio(
-              aspectRatio: 1,
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [scheme.primary, scheme.tertiary],
-                  ),
-                  borderRadius: BorderRadius.circular(28),
-                  boxShadow: [
-                    BoxShadow(
-                      color: scheme.primary.withValues(alpha: 0.4),
-                      blurRadius: 20,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                child: const Icon(
-                  AppIcons.school,
-                  color: Colors.white,
-                  size: 60,
-                ),
-              ),
-            ),
+          const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Mascot(languageCode: 'en', size: 92),
+              Mascot(languageCode: 'ja', size: 92),
+              Mascot(languageCode: 'zh', size: 92),
+            ],
           ),
           const SizedBox(height: 16),
           Text(
-            'StudyLingo',
+            AppConstants.appName,
             style: theme.textTheme.titleLarge?.copyWith(
               fontWeight: FontWeight.bold,
               color: scheme.onPrimaryContainer,
@@ -111,8 +84,8 @@ InputDecoration authFieldDecoration(
     errorText: errorText,
     filled: true,
     fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
-    border: border(Colors.transparent),
-    enabledBorder: border(Colors.transparent),
+    border: border(scheme.outline),
+    enabledBorder: border(scheme.outline),
     focusedBorder: border(scheme.primary, 1.6),
     errorBorder: border(scheme.error),
     focusedErrorBorder: border(scheme.error, 1.6),
@@ -129,9 +102,9 @@ class AuthFieldLabel extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8, left: 4),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -142,9 +115,7 @@ class AuthEmailField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // Seed the TextFormField's internal controller from the bloc's *initial*
-    // state once — that's what surfaces the prefilled demo creds. Later
-    // rebuilds preserve the user's typing.
+    // Keeps the address when the user comes back from the code step.
     final initialEmail = context.read<AuthBloc>().state.email;
     return BlocBuilder<AuthBloc, AuthState>(
       buildWhen: (a, b) =>
@@ -191,8 +162,7 @@ class AuthPasswordField extends StatefulWidget {
 
 class _AuthPasswordFieldState extends State<AuthPasswordField> {
   bool _obscure = true;
-  late final String _initialPassword =
-      context.read<AuthBloc>().state.password;
+  late final String _initialPassword = context.read<AuthBloc>().state.password;
 
   @override
   Widget build(BuildContext context) {
@@ -217,9 +187,9 @@ class _AuthPasswordFieldState extends State<AuthPasswordField> {
                   context.read<AuthBloc>().add(const AuthEmailSubmitted()),
               decoration: authFieldDecoration(
                 context,
-                hint: 'Ít nhất 6 ký tự',
+                hint: state.isLogin ? 'Nhập mật khẩu' : 'Ít nhất 8 ký tự',
                 icon: AppIcons.lock,
-                errorText: showError ? 'Tối thiểu 6 ký tự' : null,
+                errorText: showError ? 'Tối thiểu 8 ký tự' : null,
                 suffixIcon: IconButton(
                   tooltip: _obscure ? 'Hiện mật khẩu' : 'Ẩn mật khẩu',
                   icon: Icon(
@@ -265,9 +235,8 @@ class _AuthConfirmPasswordFieldState extends State<AuthConfirmPasswordField> {
               enabled: !state.isSubmitting,
               obscureText: _obscure,
               textInputAction: TextInputAction.done,
-              onChanged: (v) => context.read<AuthBloc>().add(
-                AuthConfirmPasswordChanged(v),
-              ),
+              onChanged: (v) =>
+                  context.read<AuthBloc>().add(AuthConfirmPasswordChanged(v)),
               onFieldSubmitted: (_) =>
                   context.read<AuthBloc>().add(const AuthEmailSubmitted()),
               decoration: authFieldDecoration(
@@ -291,6 +260,120 @@ class _AuthConfirmPasswordFieldState extends State<AuthConfirmPasswordField> {
   }
 }
 
+/// Age and terms checkboxes. Both are required before an account is created.
+class AuthConsentFields extends StatelessWidget {
+  const AuthConsentFields({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return BlocBuilder<AuthBloc, AuthState>(
+      buildWhen: (a, b) =>
+          a.ageConfirmed != b.ageConfirmed ||
+          a.termsAccepted != b.termsAccepted ||
+          a.isSubmitting != b.isSubmitting,
+      builder: (context, state) {
+        final bloc = context.read<AuthBloc>();
+        return Column(
+          children: [
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: state.ageConfirmed,
+              onChanged: state.isSubmitting
+                  ? null
+                  : (v) => bloc.add(AuthAgeConfirmedChanged(v ?? false)),
+              title: Text(l10n.registerAgeConfirm),
+            ),
+            CheckboxListTile(
+              contentPadding: EdgeInsets.zero,
+              controlAffinity: ListTileControlAffinity.leading,
+              value: state.termsAccepted,
+              onChanged: state.isSubmitting
+                  ? null
+                  : (v) => bloc.add(AuthTermsAcceptedChanged(v ?? false)),
+              title: Text(l10n.registerAcceptTerms),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// Second step of sign-up: the 6-digit code sent by email. The code is checked
+/// as soon as the last digit is typed or pasted.
+class AuthVerifyEmailStep extends StatelessWidget {
+  const AuthVerifyEmailStep({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return BlocBuilder<AuthBloc, AuthState>(
+      builder: (context, state) {
+        final bloc = context.read<AuthBloc>();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              l10n.verifyEmailTitle,
+              style: theme.textTheme.headlineSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(l10n.verifyEmailBody(state.email.trim())),
+            const SizedBox(height: 24),
+            TextField(
+              // A new code starts with an empty field.
+              key: ValueKey(state.verificationToken),
+              autofocus: true,
+              readOnly: state.isSubmitting,
+              keyboardType: TextInputType.number,
+              textAlign: TextAlign.center,
+              autofillHints: const [AutofillHints.oneTimeCode],
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(6),
+              ],
+              style: theme.textTheme.headlineSmall?.copyWith(
+                letterSpacing: 8,
+                fontWeight: FontWeight.w600,
+              ),
+              onChanged: (v) => bloc.add(AuthCodeChanged(v)),
+              decoration: authFieldDecoration(
+                context,
+                hint: '••••••',
+                icon: AppIcons.password,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              children: [
+                TextButton(
+                  onPressed: state.isSubmitting
+                      ? null
+                      : () => bloc.add(const AuthEmailSubmitted()),
+                  child: Text(l10n.verifyEmailResend),
+                ),
+                TextButton(
+                  onPressed: state.isSubmitting
+                      ? null
+                      : () => bloc.add(const AuthEmailChangeRequested()),
+                  child: Text(l10n.verifyEmailChange),
+                ),
+              ],
+            ),
+            if (state.isSubmitting) const LinearProgressIndicator(),
+          ],
+        );
+      },
+    );
+  }
+}
+
 /// Large rounded gradient submit button. The label varies between
 /// "Đăng nhập" / "Tạo tài khoản" depending on which page hosts it.
 class AuthSubmitButton extends StatelessWidget {
@@ -307,9 +390,7 @@ class AuthSubmitButton extends StatelessWidget {
           opacity: enabled || state.isSubmitting ? 1 : 0.5,
           child: DecoratedBox(
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [scheme.primary, scheme.tertiary],
-              ),
+              color: scheme.primary,
               borderRadius: BorderRadius.circular(18),
               boxShadow: enabled
                   ? [
@@ -326,9 +407,9 @@ class AuthSubmitButton extends StatelessWidget {
               child: InkWell(
                 borderRadius: BorderRadius.circular(18),
                 onTap: enabled
-                    ? () => context
-                          .read<AuthBloc>()
-                          .add(const AuthEmailSubmitted())
+                    ? () => context.read<AuthBloc>().add(
+                        const AuthEmailSubmitted(),
+                      )
                     : null,
                 child: SizedBox(
                   height: 56,
@@ -336,13 +417,13 @@ class AuthSubmitButton extends StatelessWidget {
                     child: AnimatedSwitcher(
                       duration: const Duration(milliseconds: 200),
                       child: state.isSubmitting
-                          ? const SizedBox(
-                              key: ValueKey('loading'),
+                          ? SizedBox(
+                              key: const ValueKey('loading'),
                               height: 24,
                               width: 24,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2.5,
-                                color: Colors.white,
+                                color: scheme.onPrimary,
                               ),
                             )
                           : Text(
@@ -350,7 +431,7 @@ class AuthSubmitButton extends StatelessWidget {
                               key: ValueKey(label),
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
-                                    color: Colors.white,
+                                    color: scheme.onPrimary,
                                     fontWeight: FontWeight.w700,
                                   ),
                             ),
@@ -380,9 +461,9 @@ class AuthOrDivider extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12),
           child: Text(
             'hoặc tiếp tục với',
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-              color: scheme.onSurfaceVariant,
-            ),
+            style: Theme.of(
+              context,
+            ).textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ),
         Expanded(child: Divider(color: color)),

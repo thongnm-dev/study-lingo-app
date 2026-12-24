@@ -10,11 +10,14 @@ import 'package:study_lingo/features/auth/domain/usecases/sign_in_with_facebook.
 import 'package:study_lingo/features/auth/domain/usecases/sign_in_with_google.dart';
 import 'package:study_lingo/features/auth/domain/usecases/sign_out.dart';
 import 'package:study_lingo/features/auth/domain/usecases/sign_up_with_email.dart';
+import 'package:study_lingo/features/auth/domain/usecases/verify_email.dart';
 import 'package:study_lingo/features/auth/presentation/bloc/auth_bloc.dart';
 
 class MockSignInEmail extends Mock implements SignInWithEmailUseCase {}
 
 class MockSignUpEmail extends Mock implements SignUpWithEmailUseCase {}
+
+class MockVerifyEmail extends Mock implements VerifyEmailUseCase {}
 
 class MockSignInGoogle extends Mock implements SignInWithGoogleUseCase {}
 
@@ -32,13 +35,15 @@ void main() {
 
   late MockSignInEmail signInEmail;
   late MockSignUpEmail signUpEmail;
+  late MockVerifyEmail verifyEmail;
   late MockSignInGoogle signInGoogle;
   late MockSignInFacebook signInFacebook;
   late MockSignOut signOut;
 
   setUpAll(() {
+    registerFallbackValue(const EmailPasswordParams(email: 'x', password: 'y'));
     registerFallbackValue(
-      const EmailPasswordParams(email: 'x', password: 'y'),
+      const VerifyEmailParams(verificationToken: '', code: ''),
     );
     registerFallbackValue(const NoParams());
   });
@@ -46,6 +51,7 @@ void main() {
   setUp(() {
     signInEmail = MockSignInEmail();
     signUpEmail = MockSignUpEmail();
+    verifyEmail = MockVerifyEmail();
     signInGoogle = MockSignInGoogle();
     signInFacebook = MockSignInFacebook();
     signOut = MockSignOut();
@@ -54,6 +60,7 @@ void main() {
   AuthBloc build({AuthMode mode = AuthMode.login}) => AuthBloc(
     signInWithEmail: signInEmail,
     signUpWithEmail: signUpEmail,
+    verifyEmail: verifyEmail,
     signInWithGoogle: signInGoogle,
     signInWithFacebook: signInFacebook,
     signOut: signOut,
@@ -97,6 +104,48 @@ void main() {
       ],
     );
 
+    test('sign-up needs a long password, both consents and a match', () {
+      const ready = AuthState(
+        mode: AuthMode.register,
+        email: 'a@b.com',
+        password: '12345678',
+        confirmPassword: '12345678',
+        ageConfirmed: true,
+        termsAccepted: true,
+      );
+      expect(ready.canSubmit, isTrue);
+      expect(ready.copyWith(ageConfirmed: false).canSubmit, isFalse);
+      expect(ready.copyWith(termsAccepted: false).canSubmit, isFalse);
+      expect(ready.copyWith(confirmPassword: 'khac').canSubmit, isFalse);
+      expect(
+        ready
+            .copyWith(password: '1234567', confirmPassword: '1234567')
+            .canSubmit,
+        isFalse,
+      );
+    });
+
+    blocTest<AuthBloc, AuthState>(
+      'checks the code once all 6 digits are in',
+      setUp: () => when(
+        () => verifyEmail(any()),
+      ).thenAnswer((_) async => const Right<Failure, AuthUser>(emailUser)),
+      build: () => build(mode: AuthMode.register),
+      seed: () =>
+          const AuthState(mode: AuthMode.register, verificationToken: 'token'),
+      act: (bloc) => bloc
+        ..add(const AuthCodeChanged('12345'))
+        ..add(const AuthCodeChanged('123456')),
+      verify: (bloc) {
+        expect(bloc.state.user, emailUser);
+        verify(
+          () => verifyEmail(
+            const VerifyEmailParams(verificationToken: 'token', code: '123456'),
+          ),
+        ).called(1);
+      },
+    );
+
     blocTest<AuthBloc, AuthState>(
       'does not submit when the form is invalid',
       build: build,
@@ -130,8 +179,7 @@ void main() {
       'maps a Left failure to a failure state with its message',
       setUp: () {
         when(() => signInFacebook(any())).thenAnswer(
-          (_) async =>
-              const Left<Failure, AuthUser>(ValidationFailure('nope')),
+          (_) async => const Left<Failure, AuthUser>(ValidationFailure('nope')),
         );
       },
       build: build,

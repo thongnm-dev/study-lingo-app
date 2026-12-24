@@ -7,6 +7,8 @@ import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/language_cubit.dart';
+import '../../../../core/widgets/brand_theme.dart';
+import '../../../../core/widgets/mascot.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../catalog/domain/entities/learning_language.dart';
 import '../../domain/entities/study_topic.dart';
@@ -49,7 +51,10 @@ class _StudyView extends StatelessWidget {
         child: BlocBuilder<LanguageCubit, LearningLanguage?>(
           builder: (context, language) => language == null
               ? const _LanguagePicker()
-              : _TopicsList(language: language),
+              : BrandTheme(
+                  languageCode: language.code,
+                  child: _TopicsList(language: language),
+                ),
         ),
       ),
     );
@@ -83,7 +88,7 @@ class _LanguagePicker extends StatelessWidget {
                   horizontal: 20,
                   vertical: 12,
                 ),
-                leading: Icon(AppIcons.byKey(language.iconKey), size: 32),
+                leading: Mascot(languageCode: language.code, size: 44),
                 title: Text(language.labelVi),
                 subtitle: Text(language.nativeName),
                 trailing: const Icon(AppIcons.chevronRight),
@@ -133,10 +138,7 @@ class _CurrentLanguageHeader extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(
-            AppIcons.byKey(language.iconKey),
-            color: scheme.onPrimaryContainer,
-          ),
+          Mascot(languageCode: language.code, size: 44),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -253,7 +255,7 @@ class _TopicCard extends StatelessWidget {
                     Text(
                       l10n.studyLessonCount(topic.lessonCount),
                       style: theme.textTheme.labelSmall?.copyWith(
-                        color: scheme.primary,
+                        color: scheme.onPrimaryContainer,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

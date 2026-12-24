@@ -1,6 +1,6 @@
 {
   "@@locale": "vi",
-  "appTitle": "StudyLingo",
+  "appTitle": "LangLoop",
   "@appTitle": {
     "description": "Application title"
   },
@@ -337,5 +337,211 @@
   "editProfileSaved": "Đã lưu hồ sơ",
   "@editProfileSaved": {
     "description": "Snackbar shown after the edit-profile form saves successfully"
-  }
+  },
+  "writingTitle": "Luyện viết",
+  "@writingTitle": {
+    "description": "Handwriting page title"
+  },
+  "writingProgress": "Chữ {index}/{total}",
+  "@writingProgress": {
+    "description": "Position in the practice set",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "writingStrokeOrder": "Thứ tự nét",
+  "@writingStrokeOrder": {
+    "description": "Opens the stroke order animation"
+  },
+  "writingClear": "Xóa",
+  "@writingClear": {
+    "description": "Clears the drawing"
+  },
+  "writingCheck": "Kiểm tra",
+  "@writingCheck": {
+    "description": "Scores the drawing"
+  },
+  "writingNext": "Tiếp",
+  "@writingNext": {
+    "description": "Goes to the next character"
+  },
+  "writingFinish": "Hoàn thành",
+  "@writingFinish": {
+    "description": "Ends the practice"
+  },
+  "writingAccepted": "Viết đúng rồi",
+  "@writingAccepted": {
+    "description": "Verdict when the character passes"
+  },
+  "writingTryAgain": "Cần sửa một chút",
+  "@writingTryAgain": {
+    "description": "Verdict when the character does not pass"
+  },
+  "writingIssueMissing": "Còn thiếu nét số {strokes}",
+  "@writingIssueMissing": {
+    "description": "Strokes not written",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueExtra": "Nét thứ {strokes} bị thừa",
+  "@writingIssueExtra": {
+    "description": "Strokes that do not belong",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueOrder": "Nét bạn viết thứ {written} phải là nét số {expected}",
+  "@writingIssueOrder": {
+    "description": "Stroke written in the wrong order",
+    "placeholders": {
+      "written": {
+        "type": "String"
+      },
+      "expected": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueReversed": "Nét thứ {strokes} viết ngược hướng",
+  "@writingIssueReversed": {
+    "description": "Stroke drawn in the opposite direction",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueShape": "Nét thứ {strokes} chưa giống mẫu",
+  "@writingIssueShape": {
+    "description": "Stroke shape is off",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueLookalike": "Chữ này giống chữ {char} hơn",
+  "@writingIssueLookalike": {
+    "description": "Drawing resembles another character",
+    "placeholders": {
+      "char": {
+        "type": "String"
+      }
+    }
+  },
+  "writingIssueOffset": "Nét thứ {strokes} hơi lệch vị trí",
+  "@writingIssueOffset": {
+    "description": "Advice about stroke position",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "contentComingSoon": "Phần này chưa có nội dung",
+  "@contentComingSoon": {
+    "description": "Shown when a track has no content yet"
+  },
+  "homeNotifications": "Thông báo",
+  "@homeNotifications": {
+    "description": "Tooltip of the bell"
+  },
+  "homeNoNotifications": "Chưa có thông báo mới.",
+  "@homeNoNotifications": {
+    "description": "Shown when the bell is tapped"
+  },
+  "homeGreeting": "Chào {name}! Hôm nay bạn muốn học gì?",
+  "@homeGreeting": {
+    "description": "Home greeting for a signed-in user",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "homeGreetingGuest": "Chào bạn! Hôm nay bạn muốn học gì?",
+  "@homeGreetingGuest": {
+    "description": "Home greeting without a name"
+  },
+  "homePractise": "Luyện tập ngay",
+  "@homePractise": {
+    "description": "Hero button"
+  },
+  "homeChooseLanguage": "Chọn ngôn ngữ",
+  "@homeChooseLanguage": {
+    "description": "Language section title"
+  },
+  "homePath": "Lộ trình học",
+  "@homePath": {
+    "description": "Learning path card title"
+  },
+  "homePathSubtitle": "Tiếp tục hành trình {language}",
+  "@homePathSubtitle": {
+    "description": "Learning path card subtitle",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "homeSkills": "Kỹ năng",
+  "@homeSkills": {
+    "description": "Skills section title"
+  },
+  "homeSkillsFor": "Kỹ năng · {language}",
+  "@homeSkillsFor": {
+    "description": "Skills section title with the language",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "homeChooseLanguageHint": "Chọn một ngôn ngữ phía trên để bắt đầu học.",
+  "@homeChooseLanguageHint": {
+    "description": "Shown before a language is chosen"
+  },
+  "homeStart": "Bắt đầu",
+  "@homeStart": {
+    "description": "Skill card action"
+  },
+  "skillGrammarHint": "Cấu trúc và quy tắc",
+  "@skillGrammarHint": {
+    "description": "Skill description"
+  },
+  "skillVocabularyHint": "Mở rộng từ vựng",
+  "@skillVocabularyHint": {
+    "description": "Skill description"
+  },
+  "skillListeningSpeakingHint": "Luyện nghe và nói",
+  "@skillListeningSpeakingHint": {
+    "description": "Skill description"
+  },
+  "skillReadingHint": "Đọc hiểu văn bản",
+  "@skillReadingHint": {
+    "description": "Skill description"
+  },
+  "skillWritingHint": "Luyện viết và chữ",
+  "@skillWritingHint": {
+    "description": "Skill description"
+  },
+  "registerAgeConfirm": "Tôi đủ 16 tuổi",
+  "registerAcceptTerms": "Tôi đồng ý Điều khoản và Chính sách quyền riêng tư",
+  "verifyEmailTitle": "Xác minh email",
+  "verifyEmailBody": "Nhập mã 6 số đã gửi tới {email}.",
+  "@verifyEmailBody": {
+    "placeholders": { "email": { "type": "String" } }
+  },
+  "verifyEmailResend": "Gửi lại mã",
+  "verifyEmailChange": "Đổi email"
 }

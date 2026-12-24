@@ -11,6 +11,10 @@ class AuthState extends Equatable {
     this.email = '',
     this.password = '',
     this.confirmPassword = '',
+    this.ageConfirmed = false,
+    this.termsAccepted = false,
+    this.verificationToken = '',
+    this.code = '',
     this.user,
     this.errorMessage,
   });
@@ -20,22 +24,33 @@ class AuthState extends Equatable {
   final String email;
   final String password;
   final String confirmPassword;
+  final bool ageConfirmed;
+  final bool termsAccepted;
+
+  /// Set once the code has been emailed, which moves sign-up to the code step.
+  final String verificationToken;
+  final String code;
   final AuthUser? user;
   final String? errorMessage;
 
+  bool get isAwaitingCode => verificationToken.isNotEmpty;
   bool get isLogin => mode == AuthMode.login;
   bool get isSubmitting => status == AuthStatus.submitting;
 
   // Lightweight client-side validation. The repository/backend is still the
   // source of truth — this only gates the submit button and inline hints.
   bool get isEmailValid =>
-      RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);
-  bool get isPasswordValid => password.length >= 6;
+      RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email.trim());
+  bool get isPasswordValid =>
+      isLogin ? password.isNotEmpty : password.length >= 8;
+  bool get isCodeComplete => RegExp(r'^\d{6}$').hasMatch(code);
   bool get doPasswordsMatch => password == confirmPassword;
 
   bool get canSubmit {
     if (!isEmailValid || !isPasswordValid) return false;
-    if (!isLogin && !doPasswordsMatch) return false;
+    if (!isLogin && !(doPasswordsMatch && ageConfirmed && termsAccepted)) {
+      return false;
+    }
     return !isSubmitting;
   }
 
@@ -45,6 +60,10 @@ class AuthState extends Equatable {
     String? email,
     String? password,
     String? confirmPassword,
+    bool? ageConfirmed,
+    bool? termsAccepted,
+    String? verificationToken,
+    String? code,
     AuthUser? user,
     String? errorMessage,
   }) {
@@ -54,6 +73,10 @@ class AuthState extends Equatable {
       email: email ?? this.email,
       password: password ?? this.password,
       confirmPassword: confirmPassword ?? this.confirmPassword,
+      ageConfirmed: ageConfirmed ?? this.ageConfirmed,
+      termsAccepted: termsAccepted ?? this.termsAccepted,
+      verificationToken: verificationToken ?? this.verificationToken,
+      code: code ?? this.code,
       user: user ?? this.user,
       errorMessage: errorMessage,
     );
@@ -66,6 +89,10 @@ class AuthState extends Equatable {
     email,
     password,
     confirmPassword,
+    ageConfirmed,
+    termsAccepted,
+    verificationToken,
+    code,
     user,
     errorMessage,
   ];

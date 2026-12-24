@@ -10,9 +10,9 @@ void main() {
     expect(languages.map((l) => l.code), containsAll(['vi', 'en', 'ja']));
   });
 
-  test('learning languages cover en and ja', () async {
+  test('learning languages cover en, ja and zh', () async {
     final languages = await repository.fetchLearningLanguages();
-    expect(languages.map((l) => l.code), containsAll(['en', 'ja']));
+    expect(languages.map((l) => l.code), ['en', 'ja', 'zh']);
   });
 
   test('learning skills cover all five tracks', () async {

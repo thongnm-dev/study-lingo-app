@@ -1,0 +1,1 @@
+`trial.json` được chuyển đổi từ [KanjiVG](https://kanjivg.tagaini.net) (© Ulrich Apel), giấy phép [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Thay đổi: chọn 28 chữ, đổi đường cong thành dãy điểm và đưa về khung 0 đến 1. Tệp này giữ nguyên giấy phép CC BY-SA 3.0.

@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 
 import '../../core/constants/app_constants.dart';
@@ -5,8 +7,8 @@ import '../../core/network/dio_client.dart';
 import '../../core/session/current_user.dart';
 import '../../core/session/language_cubit.dart';
 import '../../core/usecases/usecase.dart';
-import '../../features/auth/data/repositories/fake_auth_repository.dart';
-import '../../features/auth/data/repositories/fake_password_reset_repository.dart';
+import '../../features/auth/data/repositories/api_auth_repository.dart';
+import '../../features/auth/data/repositories/api_password_reset_repository.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/repositories/password_reset_repository.dart';
 import '../../features/auth/domain/usecases/request_otp.dart';
@@ -17,6 +19,7 @@ import '../../features/auth/domain/usecases/sign_in_with_google.dart';
 import '../../features/auth/domain/usecases/sign_out.dart';
 import '../../features/auth/domain/entities/auth_user.dart';
 import '../../features/auth/domain/usecases/sign_up_with_email.dart';
+import '../../features/auth/domain/usecases/verify_email.dart';
 import '../../features/auth/domain/usecases/verify_otp.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
 import '../../features/auth/presentation/bloc/forgot_password_bloc.dart';
@@ -29,6 +32,10 @@ import '../../features/catalog/domain/repositories/catalog_repository.dart';
 import '../../features/catalog/domain/usecases/fetch_app_languages.dart';
 import '../../features/catalog/domain/usecases/fetch_learning_languages.dart';
 import '../../features/catalog/domain/usecases/fetch_learning_skills.dart';
+import '../../features/chinese/writing/data/repositories/asset_chinese_writing_repository.dart';
+import '../../features/chinese/writing/domain/repositories/chinese_writing_repository.dart';
+import '../../features/chinese/writing/presentation/bloc/chinese_writing_check_cubit.dart';
+import '../../features/chinese/writing/presentation/bloc/chinese_writing_cubit.dart';
 import '../../features/english/lessons/data/datasources/english_lessons_local_data_source.dart';
 import '../../features/english/lessons/data/repositories/english_lessons_repository_impl.dart';
 import '../../features/english/lessons/domain/repositories/english_lessons_repository.dart';
@@ -55,12 +62,15 @@ import '../../features/japanese/vocabulary/data/repositories/japanese_vocabulary
 import '../../features/japanese/vocabulary/domain/repositories/japanese_vocabulary_repository.dart';
 import '../../features/japanese/vocabulary/domain/usecases/fetch_japanese_vocabulary_words.dart';
 import '../../features/japanese/vocabulary/presentation/bloc/japanese_vocabulary_bloc.dart';
+import '../../features/japanese/writing/data/repositories/asset_japanese_stroke_repository.dart';
 import '../../features/japanese/writing/data/repositories/in_memory_kanji_repository.dart';
 import '../../features/japanese/writing/data/repositories/in_memory_writing_repository.dart';
+import '../../features/japanese/writing/domain/repositories/japanese_stroke_repository.dart';
 import '../../features/japanese/writing/domain/repositories/kanji_repository.dart';
 import '../../features/japanese/writing/domain/repositories/writing_repository.dart';
 import '../../features/japanese/writing/domain/usecases/fetch_kanji_list.dart';
 import '../../features/japanese/writing/domain/usecases/fetch_writing_characters.dart';
+import '../../features/japanese/writing/presentation/bloc/japanese_writing_check_cubit.dart';
 import '../../features/japanese/writing/presentation/bloc/kanji_list_cubit.dart';
 import '../../features/japanese/writing/presentation/bloc/writing_practice_cubit.dart';
 import '../../features/profile/data/repositories/in_memory_progress_repository.dart';
@@ -103,13 +113,6 @@ import '../../features/study/presentation/bloc/study_topics_cubit.dart';
 
 final getIt = GetIt.instance;
 
-/// Demo credentials prefilled on the login screen so the fake auth flow can
-/// be smoke-tested with a single tap. Any password other than `'wrong'`
-/// succeeds against [FakeAuthRepository]; remove these when swapping in a
-/// real backend.
-const String kDevLoginEmail = 'demo@studylingo.app';
-const String kDevLoginPassword = 'password123';
-
 /// Wires every cross-cutting service. Called once from `main()` before
 /// `runApp`. Stub/in-memory implementations are registered today — swap a
 /// single line here to point at a live API or persistence layer.
@@ -151,9 +154,15 @@ void setupServiceLocator() {
   );
 
   // ── Repositories (singletons; some hold shared in-memory state) ───────
-  getIt.registerLazySingleton<AuthRepository>(() => const FakeAuthRepository());
+  getIt.registerLazySingleton<AuthRepository>(
+    () => ApiAuthRepository(
+      getIt<DioClient>().dio,
+      const FlutterSecureStorage(),
+      platform: defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android',
+    ),
+  );
   getIt.registerLazySingleton<PasswordResetRepository>(
-    () => FakePasswordResetRepository(),
+    () => ApiPasswordResetRepository(getIt<DioClient>().dio),
   );
   getIt.registerLazySingleton<EnglishLessonsRepository>(
     () => EnglishLessonsRepositoryImpl(getIt<EnglishLessonsLocalDataSource>()),
@@ -191,6 +200,12 @@ void setupServiceLocator() {
   getIt.registerLazySingleton<WritingRepository>(
     () => const InMemoryWritingRepository(),
   );
+  getIt.registerLazySingleton<JapaneseStrokeRepository>(
+    () => const AssetJapaneseStrokeRepository(),
+  );
+  getIt.registerLazySingleton<ChineseWritingRepository>(
+    () => const AssetChineseWritingRepository(),
+  );
   getIt.registerLazySingleton<StudyTopicsRepository>(
     () => StudyTopicsRepositoryImpl(getIt<StudyTopicsLocalDataSource>()),
   );
@@ -205,6 +220,7 @@ void setupServiceLocator() {
   // auth
   getIt.registerFactory(() => SignInWithEmailUseCase(getIt()));
   getIt.registerFactory(() => SignUpWithEmailUseCase(getIt()));
+  getIt.registerFactory(() => VerifyEmailUseCase(getIt()));
   getIt.registerFactory(() => SignInWithGoogleUseCase(getIt()));
   getIt.registerFactory(() => SignInWithFacebookUseCase(getIt()));
   getIt.registerFactory(() => SignOutUseCase(getIt()));
@@ -267,19 +283,16 @@ void setupServiceLocator() {
   // AuthBloc is mode-scoped: LoginPage resolves with `AuthMode.login`,
   // RegisterPage with `AuthMode.register`. The mode picks which submit
   // path runs (signInWithEmail vs signUpWithEmail) and enables the
-  // confirm-password gate in `canSubmit`. Login mode is seeded with demo
-  // creds so the fake auth flow can be exercised with a single tap; strip
-  // the defaults when wiring a real backend.
+  // confirm-password and consent gates in `canSubmit`.
   getIt.registerFactoryParam<AuthBloc, AuthMode, void>(
     (mode, _) => AuthBloc(
       signInWithEmail: getIt(),
       signUpWithEmail: getIt(),
+      verifyEmail: getIt(),
       signInWithGoogle: getIt(),
       signInWithFacebook: getIt(),
       signOut: getIt(),
       initialMode: mode,
-      initialEmail: mode == AuthMode.login ? kDevLoginEmail : '',
-      initialPassword: mode == AuthMode.login ? kDevLoginPassword : '',
     ),
   );
   getIt.registerFactory<ForgotPasswordBloc>(
@@ -323,6 +336,15 @@ void setupServiceLocator() {
   getIt.registerFactory<KanjiListCubit>(() => KanjiListCubit(getIt()));
   getIt.registerFactory<WritingPracticeCubit>(
     () => WritingPracticeCubit(getIt()),
+  );
+  getIt.registerFactory<JapaneseWritingCheckCubit>(
+    () => JapaneseWritingCheckCubit(getIt()),
+  );
+  getIt.registerFactory<ChineseWritingCubit>(
+    () => ChineseWritingCubit(getIt()),
+  );
+  getIt.registerFactory<ChineseWritingCheckCubit>(
+    () => ChineseWritingCheckCubit(getIt()),
   );
   getIt.registerFactory<StudyTopicsCubit>(() => StudyTopicsCubit(getIt()));
   getIt.registerFactory<StudyLessonsCubit>(() => StudyLessonsCubit(getIt()));

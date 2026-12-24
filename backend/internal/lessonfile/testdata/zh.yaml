@@ -1,0 +1,81 @@
+# Mẫu bài tiếng Trung. Chép tệp này, thay phần sau dấu hai chấm, giữ nguyên tên trường.
+# Câu có dấu phẩy, dấu hai chấm hoặc dấu hỏi thì đặt trong dấu nháy kép.
+schema: 1
+language: zh
+slug: zh-hsk1-mau # mã riêng của bài, chữ thường không dấu, không đổi sau khi phát hành
+level: HSK1
+framework: { code: HSK, version: "3.0" }
+title_vi: Tên bài
+goal_vi: Học xong bài này người học làm được gì
+minutes: 10
+status: draft # draft, in_review hoặc published
+author: Tên người soạn
+reviewer: "" # phải khác người soạn, bắt buộc khi published
+requires: [] # slug của các bài cần học trước
+
+sources: # nguồn cho thấy nội dung đúng cấp
+  - { claim: Điều đã đối chiếu, url: "https://example.org", checked: 2026-12-23 }
+assumptions: [] # điều chưa chắc, để người duyệt chú ý
+
+audio:
+  - { id: d1, text: 你好！, voice: "Phổ thông, nam", file: "", license: "" }
+  - { id: d2, text: 老师好！, voice: "Phổ thông, nữ", file: "", license: "" }
+  - { id: w-laoshi, text: 老师, voice: "Phổ thông, nữ", file: "", license: "" }
+
+ordinal: 1
+dialogue: # pinyin ghi thanh gốc, biến điệu giải thích trong intro_vi
+  - { speaker: A, text: 你好！, pinyin: "Nǐ hǎo!", vi: Xin chào!, audio: d1 }
+  - { speaker: B, text: 老师好！, pinyin: "Lǎoshī hǎo!", vi: Chào thầy cô!, audio: d2 }
+
+known: [你好, 好] # từ đã học ở bài trước
+names: [] # tên riêng trong hội thoại
+
+vocab:
+  - slug: laoshi
+    simplified: 老师
+    pinyin: lǎoshī
+    han_viet: lão sư
+    pos: danh từ
+    in_syllabus: true # có trong đề cương HSK của cấp này không
+    vi: "thầy, cô giáo"
+    audio: w-laoshi
+    examples: [{ text: 老师好！, pinyin: "Lǎoshī hǎo!", vi: Chào thầy cô!, audio: d2 }]
+
+grammar:
+  - slug: chao-ai-do
+    pattern: ……好！
+    word_order: ["老师 (thầy cô)", "好 (chào)"]
+    contrast_vi: Điểm khác với tiếng Việt
+    explanation_vi: Giải thích ngắn
+    examples: [{ text: 老师好！, pinyin: "Lǎoshī hǎo!", vi: Chào thầy cô!, audio: d2 }]
+    mistakes: [{ wrong: 好老师！, right: 老师好！, why_vi: Vì sao sai }]
+
+hanzi: # chữ phải nằm trong từ mới của bài
+  - { slug: chu-lao, simplified: 老, pinyin: lǎo, han_viet: lão, vi: già, radical: 老, stroke_count: 6, skills: [read, write], mnemonic_vi: Cách nhớ }
+
+steps: # luôn đủ năm bước theo thứ tự này, tổng phút bằng minutes ở đầu tệp
+  - type: listen
+    minutes: 2
+    intro_vi: Lời dẫn của bước
+    questions: # thêm hai dạng riêng của tiếng Trung: tone và write_hanzi
+      - { id: n1, skill: sound, type: tone, items: [laoshi], prompt_vi: "Âm tiết đầu mang thanh mấy?", audio: w-laoshi, options: ["1", "2", "3", "4"], answer: "3", hint_vi: Gợi ý, explain_vi: Vì sao đáp án đúng }
+  - type: words
+    minutes: 2
+    intro_vi: Lời dẫn của bước
+    questions:
+      - { id: t1, skill: vocabulary, type: choice, items: [laoshi], prompt_vi: "老师 nghĩa là gì?", options: [giáo viên, học sinh], answer: giáo viên, hint_vi: Gợi ý, explain_vi: Vì sao đáp án đúng }
+  - type: patterns
+    minutes: 2
+    intro_vi: Lời dẫn của bước
+    questions:
+      - { id: m1, skill: grammar, type: order, items: [chao-ai-do], prompt_vi: Sắp xếp thành câu, tokens: [好, 老师], order: [老师, 好], hint_vi: Gợi ý, explain_vi: Vì sao đáp án đúng }
+  - type: hanzi
+    minutes: 2
+    intro_vi: Lời dẫn của bước
+    questions:
+      - { id: h1, skill: script, type: write_hanzi, items: [chu-lao], prompt_vi: Viết chữ lǎo, hanzi: 老 }
+  - type: retell
+    minutes: 2
+    intro_vi: Lời dẫn của bước
+    questions:
+      - { id: r1, skill: speaking, type: speak, items: [chao-ai-do], prompt_vi: Chào giáo viên của bạn, text: 老师好！, audio: d2, check_vi: [Tiêu chí tự đánh giá] }

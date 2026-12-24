@@ -4,12 +4,14 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/main_shell.dart';
 import '../../core/session/current_user.dart';
+import '../../core/widgets/brand_theme.dart';
 import '../../features/auth/presentation/pages/forgot_password_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/register_page.dart';
 import '../../features/catalog/domain/entities/learning_language.dart';
 import '../../features/catalog/domain/entities/learning_skill.dart';
 import '../../features/chat/presentation/pages/chat_page.dart';
+import '../../features/chinese/writing/presentation/pages/chinese_tracing_page.dart';
 import '../../features/english/lessons/domain/entities/english_topic.dart';
 import '../../features/english/lessons/presentation/pages/english_lessons_page.dart';
 import '../../features/english/lessons/presentation/pages/english_topics_page.dart';
@@ -96,9 +98,16 @@ class LearningPathPageArgs {
 /// Type-safe payload for the QuizPage route. The questions are wired into the
 /// scoped QuizBloc; the title is shown in the app bar.
 class QuizPageArgs {
-  const QuizPageArgs({required this.questions, required this.lessonTitle});
+  const QuizPageArgs({
+    required this.questions,
+    required this.lessonTitle,
+    this.languageCode,
+  });
   final List<QuizQuestion> questions;
   final String lessonTitle;
+
+  /// Colors the quiz for its language.
+  final String? languageCode;
 }
 
 /// App-wide router. Auth gate via `redirect`: routes under `/home/*` (and the
@@ -164,35 +173,50 @@ final GoRouter appRouter = GoRouter(
       path: RouteNames.englishTopics,
       builder: (_, state) {
         final args = state.extra! as EnglishTopicsPageArgs;
-        return EnglishTopicsPage(skill: args.skill);
+        return BrandTheme(
+          languageCode: 'en',
+          child: EnglishTopicsPage(skill: args.skill),
+        );
       },
     ),
     GoRoute(
       path: RouteNames.englishLessons,
       builder: (_, state) {
         final args = state.extra! as EnglishLessonsPageArgs;
-        return EnglishLessonsPage(topic: args.topic);
+        return BrandTheme(
+          languageCode: 'en',
+          child: EnglishLessonsPage(topic: args.topic),
+        );
       },
     ),
     GoRoute(
       path: RouteNames.japaneseTopics,
       builder: (_, state) {
         final args = state.extra! as JapaneseTopicsPageArgs;
-        return JapaneseTopicsPage(skill: args.skill);
+        return BrandTheme(
+          languageCode: 'ja',
+          child: JapaneseTopicsPage(skill: args.skill),
+        );
       },
     ),
     GoRoute(
       path: RouteNames.japaneseLessons,
       builder: (_, state) {
         final args = state.extra! as JapaneseLessonsPageArgs;
-        return JapaneseLessonsPage(topic: args.topic);
+        return BrandTheme(
+          languageCode: 'ja',
+          child: JapaneseLessonsPage(topic: args.topic),
+        );
       },
     ),
     GoRoute(
       path: RouteNames.studyLessons,
       builder: (_, state) {
         final args = state.extra! as StudyLessonsPageArgs;
-        return StudyLessonsPage(topic: args.topic);
+        return BrandTheme(
+          languageCode: args.topic.languageCode,
+          child: StudyLessonsPage(topic: args.topic),
+        );
       },
     ),
     GoRoute(
@@ -201,7 +225,10 @@ final GoRouter appRouter = GoRouter(
         final args = state.extra! as LearningPathPageArgs;
         return BlocProvider(
           create: (_) => getIt<LearningPathCubit>(),
-          child: LearningPathPage(language: args.language),
+          child: BrandTheme(
+            languageCode: args.language.code,
+            child: LearningPathPage(language: args.language),
+          ),
         );
       },
     ),
@@ -211,7 +238,10 @@ final GoRouter appRouter = GoRouter(
         final args = state.extra! as QuizPageArgs;
         return BlocProvider(
           create: (_) => getIt<QuizBloc>(param1: args.questions),
-          child: QuizPage(lessonTitle: args.lessonTitle),
+          child: BrandTheme(
+            languageCode: args.languageCode,
+            child: QuizPage(lessonTitle: args.lessonTitle),
+          ),
         );
       },
     ),
@@ -234,29 +264,42 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.japaneseWritingHome,
-      builder: (_, _) => const WritingHomePage(),
+      builder: (_, _) =>
+          const BrandTheme(languageCode: 'ja', child: WritingHomePage()),
     ),
     GoRoute(
       path: RouteNames.japaneseTracing,
       builder: (_, state) {
         final args = state.extra! as CharacterTracingArgs;
-        return CharacterTracingPage(
-          script: args.script,
-          characters: args.characters,
-          title: args.title,
+        return BrandTheme(
+          languageCode: 'ja',
+          child: CharacterTracingPage(
+            script: args.script,
+            characters: args.characters,
+            title: args.title,
+          ),
         );
       },
     ),
     GoRoute(
       path: RouteNames.japaneseKanjiList,
-      builder: (_, _) => const KanjiListPage(),
+      builder: (_, _) =>
+          const BrandTheme(languageCode: 'ja', child: KanjiListPage()),
     ),
     GoRoute(
       path: RouteNames.japaneseKanjiDetail,
       builder: (_, state) {
         final kanji = state.extra! as Kanji;
-        return KanjiDetailPage(kanji: kanji);
+        return BrandTheme(
+          languageCode: 'ja',
+          child: KanjiDetailPage(kanji: kanji),
+        );
       },
+    ),
+    GoRoute(
+      path: RouteNames.chineseTracing,
+      builder: (_, _) =>
+          const BrandTheme(languageCode: 'zh', child: ChineseTracingPage()),
     ),
   ],
 );

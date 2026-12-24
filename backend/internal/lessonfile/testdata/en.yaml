@@ -1,0 +1,67 @@
+# Mẫu bài tiếng Anh. Chép tệp này, thay phần sau dấu hai chấm, giữ nguyên tên trường.
+# Câu có dấu phẩy, dấu hai chấm hoặc dấu hỏi thì đặt trong dấu nháy kép.
+schema: 1
+language: en
+slug: en-a1-mau # mã riêng của bài, chữ thường không dấu, không đổi sau khi phát hành
+level: A1
+framework: { code: CEFR, version: "2020" }
+title_vi: Tên bài
+goal_vi: Học xong bài này người học làm được gì
+minutes: 5
+status: draft # draft, in_review hoặc published
+author: Tên người soạn
+reviewer: "" # phải khác người soạn, bắt buộc khi published
+requires: [] # slug của các bài cần học trước
+
+sources: # nguồn cho thấy nội dung đúng cấp
+  - { claim: Điều đã đối chiếu, url: "https://example.org", checked: 2026-12-23 }
+assumptions: [] # điều chưa chắc, để người duyệt chú ý
+
+audio: # danh sách câu cần thu. file và license điền sau khi thu
+  - { id: w-book, text: book, voice: Anh-Mỹ, file: "", license: "" }
+  - { id: s-book, text: This is a book., voice: Anh-Mỹ, file: "", license: "" }
+
+chapter: en-a1-chuong-mau
+ordinal: 1
+lesson_type: grammar # vocabulary, grammar, listening, speaking, reading, writing, level_test
+
+vocab:
+  - slug: book
+    headword: book
+    pos: danh từ
+    ipa_us: /bʊk/
+    ipa_uk: /bʊk/
+    vi: quyển sách
+    audio: w-book
+    examples: [{ text: This is a book., vi: Đây là một quyển sách., audio: s-book }]
+
+grammar:
+  - slug: this-is
+    title_vi: This is
+    category: đại từ chỉ định
+    formula: ["This is + a + danh từ"]
+    usage_vi: Dùng khi nào
+    explanation_vi: Giải thích, so sánh với tiếng Việt nếu giúp dễ hiểu
+    examples: [{ text: This is a book., vi: Đây là một quyển sách., audio: s-book }]
+    mistakes: [{ wrong: This a book., right: This is a book., why_vi: Vì sao sai }]
+
+practice: # có gợi ý. Dạng câu: choice, fill, match, order, speak
+  - id: p1
+    skill: grammar # listening, speaking, reading, writing, grammar, vocabulary, script, sound
+    type: fill
+    items: [this-is] # câu này luyện mục nào ở trên
+    prompt_vi: Điền từ còn thiếu
+    text: This ____ a book.
+    accept: [is] # mọi cách trả lời đúng
+    hint_vi: Gợi ý, không nói thẳng đáp án
+    explain_vi: Vì sao đáp án đúng
+
+quiz: # không có gợi ý, đạt từ 80%
+  - id: q1
+    skill: writing
+    type: order
+    items: [this-is, book]
+    prompt_vi: "Sắp xếp thành câu: Đây là một quyển sách."
+    tokens: [book, This, a, is]
+    order: [This, is, a, book]
+    explain_vi: Vì sao đáp án đúng

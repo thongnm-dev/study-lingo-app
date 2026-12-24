@@ -8,8 +8,10 @@ import '../../../../config/router/route_names.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/current_user.dart';
+import '../../../../core/usecases/usecase.dart';
 import '../../../../core/widgets/app_bottom_sheet.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../auth/domain/usecases/sign_out.dart';
 import '../../../catalog/domain/entities/app_language.dart';
 import '../bloc/locale_cubit.dart';
 import '../bloc/theme_cubit.dart';
@@ -137,9 +139,10 @@ class _SettingsPageState extends State<SettingsPage> {
     );
   }
 
-  void _signOut(BuildContext context) {
+  Future<void> _signOut(BuildContext context) async {
     getIt<CurrentUser>().value = null;
     context.go(RouteNames.auth);
+    await getIt<SignOutUseCase>()(const NoParams());
   }
 
   void _showLanguagePicker(BuildContext context) {
@@ -172,7 +175,10 @@ class _SettingsPageState extends State<SettingsPage> {
                       ),
                     ),
                     trailing: language == selected
-                        ? Icon(AppIcons.check, color: theme.colorScheme.primary)
+                        ? Icon(
+                            AppIcons.check,
+                            color: theme.colorScheme.onPrimaryContainer,
+                          )
                         : null,
                     onTap: () {
                       context.read<LocaleCubit>().select(language);

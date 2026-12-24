@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/study_lesson.dart';
@@ -63,8 +62,10 @@ class _LessonsView extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(12, 12, 12, 24),
                 itemCount: state.lessons.length,
                 separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, i) =>
-                    _LessonTile(lesson: state.lessons[i]),
+                itemBuilder: (context, i) => _LessonTile(
+                  lesson: state.lessons[i],
+                  languageCode: topic.languageCode,
+                ),
               );
           }
         },
@@ -79,31 +80,26 @@ extension on StudyLessonFocus {
     StudyLessonFocus.pronunciation => AppIcons.listening,
     StudyLessonFocus.vocabulary => AppIcons.vocabulary,
   };
-
-  Color get accent => switch (this) {
-    StudyLessonFocus.grammar => AppColors.skillGrammar,
-    StudyLessonFocus.pronunciation => AppColors.skillListeningSpeaking,
-    StudyLessonFocus.vocabulary => AppColors.skillVocabulary,
-  };
 }
 
 class _LessonTile extends StatelessWidget {
-  const _LessonTile({required this.lesson});
+  const _LessonTile({required this.lesson, required this.languageCode});
 
   final StudyLesson lesson;
+  final String languageCode;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
-    final accent = lesson.focus.accent;
+    final scheme = theme.colorScheme;
     return Card(
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: CircleAvatar(
-          backgroundColor: accent.withValues(alpha: 0.18),
-          child: Icon(lesson.focus.icon, color: accent),
+          backgroundColor: scheme.primaryContainer,
+          child: Icon(lesson.focus.icon, color: scheme.onPrimaryContainer),
         ),
         title: Text(lesson.title),
         subtitle: Padding(
@@ -111,18 +107,15 @@ class _LessonTile extends StatelessWidget {
           child: Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 2,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: accent.withValues(alpha: 0.12),
+                  color: scheme.primaryContainer,
                   borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
                   lesson.focus.label,
                   style: theme.textTheme.labelSmall?.copyWith(
-                    color: accent,
+                    color: scheme.onPrimaryContainer,
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -143,6 +136,7 @@ class _LessonTile extends StatelessWidget {
           extra: QuizPageArgs(
             questions: lesson.questions,
             lessonTitle: lesson.title,
+            languageCode: languageCode,
           ),
         ),
       ),

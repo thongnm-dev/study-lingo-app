@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'StudyLingo';
+  String get appTitle => 'LangLoop';
 
   @override
   String get navLessons => 'Overview';
@@ -271,4 +271,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get editProfileSaved => 'Profile saved';
+
+  @override
+  String get writingTitle => 'Writing practice';
+
+  @override
+  String writingProgress(int index, int total) {
+    return 'Character $index/$total';
+  }
+
+  @override
+  String get writingStrokeOrder => 'Stroke order';
+
+  @override
+  String get writingClear => 'Clear';
+
+  @override
+  String get writingCheck => 'Check';
+
+  @override
+  String get writingNext => 'Next';
+
+  @override
+  String get writingFinish => 'Finish';
+
+  @override
+  String get writingAccepted => 'Well written';
+
+  @override
+  String get writingTryAgain => 'Needs a small fix';
+
+  @override
+  String writingIssueMissing(String strokes) {
+    return 'Missing stroke $strokes';
+  }
+
+  @override
+  String writingIssueExtra(String strokes) {
+    return 'Stroke $strokes is extra';
+  }
+
+  @override
+  String writingIssueOrder(String written, String expected) {
+    return 'Your stroke $written should be stroke $expected';
+  }
+
+  @override
+  String writingIssueReversed(String strokes) {
+    return 'Stroke $strokes goes the wrong way';
+  }
+
+  @override
+  String writingIssueShape(String strokes) {
+    return 'Stroke $strokes does not match the model';
+  }
+
+  @override
+  String writingIssueLookalike(String char) {
+    return 'This looks more like $char';
+  }
+
+  @override
+  String writingIssueOffset(String strokes) {
+    return 'Stroke $strokes is slightly out of place';
+  }
+
+  @override
+  String get contentComingSoon => 'No content here yet';
+
+  @override
+  String get homeNotifications => 'Notifications';
+
+  @override
+  String get homeNoNotifications => 'No new notifications.';
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hi $name! What would you like to learn today?';
+  }
+
+  @override
+  String get homeGreetingGuest => 'Hi! What would you like to learn today?';
+
+  @override
+  String get homePractise => 'Practise now';
+
+  @override
+  String get homeChooseLanguage => 'Choose a language';
+
+  @override
+  String get homePath => 'Learning path';
+
+  @override
+  String homePathSubtitle(String language) {
+    return 'Continue your $language journey';
+  }
+
+  @override
+  String get homeSkills => 'Skills';
+
+  @override
+  String homeSkillsFor(String language) {
+    return 'Skills · $language';
+  }
+
+  @override
+  String get homeChooseLanguageHint =>
+      'Choose a language above to start learning.';
+
+  @override
+  String get homeStart => 'Start';
+
+  @override
+  String get skillGrammarHint => 'Structures and rules';
+
+  @override
+  String get skillVocabularyHint => 'Grow your vocabulary';
+
+  @override
+  String get skillListeningSpeakingHint => 'Listening and speaking';
+
+  @override
+  String get skillReadingHint => 'Reading comprehension';
+
+  @override
+  String get skillWritingHint => 'Writing and characters';
+
+  @override
+  String get registerAgeConfirm => 'I am at least 16 years old';
+
+  @override
+  String get registerAcceptTerms =>
+      'I agree to the Terms and the Privacy Policy';
+
+  @override
+  String get verifyEmailTitle => 'Verify your email';
+
+  @override
+  String verifyEmailBody(String email) {
+    return 'Enter the 6-digit code sent to $email.';
+  }
+
+  @override
+  String get verifyEmailResend => 'Send a new code';
+
+  @override
+  String get verifyEmailChange => 'Change email';
 }

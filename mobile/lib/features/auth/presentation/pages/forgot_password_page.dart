@@ -5,13 +5,11 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/service_locator.dart';
 import '../../../../core/constants/app_icons.dart';
-import '../../domain/entities/otp_channel.dart';
 import '../bloc/forgot_password_bloc.dart';
 
-/// Password recovery: choose a delivery channel + destination → receive and
+/// Password recovery: enter an email → receive and
 /// enter a one-time code → set a new password. Owns its [BlocProvider] so the
-/// flow's state is scoped here; swap [FakePasswordResetRepository] for a live
-/// implementation when going to production (see that class's docs).
+/// flow's state is scoped here.
 class ForgotPasswordPage extends StatelessWidget {
   const ForgotPasswordPage({super.key});
 
@@ -48,9 +46,9 @@ class ForgotPasswordView extends StatelessWidget {
                           state.step == ForgotPasswordStep.verify ||
                           state.step == ForgotPasswordStep.reset;
                       if (canStepBack) {
-                        context
-                            .read<ForgotPasswordBloc>()
-                            .add(const ForgotBackRequested());
+                        context.read<ForgotPasswordBloc>().add(
+                          const ForgotBackRequested(),
+                        );
                       } else if (context.canPop()) {
                         context.pop();
                       }
@@ -71,7 +69,10 @@ class ForgotPasswordView extends StatelessWidget {
                   backgroundColor: scheme.errorContainer,
                   content: Row(
                     children: [
-                      Icon(AppIcons.errorOutline, color: scheme.onErrorContainer),
+                      Icon(
+                        AppIcons.errorOutline,
+                        color: scheme.onErrorContainer,
+                      ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
@@ -147,9 +148,7 @@ class _StepIndicator extends StatelessWidget {
               duration: const Duration(milliseconds: 250),
               height: 6,
               decoration: BoxDecoration(
-                color: reached
-                    ? scheme.primary
-                    : scheme.surfaceContainerHighest,
+                color: reached ? scheme.primary : scheme.outlineVariant,
                 borderRadius: BorderRadius.circular(3),
               ),
             ),
@@ -205,7 +204,7 @@ class _RequestStep extends StatelessWidget {
         const _StepHeader(
           title: 'Quên mật khẩu?',
           subtitle:
-              'Nhập email hoặc số điện thoại của bạn. Chúng tôi sẽ gửi một mã '
+              'Nhập email của bạn. Chúng tôi sẽ gửi một mã '
               'gồm 6 chữ số để xác minh đó là bạn.',
         ),
         const _DestinationField(),
@@ -216,9 +215,9 @@ class _RequestStep extends StatelessWidget {
               label: 'Gửi mã xác nhận',
               enabled: state.canRequest,
               loading: state.isSubmitting,
-              onTap: () => context
-                  .read<ForgotPasswordBloc>()
-                  .add(const ForgotOtpRequested()),
+              onTap: () => context.read<ForgotPasswordBloc>().add(
+                const ForgotOtpRequested(),
+              ),
             );
           },
         ),
@@ -234,46 +233,34 @@ class _DestinationField extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
       buildWhen: (a, b) =>
-          a.destination != b.destination ||
-          a.isSubmitting != b.isSubmitting,
+          a.destination != b.destination || a.isSubmitting != b.isSubmitting,
       builder: (context, state) {
         final showError =
             state.destination.isNotEmpty && !state.isDestinationValid;
-        // The icon hints which channel was detected once the input is valid.
-        final icon = switch (state.detectedChannel) {
-          OtpChannel.email => AppIcons.email,
-          OtpChannel.phone => AppIcons.phone,
-          null => AppIcons.at,
-        };
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const _FieldLabel('Email hoặc số điện thoại'),
+            const _FieldLabel('Email'),
             TextField(
               enabled: !state.isSubmitting,
               keyboardType: TextInputType.emailAddress,
               textInputAction: TextInputAction.done,
-              autofillHints: const [
-                AutofillHints.email,
-                AutofillHints.telephoneNumber,
-              ],
-              onChanged: (v) => context
-                  .read<ForgotPasswordBloc>()
-                  .add(ForgotDestinationChanged(v)),
+              autofillHints: const [AutofillHints.email],
+              onChanged: (v) => context.read<ForgotPasswordBloc>().add(
+                ForgotDestinationChanged(v),
+              ),
               onSubmitted: (_) {
                 if (state.canRequest) {
-                  context
-                      .read<ForgotPasswordBloc>()
-                      .add(const ForgotOtpRequested());
+                  context.read<ForgotPasswordBloc>().add(
+                    const ForgotOtpRequested(),
+                  );
                 }
               },
               decoration: _fieldDecoration(
                 context,
-                hint: 'Nhập email hoặc số điện thoại',
-                icon: icon,
-                errorText: showError
-                    ? 'Vui lòng nhập email hoặc số điện thoại hợp lệ'
-                    : null,
+                hint: 'Nhập email',
+                icon: AppIcons.email,
+                errorText: showError ? 'Vui lòng nhập email hợp lệ' : null,
               ),
             ),
           ],
@@ -292,15 +279,14 @@ class _VerifyStep extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
       builder: (context, state) {
-        final via = state.isEmailDestination ? 'email' : 'số điện thoại';
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _StepHeader(
               title: 'Nhập mã xác nhận',
               subtitle:
-                  'Chúng tôi đã gửi mã gồm 6 chữ số tới $via '
-                  '${state.destination.trim()}. (Bản demo: mã là 123456.)',
+                  'Nếu ${state.destination.trim()} có tài khoản, bạn sẽ nhận '
+                  'được thư chứa mã gồm 6 chữ số.',
             ),
             const _CodeField(),
             const SizedBox(height: 12),
@@ -309,9 +295,9 @@ class _VerifyStep extends StatelessWidget {
               child: TextButton.icon(
                 onPressed: state.isSubmitting
                     ? null
-                    : () => context
-                          .read<ForgotPasswordBloc>()
-                          .add(const ForgotOtpRequested()),
+                    : () => context.read<ForgotPasswordBloc>().add(
+                        const ForgotOtpRequested(),
+                      ),
                 icon: const Icon(AppIcons.refresh, size: 20),
                 label: const Text('Gửi lại mã'),
               ),
@@ -321,9 +307,9 @@ class _VerifyStep extends StatelessWidget {
               label: 'Xác nhận',
               enabled: state.canVerify,
               loading: state.isSubmitting,
-              onTap: () => context
-                  .read<ForgotPasswordBloc>()
-                  .add(const ForgotOtpSubmitted()),
+              onTap: () => context.read<ForgotPasswordBloc>().add(
+                const ForgotOtpSubmitted(),
+              ),
             ),
           ],
         );
@@ -339,8 +325,7 @@ class _CodeField extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
-      buildWhen: (a, b) =>
-          a.code != b.code || a.isSubmitting != b.isSubmitting,
+      buildWhen: (a, b) => a.code != b.code || a.isSubmitting != b.isSubmitting,
       builder: (context, state) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -365,9 +350,9 @@ class _CodeField extends StatelessWidget {
                   context.read<ForgotPasswordBloc>().add(ForgotCodeChanged(v)),
               onSubmitted: (_) {
                 if (state.canVerify) {
-                  context
-                      .read<ForgotPasswordBloc>()
-                      .add(const ForgotOtpSubmitted());
+                  context.read<ForgotPasswordBloc>().add(
+                    const ForgotOtpSubmitted(),
+                  );
                 }
               },
               decoration: _fieldDecoration(
@@ -407,9 +392,9 @@ class _ResetStep extends StatelessWidget {
               label: 'Đặt lại mật khẩu',
               enabled: state.canReset,
               loading: state.isSubmitting,
-              onTap: () => context
-                  .read<ForgotPasswordBloc>()
-                  .add(const ForgotPasswordSubmitted()),
+              onTap: () => context.read<ForgotPasswordBloc>().add(
+                const ForgotPasswordSubmitted(),
+              ),
             );
           },
         ),
@@ -444,14 +429,14 @@ class _NewPasswordFieldState extends State<_NewPasswordField> {
               enabled: !state.isSubmitting,
               obscureText: _obscure,
               autofillHints: const [AutofillHints.newPassword],
-              onChanged: (v) => context
-                  .read<ForgotPasswordBloc>()
-                  .add(ForgotNewPasswordChanged(v)),
+              onChanged: (v) => context.read<ForgotPasswordBloc>().add(
+                ForgotNewPasswordChanged(v),
+              ),
               decoration: _fieldDecoration(
                 context,
                 hint: 'Nhập mật khẩu mới',
                 icon: AppIcons.lock,
-                errorText: showError ? 'Tối thiểu 6 ký tự' : null,
+                errorText: showError ? 'Tối thiểu 8 ký tự' : null,
                 suffixIcon: _ObscureToggle(
                   obscure: _obscure,
                   onPressed: () => setState(() => _obscure = !_obscure),
@@ -493,9 +478,9 @@ class _ConfirmNewPasswordFieldState extends State<_ConfirmNewPasswordField> {
             TextField(
               enabled: !state.isSubmitting,
               obscureText: _obscure,
-              onChanged: (v) => context
-                  .read<ForgotPasswordBloc>()
-                  .add(ForgotConfirmPasswordChanged(v)),
+              onChanged: (v) => context.read<ForgotPasswordBloc>().add(
+                ForgotConfirmPasswordChanged(v),
+              ),
               decoration: _fieldDecoration(
                 context,
                 hint: 'Nhập lại mật khẩu mới',
@@ -591,7 +576,7 @@ class _PrimaryButton extends StatelessWidget {
       opacity: enabled || loading ? 1 : 0.5,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          gradient: LinearGradient(colors: [scheme.primary, scheme.tertiary]),
+          color: scheme.primary,
           borderRadius: BorderRadius.circular(18),
           boxShadow: enabled
               ? [
@@ -614,13 +599,13 @@ class _PrimaryButton extends StatelessWidget {
                 child: AnimatedSwitcher(
                   duration: const Duration(milliseconds: 200),
                   child: loading
-                      ? const SizedBox(
-                          key: ValueKey('loading'),
+                      ? SizedBox(
+                          key: const ValueKey('loading'),
                           height: 24,
                           width: 24,
                           child: CircularProgressIndicator(
                             strokeWidth: 2.5,
-                            color: Colors.white,
+                            color: scheme.onPrimary,
                           ),
                         )
                       : Text(
@@ -628,7 +613,7 @@ class _PrimaryButton extends StatelessWidget {
                           key: ValueKey(label),
                           style: Theme.of(context).textTheme.titleMedium
                               ?.copyWith(
-                                color: Colors.white,
+                                color: scheme.onPrimary,
                                 fontWeight: FontWeight.w700,
                               ),
                         ),
@@ -651,9 +636,7 @@ class _ObscureToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     return IconButton(
       tooltip: obscure ? 'Hiện mật khẩu' : 'Ẩn mật khẩu',
-      icon: Icon(
-        obscure ? AppIcons.visibility : AppIcons.visibilityOff,
-      ),
+      icon: Icon(obscure ? AppIcons.visibility : AppIcons.visibilityOff),
       onPressed: onPressed,
     );
   }
@@ -670,9 +653,9 @@ class _FieldLabel extends StatelessWidget {
       padding: const EdgeInsets.only(bottom: 8, left: 4),
       child: Text(
         text,
-        style: Theme.of(context).textTheme.titleSmall?.copyWith(
-          fontWeight: FontWeight.w600,
-        ),
+        style: Theme.of(
+          context,
+        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -700,8 +683,8 @@ InputDecoration _fieldDecoration(
     errorText: errorText,
     filled: true,
     fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
-    border: border(Colors.transparent),
-    enabledBorder: border(Colors.transparent),
+    border: border(scheme.outline),
+    enabledBorder: border(scheme.outline),
     focusedBorder: border(scheme.primary, 1.6),
     errorBorder: border(scheme.error),
     focusedErrorBorder: border(scheme.error, 1.6),

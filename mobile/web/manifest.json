@@ -1,11 +1,11 @@
 {
-    "name": "study_lingo",
-    "short_name": "study_lingo",
+    "name": "LangLoop",
+    "short_name": "LangLoop",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#5B45C9",
+    "theme_color": "#5B45C9",
+    "description": "Học tiếng Anh, tiếng Nhật và tiếng Trung.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
