@@ -24,3 +24,18 @@ sql:
     queries: internal/modules/learning/repository/queries.sql
     gen:
       go: { <<: *go, out: internal/modules/learning/repository }
+  - engine: postgresql
+    schema: internal/platform/database/migrations
+    queries: internal/modules/langen/repository/queries.sql
+    gen:
+      go: { <<: *go, out: internal/modules/langen/repository }
+  - engine: postgresql
+    schema: internal/platform/database/migrations
+    queries: internal/modules/langja/repository/queries.sql
+    gen:
+      go: { <<: *go, out: internal/modules/langja/repository }
+  - engine: postgresql
+    schema: internal/platform/database/migrations
+    queries: internal/modules/langzh/repository/queries.sql
+    gen:
+      go: { <<: *go, out: internal/modules/langzh/repository }

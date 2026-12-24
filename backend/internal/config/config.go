@@ -2,6 +2,7 @@
 package config
 
 import (
+	"errors"
 	"fmt"
 	"net"
 	"strconv"
@@ -15,11 +16,15 @@ type Config struct {
 	Port        int
 	DatabaseURL string
 	Mail        mail.Config
+	// MediaDir là thư mục chứa bản thu đã nhập.
+	MediaDir string
+	// ShowDrafts cho người học thấy bài chưa duyệt. Không bật được ở production.
+	ShowDrafts bool
 }
 
 // Load đọc cấu hình qua getenv. Thiếu hoặc sai thì trả lỗi ngay lúc khởi động.
 func Load(getenv func(string) string) (Config, error) {
-	cfg := Config{Env: getenv("APP_ENV"), Port: 4000, DatabaseURL: getenv("DATABASE_URL")}
+	cfg := Config{Env: getenv("APP_ENV"), Port: 4000, DatabaseURL: getenv("DATABASE_URL"), MediaDir: getenv("MEDIA_DIR")}
 	switch cfg.Env {
 	case "":
 		cfg.Env = "local"
@@ -39,6 +44,22 @@ func Load(getenv func(string) string) (Config, error) {
 			return Config{}, fmt.Errorf("invalid PORT %q", raw)
 		}
 		cfg.Port = int(port)
+	}
+	if cfg.MediaDir == "" {
+		if cfg.Env != "local" {
+			return Config{}, fmt.Errorf("MEDIA_DIR is required when APP_ENV is %s", cfg.Env)
+		}
+		cfg.MediaDir = "media"
+	}
+	if raw := getenv("SHOW_DRAFTS"); raw != "" {
+		show, err := strconv.ParseBool(raw)
+		if err != nil {
+			return Config{}, fmt.Errorf("invalid SHOW_DRAFTS %q", raw)
+		}
+		if show && cfg.Env == "production" {
+			return Config{}, errors.New("SHOW_DRAFTS is not allowed when APP_ENV is production")
+		}
+		cfg.ShowDrafts = show
 	}
 	mailConfig, err := loadMail(getenv, cfg.Env)
 	if err != nil {

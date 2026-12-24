@@ -39,7 +39,7 @@ func (c *checker) ruby(s string, path ...any) {
 	}
 }
 
-func (c *checker) japanese(l jaLesson) {
+func (c *checker) japanese(l JapaneseLesson) {
 	c.require(l.Stage, "stage")
 	if l.Ordinal <= 0 {
 		c.add("ordinal phải lớn hơn 0", "ordinal")
@@ -54,7 +54,7 @@ func (c *checker) japanese(l jaLesson) {
 	if l.Track == "grammar" && len(l.Grammar) == 0 {
 		c.add("bài ngữ pháp cần phần grammar", "grammar")
 	}
-	examples := func(list []example, path ...any) {
+	examples := func(list []Example, path ...any) {
 		if len(list) == 0 {
 			c.add("cần ít nhất một ví dụ", at(path, "examples")...)
 		}
@@ -127,7 +127,7 @@ func (c *checker) japanese(l jaLesson) {
 		}
 	}
 	c.drills(l.Practice, l.Quiz)
-	for part, list := range map[string][]question{"practice": l.Practice, "quiz": l.Quiz} {
+	for part, list := range map[string][]Question{"practice": l.Practice, "quiz": l.Quiz} {
 		for i, q := range list {
 			shown := append([]string{q.PromptVI, q.Text, q.HintVI, q.ExplainVI}, q.Options...)
 			shown = append(append(shown, q.Tokens...), q.CheckVI...)

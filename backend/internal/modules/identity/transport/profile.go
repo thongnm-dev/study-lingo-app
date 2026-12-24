@@ -39,9 +39,11 @@ type profileRequest struct {
 	DisplayName *string `json:"displayName"`
 	Timezone    *string `json:"timezone"`
 	Settings    struct {
-		Theme        *string `json:"theme"`
-		TextSize     *string `json:"textSize"`
-		ReduceMotion *bool   `json:"reduceMotion"`
+		Theme         *string `json:"theme"`
+		TextSize      *string `json:"textSize"`
+		ReduceMotion  *bool   `json:"reduceMotion"`
+		SoundEffects  *bool   `json:"soundEffects"`
+		AutoplayAudio *bool   `json:"autoplayAudio"`
 	} `json:"settings"`
 }
 
@@ -74,6 +76,7 @@ func (h *Handler) updateMe(c echo.Context) error {
 	user, err := h.svc.UpdateProfile(c.Request().Context(), current.ID, domain.ProfileChange{
 		DisplayName: req.DisplayName, Timezone: req.Timezone,
 		Theme: req.Settings.Theme, TextSize: req.Settings.TextSize, ReduceMotion: req.Settings.ReduceMotion,
+		SoundEffects: req.Settings.SoundEffects, AutoplayAudio: req.Settings.AutoplayAudio,
 	})
 	if err != nil {
 		return err

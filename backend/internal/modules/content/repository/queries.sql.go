@@ -9,7 +9,329 @@ import (
 	"context"
 
 	"github.com/google/uuid"
+	"github.com/jackc/pgx/v5/pgtype"
 )
+
+const addExample = `-- name: AddExample :exec
+INSERT INTO content.example (item_id, ordinal, text, annotation, translation_vi, audio_asset_id)
+VALUES ($1, $2, $3, $4, $5, $6)
+`
+
+type AddExampleParams struct {
+	ItemID        uuid.UUID
+	Ordinal       int16
+	Text          string
+	Annotation    []byte
+	TranslationVi string
+	AudioAssetID  pgtype.UUID
+}
+
+func (q *Queries) AddExample(ctx context.Context, arg AddExampleParams) error {
+	_, err := q.db.Exec(ctx, addExample,
+		arg.ItemID,
+		arg.Ordinal,
+		arg.Text,
+		arg.Annotation,
+		arg.TranslationVi,
+		arg.AudioAssetID,
+	)
+	return err
+}
+
+const addPrerequisite = `-- name: AddPrerequisite :exec
+INSERT INTO content.unit_prerequisite (unit_id, requires_unit_id, language_code)
+VALUES ($1, $2, $3) ON CONFLICT DO NOTHING
+`
+
+type AddPrerequisiteParams struct {
+	UnitID         uuid.UUID
+	RequiresUnitID uuid.UUID
+	LanguageCode   string
+}
+
+func (q *Queries) AddPrerequisite(ctx context.Context, arg AddPrerequisiteParams) error {
+	_, err := q.db.Exec(ctx, addPrerequisite, arg.UnitID, arg.RequiresUnitID, arg.LanguageCode)
+	return err
+}
+
+const addQuestionItem = `-- name: AddQuestionItem :exec
+INSERT INTO content.item_question (item_id, question_id) VALUES ($1, $2) ON CONFLICT DO NOTHING
+`
+
+type AddQuestionItemParams struct {
+	ItemID     uuid.UUID
+	QuestionID uuid.UUID
+}
+
+func (q *Queries) AddQuestionItem(ctx context.Context, arg AddQuestionItemParams) error {
+	_, err := q.db.Exec(ctx, addQuestionItem, arg.ItemID, arg.QuestionID)
+	return err
+}
+
+const addQuestionVersion = `-- name: AddQuestionVersion :exec
+INSERT INTO content.question_version (question_id, revision, prompt, answer_key, explanation_vi, status)
+VALUES ($1, (SELECT coalesce(max(v.revision), 0) + 1 FROM content.question_version v WHERE v.question_id = $1),
+  $2, $3, $4, $5)
+`
+
+type AddQuestionVersionParams struct {
+	QuestionID    uuid.UUID
+	Prompt        []byte
+	AnswerKey     []byte
+	ExplanationVi pgtype.Text
+	Status        string
+}
+
+func (q *Queries) AddQuestionVersion(ctx context.Context, arg AddQuestionVersionParams) error {
+	_, err := q.db.Exec(ctx, addQuestionVersion,
+		arg.QuestionID,
+		arg.Prompt,
+		arg.AnswerKey,
+		arg.ExplanationVi,
+		arg.Status,
+	)
+	return err
+}
+
+const addUnitItem = `-- name: AddUnitItem :exec
+INSERT INTO content.unit_item (unit_id, item_id, language_code, ordinal) VALUES ($1, $2, $3, $4)
+`
+
+type AddUnitItemParams struct {
+	UnitID       uuid.UUID
+	ItemID       uuid.UUID
+	LanguageCode string
+	Ordinal      int16
+}
+
+func (q *Queries) AddUnitItem(ctx context.Context, arg AddUnitItemParams) error {
+	_, err := q.db.Exec(ctx, addUnitItem,
+		arg.UnitID,
+		arg.ItemID,
+		arg.LanguageCode,
+		arg.Ordinal,
+	)
+	return err
+}
+
+const addUnitQuestion = `-- name: AddUnitQuestion :exec
+INSERT INTO content.unit_question (unit_id, question_id, stage, ordinal) VALUES ($1, $2, $3, $4)
+`
+
+type AddUnitQuestionParams struct {
+	UnitID     uuid.UUID
+	QuestionID uuid.UUID
+	Stage      string
+	Ordinal    int16
+}
+
+func (q *Queries) AddUnitQuestion(ctx context.Context, arg AddUnitQuestionParams) error {
+	_, err := q.db.Exec(ctx, addUnitQuestion,
+		arg.UnitID,
+		arg.QuestionID,
+		arg.Stage,
+		arg.Ordinal,
+	)
+	return err
+}
+
+const clearExamples = `-- name: ClearExamples :exec
+DELETE FROM content.example WHERE item_id = $1
+`
+
+func (q *Queries) ClearExamples(ctx context.Context, itemID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, clearExamples, itemID)
+	return err
+}
+
+const clearPrerequisites = `-- name: ClearPrerequisites :exec
+DELETE FROM content.unit_prerequisite WHERE unit_id = $1
+`
+
+func (q *Queries) ClearPrerequisites(ctx context.Context, unitID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, clearPrerequisites, unitID)
+	return err
+}
+
+const clearQuestionItems = `-- name: ClearQuestionItems :exec
+DELETE FROM content.item_question WHERE question_id = $1
+`
+
+func (q *Queries) ClearQuestionItems(ctx context.Context, questionID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, clearQuestionItems, questionID)
+	return err
+}
+
+const clearUnitItems = `-- name: ClearUnitItems :exec
+DELETE FROM content.unit_item WHERE unit_id = $1
+`
+
+func (q *Queries) ClearUnitItems(ctx context.Context, unitID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, clearUnitItems, unitID)
+	return err
+}
+
+const clearUnitQuestions = `-- name: ClearUnitQuestions :exec
+DELETE FROM content.unit_question WHERE unit_id = $1
+`
+
+func (q *Queries) ClearUnitQuestions(ctx context.Context, unitID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, clearUnitQuestions, unitID)
+	return err
+}
+
+const findUnit = `-- name: FindUnit :one
+SELECT id, kind, status FROM content.unit WHERE language_code = $1 AND slug = $2
+`
+
+type FindUnitParams struct {
+	LanguageCode string
+	Slug         string
+}
+
+type FindUnitRow struct {
+	ID     uuid.UUID
+	Kind   string
+	Status string
+}
+
+func (q *Queries) FindUnit(ctx context.Context, arg FindUnitParams) (FindUnitRow, error) {
+	row := q.db.QueryRow(ctx, findUnit, arg.LanguageCode, arg.Slug)
+	var i FindUnitRow
+	err := row.Scan(&i.ID, &i.Kind, &i.Status)
+	return i, err
+}
+
+const hasPrerequisiteCycle = `-- name: HasPrerequisiteCycle :one
+WITH RECURSIVE need (id) AS (
+  SELECT p.requires_unit_id FROM content.unit_prerequisite p WHERE p.unit_id = $1
+  UNION
+  SELECT p.requires_unit_id FROM content.unit_prerequisite p JOIN need n ON p.unit_id = n.id
+)
+SELECT ($1::uuid IN (SELECT id FROM need))::boolean AS found
+`
+
+func (q *Queries) HasPrerequisiteCycle(ctx context.Context, unitID uuid.UUID) (bool, error) {
+	row := q.db.QueryRow(ctx, hasPrerequisiteCycle, unitID)
+	var found bool
+	err := row.Scan(&found)
+	return found, err
+}
+
+const itemUsedElsewhere = `-- name: ItemUsedElsewhere :one
+SELECT EXISTS (SELECT 1 FROM content.unit_item WHERE item_id = $1 AND unit_id <> $2) AS used
+`
+
+type ItemUsedElsewhereParams struct {
+	ItemID uuid.UUID
+	UnitID uuid.UUID
+}
+
+func (q *Queries) ItemUsedElsewhere(ctx context.Context, arg ItemUsedElsewhereParams) (bool, error) {
+	row := q.db.QueryRow(ctx, itemUsedElsewhere, arg.ItemID, arg.UnitID)
+	var used bool
+	err := row.Scan(&used)
+	return used, err
+}
+
+const keepQuestionVersion = `-- name: KeepQuestionVersion :execrows
+UPDATE content.question_version SET status = $1
+WHERE question_id = $2 AND status <> 'retired' AND prompt = $3 AND answer_key = $4
+  AND explanation_vi IS NOT DISTINCT FROM $5
+`
+
+type KeepQuestionVersionParams struct {
+	Status        string
+	QuestionID    uuid.UUID
+	Prompt        []byte
+	AnswerKey     []byte
+	ExplanationVi pgtype.Text
+}
+
+// Nội dung không đổi thì giữ bản cũ, chỉ đổi trạng thái.
+func (q *Queries) KeepQuestionVersion(ctx context.Context, arg KeepQuestionVersionParams) (int64, error) {
+	result, err := q.db.Exec(ctx, keepQuestionVersion,
+		arg.Status,
+		arg.QuestionID,
+		arg.Prompt,
+		arg.AnswerKey,
+		arg.ExplanationVi,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const listAssets = `-- name: ListAssets :many
+SELECT id, storage_key FROM content.asset WHERE id = ANY($1::uuid[])
+`
+
+type ListAssetsRow struct {
+	ID         uuid.UUID
+	StorageKey string
+}
+
+func (q *Queries) ListAssets(ctx context.Context, ids []uuid.UUID) ([]ListAssetsRow, error) {
+	rows, err := q.db.Query(ctx, listAssets, ids)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListAssetsRow
+	for rows.Next() {
+		var i ListAssetsRow
+		if err := rows.Scan(&i.ID, &i.StorageKey); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listExamples = `-- name: ListExamples :many
+SELECT e.item_id, e.text, coalesce(e.annotation->>'pinyin', '')::text AS pinyin, e.translation_vi, coalesce(a.storage_key, '')::text AS audio
+FROM content.example e LEFT JOIN content.asset a ON a.id = e.audio_asset_id
+WHERE e.item_id = ANY($1::uuid[])
+ORDER BY e.item_id, e.ordinal
+`
+
+type ListExamplesRow struct {
+	ItemID        uuid.UUID
+	Text          string
+	Pinyin        string
+	TranslationVi string
+	Audio         string
+}
+
+func (q *Queries) ListExamples(ctx context.Context, itemIds []uuid.UUID) ([]ListExamplesRow, error) {
+	rows, err := q.db.Query(ctx, listExamples, itemIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListExamplesRow
+	for rows.Next() {
+		var i ListExamplesRow
+		if err := rows.Scan(
+			&i.ItemID,
+			&i.Text,
+			&i.Pinyin,
+			&i.TranslationVi,
+			&i.Audio,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
 
 const listLevels = `-- name: ListLevels :many
 SELECT la.code AS language_code, la.name_vi, le.id, le.code, le.is_open FROM content.language la
@@ -51,4 +373,296 @@ func (q *Queries) ListLevels(ctx context.Context) ([]ListLevelsRow, error) {
 		return nil, err
 	}
 	return items, nil
+}
+
+const listQuestions = `-- name: ListQuestions :many
+SELECT v.id, q.id AS question_id, q.slug, uq.stage, q.skill, q.type, v.prompt, v.answer_key, v.explanation_vi, v.status,
+  ARRAY(SELECT iq.item_id FROM content.item_question iq WHERE iq.question_id = q.id ORDER BY 1)::uuid[] AS items
+FROM content.unit_question uq
+JOIN content.question q ON q.id = uq.question_id
+JOIN content.question_version v ON v.question_id = q.id
+WHERE uq.unit_id = $1
+ORDER BY array_position(ARRAY['practice','quiz','level_test'], uq.stage), uq.ordinal, v.revision
+`
+
+type ListQuestionsRow struct {
+	ID            uuid.UUID
+	QuestionID    uuid.UUID
+	Slug          string
+	Stage         string
+	Skill         string
+	Type          string
+	Prompt        []byte
+	AnswerKey     []byte
+	ExplanationVi pgtype.Text
+	Status        string
+	Items         []uuid.UUID
+}
+
+// Trả cả bản đã thu hồi để chấm được lượt học bắt đầu trước khi câu hỏi được sửa.
+func (q *Queries) ListQuestions(ctx context.Context, unitID uuid.UUID) ([]ListQuestionsRow, error) {
+	rows, err := q.db.Query(ctx, listQuestions, unitID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListQuestionsRow
+	for rows.Next() {
+		var i ListQuestionsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.QuestionID,
+			&i.Slug,
+			&i.Stage,
+			&i.Skill,
+			&i.Type,
+			&i.Prompt,
+			&i.AnswerKey,
+			&i.ExplanationVi,
+			&i.Status,
+			&i.Items,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listUnitItems = `-- name: ListUnitItems :many
+SELECT i.id, i.kind, i.slug, i.label FROM content.unit_item ui
+JOIN content.item i ON i.id = ui.item_id
+WHERE ui.unit_id = $1 AND i.status = ANY($2::text[])
+ORDER BY ui.ordinal
+`
+
+type ListUnitItemsParams struct {
+	UnitID   uuid.UUID
+	Statuses []string
+}
+
+type ListUnitItemsRow struct {
+	ID    uuid.UUID
+	Kind  string
+	Slug  string
+	Label string
+}
+
+func (q *Queries) ListUnitItems(ctx context.Context, arg ListUnitItemsParams) ([]ListUnitItemsRow, error) {
+	rows, err := q.db.Query(ctx, listUnitItems, arg.UnitID, arg.Statuses)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListUnitItemsRow
+	for rows.Next() {
+		var i ListUnitItemsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Kind,
+			&i.Slug,
+			&i.Label,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listUnits = `-- name: ListUnits :many
+SELECT u.id, u.kind, u.slug, u.title_vi, u.intro_vi, u.est_minutes, u.pass_ratio::float8 AS pass_ratio, u.status,
+  ARRAY(SELECT p.requires_unit_id FROM content.unit_prerequisite p WHERE p.unit_id = u.id ORDER BY 1)::uuid[] AS requires
+FROM content.unit u
+WHERE u.language_code = $1 AND u.level_id = $2 AND u.status = ANY($3::text[])
+`
+
+type ListUnitsParams struct {
+	LanguageCode string
+	LevelID      uuid.UUID
+	Statuses     []string
+}
+
+type ListUnitsRow struct {
+	ID         uuid.UUID
+	Kind       string
+	Slug       string
+	TitleVi    string
+	IntroVi    string
+	EstMinutes pgtype.Int2
+	PassRatio  float64
+	Status     string
+	Requires   []uuid.UUID
+}
+
+func (q *Queries) ListUnits(ctx context.Context, arg ListUnitsParams) ([]ListUnitsRow, error) {
+	rows, err := q.db.Query(ctx, listUnits, arg.LanguageCode, arg.LevelID, arg.Statuses)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListUnitsRow
+	for rows.Next() {
+		var i ListUnitsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Kind,
+			&i.Slug,
+			&i.TitleVi,
+			&i.IntroVi,
+			&i.EstMinutes,
+			&i.PassRatio,
+			&i.Status,
+			&i.Requires,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const retireQuestionVersions = `-- name: RetireQuestionVersions :exec
+UPDATE content.question_version SET status = 'retired' WHERE question_id = $1
+`
+
+func (q *Queries) RetireQuestionVersions(ctx context.Context, questionID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, retireQuestionVersions, questionID)
+	return err
+}
+
+const saveAsset = `-- name: SaveAsset :one
+INSERT INTO content.asset (kind, storage_key, mime_type, checksum, license)
+VALUES ('audio', $1, $2, $3, $4)
+ON CONFLICT (storage_key) DO UPDATE SET license = excluded.license
+RETURNING id
+`
+
+type SaveAssetParams struct {
+	StorageKey string
+	MimeType   string
+	Checksum   string
+	License    string
+}
+
+func (q *Queries) SaveAsset(ctx context.Context, arg SaveAssetParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, saveAsset,
+		arg.StorageKey,
+		arg.MimeType,
+		arg.Checksum,
+		arg.License,
+	)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const saveItem = `-- name: SaveItem :one
+INSERT INTO content.item (language_code, kind, level_id, slug, label, status)
+VALUES ($1, $2, $3, $4, $5, $6)
+ON CONFLICT (language_code, kind, slug) DO UPDATE SET level_id = excluded.level_id, label = excluded.label, status = excluded.status
+RETURNING id
+`
+
+type SaveItemParams struct {
+	LanguageCode string
+	Kind         string
+	LevelID      uuid.UUID
+	Slug         string
+	Label        string
+	Status       string
+}
+
+func (q *Queries) SaveItem(ctx context.Context, arg SaveItemParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, saveItem,
+		arg.LanguageCode,
+		arg.Kind,
+		arg.LevelID,
+		arg.Slug,
+		arg.Label,
+		arg.Status,
+	)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const saveQuestion = `-- name: SaveQuestion :one
+INSERT INTO content.question (language_code, slug, skill, type) VALUES ($1, $2, $3, $4)
+ON CONFLICT (language_code, slug) DO UPDATE SET skill = excluded.skill, type = excluded.type
+RETURNING id
+`
+
+type SaveQuestionParams struct {
+	LanguageCode string
+	Slug         string
+	Skill        string
+	Type         string
+}
+
+func (q *Queries) SaveQuestion(ctx context.Context, arg SaveQuestionParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, saveQuestion,
+		arg.LanguageCode,
+		arg.Slug,
+		arg.Skill,
+		arg.Type,
+	)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
+const saveUnit = `-- name: SaveUnit :one
+INSERT INTO content.unit AS u (language_code, level_id, kind, slug, title_vi, intro_vi, est_minutes, pass_ratio, status, author_name, reviewer_name, published_at)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8::float8, $9, $10, $11,
+  CASE WHEN $9 = 'published' THEN now() END)
+ON CONFLICT (language_code, slug) DO UPDATE SET
+  level_id = excluded.level_id, title_vi = excluded.title_vi, intro_vi = excluded.intro_vi, est_minutes = excluded.est_minutes,
+  pass_ratio = excluded.pass_ratio, status = excluded.status, author_name = excluded.author_name, reviewer_name = excluded.reviewer_name,
+  published_at = coalesce(u.published_at, excluded.published_at)
+WHERE u.kind = excluded.kind AND NOT (u.status = 'published' AND excluded.status <> 'published')
+RETURNING u.id
+`
+
+type SaveUnitParams struct {
+	LanguageCode string
+	LevelID      uuid.UUID
+	Kind         string
+	Slug         string
+	TitleVi      string
+	IntroVi      string
+	EstMinutes   pgtype.Int2
+	PassRatio    float64
+	Status       string
+	AuthorName   string
+	ReviewerName pgtype.Text
+}
+
+// Không trả dòng nào nếu bản nháp định đè lên bài đã phát hành.
+func (q *Queries) SaveUnit(ctx context.Context, arg SaveUnitParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, saveUnit,
+		arg.LanguageCode,
+		arg.LevelID,
+		arg.Kind,
+		arg.Slug,
+		arg.TitleVi,
+		arg.IntroVi,
+		arg.EstMinutes,
+		arg.PassRatio,
+		arg.Status,
+		arg.AuthorName,
+		arg.ReviewerName,
+	)
+	var id uuid.UUID
+	err := row.Scan(&id)
+	return id, err
 }

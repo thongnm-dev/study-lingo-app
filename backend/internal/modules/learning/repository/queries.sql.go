@@ -13,6 +13,194 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const addAnswer = `-- name: AddAnswer :exec
+INSERT INTO learning.attempt_answer (attempt_id, question_version_id, answer, is_correct, answered_at)
+VALUES ($1, $2, $3, $4, $5)
+`
+
+type AddAnswerParams struct {
+	AttemptID         uuid.UUID
+	QuestionVersionID uuid.UUID
+	Answer            []byte
+	IsCorrect         pgtype.Bool
+	AnsweredAt        time.Time
+}
+
+func (q *Queries) AddAnswer(ctx context.Context, arg AddAnswerParams) error {
+	_, err := q.db.Exec(ctx, addAnswer,
+		arg.AttemptID,
+		arg.QuestionVersionID,
+		arg.Answer,
+		arg.IsCorrect,
+		arg.AnsweredAt,
+	)
+	return err
+}
+
+const addAttempt = `-- name: AddAttempt :exec
+INSERT INTO learning.attempt (id, user_id, language_code, kind, unit_id, started_at, completed_at, active_seconds, correct_count, total_count, passed, payload_hash)
+VALUES ($1, $2, $3, 'lesson', $4, $5, $6, $7, $8, $9, $10, $11)
+`
+
+type AddAttemptParams struct {
+	ID            uuid.UUID
+	UserID        uuid.UUID
+	LanguageCode  string
+	UnitID        pgtype.UUID
+	StartedAt     time.Time
+	CompletedAt   time.Time
+	ActiveSeconds int32
+	CorrectCount  int16
+	TotalCount    int16
+	Passed        bool
+	PayloadHash   []byte
+}
+
+func (q *Queries) AddAttempt(ctx context.Context, arg AddAttemptParams) error {
+	_, err := q.db.Exec(ctx, addAttempt,
+		arg.ID,
+		arg.UserID,
+		arg.LanguageCode,
+		arg.UnitID,
+		arg.StartedAt,
+		arg.CompletedAt,
+		arg.ActiveSeconds,
+		arg.CorrectCount,
+		arg.TotalCount,
+		arg.Passed,
+		arg.PayloadHash,
+	)
+	return err
+}
+
+const addEvent = `-- name: AddEvent :exec
+INSERT INTO platform.learning_event (id, user_id, language_code, type, occurred_at, local_date, payload)
+VALUES ($1, $2, $3, $4, $5, $6, $7)
+`
+
+type AddEventParams struct {
+	ID           uuid.UUID
+	UserID       uuid.UUID
+	LanguageCode string
+	Type         string
+	OccurredAt   time.Time
+	LocalDate    pgtype.Date
+	Payload      []byte
+}
+
+func (q *Queries) AddEvent(ctx context.Context, arg AddEventParams) error {
+	_, err := q.db.Exec(ctx, addEvent,
+		arg.ID,
+		arg.UserID,
+		arg.LanguageCode,
+		arg.Type,
+		arg.OccurredAt,
+		arg.LocalDate,
+		arg.Payload,
+	)
+	return err
+}
+
+const finishUnit = `-- name: FinishUnit :exec
+INSERT INTO learning.unit_progress AS p (user_id, unit_id, language_code, status, best_ratio, completed_at, finished_at)
+VALUES ($1, $2, $3, CASE WHEN $4::boolean THEN 'completed' ELSE 'in_progress' END, $5::float8,
+  CASE WHEN $4::boolean THEN $6::timestamptz END, $6::timestamptz)
+ON CONFLICT (user_id, unit_id) DO UPDATE SET
+  status = CASE WHEN p.status = 'completed' THEN p.status ELSE excluded.status END,
+  best_ratio = greatest(p.best_ratio, excluded.best_ratio),
+  completed_at = coalesce(p.completed_at, excluded.completed_at),
+  finished_at = greatest(p.finished_at, excluded.finished_at),
+  position = CASE WHEN p.saved_at > excluded.finished_at THEN p.position END,
+  saved_at = CASE WHEN p.saved_at > excluded.finished_at THEN p.saved_at END,
+  updated_at = now()
+`
+
+type FinishUnitParams struct {
+	UserID       uuid.UUID
+	UnitID       uuid.UUID
+	LanguageCode string
+	Passed       bool
+	Ratio        float64
+	FinishedAt   time.Time
+}
+
+// Đã học xong thì không quay lại trạng thái đang học, dù lượt sau làm sai.
+func (q *Queries) FinishUnit(ctx context.Context, arg FinishUnitParams) error {
+	_, err := q.db.Exec(ctx, finishUnit,
+		arg.UserID,
+		arg.UnitID,
+		arg.LanguageCode,
+		arg.Passed,
+		arg.Ratio,
+		arg.FinishedAt,
+	)
+	return err
+}
+
+const getAttempt = `-- name: GetAttempt :one
+SELECT user_id, payload_hash, passed, correct_count, total_count FROM learning.attempt WHERE id = $1
+`
+
+type GetAttemptRow struct {
+	UserID       uuid.UUID
+	PayloadHash  []byte
+	Passed       bool
+	CorrectCount int16
+	TotalCount   int16
+}
+
+func (q *Queries) GetAttempt(ctx context.Context, id uuid.UUID) (GetAttemptRow, error) {
+	row := q.db.QueryRow(ctx, getAttempt, id)
+	var i GetAttemptRow
+	err := row.Scan(
+		&i.UserID,
+		&i.PayloadHash,
+		&i.Passed,
+		&i.CorrectCount,
+		&i.TotalCount,
+	)
+	return i, err
+}
+
+const getEnrollment = `-- name: GetEnrollment :one
+SELECT current_level_id FROM learning.enrollment
+WHERE user_id = $1 AND language_code = $2 AND NOT is_hidden
+`
+
+type GetEnrollmentParams struct {
+	UserID       uuid.UUID
+	LanguageCode string
+}
+
+func (q *Queries) GetEnrollment(ctx context.Context, arg GetEnrollmentParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, getEnrollment, arg.UserID, arg.LanguageCode)
+	var current_level_id uuid.UUID
+	err := row.Scan(&current_level_id)
+	return current_level_id, err
+}
+
+const getProgress = `-- name: GetProgress :one
+SELECT position, saved_at, finished_at FROM learning.unit_progress WHERE user_id = $1 AND unit_id = $2
+`
+
+type GetProgressParams struct {
+	UserID uuid.UUID
+	UnitID uuid.UUID
+}
+
+type GetProgressRow struct {
+	Position   []byte
+	SavedAt    *time.Time
+	FinishedAt *time.Time
+}
+
+func (q *Queries) GetProgress(ctx context.Context, arg GetProgressParams) (GetProgressRow, error) {
+	row := q.db.QueryRow(ctx, getProgress, arg.UserID, arg.UnitID)
+	var i GetProgressRow
+	err := row.Scan(&i.Position, &i.SavedAt, &i.FinishedAt)
+	return i, err
+}
+
 const listEnrollments = `-- name: ListEnrollments :many
 SELECT language_code, current_level_id, reason, daily_minutes, settings, is_hidden, last_opened_at
 FROM learning.enrollment WHERE user_id = $1
@@ -55,6 +243,59 @@ func (q *Queries) ListEnrollments(ctx context.Context, userID uuid.UUID) ([]List
 		return nil, err
 	}
 	return items, nil
+}
+
+const listProgress = `-- name: ListProgress :many
+SELECT unit_id, status, updated_at FROM learning.unit_progress WHERE user_id = $1 AND language_code = $2
+`
+
+type ListProgressParams struct {
+	UserID       uuid.UUID
+	LanguageCode string
+}
+
+type ListProgressRow struct {
+	UnitID    uuid.UUID
+	Status    string
+	UpdatedAt time.Time
+}
+
+func (q *Queries) ListProgress(ctx context.Context, arg ListProgressParams) ([]ListProgressRow, error) {
+	rows, err := q.db.Query(ctx, listProgress, arg.UserID, arg.LanguageCode)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListProgressRow
+	for rows.Next() {
+		var i ListProgressRow
+		if err := rows.Scan(&i.UnitID, &i.Status, &i.UpdatedAt); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const lockEnrollment = `-- name: LockEnrollment :one
+SELECT 1::int FROM learning.enrollment
+WHERE user_id = $1 AND language_code = $2 AND NOT is_hidden FOR UPDATE
+`
+
+type LockEnrollmentParams struct {
+	UserID       uuid.UUID
+	LanguageCode string
+}
+
+// Các lượt nộp cùng lúc của một người trong một ngôn ngữ phải chờ nhau.
+func (q *Queries) LockEnrollment(ctx context.Context, arg LockEnrollmentParams) (int32, error) {
+	row := q.db.QueryRow(ctx, lockEnrollment, arg.UserID, arg.LanguageCode)
+	var column_1 int32
+	err := row.Scan(&column_1)
+	return column_1, err
 }
 
 const openEnrollment = `-- name: OpenEnrollment :execrows
@@ -132,4 +373,31 @@ func (q *Queries) SaveEnrollment(ctx context.Context, arg SaveEnrollmentParams) 
 		&i.LastOpenedAt,
 	)
 	return i, err
+}
+
+const savePosition = `-- name: SavePosition :exec
+INSERT INTO learning.unit_progress AS p (user_id, unit_id, language_code, status, position, saved_at)
+VALUES ($1, $2, $3, 'in_progress', $4, $5)
+ON CONFLICT (user_id, unit_id) DO UPDATE SET position = excluded.position, saved_at = excluded.saved_at, updated_at = now()
+WHERE excluded.saved_at > coalesce(greatest(p.saved_at, p.finished_at), '-infinity')
+`
+
+type SavePositionParams struct {
+	UserID       uuid.UUID
+	UnitID       uuid.UUID
+	LanguageCode string
+	Position     []byte
+	SavedAt      *time.Time
+}
+
+// Bỏ qua vị trí cũ hơn vị trí đang có hoặc cũ hơn lượt đã nộp, ví dụ khi thiết bị gửi muộn.
+func (q *Queries) SavePosition(ctx context.Context, arg SavePositionParams) error {
+	_, err := q.db.Exec(ctx, savePosition,
+		arg.UserID,
+		arg.UnitID,
+		arg.LanguageCode,
+		arg.Position,
+		arg.SavedAt,
+	)
+	return err
 }

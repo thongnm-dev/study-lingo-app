@@ -19,10 +19,12 @@ import (
 func (s *Service) UpdateProfile(ctx context.Context, userID uuid.UUID, change domain.ProfileChange) (domain.User, error) {
 	// Chỉ ghi khóa được gửi, nên hai thiết bị đổi hai cài đặt khác nhau không đè lên nhau.
 	settings, err := json.Marshal(struct {
-		Theme        *string `json:"theme,omitempty"`
-		TextSize     *string `json:"textSize,omitempty"`
-		ReduceMotion *bool   `json:"reduceMotion,omitempty"`
-	}{change.Theme, change.TextSize, change.ReduceMotion})
+		Theme         *string `json:"theme,omitempty"`
+		TextSize      *string `json:"textSize,omitempty"`
+		ReduceMotion  *bool   `json:"reduceMotion,omitempty"`
+		SoundEffects  *bool   `json:"soundEffects,omitempty"`
+		AutoplayAudio *bool   `json:"autoplayAudio,omitempty"`
+	}{change.Theme, change.TextSize, change.ReduceMotion, change.SoundEffects, change.AutoplayAudio})
 	if err != nil {
 		return domain.User{}, fmt.Errorf("encode settings: %w", err)
 	}

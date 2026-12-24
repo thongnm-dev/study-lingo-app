@@ -1,0 +1,20 @@
+[
+  { "name": "chọn đúng", "type": "choice", "key": { "choice": "は" }, "answer": { "choice": "は" }, "correct": true },
+  { "name": "chọn sai", "type": "choice", "key": { "choice": "は" }, "answer": { "choice": "です" }, "correct": false },
+  { "name": "thanh đúng", "type": "tone", "key": { "choice": "4" }, "answer": { "choice": "4" }, "correct": true },
+  { "name": "điền đúng", "type": "fill", "key": { "accept": ["I'm", "I am"] }, "answer": { "text": "I am" }, "correct": true },
+  { "name": "điền thừa khoảng trắng, chữ thường", "type": "fill", "key": { "accept": ["I am"] }, "answer": { "text": "  i   AM " }, "correct": true },
+  { "name": "điền có dấu câu ở cuối", "type": "fill", "key": { "accept": ["name is"] }, "answer": { "text": "name is." }, "correct": true },
+  { "name": "điền có dấu câu Nhật ở cuối", "type": "fill", "key": { "accept": ["です"] }, "answer": { "text": "です。" }, "correct": true },
+  { "name": "dấu nháy cong của bàn phím điện thoại", "type": "fill", "key": { "accept": ["I'm"] }, "answer": { "text": "I’m" }, "correct": true },
+  { "name": "dấu tiếng Việt tách rời", "type": "fill", "key": { "accept": ["tên"] }, "answer": { "text": "te\u0302n" }, "correct": true },
+  { "name": "điền sai", "type": "fill", "key": { "accept": ["am"] }, "answer": { "text": "is" }, "correct": false },
+  { "name": "điền trống", "type": "fill", "key": { "accept": ["am"] }, "answer": { "text": " " }, "correct": false },
+  { "name": "nối đúng", "type": "match", "key": { "pairs": { "叫": "tên là", "什么": "gì" } }, "answer": { "pairs": { "什么": "gì", "叫": "tên là" } }, "correct": true },
+  { "name": "nối sai", "type": "match", "key": { "pairs": { "叫": "tên là", "什么": "gì" } }, "answer": { "pairs": { "叫": "gì", "什么": "tên là" } }, "correct": false },
+  { "name": "nối thiếu", "type": "match", "key": { "pairs": { "叫": "tên là", "什么": "gì" } }, "answer": { "pairs": { "叫": "tên là" } }, "correct": false },
+  { "name": "xếp đúng", "type": "order", "key": { "order": ["This", "is", "a", "book"] }, "answer": { "order": ["This", "is", "a", "book"] }, "correct": true },
+  { "name": "xếp sai", "type": "order", "key": { "order": ["This", "is", "a", "book"] }, "answer": { "order": ["is", "This", "a", "book"] }, "correct": false },
+  { "name": "nói tự đánh giá", "type": "speak", "key": {}, "answer": { "selfRating": "again" }, "correct": null },
+  { "name": "viết chữ tự xác nhận", "type": "write_hanzi", "key": {}, "answer": { "passed": true }, "correct": null }
+]

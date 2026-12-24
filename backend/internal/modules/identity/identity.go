@@ -2,6 +2,8 @@
 package identity
 
 import (
+	"time"
+
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -32,3 +34,12 @@ func (m *Module) SignedIn() []echo.MiddlewareFunc { return m.handler.SignedIn() 
 
 // UserID trả người dùng của yêu cầu. Chỉ gọi trong đường dẫn có SignedIn.
 func UserID(c echo.Context) uuid.UUID { return transport.Session(c).User.ID }
+
+// Timezone trả múi giờ của người dùng, để tính ngày học. Tên lạ thì dùng giờ UTC.
+func Timezone(c echo.Context) *time.Location {
+	zone, err := time.LoadLocation(transport.Session(c).User.Timezone)
+	if err != nil {
+		return time.UTC
+	}
+	return zone
+}

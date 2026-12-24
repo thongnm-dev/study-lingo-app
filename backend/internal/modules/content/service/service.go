@@ -1,10 +1,11 @@
-// Package service đọc danh mục ngôn ngữ và cấp học.
+// Package service đọc danh mục và bài học, và ghi bài học khi nhập nội dung.
 package service
 
 import (
 	"context"
 	"fmt"
 
+	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/content/domain"
@@ -12,10 +13,20 @@ import (
 )
 
 // Service là nghiệp vụ nội dung.
-type Service struct{ q *repository.Queries }
+type Service struct {
+	q *repository.Queries
+	// statuses là các trạng thái người học được thấy.
+	statuses []string
+}
 
-// New tạo Service.
-func New(pool *pgxpool.Pool) *Service { return &Service{q: repository.New(pool)} }
+// New tạo Service. showDrafts cho người học thấy cả bài chưa duyệt, chỉ dùng khi chạy thử.
+func New(pool *pgxpool.Pool, showDrafts bool) *Service {
+	statuses := []string{domain.Published}
+	if showDrafts {
+		statuses = append(statuses, "draft", "in_review")
+	}
+	return &Service{q: repository.New(pool), statuses: statuses}
+}
 
 // Languages trả mọi ngôn ngữ đang mở cùng các cấp.
 func (s *Service) Languages(ctx context.Context) ([]domain.Language, error) {
@@ -32,4 +43,71 @@ func (s *Service) Languages(ctx context.Context) ([]domain.Language, error) {
 		last.Levels = append(last.Levels, domain.Level{ID: r.ID, Code: r.Code, Open: r.IsOpen})
 	}
 	return languages, nil
+}
+
+// Units trả mọi nhóm, bài và bước mà người học được thấy ở một cấp.
+func (s *Service) Units(ctx context.Context, lang string, level uuid.UUID) ([]domain.Unit, error) {
+	rows, err := s.q.ListUnits(ctx, repository.ListUnitsParams{LanguageCode: lang, LevelID: level, Statuses: s.statuses})
+	if err != nil {
+		return nil, fmt.Errorf("list units: %w", err)
+	}
+	units := make([]domain.Unit, len(rows))
+	for i, r := range rows {
+		units[i] = domain.Unit{
+			ID: r.ID, Lang: lang, LevelID: level, Kind: r.Kind, Slug: r.Slug, TitleVi: r.TitleVi, IntroVi: r.IntroVi,
+			Minutes: r.EstMinutes.Int16, PassRatio: r.PassRatio, Status: r.Status, Requires: r.Requires,
+		}
+	}
+	return units, nil
+}
+
+// Items trả các mục học của một bài kèm câu ví dụ, theo thứ tự trong bài.
+func (s *Service) Items(ctx context.Context, unit uuid.UUID) ([]domain.Item, error) {
+	rows, err := s.q.ListUnitItems(ctx, repository.ListUnitItemsParams{UnitID: unit, Statuses: s.statuses})
+	if err != nil {
+		return nil, fmt.Errorf("list items: %w", err)
+	}
+	items, ids, index := make([]domain.Item, len(rows)), make([]uuid.UUID, len(rows)), map[uuid.UUID]int{}
+	for i, r := range rows {
+		items[i] = domain.Item{ID: r.ID, Kind: r.Kind, Slug: r.Slug, Label: r.Label, Examples: []domain.Example{}}
+		ids[i], index[r.ID] = r.ID, i
+	}
+	examples, err := s.q.ListExamples(ctx, ids)
+	if err != nil {
+		return nil, fmt.Errorf("list examples: %w", err)
+	}
+	for _, e := range examples {
+		item := &items[index[e.ItemID]]
+		item.Examples = append(item.Examples, domain.Example{Text: e.Text, Pinyin: e.Pinyin, Vi: e.TranslationVi, Audio: e.Audio})
+	}
+	return items, nil
+}
+
+// Questions trả câu hỏi của một bài, kể cả bản cũ.
+func (s *Service) Questions(ctx context.Context, unit uuid.UUID) ([]domain.Question, error) {
+	rows, err := s.q.ListQuestions(ctx, unit)
+	if err != nil {
+		return nil, fmt.Errorf("list questions: %w", err)
+	}
+	questions := make([]domain.Question, len(rows))
+	for i, r := range rows {
+		questions[i] = domain.Question{
+			ID: r.ID, QuestionID: r.QuestionID, Slug: r.Slug, Stage: r.Stage, Skill: r.Skill, Type: r.Type, Prompt: r.Prompt,
+			Answer: r.AnswerKey, ExplainVi: r.ExplanationVi.String, Status: r.Status, Current: r.Status != "retired", Items: r.Items,
+		}
+	}
+	return questions, nil
+}
+
+// Sounds trả khóa lưu trữ của các bản thu.
+func (s *Service) Sounds(ctx context.Context, ids []uuid.UUID) (map[uuid.UUID]string, error) {
+	rows, err := s.q.ListAssets(ctx, ids)
+	if err != nil {
+		return nil, fmt.Errorf("list assets: %w", err)
+	}
+	keys := make(map[uuid.UUID]string, len(rows))
+	for _, r := range rows {
+		keys[r.ID] = r.StorageKey
+	}
+	return keys, nil
 }

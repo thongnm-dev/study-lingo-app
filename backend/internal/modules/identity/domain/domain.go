@@ -22,18 +22,25 @@ type Settings struct {
 	Theme        string `json:"theme"`
 	TextSize     string `json:"textSize"`
 	ReduceMotion bool   `json:"reduceMotion"`
+	// SoundEffects là tiếng báo đúng, sai trong bài. AutoplayAudio tự phát bản thu khi mở thẻ.
+	SoundEffects  bool `json:"soundEffects"`
+	AutoplayAudio bool `json:"autoplayAudio"`
 }
 
 // DefaultSettings là cài đặt của người chưa đổi gì.
-func DefaultSettings() Settings { return Settings{Theme: "system", TextSize: "medium"} }
+func DefaultSettings() Settings {
+	return Settings{Theme: "system", TextSize: "medium", SoundEffects: true, AutoplayAudio: true}
+}
 
 // ProfileChange là phần hồ sơ cần đổi. Trường nil thì giữ nguyên.
 type ProfileChange struct {
-	DisplayName  *string
-	Timezone     *string
-	Theme        *string
-	TextSize     *string
-	ReduceMotion *bool
+	DisplayName   *string
+	Timezone      *string
+	Theme         *string
+	TextSize      *string
+	ReduceMotion  *bool
+	SoundEffects  *bool
+	AutoplayAudio *bool
 }
 
 // ActiveSession là phiên của yêu cầu hiện tại.
