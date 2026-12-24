@@ -33,14 +33,31 @@ type (
 	Card = domain.Card
 	// ReviewPlan là các thẻ cần ôn hôm nay.
 	ReviewPlan = domain.ReviewPlan
+	// ScriptCards là thẻ đọc và thẻ viết của một chữ.
+	ScriptCards = domain.ScriptCards
+	// ScriptCardsView là trạng thái ôn đọc và viết của một chữ trong phản hồi API.
+	ScriptCardsView = transport.ScriptCardsView
+	// Attempt là một lượt làm bài do thiết bị gửi.
+	Attempt = domain.Attempt
+	// Answer là một câu trả lời trong lượt.
+	Answer = domain.Answer
+	// Waiver là kết quả kiểm tra để bỏ qua các bài đã biết.
+	Waiver = domain.Waiver
 	// CardView là trạng thái ôn của một mục học trong phản hồi API.
 	CardView = transport.CardView
 	// DueView là phần chung của một thẻ tới hạn trong phản hồi API.
 	DueView = transport.DueView
 )
 
-// ErrNotFound là bài không có, chưa phát hành hoặc thuộc cấp khác.
-var ErrNotFound = domain.ErrNotFound
+// ReadCard là loại thẻ ôn đọc chữ.
+const ReadCard = domain.ReadCard
+
+var (
+	// ErrNotFound là bài không có, chưa phát hành hoặc thuộc cấp khác.
+	ErrNotFound = domain.ErrNotFound
+	// ErrBadAnswer là câu trả lời sai định dạng.
+	ErrBadAnswer = domain.ErrBadAnswer
+)
 
 // NewUnitView tạo UnitView.
 func NewUnitView(u UnitState) UnitView { return transport.NewUnitView(u) }
@@ -67,6 +84,11 @@ func NewQuestionViews(list []content.Question) []QuestionView {
 // NewCardView trả trạng thái ôn của một mục, hoặc nil nếu mục chưa vào lịch ôn.
 func NewCardView(cards map[uuid.UUID]Card, item uuid.UUID) *CardView {
 	return transport.NewCardView(cards, item)
+}
+
+// NewScriptCardsView tạo ScriptCardsView.
+func NewScriptCardsView(cards ScriptCards) ScriptCardsView {
+	return transport.NewScriptCardsView(cards)
 }
 
 // NewDueView tạo DueView.

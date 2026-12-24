@@ -105,7 +105,10 @@ func (c *checker) japanese(l JapaneseLesson) {
 			c.require(v.HanViet, "han_viet", p...)
 		}
 		c.sound(v.Audio, v.Written, p...)
-		examples(v.Examples, p...)
+		// Trong bài chữ viết, từ chỉ để thấy chữ được dùng ở đâu. Người học chưa đọc được cả câu.
+		if l.Track != "script" || len(v.Examples) > 0 {
+			examples(v.Examples, p...)
+		}
 	}
 	for i, g := range l.Grammar {
 		p := []any{"grammar", i}

@@ -14,6 +14,7 @@ import (
 
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/content"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/langja/repository"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/langja/strokes"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/learning"
 )
 
@@ -41,6 +42,9 @@ type Study interface {
 	Lesson(ctx context.Context, userID uuid.UUID, lang, kind string, unitID uuid.UUID) (learning.Lesson, error)
 	Cards(ctx context.Context, userID uuid.UUID, lang string, items []uuid.UUID) (map[uuid.UUID]learning.Card, error)
 	Reviews(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string) (learning.ReviewPlan, error)
+	ScriptCards(ctx context.Context, userID uuid.UUID, lang string, items []uuid.UUID) (map[uuid.UUID]learning.ScriptCards, error)
+	ScriptReviews(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string) (learning.ReviewPlan, error)
+	Waive(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string, w learning.Waiver) error
 }
 
 // Service là nghiệp vụ tiếng Nhật.
@@ -48,11 +52,16 @@ type Service struct {
 	q       *repository.Queries
 	catalog Catalog
 	study   Study
+	strokes strokes.Data
 }
 
 // New tạo Service.
-func New(pool *pgxpool.Pool, catalog Catalog, study Study) *Service {
-	return &Service{q: repository.New(pool), catalog: catalog, study: study}
+func New(pool *pgxpool.Pool, catalog Catalog, study Study) (*Service, error) {
+	data, err := strokes.Load()
+	if err != nil {
+		return nil, err
+	}
+	return &Service{q: repository.New(pool), catalog: catalog, study: study, strokes: data}, nil
 }
 
 // Stage là một chặng và các bài theo thứ tự nên học. Kana cho biết đây là chặng học bảng chữ.
@@ -97,12 +106,16 @@ func (s *Service) Roadmap(ctx context.Context, userID uuid.UUID) (learning.Path,
 
 // Kana là một chữ Hiragana hoặc Katakana. Audio rỗng nghĩa là chưa có bản thu.
 type Kana struct {
-	ID         uuid.UUID `json:"id"`
-	Script     string    `json:"script"`
-	Symbol     string    `json:"symbol"`
-	Romaji     string    `json:"romaji"`
-	MnemonicVi string    `json:"mnemonicVi"`
-	Audio      string    `json:"audio"`
+	ID     uuid.UUID `json:"id"`
+	Script string    `json:"script"`
+	Symbol string    `json:"symbol"`
+	Romaji string    `json:"romaji"`
+	// Group là basic, voiced, combo hoặc loanword. Row và Column là vị trí trên bảng.
+	Group      string `json:"group"`
+	Row        string `json:"row"`
+	Column     string `json:"column"`
+	MnemonicVi string `json:"mnemonicVi"`
+	Audio      string `json:"audio"`
 }
 
 // Kanji là một chữ Kanji.
@@ -215,7 +228,8 @@ func (s *Service) load(ctx context.Context, items []content.Item) (Content, erro
 	for _, item := range items {
 		if k, ok := kana[item.ID]; ok {
 			out.Kana = append(out.Kana, Kana{
-				ID: item.ID, Script: k.Script, Symbol: k.Symbol, Romaji: k.Romaji, MnemonicVi: k.MnemonicVi.String, Audio: sounds[k.AudioID.Bytes],
+				ID: item.ID, Script: k.Script, Symbol: k.Symbol, Romaji: k.Romaji, Group: k.GroupKind, Row: k.RowKey, Column: k.ColumnKey,
+				MnemonicVi: k.MnemonicVi.String, Audio: sounds[k.AudioID.Bytes],
 			})
 		}
 		if k, ok := kanji[item.ID]; ok {

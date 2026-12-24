@@ -27,12 +27,17 @@ func (s *Service) enrolled(ctx context.Context, userID uuid.UUID, lang string) e
 }
 
 func toCard(r repository.GetCardRow) domain.Card {
-	return domain.Card{ID: r.ID, ItemID: r.ItemID, Stability: r.Stability.Float64, Difficulty: r.Difficulty.Float64, DueAt: r.DueAt, ReviewedAt: r.LastReviewedAt}
+	return domain.Card{ID: r.ID, ItemID: r.ItemID, Facet: r.Facet, Stability: r.Stability.Float64, Difficulty: r.Difficulty.Float64, DueAt: r.DueAt, ReviewedAt: r.LastReviewedAt}
 }
+
+var (
+	recall = []string{domain.RecallFacet}
+	script = []string{domain.ReadCard, domain.WriteCard}
+)
 
 // Cards trả thẻ ôn của các mục học, theo mã mục. Mục chưa vào lịch ôn thì không có.
 func (s *Service) Cards(ctx context.Context, userID uuid.UUID, lang string, items []uuid.UUID) (map[uuid.UUID]domain.Card, error) {
-	rows, err := s.q.ListCards(ctx, repository.ListCardsParams{UserID: userID, LanguageCode: lang, ItemIds: items})
+	rows, err := s.q.ListCards(ctx, repository.ListCardsParams{UserID: userID, LanguageCode: lang, ItemIds: items, Facets: recall})
 	if err != nil {
 		return nil, fmt.Errorf("list cards: %w", err)
 	}
@@ -43,15 +48,43 @@ func (s *Service) Cards(ctx context.Context, userID uuid.UUID, lang string, item
 	return cards, nil
 }
 
-// Reviews trả các thẻ cần ôn trong hôm nay theo ngày của người học.
+// ScriptCards trả thẻ đọc và thẻ viết của các chữ, theo mã mục.
+func (s *Service) ScriptCards(ctx context.Context, userID uuid.UUID, lang string, items []uuid.UUID) (map[uuid.UUID]domain.ScriptCards, error) {
+	rows, err := s.q.ListCards(ctx, repository.ListCardsParams{UserID: userID, LanguageCode: lang, ItemIds: items, Facets: script})
+	if err != nil {
+		return nil, fmt.Errorf("list script cards: %w", err)
+	}
+	cards := map[uuid.UUID]domain.ScriptCards{}
+	for _, r := range rows {
+		card, both := toCard(repository.GetCardRow(r)), cards[r.ItemID]
+		if card.Facet == domain.ReadCard {
+			both.Read = &card
+		} else {
+			both.Write = &card
+		}
+		cards[r.ItemID] = both
+	}
+	return cards, nil
+}
+
+// Reviews trả các từ và mẫu câu cần ôn trong hôm nay theo ngày của người học.
 func (s *Service) Reviews(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string) (domain.ReviewPlan, error) {
+	return s.plan(ctx, userID, zone, lang, recall)
+}
+
+// ScriptReviews trả các thẻ đọc và viết chữ cần ôn trong hôm nay.
+func (s *Service) ScriptReviews(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string) (domain.ReviewPlan, error) {
+	return s.plan(ctx, userID, zone, lang, script)
+}
+
+func (s *Service) plan(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string, facets []string) (domain.ReviewPlan, error) {
 	var plan domain.ReviewPlan
 	if err := s.enrolled(ctx, userID, lang); err != nil {
 		return plan, err
 	}
 	now := time.Now()
 	tomorrow := midnight(now, zone, 1)
-	rows, err := s.q.ListDueCards(ctx, repository.ListDueCardsParams{UserID: userID, LanguageCode: lang, Before: tomorrow})
+	rows, err := s.q.ListDueCards(ctx, repository.ListDueCardsParams{UserID: userID, LanguageCode: lang, Facets: facets, Before: tomorrow})
 	if err != nil {
 		return plan, fmt.Errorf("list due cards: %w", err)
 	}
@@ -64,9 +97,13 @@ func (s *Service) Reviews(ctx context.Context, userID uuid.UUID, zone *time.Loca
 		return plan, err
 	}
 	for _, r := range rows {
-		kind := domain.CardKind(kinds[r.ItemID])
-		if kind == "" {
+		itemKind, visible := kinds[r.ItemID]
+		if !visible {
 			continue
+		}
+		kind := r.Facet
+		if kind == domain.RecallFacet {
+			kind = domain.CardKind(itemKind)
 		}
 		card := toCard(repository.GetCardRow(r))
 		days, err := card.Days(lang, now)
@@ -75,7 +112,7 @@ func (s *Service) Reviews(ctx context.Context, userID uuid.UUID, zone *time.Loca
 		}
 		plan.Due = append(plan.Due, domain.DueCard{Card: card, Kind: kind, Days: days})
 	}
-	next, err := s.q.NextDue(ctx, repository.NextDueParams{UserID: userID, LanguageCode: lang, After: tomorrow})
+	next, err := s.q.NextDue(ctx, repository.NextDueParams{UserID: userID, LanguageCode: lang, Facets: facets, After: tomorrow})
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
 		return plan, fmt.Errorf("next due card: %w", err)
 	}
@@ -103,11 +140,11 @@ func (s *Service) SaveItem(ctx context.Context, userID uuid.UUID, lang string, i
 	if domain.CardKind(kinds[item]) == "" {
 		return domain.ErrNotFound
 	}
-	return addCards(ctx, s.q, userID, lang, []uuid.UUID{item}, time.Now())
+	return addCards(ctx, s.q, userID, lang, domain.RecallFacet, []uuid.UUID{item}, time.Now())
 }
 
-func addCards(ctx context.Context, q *repository.Queries, userID uuid.UUID, lang string, items []uuid.UUID, dueAt time.Time) error {
-	if err := q.AddCards(ctx, repository.AddCardsParams{UserID: userID, LanguageCode: lang, ItemIds: items, DueAt: dueAt}); err != nil {
+func addCards(ctx context.Context, q *repository.Queries, userID uuid.UUID, lang, facet string, items []uuid.UUID, dueAt time.Time) error {
+	if err := q.AddCards(ctx, repository.AddCardsParams{UserID: userID, LanguageCode: lang, Facet: facet, ItemIds: items, DueAt: dueAt}); err != nil {
 		return fmt.Errorf("add cards: %w", err)
 	}
 	return nil
@@ -122,10 +159,8 @@ func (s *Service) Review(ctx context.Context, userID uuid.UUID, zone *time.Locat
 	}
 	return pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		q := s.q.WithTx(tx)
-		if _, err := q.LockEnrollment(ctx, repository.LockEnrollmentParams{UserID: userID, LanguageCode: lang}); errors.Is(err, pgx.ErrNoRows) {
-			return domain.ErrNotEnrolled
-		} else if err != nil {
-			return fmt.Errorf("lock enrollment: %w", err)
+		if err := lock(ctx, q, userID, lang); err != nil {
+			return err
 		}
 		recorded := 0
 		for _, r := range reviews {
@@ -140,7 +175,7 @@ func (s *Service) Review(ctx context.Context, userID uuid.UUID, zone *time.Locat
 		if recorded == 0 {
 			return nil
 		}
-		return addReviewEvent(ctx, q, userID, zone, lang, recorded)
+		return addCountEvent(ctx, q, userID, zone, lang, "review.batch_recorded", recorded)
 	})
 }
 
@@ -185,7 +220,7 @@ func review(ctx context.Context, q *repository.Queries, userID uuid.UUID, lang s
 	return true, nil
 }
 
-func addReviewEvent(ctx context.Context, q *repository.Queries, userID uuid.UUID, zone *time.Location, lang string, count int) error {
+func addCountEvent(ctx context.Context, q *repository.Queries, userID uuid.UUID, zone *time.Location, lang, kind string, count int) error {
 	payload, err := json.Marshal(map[string]any{"count": count})
 	if err != nil {
 		return fmt.Errorf("encode event: %w", err)
@@ -194,5 +229,5 @@ func addReviewEvent(ctx context.Context, q *repository.Queries, userID uuid.UUID
 	if err != nil {
 		return fmt.Errorf("create event id: %w", err)
 	}
-	return saveEvent(ctx, q, userID, zone, lang, "review.batch_recorded", id, time.Now(), payload)
+	return saveEvent(ctx, q, userID, zone, lang, kind, id, time.Now(), payload)
 }

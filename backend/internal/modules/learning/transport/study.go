@@ -223,6 +223,8 @@ func PublicError(err error) error {
 		return &apierror.Error{Status: http.StatusConflict, Code: "ATTEMPT_CONFLICT", Message: "Lượt học này đã được ghi với nội dung khác."}
 	case errors.Is(err, domain.ErrBadReview):
 		return invalid(map[string]any{"reviews": "Kết quả ôn không hợp lệ."})
+	case errors.Is(err, domain.ErrBadHandwriting):
+		return invalid(map[string]any{"handwriting": "Kết quả viết không hợp lệ."})
 	case errors.Is(err, domain.ErrBadAnswer):
 		return invalid(map[string]any{"answers": "Câu trả lời không hợp lệ."})
 	}
