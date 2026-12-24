@@ -1,0 +1,332 @@
+import 'package:study_lingo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:study_lingo/features/learning/domain/entities/position.dart';
+import 'package:study_lingo/features/learning/domain/entities/unit.dart';
+import 'package:study_lingo/features/learning/domain/repositories/study_repository.dart';
+import 'package:study_lingo/features/learning/domain/services/sound_player.dart';
+
+/// A [StudyRepository] with one short lesson per language. Set [status] to make
+/// every call fail; 0 is a lost network.
+class FakeStudyRepository implements StudyRepository {
+  int? status;
+  final sent = <Outgoing>[];
+  final positions = <Draft>[];
+
+  /// Ids of finished lessons.
+  final done = <String>{};
+
+  @override
+  Future<Json> fetch(String lang, String path) async {
+    _check();
+    if (path == '/roadmap') return _roadmap(lang);
+    return switch (path.split('/').last) {
+      'en-1' => _lesson('en-1', englishLesson),
+      'en-2' => throw const AuthException('Bài này còn khóa.', status: 409),
+      'ja-1' => _lesson('ja-1', japaneseLesson),
+      'zh-text' => {..._text(), 'dialogue': _dialogue},
+      'zh-1' => _lesson('zh-1', chineseLesson),
+      _ => throw const AuthException('Không có.', status: 404),
+    };
+  }
+
+  @override
+  Future<void> savePosition(String lang, String unitId, Draft draft) async {
+    _check();
+    positions.add(draft);
+  }
+
+  @override
+  Future<void> sendAttempt(Outgoing outgoing) async {
+    _check();
+    sent.add(outgoing);
+    done.add(outgoing.attempt['unitId'] as String);
+  }
+
+  void _check() {
+    if (status case final status?) {
+      throw AuthException(
+        'Không kết nối được máy chủ.',
+        status: status == 0 ? null : status,
+      );
+    }
+  }
+
+  Json _unit(String id, String title, {String? after, Json extra = const {}}) {
+    final locked = after != null && !done.contains(after);
+    return {
+      'id': id,
+      'titleVi': title,
+      'introVi': 'Lời dẫn của $title.',
+      'minutes': 5,
+      'draft': true,
+      'state': done.contains(id)
+          ? 'completed'
+          : locked
+          ? 'locked'
+          : 'open',
+      'requires': [
+        if (locked) {'id': after, 'titleVi': 'Bài trước'},
+      ],
+      ...extra,
+    };
+  }
+
+  Json _group(String id, String title, int count) => {
+    'id': id,
+    'titleVi': title,
+    'introVi': 'Về $title.',
+    'draft': false,
+    'progress': {'done': done.length, 'total': count},
+  };
+
+  Json _text() => {
+    ..._group('zh-text', 'Bạn tên là gì?', 5),
+    'minutes': 25,
+    'steps': [
+      for (final (i, name) in const [
+        'Nghe hội thoại',
+        'Từ mới',
+        'Mẫu câu',
+        'Hán tự',
+        'Nói lại',
+      ].indexed)
+        _unit(
+          'zh-${i + 1}',
+          name,
+          after: i == 0 ? null : 'zh-$i',
+          extra: {'type': 'listen'},
+        ),
+    ],
+  };
+
+  Json _roadmap(String lang) {
+    final progress = {'done': done.length, 'total': 2};
+    switch (lang) {
+      case 'en':
+        final lessons = [
+          _unit('en-1', 'Tôi là An', extra: {'type': 'grammar'}),
+          _unit(
+            'en-2',
+            'Nghe lời chào',
+            after: 'en-1',
+            extra: {'type': 'listening'},
+          ),
+        ];
+        return {
+          'level': 'A1',
+          'progress': progress,
+          'next': {
+            ...lessons[done.contains('en-1') ? 1 : 0],
+            'chapterTitleVi': 'Chào hỏi',
+          },
+          'chapters': [
+            {..._group('en-c', 'Chào hỏi', 2), 'lessons': lessons},
+          ],
+        };
+      case 'ja':
+        final lesson = _unit('ja-1', 'A là B', extra: {'track': 'grammar'});
+        return {
+          'level': 'N5',
+          'progress': progress,
+          'next': {...lesson, 'stageTitleVi': 'Chào hỏi'},
+          'stages': [
+            {..._group('ja-k', 'Kana', 0), 'kana': true, 'lessons': <Json>[]},
+            {
+              ..._group('ja-s', 'Chào hỏi', 1),
+              'kana': false,
+              'lessons': [lesson],
+            },
+          ],
+        };
+      default:
+        final text = _text();
+        return {
+          'level': 'HSK 1',
+          'progress': progress,
+          'next': {
+            ...(text['steps'] as List<Json>).first,
+            'textUnitId': 'zh-text',
+            'textUnitTitleVi': 'Bạn tên là gì?',
+            'number': 1,
+          },
+          'units': [text],
+        };
+    }
+  }
+
+  Json _lesson(String id, Json content) => {
+    ..._unit(id, content['titleVi'] as String),
+    'position': null,
+    'savedAt': null,
+    'finishedAt': null,
+    ...content,
+  };
+}
+
+Json question(
+  String id,
+  String type,
+  Json prompt,
+  Json answer, {
+  bool practice = false,
+}) => {
+  'id': id,
+  'stage': practice ? 'practice' : 'quiz',
+  'skill': 'grammar',
+  'type': type,
+  'prompt': {'promptVi': 'Câu $id', ...prompt},
+  'answer': answer,
+  'explainVi': 'Giải thích $id.',
+};
+
+final Json englishLesson = {
+  'titleVi': 'Tôi là An',
+  'passRatio': 0.8,
+  'vocab': [
+    {
+      'id': 'v1',
+      'headword': 'student',
+      'pos': 'danh từ',
+      'ipaUs': '/ˈstuːdnt/',
+      'ipaUk': '/ˈstjuːdnt/',
+      'vi': 'học sinh',
+      'audio': 'word.mp3',
+      'examples': [
+        {'text': "I'm a student.", 'vi': 'Tôi là học sinh.', 'audio': ''},
+      ],
+    },
+  ],
+  'grammar': <Json>[],
+  'questions': [
+    question(
+      'p1',
+      'match',
+      {
+        'left': ['one', 'two'],
+        'right': ['hai', 'một'],
+        'hintVi': 'One là một.',
+      },
+      {
+        'pairs': {'one': 'một', 'two': 'hai'},
+      },
+      practice: true,
+    ),
+    question(
+      'p2',
+      'speak',
+      {
+        'text': "I'm An.",
+        'checkVi': ['Đọc rõ âm m.'],
+      },
+      {},
+      practice: true,
+    ),
+    question(
+      'q1',
+      'fill',
+      {'text': 'I ____ An.'},
+      {
+        'accept': ['am'],
+      },
+    ),
+    question(
+      'q2',
+      'order',
+      {
+        'tokens': ['student', 'a', "I'm"],
+      },
+      {
+        'order': ["I'm", 'a', 'student'],
+      },
+    ),
+  ],
+};
+
+final Json japaneseLesson = {
+  'titleVi': 'A là B',
+  'passRatio': 0.8,
+  'kana': <Json>[],
+  'kanji': <Json>[],
+  'vocab': [
+    {
+      'id': 'v1',
+      'written': '先生',
+      'kana': 'せんせい',
+      'pos': 'danh từ',
+      'pitchAccent': 3,
+      'hanViet': 'tiên sinh',
+      'vi': 'thầy, cô giáo',
+      'audio': '',
+      'examples': [
+        {'text': '{先生|せんせい}です。', 'vi': 'Là giáo viên.', 'audio': ''},
+      ],
+    },
+  ],
+  'grammar': <Json>[],
+  'questions': [
+    question(
+      'q1',
+      'choice',
+      {
+        'text': '私____先生です。',
+        'options': ['は', 'を'],
+      },
+      {'choice': 'は'},
+    ),
+  ],
+};
+
+const _dialogue = [
+  {
+    'speaker': '王明',
+    'text': '你好！',
+    'pinyin': 'Nǐ hǎo!',
+    'vi': 'Xin chào!',
+    'audio': '',
+  },
+  {
+    'speaker': '小兰',
+    'text': '你叫什么名字？',
+    'pinyin': 'Nǐ jiào shénme míngzi?',
+    'vi': 'Bạn tên là gì?',
+    'audio': '',
+  },
+];
+
+final Json chineseLesson = {
+  'titleVi': 'Nghe hội thoại',
+  'type': 'listen',
+  'textUnitId': 'zh-text',
+  'textUnitTitleVi': 'Bạn tên là gì?',
+  'passRatio': 0,
+  'dialogue': _dialogue,
+  'vocab': <Json>[],
+  'grammar': <Json>[],
+  'hanzi': <Json>[],
+  'questions': [
+    question(
+      'q1',
+      'tone',
+      {
+        'audio': {'text': '叫', 'src': ''},
+        'options': ['1', '2', '3', '4'],
+      },
+      {'choice': '4'},
+      practice: true,
+    ),
+    question('q2', 'write_hanzi', {'hanzi': '叫'}, {}, practice: true),
+  ],
+};
+
+class FakeSoundPlayer implements SoundPlayer {
+  final played = <String>[];
+
+  @override
+  Future<void> play(String src) async => played.add(src);
+
+  @override
+  Future<void> stop() async {}
+
+  @override
+  Future<void> answered({required bool correct}) async =>
+      played.add(correct ? 'right' : 'wrong');
+}

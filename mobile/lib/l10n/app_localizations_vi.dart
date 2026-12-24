@@ -425,11 +425,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String centerFirstLesson(int minutes) {
-    return 'Mục tiêu $minutes phút mỗi ngày. Bài học đầu tiên đang được soạn và sẽ hiện ở đây.';
-  }
-
-  @override
   String get levelHere => 'Bắt đầu ở đây';
 
   @override
@@ -469,16 +464,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get enSkillsTitle => 'Bốn kỹ năng';
 
   @override
-  String get enSkillsOpen => 'Mở kỹ năng';
+  String get enListeningAbout => 'Hội thoại ngắn theo tình huống';
 
   @override
-  String get enListeningAbout => 'Hội thoại ngắn, nghe lại và đổi tốc độ';
+  String get enSpeakingAbout => 'Nghe mẫu rồi nói theo';
 
   @override
-  String get enSpeakingAbout => 'Ghi âm rồi so với giọng mẫu';
-
-  @override
-  String get enReadingAbout => 'Chạm vào từ để tra nghĩa';
+  String get enReadingAbout => 'Đoạn ngắn với từ đã học';
 
   @override
   String get enWritingAbout => 'Sắp xếp và dựng câu';
@@ -871,4 +863,393 @@ class AppLocalizationsVi extends AppLocalizations {
   String deviceSignOutBody(String device) {
     return '$device sẽ phải đăng nhập lại để học tiếp.';
   }
+
+  @override
+  String get centerLoading => 'Đang tìm bài cho bạn…';
+
+  @override
+  String get centerLoadFailed => 'Chưa tải được bài học';
+
+  @override
+  String get centerAllDone => 'Bạn đã học hết bài hiện có';
+
+  @override
+  String get centerAllDoneBody =>
+      'Bài mới sẽ hiện ở đây. Trong lúc chờ, bạn mở lộ trình để ôn lại.';
+
+  @override
+  String get centerNoLessons => 'Bài học đầu tiên đang được soạn';
+
+  @override
+  String get centerNoLessonsBody =>
+      'Bài sẽ hiện ở đây khi giáo viên duyệt xong.';
+
+  @override
+  String get centerStart => 'Bắt đầu học';
+
+  @override
+  String get centerContinue => 'Học tiếp';
+
+  @override
+  String get centerOpenRoadmap => 'Mở lộ trình';
+
+  @override
+  String levelProgress(int percent) {
+    return 'Xong $percent%';
+  }
+
+  @override
+  String enNextDetail(String chapter, String kind, int minutes) {
+    return '$chapter. $kind, khoảng $minutes phút.';
+  }
+
+  @override
+  String jaNextDetail(String stage, String kind, int minutes) {
+    return 'Chặng $stage. $kind, khoảng $minutes phút.';
+  }
+
+  @override
+  String zhNextDetail(int number, String step, int minutes) {
+    return 'Bước $number/5: $step, khoảng $minutes phút.';
+  }
+
+  @override
+  String zhNextText(String title) {
+    return 'Bài kế: $title';
+  }
+
+  @override
+  String zhNextStep(int number, String title) {
+    return 'Bước $number: $title';
+  }
+
+  @override
+  String enChapter(int number) {
+    return 'Chương $number';
+  }
+
+  @override
+  String get enSkillSoon => 'Các bài của kỹ năng này đang được soạn.';
+
+  @override
+  String get enIpaUs => 'Mỹ';
+
+  @override
+  String get enIpaUk => 'Anh';
+
+  @override
+  String jaStage(int number) {
+    return 'Chặng $number';
+  }
+
+  @override
+  String get jaFurigana => 'Furigana';
+
+  @override
+  String get jaReading => 'Cách đọc';
+
+  @override
+  String get jaOn => 'Âm On';
+
+  @override
+  String get jaKun => 'Âm Kun';
+
+  @override
+  String get jaPitch => 'Trọng âm';
+
+  @override
+  String get jaPoliteness => 'Sắc thái';
+
+  @override
+  String get jaPlain => 'Thân mật';
+
+  @override
+  String get jaPolite => 'Lịch sự';
+
+  @override
+  String get jaHonorific => 'Tôn kính';
+
+  @override
+  String get jaHumble => 'Khiêm nhường';
+
+  @override
+  String zhText(int number, int minutes) {
+    return 'Bài khóa $number, $minutes phút';
+  }
+
+  @override
+  String zhStep(int number) {
+    return 'Bước $number';
+  }
+
+  @override
+  String get zhDialogue => 'Hội thoại';
+
+  @override
+  String get zhMeaning => 'Nghĩa';
+
+  @override
+  String get zhHanziWrite => 'Hán tự, cần viết';
+
+  @override
+  String get zhHanziRead => 'Hán tự, chỉ cần đọc';
+
+  @override
+  String get studyDraft => 'Bản nháp';
+
+  @override
+  String get studyDraftLesson => 'Bản nháp, chưa có giáo viên duyệt';
+
+  @override
+  String get studyLevelTest => 'Kiểm tra cuối cấp';
+
+  @override
+  String get studyStateLocked => 'Còn khóa';
+
+  @override
+  String get studyStateOpen => 'Chưa học';
+
+  @override
+  String get studyStateInProgress => 'Đang học dở';
+
+  @override
+  String get studyStateDone => 'Đã xong';
+
+  @override
+  String studyUnitNote(String kind, int minutes, String state) {
+    return '$kind, $minutes phút. $state';
+  }
+
+  @override
+  String studyRequires(String titles) {
+    return 'Cần học xong: $titles';
+  }
+
+  @override
+  String get studySoon => 'Các bài của phần này đang được soạn.';
+
+  @override
+  String get studyEmptyTitle => 'Bài học đang được soạn';
+
+  @override
+  String get studyEmptyBody =>
+      'Các bài sẽ hiện ở đây khi giáo viên duyệt xong.';
+
+  @override
+  String get studyGoneTitle => 'Không tìm thấy bài này';
+
+  @override
+  String get studyGoneBody => 'Bài có thể đã được đổi hoặc gỡ xuống.';
+
+  @override
+  String get studyLockedTitle => 'Bài này còn khóa';
+
+  @override
+  String get studyToRoadmap => 'Về lộ trình';
+
+  @override
+  String get studyProgress => 'Tiến độ';
+
+  @override
+  String studyMinutes(int minutes) {
+    return 'Khoảng $minutes phút';
+  }
+
+  @override
+  String studyWaiting(int count) {
+    return '$count bài học đang chờ gửi. LangLoop sẽ gửi khi có mạng.';
+  }
+
+  @override
+  String get studyStart => 'Bắt đầu';
+
+  @override
+  String get studyContinue => 'Tiếp tục';
+
+  @override
+  String get studyCheck => 'Kiểm tra';
+
+  @override
+  String get studyPractice => 'Luyện tập';
+
+  @override
+  String get studyQuiz => 'Kiểm tra';
+
+  @override
+  String get studyQuizTitle => 'Kiểm tra cuối bài';
+
+  @override
+  String studyQuizBody(int percent) {
+    return 'Phần này không có gợi ý. Đúng từ $percent% là hoàn thành bài.';
+  }
+
+  @override
+  String get studyQuizStart => 'Làm bài';
+
+  @override
+  String get studyResumed => 'Tiếp tục từ chỗ bạn dừng lần trước.';
+
+  @override
+  String get studyLeave => 'Thoát bài';
+
+  @override
+  String get studyLeaveTitle => 'Thoát bài học?';
+
+  @override
+  String get studyLeaveBody =>
+      'Chỗ đang học đã được lưu. Lần sau bạn học tiếp từ đây.';
+
+  @override
+  String get studyLeaveConfirm => 'Thoát';
+
+  @override
+  String get studyKeepGoing => 'Học tiếp';
+
+  @override
+  String get studyListen => 'Nghe';
+
+  @override
+  String get studyListenModel => 'Nghe mẫu';
+
+  @override
+  String get studyNoRecording => 'Chưa có bản thu, bạn đọc tạm lời thoại.';
+
+  @override
+  String get studyNoModel => 'Chưa có bản thu mẫu.';
+
+  @override
+  String get studyFillHint => 'Điền vào đây';
+
+  @override
+  String get studyMatchLeft => 'Chọn một ô ở cột bên trái trước.';
+
+  @override
+  String get studyMatchRight => 'Giờ chọn nghĩa ở cột bên phải.';
+
+  @override
+  String get studyYourSentence => 'Câu của bạn';
+
+  @override
+  String get studyShowHint => 'Xem gợi ý';
+
+  @override
+  String studyHint(String hint) {
+    return 'Gợi ý: $hint';
+  }
+
+  @override
+  String get studyCorrect => 'Đúng rồi';
+
+  @override
+  String get studyIncorrect => 'Chưa đúng';
+
+  @override
+  String studyKey(String answer) {
+    return 'Đáp án: $answer';
+  }
+
+  @override
+  String studyYourAnswer(String answer) {
+    return 'Bạn trả lời: $answer';
+  }
+
+  @override
+  String get studySayAloud => 'Nói to câu trên, rồi tự kiểm tra:';
+
+  @override
+  String get studyWriteFirst => 'Viết chữ này ra giấy trước, rồi mở mẫu để so.';
+
+  @override
+  String get studyShowModel => 'Xem chữ mẫu';
+
+  @override
+  String get studyAgain => 'Cần luyện thêm';
+
+  @override
+  String get studySaidIt => 'Tôi nói được';
+
+  @override
+  String get studyWroteIt => 'Tôi viết đúng';
+
+  @override
+  String get studyPassed => 'Hoàn thành bài!';
+
+  @override
+  String get studyAlmost => 'Sắp được rồi';
+
+  @override
+  String studyAlmostBody(int percent) {
+    return 'Bạn cần đúng từ $percent% để hoàn thành bài. Xem lại câu sai rồi thử lại nhé.';
+  }
+
+  @override
+  String studyScore(int correct, int total) {
+    return 'Đúng $correct/$total';
+  }
+
+  @override
+  String get studySaving => 'Đang lưu kết quả…';
+
+  @override
+  String get studySaved => 'Đã lưu kết quả.';
+
+  @override
+  String get studySavedHere =>
+      'Kết quả đã lưu trên máy này và sẽ được gửi khi có mạng.';
+
+  @override
+  String studyReview(int count) {
+    return 'Xem lại $count câu sai';
+  }
+
+  @override
+  String get studyRetryQuiz => 'Làm lại phần kiểm tra';
+
+  @override
+  String studyNextLesson(String title) {
+    return 'Học tiếp: $title';
+  }
+
+  @override
+  String get studyNewWord => 'Từ mới';
+
+  @override
+  String get studyPattern => 'Mẫu câu';
+
+  @override
+  String get studyWordClass => 'Loại từ';
+
+  @override
+  String get studyHanViet => 'Hán Việt';
+
+  @override
+  String get studyRadical => 'Bộ thủ';
+
+  @override
+  String get studyStrokes => 'Số nét';
+
+  @override
+  String get studyMistakes => 'Lỗi hay gặp';
+
+  @override
+  String get studyWrong => 'Sai';
+
+  @override
+  String get studyRight => 'Đúng';
+
+  @override
+  String get settingsStudy => 'Học tập';
+
+  @override
+  String get settingsSoundEffects => 'Hiệu ứng âm thanh';
+
+  @override
+  String get settingsSoundEffectsNote => 'Tiếng báo khi trả lời đúng hoặc sai';
+
+  @override
+  String get settingsAutoplay => 'Tự phát âm thanh';
+
+  @override
+  String get settingsAutoplayNote =>
+      'Phát bản thu ngay khi mở từ mới hoặc câu nghe';
 }

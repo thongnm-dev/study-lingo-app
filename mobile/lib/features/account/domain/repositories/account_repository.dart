@@ -18,6 +18,8 @@ abstract class AccountRepository {
     ThemeMode? theme,
     TextSize? textSize,
     bool? reduceMotion,
+    bool? soundEffects,
+    bool? autoplayAudio,
   });
 
   /// Keeps this device signed in and signs out all others.

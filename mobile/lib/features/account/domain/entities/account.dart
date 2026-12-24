@@ -16,14 +16,28 @@ class AccountSettings extends Equatable {
     this.theme = ThemeMode.system,
     this.textSize = TextSize.medium,
     this.reduceMotion = false,
+    this.soundEffects = true,
+    this.autoplayAudio = true,
   });
 
   final ThemeMode theme;
   final TextSize textSize;
   final bool reduceMotion;
 
+  /// A short sound after each answer.
+  final bool soundEffects;
+
+  /// Plays a recording as soon as its card opens.
+  final bool autoplayAudio;
+
   @override
-  List<Object?> get props => [theme, textSize, reduceMotion];
+  List<Object?> get props => [
+    theme,
+    textSize,
+    reduceMotion,
+    soundEffects,
+    autoplayAudio,
+  ];
 }
 
 class Account extends Equatable {

@@ -56,6 +56,11 @@ dependencies:
   dio: ^5.9.0
   flutter_secure_storage: ^11.2.0
   flutter_timezone: ^5.1.1
+  shared_preferences: ^2.5.6
+  just_audio: ^0.10.6
+  uuid: ^4.7.0
+  unorm_dart: ^0.3.4
+  collection: ^1.19.1
 
 dev_dependencies:
   flutter_test:
@@ -88,6 +93,7 @@ flutter:
   # Mascots come from the approved mockups; stroke data is for the handwriting trial, with the licence notices next to it.
   assets:
     - assets/mascots/
+    - assets/sounds/
     - assets/strokes/ja/
     - assets/strokes/zh/
 

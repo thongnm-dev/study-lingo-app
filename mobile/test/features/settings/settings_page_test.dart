@@ -13,7 +13,7 @@ void main() {
   setUp(useTestServiceLocator);
 
   Future<void> open(WidgetTester tester, String path) async {
-    tester.view.physicalSize = const Size(400, 1400);
+    tester.view.physicalSize = const Size(400, 1700);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await signInForTest();
@@ -47,10 +47,20 @@ void main() {
   testWidgets('keeps the old value when saving fails', (tester) async {
     await open(tester, RouteNames.settings);
     fakeAccount.offline = true;
-    await tester.tap(find.byType(Switch));
+    await tester.tap(find.byType(Switch).first);
     await tester.pumpAndSettle();
-    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+    expect(tester.widget<Switch>(find.byType(Switch).first).value, isFalse);
     expect(find.text('Không kết nối được máy chủ.'), findsOneWidget);
+  });
+
+  testWidgets('saves the sound settings to the account', (tester) async {
+    await open(tester, RouteNames.settings);
+    await tester.tap(find.text('Hiệu ứng âm thanh'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tự phát âm thanh'));
+    await tester.pumpAndSettle();
+    expect(fakeAccount.current.settings.soundEffects, isFalse);
+    expect(fakeAccount.current.settings.autoplayAudio, isFalse);
   });
 
   testWidgets('hides a language after a confirmation and shows it again', (

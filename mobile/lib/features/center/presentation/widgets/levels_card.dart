@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/service_locator.dart';
+import '../../../../config/router/route_names.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/widgets/error_retry_view.dart';
 import '../../../../core/widgets/skeleton.dart';
@@ -8,16 +10,25 @@ import '../../../../l10n/app_localizations.dart';
 import '../../../account/domain/entities/enrollment.dart';
 import '../../../account/domain/repositories/account_repository.dart';
 import '../../../auth/domain/repositories/auth_repository.dart';
+import '../../../learning/domain/entities/unit.dart';
 import '../center_menu.dart';
 
 enum _LevelState { done, here, locked }
 
 /// All levels of the language and where the user starts.
 class LevelsCard extends StatefulWidget {
-  const LevelsCard({super.key, required this.menu, required this.enrollment});
+  const LevelsCard({
+    super.key,
+    required this.menu,
+    required this.enrollment,
+    this.progress,
+  });
 
   final CenterMenu menu;
   final Enrollment enrollment;
+
+  /// In the current level. Null until loaded.
+  final Progress? progress;
 
   @override
   State<LevelsCard> createState() => _LevelsCardState();
@@ -64,6 +75,25 @@ class _LevelsCardState extends State<LevelsCard> {
                 ),
               },
             ),
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: Wrap(
+                children: [
+                  TextButton(
+                    onPressed: () => context.go(
+                      RouteNames.centerSection(widget.menu.lang, 'roadmap'),
+                    ),
+                    child: Text(l10n.centerOpenRoadmap),
+                  ),
+                  TextButton(
+                    onPressed: () =>
+                        context.push(RouteNames.goal(widget.menu.lang)),
+                    child: Text(l10n.goalChange),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),
@@ -87,7 +117,15 @@ class _LevelsCardState extends State<LevelsCard> {
             ),
           for (final level in levels)
             if (level == e.level && !kanaFirst)
-              _Step(name: level, state: _LevelState.here, note: l10n.levelHere)
+              _Step(
+                name: level,
+                state: _LevelState.here,
+                note: switch (widget.progress) {
+                  Progress(:final done, :final ratio) when done > 0 =>
+                    l10n.levelProgress((ratio * 100).round()),
+                  _ => l10n.levelHere,
+                },
+              )
             else
               _Step(
                 name: level,

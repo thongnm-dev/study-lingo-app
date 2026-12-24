@@ -4,6 +4,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_lingo/core/session/session_keys.dart';
 import 'package:study_lingo/features/account/data/repositories/api_account_repository.dart';
+import 'package:study_lingo/features/account/data/session_api.dart';
 import 'package:study_lingo/features/auth/domain/repositories/auth_repository.dart';
 
 import '../../helpers/fake_server.dart';
@@ -46,10 +47,15 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({SessionKeys.token: 'secret'});
     server = FakeServer();
     expired = 0;
+    const storage = FlutterSecureStorage();
     repository = ApiAccountRepository(
-      Dio(BaseOptions(baseUrl: 'http://api.test'))..httpClientAdapter = server,
-      const FlutterSecureStorage(),
-      onSessionExpired: () => expired++,
+      SessionApi(
+        Dio(BaseOptions(baseUrl: 'http://api.test'))
+          ..httpClientAdapter = server,
+        storage,
+        onSessionExpired: () => expired++,
+      ),
+      storage,
     );
   });
 

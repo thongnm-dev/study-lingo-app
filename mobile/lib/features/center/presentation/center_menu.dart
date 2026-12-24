@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../config/router/route_names.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../learning/domain/entities/unit.dart';
 
 typedef Localized = String Function(AppLocalizations l10n);
 
@@ -18,6 +19,7 @@ class CenterSection {
     this.group,
     this.open,
     this.body,
+    this.detail,
   }) : assert((icon == null) != (glyph == null));
 
   /// Last part of the path, after the language code.
@@ -38,6 +40,9 @@ class CenterSection {
 
   /// Content of the section page. Null shows that it is being built.
   final WidgetBuilder? body;
+
+  /// Content of a page below the section, by the id of what it shows.
+  final Widget Function(String id)? detail;
 }
 
 /// The navigation of one language center. Each language defines its own, so
@@ -49,6 +54,9 @@ class CenterMenu {
     required this.more,
     required this.levelsTitle,
     required this.home,
+    required this.parseRoadmap,
+    required this.lessonRoute,
+    required this.lesson,
   });
 
   final String lang;
@@ -63,6 +71,13 @@ class CenterMenu {
 
   /// The language's own part of the center home.
   final WidgetBuilder home;
+
+  /// Reads the language's own path, for what to study next.
+  final Roadmap Function(Json json) parseRoadmap;
+
+  /// Where lessons are played, below the center.
+  final String lessonRoute;
+  final Widget Function(Map<String, String> ids) lesson;
 
   List<CenterSection> get sections => [...tabs, ...more];
 

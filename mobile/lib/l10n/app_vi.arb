@@ -550,13 +550,6 @@
       "level": {"type": "String"}
     }
   },
-  "centerFirstLesson": "Mục tiêu {minutes} phút mỗi ngày. Bài học đầu tiên đang được soạn và sẽ hiện ở đây.",
-  "@centerFirstLesson": {
-    "description": "Language center before there are lessons",
-    "placeholders": {
-      "minutes": {"type": "int"}
-    }
-  },
   "levelHere": "Bắt đầu ở đây",
   "@levelHere": {
     "description": "The level the user starts at"
@@ -609,19 +602,15 @@
   "@enSkillsTitle": {
     "description": "English home"
   },
-  "enSkillsOpen": "Mở kỹ năng",
-  "@enSkillsOpen": {
-    "description": "English home link"
-  },
-  "enListeningAbout": "Hội thoại ngắn, nghe lại và đổi tốc độ",
+  "enListeningAbout": "Hội thoại ngắn theo tình huống",
   "@enListeningAbout": {
     "description": "English skill"
   },
-  "enSpeakingAbout": "Ghi âm rồi so với giọng mẫu",
+  "enSpeakingAbout": "Nghe mẫu rồi nói theo",
   "@enSpeakingAbout": {
     "description": "English skill"
   },
-  "enReadingAbout": "Chạm vào từ để tra nghĩa",
+  "enReadingAbout": "Đoạn ngắn với từ đã học",
   "@enReadingAbout": {
     "description": "English skill"
   },
@@ -1130,5 +1119,534 @@
     "placeholders": {
       "device": {"type": "String"}
     }
+  },
+  "centerLoading": "Đang tìm bài cho bạn…",
+  "@centerLoading": {
+    "description": "Center home while the path loads"
+  },
+  "centerLoadFailed": "Chưa tải được bài học",
+  "@centerLoadFailed": {
+    "description": "Center home when the path fails to load"
+  },
+  "centerAllDone": "Bạn đã học hết bài hiện có",
+  "@centerAllDone": {
+    "description": "Center home without a next lesson"
+  },
+  "centerAllDoneBody": "Bài mới sẽ hiện ở đây. Trong lúc chờ, bạn mở lộ trình để ôn lại.",
+  "@centerAllDoneBody": {
+    "description": "Below centerAllDone"
+  },
+  "centerNoLessons": "Bài học đầu tiên đang được soạn",
+  "@centerNoLessons": {
+    "description": "Center home before any lesson exists"
+  },
+  "centerNoLessonsBody": "Bài sẽ hiện ở đây khi giáo viên duyệt xong.",
+  "@centerNoLessonsBody": {
+    "description": "Below centerNoLessons"
+  },
+  "centerStart": "Bắt đầu học",
+  "@centerStart": {
+    "description": "Main button of a center, for a new lesson"
+  },
+  "centerContinue": "Học tiếp",
+  "@centerContinue": {
+    "description": "Main button of a center, for a started lesson"
+  },
+  "centerOpenRoadmap": "Mở lộ trình",
+  "@centerOpenRoadmap": {
+    "description": "Opens the path of a center"
+  },
+  "levelProgress": "Xong {percent}%",
+  "@levelProgress": {
+    "description": "Under the current level",
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "enNextDetail": "{chapter}. {kind}, khoảng {minutes} phút.",
+  "@enNextDetail": {
+    "description": "Next English lesson",
+    "placeholders": {
+      "chapter": {"type": "String"},
+      "kind": {"type": "String"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "jaNextDetail": "Chặng {stage}. {kind}, khoảng {minutes} phút.",
+  "@jaNextDetail": {
+    "description": "Next Japanese lesson",
+    "placeholders": {
+      "stage": {"type": "String"},
+      "kind": {"type": "String"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "zhNextDetail": "Bước {number}/5: {step}, khoảng {minutes} phút.",
+  "@zhNextDetail": {
+    "description": "Next Chinese step",
+    "placeholders": {
+      "number": {"type": "int"},
+      "step": {"type": "String"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "zhNextText": "Bài kế: {title}",
+  "@zhNextText": {
+    "description": "Button from the end of a text to the next one",
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "zhNextStep": "Bước {number}: {title}",
+  "@zhNextStep": {
+    "description": "Button from the end of a step to the next one",
+    "placeholders": {
+      "number": {"type": "int"},
+      "title": {"type": "String"}
+    }
+  },
+  "enChapter": "Chương {number}",
+  "@enChapter": {
+    "description": "Above the chapter title",
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "enSkillSoon": "Các bài của kỹ năng này đang được soạn.",
+  "@enSkillSoon": {
+    "description": "Skill without lessons"
+  },
+  "enIpaUs": "Mỹ",
+  "@enIpaUs": {
+    "description": "American pronunciation"
+  },
+  "enIpaUk": "Anh",
+  "@enIpaUk": {
+    "description": "British pronunciation"
+  },
+  "jaStage": "Chặng {number}",
+  "@jaStage": {
+    "description": "Above the stage title",
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "jaFurigana": "Furigana",
+  "@jaFurigana": {
+    "description": "Switch for readings above kanji"
+  },
+  "jaReading": "Cách đọc",
+  "@jaReading": {
+    "description": "Reading of a word or kana"
+  },
+  "jaOn": "Âm On",
+  "@jaOn": {
+    "description": "Kanji reading"
+  },
+  "jaKun": "Âm Kun",
+  "@jaKun": {
+    "description": "Kanji reading"
+  },
+  "jaPitch": "Trọng âm",
+  "@jaPitch": {
+    "description": "Pitch accent number"
+  },
+  "jaPoliteness": "Sắc thái",
+  "@jaPoliteness": {
+    "description": "Politeness of a pattern"
+  },
+  "jaPlain": "Thân mật",
+  "@jaPlain": {
+    "description": "Politeness"
+  },
+  "jaPolite": "Lịch sự",
+  "@jaPolite": {
+    "description": "Politeness"
+  },
+  "jaHonorific": "Tôn kính",
+  "@jaHonorific": {
+    "description": "Politeness"
+  },
+  "jaHumble": "Khiêm nhường",
+  "@jaHumble": {
+    "description": "Politeness"
+  },
+  "zhText": "Bài khóa {number}, {minutes} phút",
+  "@zhText": {
+    "description": "Above the text title",
+    "placeholders": {
+      "number": {"type": "int"},
+      "minutes": {"type": "int"}
+    }
+  },
+  "zhStep": "Bước {number}",
+  "@zhStep": {
+    "description": "One of the five steps",
+    "placeholders": {
+      "number": {"type": "int"}
+    }
+  },
+  "zhDialogue": "Hội thoại",
+  "@zhDialogue": {
+    "description": "Dialogue of a text"
+  },
+  "zhMeaning": "Nghĩa",
+  "@zhMeaning": {
+    "description": "Switch for the translation of a dialogue"
+  },
+  "zhHanziWrite": "Hán tự, cần viết",
+  "@zhHanziWrite": {
+    "description": "Character on the writing list"
+  },
+  "zhHanziRead": "Hán tự, chỉ cần đọc",
+  "@zhHanziRead": {
+    "description": "Character not on the writing list"
+  },
+  "studyDraft": "Bản nháp",
+  "@studyDraft": {
+    "description": "Tag of content no teacher has reviewed"
+  },
+  "studyDraftLesson": "Bản nháp, chưa có giáo viên duyệt",
+  "@studyDraftLesson": {
+    "description": "Tag inside such a lesson"
+  },
+  "studyLevelTest": "Kiểm tra cuối cấp",
+  "@studyLevelTest": {
+    "description": "Kind of lesson"
+  },
+  "studyStateLocked": "Còn khóa",
+  "@studyStateLocked": {
+    "description": "State of a lesson"
+  },
+  "studyStateOpen": "Chưa học",
+  "@studyStateOpen": {
+    "description": "State of a lesson"
+  },
+  "studyStateInProgress": "Đang học dở",
+  "@studyStateInProgress": {
+    "description": "State of a lesson"
+  },
+  "studyStateDone": "Đã xong",
+  "@studyStateDone": {
+    "description": "State of a lesson"
+  },
+  "studyUnitNote": "{kind}, {minutes} phút. {state}",
+  "@studyUnitNote": {
+    "description": "Under a lesson title",
+    "placeholders": {
+      "kind": {"type": "String"},
+      "minutes": {"type": "int"},
+      "state": {"type": "String"}
+    }
+  },
+  "studyRequires": "Cần học xong: {titles}",
+  "@studyRequires": {
+    "description": "Under a locked lesson",
+    "placeholders": {
+      "titles": {"type": "String"}
+    }
+  },
+  "studySoon": "Các bài của phần này đang được soạn.",
+  "@studySoon": {
+    "description": "Chapter or stage without lessons"
+  },
+  "studyEmptyTitle": "Bài học đang được soạn",
+  "@studyEmptyTitle": {
+    "description": "Path without content"
+  },
+  "studyEmptyBody": "Các bài sẽ hiện ở đây khi giáo viên duyệt xong.",
+  "@studyEmptyBody": {
+    "description": "Below studyEmptyTitle"
+  },
+  "studyGoneTitle": "Không tìm thấy bài này",
+  "@studyGoneTitle": {
+    "description": "Lesson that no longer exists"
+  },
+  "studyGoneBody": "Bài có thể đã được đổi hoặc gỡ xuống.",
+  "@studyGoneBody": {
+    "description": "Below studyGoneTitle"
+  },
+  "studyLockedTitle": "Bài này còn khóa",
+  "@studyLockedTitle": {
+    "description": "Locked lesson opened by link"
+  },
+  "studyToRoadmap": "Về lộ trình",
+  "@studyToRoadmap": {
+    "description": "Button"
+  },
+  "studyProgress": "Tiến độ",
+  "@studyProgress": {
+    "description": "Screen reader label of a progress bar"
+  },
+  "studyMinutes": "Khoảng {minutes} phút",
+  "@studyMinutes": {
+    "description": "Length of a lesson",
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "studyWaiting": "{count} bài học đang chờ gửi. LangLoop sẽ gửi khi có mạng.",
+  "@studyWaiting": {
+    "description": "Finished lessons that are only on this device",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "studyStart": "Bắt đầu",
+  "@studyStart": {
+    "description": "Starts a lesson"
+  },
+  "studyContinue": "Tiếp tục",
+  "@studyContinue": {
+    "description": "Goes to the next step"
+  },
+  "studyCheck": "Kiểm tra",
+  "@studyCheck": {
+    "description": "Checks an answer"
+  },
+  "studyPractice": "Luyện tập",
+  "@studyPractice": {
+    "description": "Part of a lesson with hints"
+  },
+  "studyQuiz": "Kiểm tra",
+  "@studyQuiz": {
+    "description": "Part of a lesson that counts"
+  },
+  "studyQuizTitle": "Kiểm tra cuối bài",
+  "@studyQuizTitle": {
+    "description": "Before the test"
+  },
+  "studyQuizBody": "Phần này không có gợi ý. Đúng từ {percent}% là hoàn thành bài.",
+  "@studyQuizBody": {
+    "description": "Before the test",
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "studyQuizStart": "Làm bài",
+  "@studyQuizStart": {
+    "description": "Starts the test"
+  },
+  "studyResumed": "Tiếp tục từ chỗ bạn dừng lần trước.",
+  "@studyResumed": {
+    "description": "Shown on the first step after coming back"
+  },
+  "studyLeave": "Thoát bài",
+  "@studyLeave": {
+    "description": "Close button"
+  },
+  "studyLeaveTitle": "Thoát bài học?",
+  "@studyLeaveTitle": {
+    "description": "Dialog title"
+  },
+  "studyLeaveBody": "Chỗ đang học đã được lưu. Lần sau bạn học tiếp từ đây.",
+  "@studyLeaveBody": {
+    "description": "Dialog text"
+  },
+  "studyLeaveConfirm": "Thoát",
+  "@studyLeaveConfirm": {
+    "description": "Dialog action"
+  },
+  "studyKeepGoing": "Học tiếp",
+  "@studyKeepGoing": {
+    "description": "Dialog cancel"
+  },
+  "studyListen": "Nghe",
+  "@studyListen": {
+    "description": "Plays a recording"
+  },
+  "studyListenModel": "Nghe mẫu",
+  "@studyListenModel": {
+    "description": "Plays the model of a speaking exercise"
+  },
+  "studyNoRecording": "Chưa có bản thu, bạn đọc tạm lời thoại.",
+  "@studyNoRecording": {
+    "description": "Shown in place of a recording"
+  },
+  "studyNoModel": "Chưa có bản thu mẫu.",
+  "@studyNoModel": {
+    "description": "Speaking exercise without a recording"
+  },
+  "studyFillHint": "Điền vào đây",
+  "@studyFillHint": {
+    "description": "Empty gap"
+  },
+  "studyMatchLeft": "Chọn một ô ở cột bên trái trước.",
+  "@studyMatchLeft": {
+    "description": "Matching exercise"
+  },
+  "studyMatchRight": "Giờ chọn nghĩa ở cột bên phải.",
+  "@studyMatchRight": {
+    "description": "Matching exercise"
+  },
+  "studyYourSentence": "Câu của bạn",
+  "@studyYourSentence": {
+    "description": "Screen reader label of the ordered words"
+  },
+  "studyShowHint": "Xem gợi ý",
+  "@studyShowHint": {
+    "description": "Button"
+  },
+  "studyHint": "Gợi ý: {hint}",
+  "@studyHint": {
+    "description": "Hint of an exercise",
+    "placeholders": {
+      "hint": {"type": "String"}
+    }
+  },
+  "studyCorrect": "Đúng rồi",
+  "@studyCorrect": {
+    "description": "Verdict"
+  },
+  "studyIncorrect": "Chưa đúng",
+  "@studyIncorrect": {
+    "description": "Verdict"
+  },
+  "studyKey": "Đáp án: {answer}",
+  "@studyKey": {
+    "description": "The right answer",
+    "placeholders": {
+      "answer": {"type": "String"}
+    }
+  },
+  "studyYourAnswer": "Bạn trả lời: {answer}",
+  "@studyYourAnswer": {
+    "description": "In the review of wrong answers",
+    "placeholders": {
+      "answer": {"type": "String"}
+    }
+  },
+  "studySayAloud": "Nói to câu trên, rồi tự kiểm tra:",
+  "@studySayAloud": {
+    "description": "Speaking exercise"
+  },
+  "studyWriteFirst": "Viết chữ này ra giấy trước, rồi mở mẫu để so.",
+  "@studyWriteFirst": {
+    "description": "Handwriting exercise"
+  },
+  "studyShowModel": "Xem chữ mẫu",
+  "@studyShowModel": {
+    "description": "Handwriting exercise"
+  },
+  "studyAgain": "Cần luyện thêm",
+  "@studyAgain": {
+    "description": "Self-assessment"
+  },
+  "studySaidIt": "Tôi nói được",
+  "@studySaidIt": {
+    "description": "Self-assessment"
+  },
+  "studyWroteIt": "Tôi viết đúng",
+  "@studyWroteIt": {
+    "description": "Self-assessment"
+  },
+  "studyPassed": "Hoàn thành bài!",
+  "@studyPassed": {
+    "description": "Result"
+  },
+  "studyAlmost": "Sắp được rồi",
+  "@studyAlmost": {
+    "description": "Result below the pass mark"
+  },
+  "studyAlmostBody": "Bạn cần đúng từ {percent}% để hoàn thành bài. Xem lại câu sai rồi thử lại nhé.",
+  "@studyAlmostBody": {
+    "description": "Result below the pass mark",
+    "placeholders": {
+      "percent": {"type": "int"}
+    }
+  },
+  "studyScore": "Đúng {correct}/{total}",
+  "@studyScore": {
+    "description": "Result",
+    "placeholders": {
+      "correct": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "studySaving": "Đang lưu kết quả…",
+  "@studySaving": {
+    "description": "Result"
+  },
+  "studySaved": "Đã lưu kết quả.",
+  "@studySaved": {
+    "description": "Result"
+  },
+  "studySavedHere": "Kết quả đã lưu trên máy này và sẽ được gửi khi có mạng.",
+  "@studySavedHere": {
+    "description": "Result while offline"
+  },
+  "studyReview": "Xem lại {count} câu sai",
+  "@studyReview": {
+    "description": "Opens the wrong answers",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "studyRetryQuiz": "Làm lại phần kiểm tra",
+  "@studyRetryQuiz": {
+    "description": "Button"
+  },
+  "studyNextLesson": "Học tiếp: {title}",
+  "@studyNextLesson": {
+    "description": "Button from the end of a lesson to the next one",
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "studyNewWord": "Từ mới",
+  "@studyNewWord": {
+    "description": "Kind of card"
+  },
+  "studyPattern": "Mẫu câu",
+  "@studyPattern": {
+    "description": "Kind of card"
+  },
+  "studyWordClass": "Loại từ",
+  "@studyWordClass": {
+    "description": "Noun, verb and so on"
+  },
+  "studyHanViet": "Hán Việt",
+  "@studyHanViet": {
+    "description": "Reading that Vietnamese learners know"
+  },
+  "studyRadical": "Bộ thủ",
+  "@studyRadical": {
+    "description": "Of a character"
+  },
+  "studyStrokes": "Số nét",
+  "@studyStrokes": {
+    "description": "Of a character"
+  },
+  "studyMistakes": "Lỗi hay gặp",
+  "@studyMistakes": {
+    "description": "Heading"
+  },
+  "studyWrong": "Sai",
+  "@studyWrong": {
+    "description": "Screen reader label"
+  },
+  "studyRight": "Đúng",
+  "@studyRight": {
+    "description": "Screen reader label"
+  },
+  "settingsStudy": "Học tập",
+  "@settingsStudy": {
+    "description": "Group title"
+  },
+  "settingsSoundEffects": "Hiệu ứng âm thanh",
+  "@settingsSoundEffects": {
+    "description": "Setting"
+  },
+  "settingsSoundEffectsNote": "Tiếng báo khi trả lời đúng hoặc sai",
+  "@settingsSoundEffectsNote": {
+    "description": "Setting"
+  },
+  "settingsAutoplay": "Tự phát âm thanh",
+  "@settingsAutoplay": {
+    "description": "Setting"
+  },
+  "settingsAutoplayNote": "Phát bản thu ngay khi mở từ mới hoặc câu nghe",
+  "@settingsAutoplayNote": {
+    "description": "Setting"
   }
 }

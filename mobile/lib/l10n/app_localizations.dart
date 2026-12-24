@@ -814,12 +814,6 @@ abstract class AppLocalizations {
   /// **'{language}, cấp {level}'**
   String centerHeadline(String language, String level);
 
-  /// Language center before there are lessons
-  ///
-  /// In vi, this message translates to:
-  /// **'Mục tiêu {minutes} phút mỗi ngày. Bài học đầu tiên đang được soạn và sẽ hiện ở đây.'**
-  String centerFirstLesson(int minutes);
-
   /// The level the user starts at
   ///
   /// In vi, this message translates to:
@@ -898,28 +892,22 @@ abstract class AppLocalizations {
   /// **'Bốn kỹ năng'**
   String get enSkillsTitle;
 
-  /// English home link
-  ///
-  /// In vi, this message translates to:
-  /// **'Mở kỹ năng'**
-  String get enSkillsOpen;
-
   /// English skill
   ///
   /// In vi, this message translates to:
-  /// **'Hội thoại ngắn, nghe lại và đổi tốc độ'**
+  /// **'Hội thoại ngắn theo tình huống'**
   String get enListeningAbout;
 
   /// English skill
   ///
   /// In vi, this message translates to:
-  /// **'Ghi âm rồi so với giọng mẫu'**
+  /// **'Nghe mẫu rồi nói theo'**
   String get enSpeakingAbout;
 
   /// English skill
   ///
   /// In vi, this message translates to:
-  /// **'Chạm vào từ để tra nghĩa'**
+  /// **'Đoạn ngắn với từ đã học'**
   String get enReadingAbout;
 
   /// English skill
@@ -1629,6 +1617,684 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'{device} sẽ phải đăng nhập lại để học tiếp.'**
   String deviceSignOutBody(String device);
+
+  /// Center home while the path loads
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tìm bài cho bạn…'**
+  String get centerLoading;
+
+  /// Center home when the path fails to load
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được bài học'**
+  String get centerLoadFailed;
+
+  /// Center home without a next lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã học hết bài hiện có'**
+  String get centerAllDone;
+
+  /// Below centerAllDone
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài mới sẽ hiện ở đây. Trong lúc chờ, bạn mở lộ trình để ôn lại.'**
+  String get centerAllDoneBody;
+
+  /// Center home before any lesson exists
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài học đầu tiên đang được soạn'**
+  String get centerNoLessons;
+
+  /// Below centerNoLessons
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài sẽ hiện ở đây khi giáo viên duyệt xong.'**
+  String get centerNoLessonsBody;
+
+  /// Main button of a center, for a new lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu học'**
+  String get centerStart;
+
+  /// Main button of a center, for a started lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Học tiếp'**
+  String get centerContinue;
+
+  /// Opens the path of a center
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở lộ trình'**
+  String get centerOpenRoadmap;
+
+  /// Under the current level
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong {percent}%'**
+  String levelProgress(int percent);
+
+  /// Next English lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'{chapter}. {kind}, khoảng {minutes} phút.'**
+  String enNextDetail(String chapter, String kind, int minutes);
+
+  /// Next Japanese lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Chặng {stage}. {kind}, khoảng {minutes} phút.'**
+  String jaNextDetail(String stage, String kind, int minutes);
+
+  /// Next Chinese step
+  ///
+  /// In vi, this message translates to:
+  /// **'Bước {number}/5: {step}, khoảng {minutes} phút.'**
+  String zhNextDetail(int number, String step, int minutes);
+
+  /// Button from the end of a text to the next one
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài kế: {title}'**
+  String zhNextText(String title);
+
+  /// Button from the end of a step to the next one
+  ///
+  /// In vi, this message translates to:
+  /// **'Bước {number}: {title}'**
+  String zhNextStep(int number, String title);
+
+  /// Above the chapter title
+  ///
+  /// In vi, this message translates to:
+  /// **'Chương {number}'**
+  String enChapter(int number);
+
+  /// Skill without lessons
+  ///
+  /// In vi, this message translates to:
+  /// **'Các bài của kỹ năng này đang được soạn.'**
+  String get enSkillSoon;
+
+  /// American pronunciation
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỹ'**
+  String get enIpaUs;
+
+  /// British pronunciation
+  ///
+  /// In vi, this message translates to:
+  /// **'Anh'**
+  String get enIpaUk;
+
+  /// Above the stage title
+  ///
+  /// In vi, this message translates to:
+  /// **'Chặng {number}'**
+  String jaStage(int number);
+
+  /// Switch for readings above kanji
+  ///
+  /// In vi, this message translates to:
+  /// **'Furigana'**
+  String get jaFurigana;
+
+  /// Reading of a word or kana
+  ///
+  /// In vi, this message translates to:
+  /// **'Cách đọc'**
+  String get jaReading;
+
+  /// Kanji reading
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm On'**
+  String get jaOn;
+
+  /// Kanji reading
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm Kun'**
+  String get jaKun;
+
+  /// Pitch accent number
+  ///
+  /// In vi, this message translates to:
+  /// **'Trọng âm'**
+  String get jaPitch;
+
+  /// Politeness of a pattern
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắc thái'**
+  String get jaPoliteness;
+
+  /// Politeness
+  ///
+  /// In vi, this message translates to:
+  /// **'Thân mật'**
+  String get jaPlain;
+
+  /// Politeness
+  ///
+  /// In vi, this message translates to:
+  /// **'Lịch sự'**
+  String get jaPolite;
+
+  /// Politeness
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôn kính'**
+  String get jaHonorific;
+
+  /// Politeness
+  ///
+  /// In vi, this message translates to:
+  /// **'Khiêm nhường'**
+  String get jaHumble;
+
+  /// Above the text title
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài khóa {number}, {minutes} phút'**
+  String zhText(int number, int minutes);
+
+  /// One of the five steps
+  ///
+  /// In vi, this message translates to:
+  /// **'Bước {number}'**
+  String zhStep(int number);
+
+  /// Dialogue of a text
+  ///
+  /// In vi, this message translates to:
+  /// **'Hội thoại'**
+  String get zhDialogue;
+
+  /// Switch for the translation of a dialogue
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghĩa'**
+  String get zhMeaning;
+
+  /// Character on the writing list
+  ///
+  /// In vi, this message translates to:
+  /// **'Hán tự, cần viết'**
+  String get zhHanziWrite;
+
+  /// Character not on the writing list
+  ///
+  /// In vi, this message translates to:
+  /// **'Hán tự, chỉ cần đọc'**
+  String get zhHanziRead;
+
+  /// Tag of content no teacher has reviewed
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản nháp'**
+  String get studyDraft;
+
+  /// Tag inside such a lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Bản nháp, chưa có giáo viên duyệt'**
+  String get studyDraftLesson;
+
+  /// Kind of lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra cuối cấp'**
+  String get studyLevelTest;
+
+  /// State of a lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn khóa'**
+  String get studyStateLocked;
+
+  /// State of a lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa học'**
+  String get studyStateOpen;
+
+  /// State of a lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang học dở'**
+  String get studyStateInProgress;
+
+  /// State of a lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xong'**
+  String get studyStateDone;
+
+  /// Under a lesson title
+  ///
+  /// In vi, this message translates to:
+  /// **'{kind}, {minutes} phút. {state}'**
+  String studyUnitNote(String kind, int minutes, String state);
+
+  /// Under a locked lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần học xong: {titles}'**
+  String studyRequires(String titles);
+
+  /// Chapter or stage without lessons
+  ///
+  /// In vi, this message translates to:
+  /// **'Các bài của phần này đang được soạn.'**
+  String get studySoon;
+
+  /// Path without content
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài học đang được soạn'**
+  String get studyEmptyTitle;
+
+  /// Below studyEmptyTitle
+  ///
+  /// In vi, this message translates to:
+  /// **'Các bài sẽ hiện ở đây khi giáo viên duyệt xong.'**
+  String get studyEmptyBody;
+
+  /// Lesson that no longer exists
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy bài này'**
+  String get studyGoneTitle;
+
+  /// Below studyGoneTitle
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài có thể đã được đổi hoặc gỡ xuống.'**
+  String get studyGoneBody;
+
+  /// Locked lesson opened by link
+  ///
+  /// In vi, this message translates to:
+  /// **'Bài này còn khóa'**
+  String get studyLockedTitle;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Về lộ trình'**
+  String get studyToRoadmap;
+
+  /// Screen reader label of a progress bar
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiến độ'**
+  String get studyProgress;
+
+  /// Length of a lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoảng {minutes} phút'**
+  String studyMinutes(int minutes);
+
+  /// Finished lessons that are only on this device
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} bài học đang chờ gửi. LangLoop sẽ gửi khi có mạng.'**
+  String studyWaiting(int count);
+
+  /// Starts a lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu'**
+  String get studyStart;
+
+  /// Goes to the next step
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục'**
+  String get studyContinue;
+
+  /// Checks an answer
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra'**
+  String get studyCheck;
+
+  /// Part of a lesson with hints
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện tập'**
+  String get studyPractice;
+
+  /// Part of a lesson that counts
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra'**
+  String get studyQuiz;
+
+  /// Before the test
+  ///
+  /// In vi, this message translates to:
+  /// **'Kiểm tra cuối bài'**
+  String get studyQuizTitle;
+
+  /// Before the test
+  ///
+  /// In vi, this message translates to:
+  /// **'Phần này không có gợi ý. Đúng từ {percent}% là hoàn thành bài.'**
+  String studyQuizBody(int percent);
+
+  /// Starts the test
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm bài'**
+  String get studyQuizStart;
+
+  /// Shown on the first step after coming back
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếp tục từ chỗ bạn dừng lần trước.'**
+  String get studyResumed;
+
+  /// Close button
+  ///
+  /// In vi, this message translates to:
+  /// **'Thoát bài'**
+  String get studyLeave;
+
+  /// Dialog title
+  ///
+  /// In vi, this message translates to:
+  /// **'Thoát bài học?'**
+  String get studyLeaveTitle;
+
+  /// Dialog text
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỗ đang học đã được lưu. Lần sau bạn học tiếp từ đây.'**
+  String get studyLeaveBody;
+
+  /// Dialog action
+  ///
+  /// In vi, this message translates to:
+  /// **'Thoát'**
+  String get studyLeaveConfirm;
+
+  /// Dialog cancel
+  ///
+  /// In vi, this message translates to:
+  /// **'Học tiếp'**
+  String get studyKeepGoing;
+
+  /// Plays a recording
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe'**
+  String get studyListen;
+
+  /// Plays the model of a speaking exercise
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghe mẫu'**
+  String get studyListenModel;
+
+  /// Shown in place of a recording
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bản thu, bạn đọc tạm lời thoại.'**
+  String get studyNoRecording;
+
+  /// Speaking exercise without a recording
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có bản thu mẫu.'**
+  String get studyNoModel;
+
+  /// Empty gap
+  ///
+  /// In vi, this message translates to:
+  /// **'Điền vào đây'**
+  String get studyFillHint;
+
+  /// Matching exercise
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn một ô ở cột bên trái trước.'**
+  String get studyMatchLeft;
+
+  /// Matching exercise
+  ///
+  /// In vi, this message translates to:
+  /// **'Giờ chọn nghĩa ở cột bên phải.'**
+  String get studyMatchRight;
+
+  /// Screen reader label of the ordered words
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu của bạn'**
+  String get studyYourSentence;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem gợi ý'**
+  String get studyShowHint;
+
+  /// Hint of an exercise
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý: {hint}'**
+  String studyHint(String hint);
+
+  /// Verdict
+  ///
+  /// In vi, this message translates to:
+  /// **'Đúng rồi'**
+  String get studyCorrect;
+
+  /// Verdict
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đúng'**
+  String get studyIncorrect;
+
+  /// The right answer
+  ///
+  /// In vi, this message translates to:
+  /// **'Đáp án: {answer}'**
+  String studyKey(String answer);
+
+  /// In the review of wrong answers
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn trả lời: {answer}'**
+  String studyYourAnswer(String answer);
+
+  /// Speaking exercise
+  ///
+  /// In vi, this message translates to:
+  /// **'Nói to câu trên, rồi tự kiểm tra:'**
+  String get studySayAloud;
+
+  /// Handwriting exercise
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết chữ này ra giấy trước, rồi mở mẫu để so.'**
+  String get studyWriteFirst;
+
+  /// Handwriting exercise
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem chữ mẫu'**
+  String get studyShowModel;
+
+  /// Self-assessment
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần luyện thêm'**
+  String get studyAgain;
+
+  /// Self-assessment
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi nói được'**
+  String get studySaidIt;
+
+  /// Self-assessment
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi viết đúng'**
+  String get studyWroteIt;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn thành bài!'**
+  String get studyPassed;
+
+  /// Result below the pass mark
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp được rồi'**
+  String get studyAlmost;
+
+  /// Result below the pass mark
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn cần đúng từ {percent}% để hoàn thành bài. Xem lại câu sai rồi thử lại nhé.'**
+  String studyAlmostBody(int percent);
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Đúng {correct}/{total}'**
+  String studyScore(int correct, int total);
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang lưu kết quả…'**
+  String get studySaving;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu kết quả.'**
+  String get studySaved;
+
+  /// Result while offline
+  ///
+  /// In vi, this message translates to:
+  /// **'Kết quả đã lưu trên máy này và sẽ được gửi khi có mạng.'**
+  String get studySavedHere;
+
+  /// Opens the wrong answers
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lại {count} câu sai'**
+  String studyReview(int count);
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm lại phần kiểm tra'**
+  String get studyRetryQuiz;
+
+  /// Button from the end of a lesson to the next one
+  ///
+  /// In vi, this message translates to:
+  /// **'Học tiếp: {title}'**
+  String studyNextLesson(String title);
+
+  /// Kind of card
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ mới'**
+  String get studyNewWord;
+
+  /// Kind of card
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu câu'**
+  String get studyPattern;
+
+  /// Noun, verb and so on
+  ///
+  /// In vi, this message translates to:
+  /// **'Loại từ'**
+  String get studyWordClass;
+
+  /// Reading that Vietnamese learners know
+  ///
+  /// In vi, this message translates to:
+  /// **'Hán Việt'**
+  String get studyHanViet;
+
+  /// Of a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Bộ thủ'**
+  String get studyRadical;
+
+  /// Of a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Số nét'**
+  String get studyStrokes;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Lỗi hay gặp'**
+  String get studyMistakes;
+
+  /// Screen reader label
+  ///
+  /// In vi, this message translates to:
+  /// **'Sai'**
+  String get studyWrong;
+
+  /// Screen reader label
+  ///
+  /// In vi, this message translates to:
+  /// **'Đúng'**
+  String get studyRight;
+
+  /// Group title
+  ///
+  /// In vi, this message translates to:
+  /// **'Học tập'**
+  String get settingsStudy;
+
+  /// Setting
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiệu ứng âm thanh'**
+  String get settingsSoundEffects;
+
+  /// Setting
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếng báo khi trả lời đúng hoặc sai'**
+  String get settingsSoundEffectsNote;
+
+  /// Setting
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự phát âm thanh'**
+  String get settingsAutoplay;
+
+  /// Setting
+  ///
+  /// In vi, this message translates to:
+  /// **'Phát bản thu ngay khi mở từ mới hoặc câu nghe'**
+  String get settingsAutoplayNote;
 }
 
 class _AppLocalizationsDelegate

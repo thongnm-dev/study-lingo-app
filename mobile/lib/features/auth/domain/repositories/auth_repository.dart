@@ -3,8 +3,11 @@ import '../entities/auth_user.dart';
 /// Thrown by [AuthRepository] when authentication fails. [message] is safe to
 /// surface to the user.
 class AuthException implements Exception {
-  const AuthException(this.message, {this.fields = const {}});
+  const AuthException(this.message, {this.fields = const {}, this.status});
   final String message;
+
+  /// HTTP status of the answer. Null when the server was not reached.
+  final int? status;
 
   /// Messages for single form fields, by their name in the API.
   final Map<String, String> fields;

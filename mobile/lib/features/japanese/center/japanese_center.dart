@@ -7,6 +7,8 @@ import '../../../core/constants/app_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../center/presentation/center_menu.dart';
 import '../../center/presentation/widgets/center_tiles.dart';
+import '../study/japanese_pages.dart';
+import '../study/japanese_study.dart';
 import '../writing/domain/entities/japanese_script.dart';
 
 /// Japanese center: the three scripts are the way in.
@@ -14,6 +16,9 @@ final japaneseCenter = CenterMenu(
   lang: 'ja',
   levelsTitle: (l) => l.jaLevels,
   home: (_) => const JapaneseScripts(),
+  parseRoadmap: JapaneseRoadmap.fromJson,
+  lessonRoute: 'lessons/:lesson',
+  lesson: (ids) => JapaneseLessonPage(id: ids['lesson']!),
   tabs: [
     CenterSection(
       slug: 'roadmap',
@@ -21,6 +26,8 @@ final japaneseCenter = CenterMenu(
       about: (l) => l.jaRoadmapAbout,
       icon: AppIcons.roadmap,
       selectedIcon: AppIcons.roadmapFilled,
+      body: (_) => const JapaneseRoadmapView(),
+      detail: (id) => JapaneseRoadmapView(stageId: id),
     ),
     CenterSection(
       slug: 'writing',

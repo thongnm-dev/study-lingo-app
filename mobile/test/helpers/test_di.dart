@@ -1,13 +1,17 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:study_lingo/config/di/service_locator.dart';
 import 'package:study_lingo/core/session/current_user.dart';
 import 'package:study_lingo/features/account/domain/repositories/account_repository.dart';
 import 'package:study_lingo/features/account/presentation/bloc/account_cubit.dart';
 import 'package:study_lingo/features/auth/domain/repositories/auth_repository.dart';
+import 'package:study_lingo/features/learning/domain/repositories/study_repository.dart';
+import 'package:study_lingo/features/learning/domain/services/sound_player.dart';
 
 import 'fake_account_repository.dart';
 import 'fake_auth_repository.dart';
+import 'fake_study.dart';
 
 /// Wires up the production stub/in-memory dependencies for widget tests so
 /// pages can resolve `getIt<T>()` calls. Sign-in and the account use
@@ -27,6 +31,11 @@ Future<void> useTestServiceLocator() async {
   getIt.registerSingleton<AuthRepository>(FakeAuthRepository());
   getIt.unregister<AccountRepository>();
   getIt.registerSingleton<AccountRepository>(FakeAccountRepository());
+  getIt.unregister<StudyRepository>();
+  getIt.registerSingleton<StudyRepository>(FakeStudyRepository());
+  getIt.unregister<SoundPlayer>();
+  getIt.registerSingleton<SoundPlayer>(FakeSoundPlayer());
+  SharedPreferences.setMockInitialValues({});
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(
         const MethodChannel('flutter_timezone'),
@@ -44,3 +53,8 @@ Future<void> signInForTest() async {
 
 FakeAccountRepository get fakeAccount =>
     getIt<AccountRepository>() as FakeAccountRepository;
+
+FakeStudyRepository get fakeStudy =>
+    getIt<StudyRepository>() as FakeStudyRepository;
+
+FakeSoundPlayer get fakeSound => getIt<SoundPlayer>() as FakeSoundPlayer;

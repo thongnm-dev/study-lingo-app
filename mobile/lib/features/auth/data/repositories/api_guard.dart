@@ -13,6 +13,7 @@ Future<T> guardApi<T>(Future<T> Function() call) async {
     if (body case {'error': {'message': final String message}}) {
       throw AuthException(
         message,
+        status: e.response?.statusCode,
         fields: switch (body) {
           {
             'error': {'details': {'fields': final Map<String, dynamic> fields}},
@@ -26,6 +27,7 @@ Future<T> guardApi<T>(Future<T> Function() call) async {
       e.response == null
           ? 'Không kết nối được máy chủ. Bạn kiểm tra mạng rồi thử lại nhé.'
           : 'Có lỗi xảy ra. Bạn thử lại nhé.',
+      status: e.response?.statusCode,
     );
   }
 }

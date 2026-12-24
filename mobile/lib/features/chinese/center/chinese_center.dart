@@ -6,12 +6,18 @@ import '../../../core/constants/app_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../center/presentation/center_menu.dart';
 import '../../center/presentation/widgets/center_tiles.dart';
+import '../study/chinese_pages.dart';
+import '../study/chinese_study.dart';
 
 /// Chinese center: tones are the way in, characters come second.
 final chineseCenter = CenterMenu(
   lang: 'zh',
   levelsTitle: (l) => l.zhLevels,
   home: (_) => const ChineseTones(),
+  parseRoadmap: ChineseRoadmap.fromJson,
+  lessonRoute: 'units/:text/steps/:step',
+  lesson: (ids) =>
+      ChineseLessonPage(textId: ids['text']!, stepId: ids['step']!),
   tabs: [
     CenterSection(
       slug: 'roadmap',
@@ -19,6 +25,8 @@ final chineseCenter = CenterMenu(
       about: (l) => l.zhRoadmapAbout,
       icon: AppIcons.roadmap,
       selectedIcon: AppIcons.roadmapFilled,
+      body: (_) => const ChineseRoadmapView(),
+      detail: (id) => ChineseTextView(id: id),
     ),
     CenterSection(
       slug: 'sound-script',

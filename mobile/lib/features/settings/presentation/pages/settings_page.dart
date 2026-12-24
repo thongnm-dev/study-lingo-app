@@ -116,6 +116,27 @@ class SettingsPage extends StatelessWidget {
             ],
           ),
           _Group(
+            title: l10n.settingsStudy,
+            children: [
+              SwitchListTile(
+                secondary: const Icon(AppIcons.notifications),
+                title: Text(l10n.settingsSoundEffects),
+                subtitle: Text(l10n.settingsSoundEffectsNote),
+                value: settings.soundEffects,
+                onChanged: (v) =>
+                    trySave(context, () => cubit.update(soundEffects: v)),
+              ),
+              SwitchListTile(
+                secondary: const Icon(AppIcons.sound),
+                title: Text(l10n.settingsAutoplay),
+                subtitle: Text(l10n.settingsAutoplayNote),
+                value: settings.autoplayAudio,
+                onChanged: (v) =>
+                    trySave(context, () => cubit.update(autoplayAudio: v)),
+              ),
+            ],
+          ),
+          _Group(
             title: l10n.settingsMyLanguages,
             children: [
               for (final lang in learningLanguages)

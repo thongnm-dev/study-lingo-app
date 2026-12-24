@@ -6,12 +6,17 @@ import '../../../core/constants/app_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../center/presentation/center_menu.dart';
 import '../../center/presentation/widgets/center_tiles.dart';
+import '../study/english_pages.dart';
+import '../study/english_study.dart';
 
 /// English center: four equal skills are the way in.
 final englishCenter = CenterMenu(
   lang: 'en',
   levelsTitle: (l) => l.enLevels,
   home: (_) => const EnglishHome(),
+  parseRoadmap: EnglishRoadmap.fromJson,
+  lessonRoute: 'lessons/:lesson',
+  lesson: (ids) => EnglishLessonPage(id: ids['lesson']!),
   tabs: [
     CenterSection(
       slug: 'roadmap',
@@ -19,6 +24,8 @@ final englishCenter = CenterMenu(
       about: (l) => l.enRoadmapAbout,
       icon: AppIcons.roadmap,
       selectedIcon: AppIcons.roadmapFilled,
+      body: (_) => const EnglishRoadmapView(),
+      detail: (id) => EnglishRoadmapView(chapterId: id),
     ),
     CenterSection(
       slug: 'skills',
@@ -26,6 +33,7 @@ final englishCenter = CenterMenu(
       about: (l) => l.enSkillsAbout,
       icon: AppIcons.skills,
       selectedIcon: AppIcons.skillsFilled,
+      body: (_) => const EnglishSkillsView(),
     ),
   ],
   more: [
@@ -56,19 +64,17 @@ class EnglishHome extends StatelessWidget {
         TileGrid(
           columns: 2,
           tiles: [
-            for (final (icon, name, about) in [
-              (AppIcons.listening, l10n.skillListening, l10n.enListeningAbout),
-              (AppIcons.microphone, l10n.skillSpeaking, l10n.enSpeakingAbout),
-              (AppIcons.reading, l10n.skillReading, l10n.enReadingAbout),
-              (AppIcons.writing, l10n.skillWriting, l10n.enWritingAbout),
-            ])
-              CenterTile(badge: Icon(icon), title: name, about: about),
+            for (final skill in englishSkills(l10n))
+              CenterTile(
+                badge: Icon(skill.icon),
+                title: skill.name,
+                about: skill.about,
+                onTap: () => context.go(
+                  '${RouteNames.centerSection('en', 'skills')}'
+                  '?skill=${skill.type.name}',
+                ),
+              ),
           ],
-        ),
-        const SizedBox(height: 8),
-        TextButton(
-          onPressed: () => context.go(RouteNames.centerSection('en', 'skills')),
-          child: Text(l10n.enSkillsOpen),
         ),
       ],
     );

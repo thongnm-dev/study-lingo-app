@@ -120,6 +120,24 @@ class QuizPageArgs {
 GoRouterRedirect _needs<T>(String fallback) =>
     (_, state) => state.extra is T ? null : fallback;
 
+/// Leads to the language choice when the user doesn't study [lang].
+GoRouterRedirect _studies(String lang) => (_, _) {
+  final state = getIt<AccountCubit>().state;
+  if (state.account == null) return RouteNames.overview;
+  return state.studies(lang) ? null : '${RouteNames.chooseLanguage}?lang=$lang';
+};
+
+/// Lessons cover the whole screen, without the navigation of the center.
+GoRoute _lesson(CenterMenu menu) => GoRoute(
+  path: '${menu.path}/${menu.lessonRoute}',
+  redirect: _studies(menu.lang),
+  builder: (_, state) => BrandTheme(
+    key: ValueKey(state.uri.path),
+    languageCode: menu.lang,
+    child: menu.lesson(state.pathParameters),
+  ),
+);
+
 /// Navigation of one language center. It opens only for a language the user
 /// studies; any other leads to the language choice.
 ShellRoute _center(CenterMenu menu) => ShellRoute(
@@ -132,13 +150,7 @@ ShellRoute _center(CenterMenu menu) => ShellRoute(
   routes: [
     GoRoute(
       path: menu.path,
-      redirect: (_, _) {
-        final state = getIt<AccountCubit>().state;
-        if (state.account == null) return RouteNames.overview;
-        return state.studies(menu.lang)
-            ? null
-            : '${RouteNames.chooseLanguage}?lang=${menu.lang}';
-      },
+      redirect: _studies(menu.lang),
       pageBuilder: (_, state) => NoTransitionPage(
         key: state.pageKey,
         child: CenterHomePage(menu: menu),
@@ -151,6 +163,19 @@ ShellRoute _center(CenterMenu menu) => ShellRoute(
               key: state.pageKey,
               child: SectionPage(menu: menu, section: section),
             ),
+            routes: [
+              if (section.detail case final detail?)
+                GoRoute(
+                  path: ':id',
+                  pageBuilder: (_, state) => NoTransitionPage(
+                    key: state.pageKey,
+                    child: SectionDetailPage(
+                      menu: menu,
+                      child: detail(state.pathParameters['id']!),
+                    ),
+                  ),
+                ),
+            ],
           ),
       ],
     ),
@@ -215,8 +240,10 @@ final GoRouter appRouter = GoRouter(
         ),
       ],
     ),
-    for (final menu in [englishCenter, japaneseCenter, chineseCenter])
+    for (final menu in [englishCenter, japaneseCenter, chineseCenter]) ...[
+      _lesson(menu),
       _center(menu),
+    ],
     GoRoute(
       path: RouteNames.chooseLanguage,
       builder: (_, state) =>

@@ -6,6 +6,7 @@ import 'app/session_restore.dart';
 import 'config/di/service_locator.dart';
 import 'core/bloc/app_bloc_observer.dart';
 import 'features/account/presentation/bloc/account_cubit.dart';
+import 'features/learning/presentation/bloc/sync_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,4 +17,8 @@ Future<void> main() async {
   runApp(const StudyLingoApp());
   await signOutIfRevoked();
   await getIt<AccountCubit>().load();
+  final sync = getIt<SyncCubit>();
+  // Results that waited for the network go out when the app opens again.
+  AppLifecycleListener(onResume: sync.flush);
+  await sync.flush();
 }
