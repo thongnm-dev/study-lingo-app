@@ -179,9 +179,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get writingStrokeOrder => 'Thứ tự nét';
-
-  @override
   String get writingClear => 'Xóa';
 
   @override
@@ -712,9 +709,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get writingReplay => 'Xem lại';
-
-  @override
   String get writingNotChecked =>
       'Chữ này chưa có chấm nét, bạn tô theo mẫu nhé.';
 
@@ -820,32 +814,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String overviewGreetingNoName(int minutes) {
     return 'Chào bạn! Hôm nay mình học $minutes phút nhé.';
   }
-
-  @override
-  String get kanjiTitle => 'Học Hán tự';
-
-  @override
-  String kanjiDetailTitle(String glyph) {
-    return 'Hán tự · $glyph';
-  }
-
-  @override
-  String get kanjiLoadError => 'Không tải được Hán tự.';
-
-  @override
-  String get kanjiHanViet => 'Âm Hán Việt';
-
-  @override
-  String get kanjiOnyomi => 'Âm On (音読み)';
-
-  @override
-  String get kanjiKunyomi => 'Âm Kun (訓読み)';
-
-  @override
-  String get kanjiExample => 'Ví dụ';
-
-  @override
-  String get kanjiPractice => 'Luyện viết chữ này';
 
   @override
   String get notFoundTitle => 'Không tìm thấy trang này';
@@ -1481,4 +1449,442 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get zhReviewHintHanzi => 'Gợi ý: hiện chữ';
+
+  @override
+  String jaCountMissing(String count, String strokes) {
+    return '$count, thiếu nét $strokes';
+  }
+
+  @override
+  String jaCountExtra(String count, int extra) {
+    return '$count, thừa $extra nét';
+  }
+
+  @override
+  String get jaOrder => 'Thứ tự';
+
+  @override
+  String jaOrderWrong(String strokes) {
+    return 'Nét $strokes chưa đúng lượt';
+  }
+
+  @override
+  String get jaDirection => 'Hướng nét';
+
+  @override
+  String jaDirectionWrong(String strokes) {
+    return 'Nét $strokes ngược hướng';
+  }
+
+  @override
+  String get jaShape => 'Hình dạng';
+
+  @override
+  String get jaShapeRight => 'Giống mẫu';
+
+  @override
+  String jaShapeWrong(String strokes) {
+    return 'Nét $strokes chưa giống';
+  }
+
+  @override
+  String jaShapeOther(String char) {
+    return 'Giống chữ $char hơn';
+  }
+
+  @override
+  String jaAdviceMissing(int stroke, int total) {
+    return 'Xem lại nét $stroke, rồi viết đủ $total nét.';
+  }
+
+  @override
+  String jaAdviceExtra(int total) {
+    return 'Chữ này chỉ có $total nét. Nhấc bút ít hơn nhé.';
+  }
+
+  @override
+  String get jaAdviceOrder => 'Viết các nét theo số thứ tự trên chữ mẫu.';
+
+  @override
+  String jaAdviceDirection(int stroke) {
+    return 'Nét $stroke bắt đầu từ đầu có đánh số.';
+  }
+
+  @override
+  String jaAdviceOther(String char) {
+    return 'Đặt cạnh chữ $char để thấy chỗ khác nhau.';
+  }
+
+  @override
+  String jaAdviceShape(int stroke) {
+    return 'Nhìn độ cong và độ dài của nét $stroke trên chữ mẫu.';
+  }
+
+  @override
+  String jaAdviceOffset(int stroke) {
+    return 'Nét $stroke đặt hơi lệch. Chữ vẫn đạt.';
+  }
+
+  @override
+  String get jaNotYet => 'Chưa đúng, thử lại nhé';
+
+  @override
+  String jaYours(String char) {
+    return 'Chữ $char bạn viết';
+  }
+
+  @override
+  String get jaYourCharacter => 'Chữ của bạn';
+
+  @override
+  String jaModelOf(String char) {
+    return 'Chữ mẫu $char';
+  }
+
+  @override
+  String get jaModel => 'Chữ mẫu';
+
+  @override
+  String jaModelStroke(int stroke) {
+    return 'Chữ mẫu, xem nét $stroke';
+  }
+
+  @override
+  String get jaOverlay => 'Chồng hai chữ lên nhau';
+
+  @override
+  String jaGlyphLabel(String char, int count) {
+    return 'Chữ $char, $count nét, có số thứ tự nét';
+  }
+
+  @override
+  String jaCanvasLabel(String name, int count) {
+    return 'Ô viết chữ $name, đã viết $count nét';
+  }
+
+  @override
+  String get jaPlay => 'Phát';
+
+  @override
+  String get jaPause => 'Dừng';
+
+  @override
+  String get jaStep => 'Từng nét';
+
+  @override
+  String get jaSlow => 'Chậm';
+
+  @override
+  String get jaNotLearned =>
+      'Chưa học. Viết đúng chữ này một lần thì chữ vào lịch ôn.';
+
+  @override
+  String jaReadState(String state) {
+    return 'Đọc: $state';
+  }
+
+  @override
+  String jaWriteState(String state) {
+    return 'Viết: $state';
+  }
+
+  @override
+  String get jaStrokeSource => 'Nét chữ: KanjiVG © Ulrich Apel, CC BY-SA 3.0.';
+
+  @override
+  String get jaScriptReview => 'Ôn chữ';
+
+  @override
+  String jaScriptDue(String counts) {
+    return 'Hôm nay: $counts';
+  }
+
+  @override
+  String jaScriptNext(String when) {
+    return 'Chưa có chữ cần ôn. Chữ kế tiếp $when.';
+  }
+
+  @override
+  String get jaScriptNothing => 'Chưa có chữ cần ôn';
+
+  @override
+  String get jaScriptReviewIntro =>
+      'Học hoặc viết đúng chữ nào thì chữ đó vào lịch ôn.';
+
+  @override
+  String get jaKnowKana => 'Tôi đã biết Kana, cho tôi làm bài kiểm tra ngắn';
+
+  @override
+  String get jaChart => 'Bảng chữ';
+
+  @override
+  String get jaList => 'Danh mục';
+
+  @override
+  String jaLearnedBasic(int count, int total) {
+    return 'Đã học $count/$total chữ cơ bản';
+  }
+
+  @override
+  String get jaGroupBasic => '46 chữ cơ bản';
+
+  @override
+  String get jaGroupVoiced => 'Biến âm';
+
+  @override
+  String get jaGroupCombo => 'Âm ghép';
+
+  @override
+  String get jaGroupLoanword => 'Âm từ mượn';
+
+  @override
+  String get jaPairs => 'Kèm Hiragana cùng âm';
+
+  @override
+  String get jaLoanwordNote =>
+      'Các âm này chỉ dùng để viết từ mượn. Dấu ー kéo dài nguyên âm đứng trước.';
+
+  @override
+  String get jaComboNote =>
+      'Âm ghép là một chữ cột i đi với ゃ, ゅ hoặc ょ viết nhỏ, đọc liền một nhịp.';
+
+  @override
+  String jaStartHere(String row) {
+    return 'Bắt đầu ở đây: $row';
+  }
+
+  @override
+  String jaPracticeRow(String row) {
+    return 'Luyện viết hàng $row';
+  }
+
+  @override
+  String get jaDetail => 'Chi tiết';
+
+  @override
+  String jaBackToChart(String script) {
+    return 'Bảng $script';
+  }
+
+  @override
+  String get jaBackToKanji => 'Danh sách Kanji';
+
+  @override
+  String get jaMnemonic => 'Mẹo nhớ';
+
+  @override
+  String get jaMadeOf => 'Ghép từ hai chữ, chữ sau viết nhỏ hơn';
+
+  @override
+  String get jaRivals => 'Dễ nhầm với';
+
+  @override
+  String get jaPracticeRivals => 'Luyện viết các chữ này liền nhau';
+
+  @override
+  String get jaExampleWords => 'Từ ví dụ';
+
+  @override
+  String get jaLoanwords => 'Từ mượn';
+
+  @override
+  String jaSameSound(String script) {
+    return '$script cùng âm';
+  }
+
+  @override
+  String get jaNoteWo => 'Đọc như お (o). Chỉ dùng làm trợ từ, gõ bằng wo.';
+
+  @override
+  String get jaNoteHa => 'Khi làm trợ từ thì đọc là wa.';
+
+  @override
+  String get jaNoteHe => 'Khi làm trợ từ thì đọc là e.';
+
+  @override
+  String get jaNoteDi => 'Đọc như じ. Ít gặp hơn じ nhiều.';
+
+  @override
+  String get jaNoteDu => 'Đọc như ず. Ít gặp hơn ず nhiều.';
+
+  @override
+  String get jaKanjiLevelNote =>
+      'Xếp cấp theo LangLoop, JLPT không công bố danh sách Kanji chính thức.';
+
+  @override
+  String get jaKanjiSearch => 'Tìm Kanji';
+
+  @override
+  String get jaKanjiNone =>
+      'Không thấy Kanji nào. Bạn tìm được bằng nghĩa, âm Hán Việt, romaji hoặc chính chữ đó.';
+
+  @override
+  String get jaByLesson => 'Theo bài';
+
+  @override
+  String get jaByRadical => 'Theo bộ thủ';
+
+  @override
+  String jaRadicalGroup(String radical) {
+    return 'Bộ $radical';
+  }
+
+  @override
+  String get jaPracticeGroup => 'Luyện viết nhóm này';
+
+  @override
+  String get jaNone => 'Không có';
+
+  @override
+  String get jaLevel => 'Cấp';
+
+  @override
+  String jaWriteKana(String romaji) {
+    return 'Viết chữ $romaji';
+  }
+
+  @override
+  String jaWriteScript(String script, String romaji) {
+    return 'Viết chữ $script $romaji';
+  }
+
+  @override
+  String jaWriteKanji(String hanViet, String meaning) {
+    return 'Viết Kanji $hanViet: $meaning';
+  }
+
+  @override
+  String get jaStepWatch => 'Xem nét';
+
+  @override
+  String get jaStepTrace => 'Tô theo';
+
+  @override
+  String get jaStepWrite => 'Tự viết';
+
+  @override
+  String get jaWriteAgain => 'Viết lại';
+
+  @override
+  String get jaOneMoreTry => 'Viết lại một lần';
+
+  @override
+  String get jaNextCharacter => 'Chữ kế tiếp';
+
+  @override
+  String get jaTiring =>
+      'Chữ này khó đấy. Bạn tô lại theo nét mờ, hoặc sang chữ khác, hôm khác quay lại cũng được.';
+
+  @override
+  String get jaTraceAgain => 'Tô lại theo nét mờ';
+
+  @override
+  String get jaTraced => 'Tô xong rồi. Giờ thử viết mà không nhìn nét mờ.';
+
+  @override
+  String jaStrokeOf(int index, int total) {
+    return 'Nét $index/$total';
+  }
+
+  @override
+  String get jaUndo => 'Hoàn tác';
+
+  @override
+  String get jaGhost => 'Hiện nét mờ';
+
+  @override
+  String get jaHintStroke => 'Gợi ý nét';
+
+  @override
+  String get jaGrid => 'Lưới';
+
+  @override
+  String get jaSkip => 'Bỏ qua';
+
+  @override
+  String get jaCannotWrite => 'Không viết được lúc này';
+
+  @override
+  String jaSlipOrder(int traced, int wanted) {
+    return 'Đó là nét $traced. Tô nét $wanted trước nhé.';
+  }
+
+  @override
+  String jaSlipFar(int wanted) {
+    return 'Tô sát nét mờ số $wanted hơn một chút.';
+  }
+
+  @override
+  String get jaStrokesFailed =>
+      'Chưa tải được nét mẫu. Bạn cứ viết theo chữ bên dưới rồi tự so, LangLoop không chấm.';
+
+  @override
+  String get jaStrokesMissing =>
+      'Chữ này chưa có nét mẫu. Bạn cứ viết theo chữ bên dưới rồi tự so, LangLoop không chấm.';
+
+  @override
+  String get jaReviewNoStrokes =>
+      'Chưa tải được nét mẫu nên chưa chấm được chữ này. Chữ vẫn nằm trong lịch ôn.';
+
+  @override
+  String get jaPracticeDone => 'Xong lượt luyện viết!';
+
+  @override
+  String jaWroteRight(int count, int total) {
+    return 'Viết đúng $count/$total chữ';
+  }
+
+  @override
+  String get jaScheduled =>
+      'Các chữ viết đúng đã vào lịch ôn đọc và viết, bắt đầu từ ngày mai.';
+
+  @override
+  String get jaRewriteTitle => 'Nên viết lại';
+
+  @override
+  String jaRewrite(int count) {
+    return 'Viết lại $count chữ';
+  }
+
+  @override
+  String jaWriteLearned(int count) {
+    return 'Luyện viết $count chữ vừa học';
+  }
+
+  @override
+  String get jaAskKana => 'Đọc là gì?';
+
+  @override
+  String get jaAskKanji => 'Âm Hán Việt và nghĩa là gì?';
+
+  @override
+  String get jaTestTitle => 'Bạn đã biết Kana?';
+
+  @override
+  String jaTestIntro(int count) {
+    return 'Đọc $count chữ, nửa Hiragana, nửa Katakana. Đúng từ 18 chữ là bỏ qua được chặng Kana. Chưa đạt cũng không sao, bạn học từ hàng đầu tiên.';
+  }
+
+  @override
+  String get jaTestUnknown => 'Tôi không biết chữ này';
+
+  @override
+  String get jaTestPassed => 'Bạn đọc tốt Kana rồi!';
+
+  @override
+  String get jaTestPassedBody =>
+      'Chặng Kana đã được tính là xong. Các chữ cơ bản sẽ vào lịch ôn dần trong bốn tuần để bạn không quên.';
+
+  @override
+  String get jaTestFailed => 'Mình học Kana thêm một chút nhé';
+
+  @override
+  String get jaTestFailedBody =>
+      'Bạn cần đúng từ 18 chữ để bỏ qua chặng Kana. Lần sau đề sẽ khác.';
+
+  @override
+  String get jaTestAgain => 'Làm lại với đề khác';
+
+  @override
+  String get jaOpenHiragana => 'Mở bảng Hiragana';
 }

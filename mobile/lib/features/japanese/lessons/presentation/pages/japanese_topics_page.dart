@@ -97,7 +97,7 @@ class _WritingPracticeCard extends StatelessWidget {
         title: const Text('Luyện viết chữ'),
         subtitle: const Text('Hiragana · Katakana · Kanji'),
         trailing: const Icon(AppIcons.chevronRight),
-        onTap: () => context.push(RouteNames.japaneseWritingHome),
+        onTap: () => context.push(RouteNames.centerSection('ja', 'writing')),
       ),
     );
   }

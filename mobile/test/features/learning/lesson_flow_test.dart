@@ -194,8 +194,11 @@ void main() {
     await open(tester, RouteNames.center('ja'));
     expect(find.text('Chưa tải được bài học'), findsOneWidget);
     fakeStudy.status = null;
-    await tap(tester, 'Thử lại');
+    // Any retry loads all parts of the page again.
+    await tester.tap(find.text('Thử lại').first);
+    await tester.pumpAndSettle();
     expect(find.text('A là B'), findsOneWidget);
+    expect(find.text('Thử lại'), findsNothing);
   });
 
   // An overflow fails the test by itself.

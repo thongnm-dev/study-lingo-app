@@ -54,3 +54,5 @@ export function scoreJa(char: string, written: Stroke[], template: Stroke[], riv
   shapes.sort((a, b) => a.template - b.template);
   return { accepted: issues.every((i) => i.kind === "lech-vi-tri"), issues, shapes, scorerVersion: SCORER_VERSION };
 }
+
+export { traceJa, type Trace } from "./trace.ts";

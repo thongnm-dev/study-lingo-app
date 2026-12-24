@@ -3,6 +3,7 @@ package service
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 
 	"github.com/google/uuid"
@@ -49,15 +50,8 @@ func ImportLesson(ctx context.Context, tx pgx.Tx, w *content.Writer, l lessonfil
 		return id, fmt.Errorf("save lesson: %w", err)
 	}
 	for _, k := range l.Kana {
-		item, err := w.SaveItem(ctx, id, kindKana, k.Slug, k.Symbol, nil)
-		if err != nil {
+		if err := linkKana(ctx, q, w, id, k, l.Status); err != nil {
 			return id, err
-		}
-		err = q.SaveKana(ctx, repository.SaveKanaParams{
-			ItemID: item, Script: k.Script, Symbol: k.Symbol, Romaji: k.Romaji, AudioID: w.Sound(k.Audio), MnemonicVi: optional(k.MnemonicVI),
-		})
-		if err != nil {
-			return id, fmt.Errorf("save kana %s: %w", k.Slug, err)
 		}
 	}
 	for _, k := range l.Kanji {
@@ -109,6 +103,31 @@ func ImportLesson(ctx context.Context, tx pgx.Tx, w *content.Writer, l lessonfil
 		return id, err
 	}
 	return id, w.SaveQuestions(ctx, id, "quiz", l.Quiz)
+}
+
+// linkKana đặt một chữ của bảng Kana vào bài. Bảng luôn hiện với mọi người học, nên bài nháp không được sửa chữ trên bảng.
+func linkKana(ctx context.Context, q *repository.Queries, w *content.Writer, unit uuid.UUID, k lessonfile.JapaneseKana, status string) error {
+	row, err := q.FindKana(ctx, k.Symbol)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return fmt.Errorf("kana %s: chữ không có trong bảng Kana", k.Symbol)
+	}
+	if err != nil {
+		return fmt.Errorf("find kana %s: %w", k.Slug, err)
+	}
+	if row.Script != k.Script || row.Romaji != k.Romaji {
+		return fmt.Errorf("kana %s: bảng Kana ghi %s, đọc là %s", k.Symbol, row.Script, row.Romaji)
+	}
+	if err := w.LinkItem(ctx, unit, row.ItemID, k.Slug); err != nil {
+		return err
+	}
+	if status != content.Published {
+		return nil
+	}
+	err = q.DescribeKana(ctx, repository.DescribeKanaParams{ItemID: row.ItemID, AudioID: w.Sound(k.Audio), MnemonicVi: optional(k.MnemonicVI)})
+	if err != nil {
+		return fmt.Errorf("describe kana %s: %w", k.Slug, err)
+	}
+	return nil
 }
 
 func saveKanji(ctx context.Context, q *repository.Queries, item uuid.UUID, k lessonfile.JapaneseKanji) error {

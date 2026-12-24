@@ -4,6 +4,8 @@ import 'package:study_lingo/features/learning/domain/entities/unit.dart';
 import 'package:study_lingo/features/learning/domain/repositories/study_repository.dart';
 import 'package:study_lingo/features/learning/domain/services/sound_player.dart';
 
+import 'fake_script.dart';
+
 /// A [StudyRepository] with one short lesson per language. Set [status] to make
 /// every call fail; 0 is a lost network.
 class FakeStudyRepository implements StudyRepository {
@@ -15,6 +17,7 @@ class FakeStudyRepository implements StudyRepository {
   final done = <String>{};
 
   final reviews = <Json>[];
+  final script = FakeScript();
 
   /// Ids of words and grammar points in the review schedule.
   final saved = <String>{};
@@ -23,6 +26,10 @@ class FakeStudyRepository implements StudyRepository {
   Future<Json> fetch(String lang, String path) async {
     _check();
     if (path == '/roadmap') return _roadmap(lang);
+    if (lang == 'ja') {
+      final lesson = _roadmap(lang)['next'] as Json;
+      if (script.fetch(path, lesson) case final found?) return found;
+    }
     if (path == '/reviews/summary') {
       final due = _due(lang);
       return {
@@ -76,6 +83,12 @@ class FakeStudyRepository implements StudyRepository {
   Future<void> sendReviews(String lang, List<Json> reviews) async {
     _check();
     this.reviews.addAll(reviews);
+  }
+
+  @override
+  Future<Json> post(String lang, String path, Json body) async {
+    _check();
+    return script.post(path, body);
   }
 
   @override

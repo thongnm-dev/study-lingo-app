@@ -98,20 +98,9 @@ func (w *Writer) SaveItem(ctx context.Context, unit uuid.UUID, kind, slug, label
 	if err != nil {
 		return id, fmt.Errorf("save item %s: %w", slug, err)
 	}
-	used, err := w.q.ItemUsedElsewhere(ctx, repository.ItemUsedElsewhereParams{ItemID: id, UnitID: unit})
-	if err != nil {
-		return id, fmt.Errorf("check item %s: %w", slug, err)
+	if err := w.LinkItem(ctx, unit, id, slug); err != nil {
+		return id, err
 	}
-	if used {
-		return id, fmt.Errorf("%s: %w", slug, domain.ErrItemTaken)
-	}
-	err = w.q.AddUnitItem(ctx, repository.AddUnitItemParams{
-		UnitID: unit, ItemID: id, LanguageCode: w.header.Language, Ordinal: int16(len(w.items)), //nolint:gosec // một bài chỉ có vài chục mục
-	})
-	if err != nil {
-		return id, fmt.Errorf("add item %s: %w", slug, err)
-	}
-	w.items[slug] = id
 	if err := w.q.ClearExamples(ctx, id); err != nil {
 		return id, fmt.Errorf("clear examples: %w", err)
 	}
@@ -130,6 +119,25 @@ func (w *Writer) SaveItem(ctx context.Context, unit uuid.UUID, kind, slug, label
 		}
 	}
 	return id, nil
+}
+
+// LinkItem đặt một mục học đã có vào cuối bài, theo slug mà câu hỏi trong tệp dùng để nhắc tới nó.
+func (w *Writer) LinkItem(ctx context.Context, unit, id uuid.UUID, slug string) error {
+	used, err := w.q.ItemUsedElsewhere(ctx, repository.ItemUsedElsewhereParams{ItemID: id, UnitID: unit})
+	if err != nil {
+		return fmt.Errorf("check item %s: %w", slug, err)
+	}
+	if used {
+		return fmt.Errorf("%s: %w", slug, domain.ErrItemTaken)
+	}
+	err = w.q.AddUnitItem(ctx, repository.AddUnitItemParams{
+		UnitID: unit, ItemID: id, LanguageCode: w.header.Language, Ordinal: int16(len(w.items)), //nolint:gosec // một bài chỉ có vài chục mục
+	})
+	if err != nil {
+		return fmt.Errorf("add item %s: %w", slug, err)
+	}
+	w.items[slug] = id
+	return nil
 }
 
 // Examples đổi câu ví dụ tiếng Anh hoặc tiếng Nhật sang dạng để ghi.

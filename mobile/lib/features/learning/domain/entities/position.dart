@@ -92,26 +92,41 @@ class Draft extends Equatable {
   List<Object?> get props => [position, savedAt];
 }
 
-/// What waits to be sent: either a finished run through a lesson or one
-/// reviewed card. Its id is made here, so that sending twice is safe.
+/// What waits to be sent: a finished run through a lesson, one reviewed card or
+/// one handwritten character. Its id is made here, so that sending twice is safe.
 class Outgoing extends Equatable {
-  const Outgoing(this.lang, Json this.attempt) : review = null;
+  const Outgoing(this.lang, Json this.attempt)
+    : review = null,
+      handwriting = null;
 
-  const Outgoing.review(this.lang, Json this.review) : attempt = null;
+  const Outgoing.review(this.lang, Json this.review)
+    : attempt = null,
+      handwriting = null;
+
+  const Outgoing.handwriting(this.lang, Json this.handwriting)
+    : attempt = null,
+      review = null;
 
   Outgoing.fromJson(Json json)
     : lang = json['lang'] as String,
       attempt = json['attempt'] as Json?,
-      review = json['review'] as Json?;
+      review = json['review'] as Json?,
+      handwriting = json['handwriting'] as Json?;
 
   final String lang;
   final Json? attempt;
   final Json? review;
+  final Json? handwriting;
 
-  String get id => (attempt ?? review)!['id'] as String;
+  String get id => (attempt ?? review ?? handwriting)!['id'] as String;
 
-  Json toJson() => {'lang': lang, 'attempt': ?attempt, 'review': ?review};
+  Json toJson() => {
+    'lang': lang,
+    'attempt': ?attempt,
+    'review': ?review,
+    'handwriting': ?handwriting,
+  };
 
   @override
-  List<Object?> get props => [lang, attempt, review];
+  List<Object?> get props => [lang, attempt, review, handwriting];
 }

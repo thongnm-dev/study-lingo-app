@@ -1,6 +1,6 @@
 import { ApiError, call } from "../account/api";
 import type { Lang } from "../centers/languages";
-import type { Attempt, Outgoing, Position, Review } from "./types";
+import type { Attempt, Handwriting, Outgoing, Position, Review } from "./types";
 
 /** Bài học lưu ở trình duyệt trước rồi mới gửi đi, nên mất mạng không làm mất bài. */
 type Storage = Pick<globalThis.Storage, "getItem" | "setItem" | "removeItem">;
@@ -33,12 +33,12 @@ export const loadDraft = (user: string, unit: string, storage: Storage = localSt
 export const pending = (user: string, storage: Storage = localStorage) => read<Outgoing[]>(storage, outboxKey(user)) ?? [];
 export const enqueue = (user: string, item: Outgoing, storage: Storage = localStorage) => write(storage, outboxKey(user), [...pending(user, storage), item]);
 
-type Send = (lang: Lang, body: Attempt | { reviews: Review[] }) => Promise<unknown>;
-const post: Send = (lang, body) => call("POST", `/${lang}/${"reviews" in body ? "reviews" : "attempts"}`, body);
+type Send = (lang: Lang, body: Attempt | Handwriting | { reviews: Review[] }) => Promise<unknown>;
+const post: Send = (lang, body) => call("POST", `/${lang}/${"reviews" in body ? "reviews" : "itemId" in body ? "handwriting" : "attempts"}`, body);
 
 /** Số lần ôn gửi trong một yêu cầu. */
 const batchSize = 50;
-const idOf = (o: Outgoing) => ("review" in o ? o.review.id : o.attempt.id);
+const idOf = (o: Outgoing) => ("review" in o ? o.review : "handwriting" in o ? o.handwriting : o.attempt).id;
 /** Lấy việc kế tiếp. Các lần ôn liền nhau của một ngôn ngữ đi chung một yêu cầu. */
 function nextBatch(queue: Outgoing[]): Outgoing[] {
   const first = queue[0]!;
@@ -63,7 +63,7 @@ export function flush(user: string, send: Send = post, storage: Storage = localS
       const batch = nextBatch(queue), sent = new Set(batch.map(idOf)), first = batch[0]!;
       queue = queue.slice(batch.length);
       try {
-        await send(first.lang, "attempt" in first ? first.attempt : { reviews: batch.flatMap((o) => ("review" in o ? [o.review] : [])) });
+        await send(first.lang, "attempt" in first ? first.attempt : "handwriting" in first ? first.handwriting : { reviews: batch.flatMap((o) => ("review" in o ? [o.review] : [])) });
       } catch (e) {
         if (skippable(e)) continue;
         if (!hopeless(e)) return;

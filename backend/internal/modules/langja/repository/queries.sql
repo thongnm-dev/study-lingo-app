@@ -7,7 +7,13 @@ SELECT unit_id, stage_id, track FROM lang_ja.lesson WHERE unit_id = ANY(@ids::uu
 ORDER BY track = 'level_test', ordinal, array_position(ARRAY['script','vocabulary','grammar','skill','level_test'], track);
 
 -- name: ListKana :many
-SELECT item_id, script, symbol, romaji, audio_id, mnemonic_vi FROM lang_ja.kana WHERE item_id = ANY(@ids::uuid[]);
+SELECT item_id, script, symbol, romaji, group_kind, row_key, column_key, audio_id, mnemonic_vi FROM lang_ja.kana WHERE item_id = ANY(@ids::uuid[]);
+
+-- name: ListKanaIDs :many
+SELECT item_id FROM lang_ja.kana ORDER BY ordinal;
+
+-- name: FindKana :one
+SELECT item_id, script, romaji FROM lang_ja.kana WHERE symbol = @symbol;
 
 -- name: ListKanji :many
 SELECT k.item_id, k.symbol, k.meaning_vi, k.han_viet, k.radical, k.stroke_count,
@@ -29,11 +35,10 @@ ON CONFLICT (unit_id) DO UPDATE SET ordinal = excluded.ordinal, is_kana_stage = 
 INSERT INTO lang_ja.lesson (unit_id, stage_id, track, ordinal) VALUES (@unit_id, @stage_id, @track, @ordinal)
 ON CONFLICT (unit_id) DO UPDATE SET stage_id = excluded.stage_id, track = excluded.track, ordinal = excluded.ordinal;
 
--- name: SaveKana :exec
-INSERT INTO lang_ja.kana (item_id, script, symbol, romaji, audio_id, mnemonic_vi)
-VALUES (@item_id, @script, @symbol, @romaji, @audio_id, @mnemonic_vi)
-ON CONFLICT (item_id) DO UPDATE SET script = excluded.script, symbol = excluded.symbol, romaji = excluded.romaji,
-  audio_id = excluded.audio_id, mnemonic_vi = excluded.mnemonic_vi;
+-- name: DescribeKana :exec
+-- Bảng Kana nạp sẵn, bài học chỉ bổ sung bản thu và mẹo nhớ.
+UPDATE lang_ja.kana SET audio_id = coalesce(sqlc.narg(audio_id), audio_id), mnemonic_vi = coalesce(sqlc.narg(mnemonic_vi), mnemonic_vi)
+WHERE item_id = @item_id;
 
 -- name: SaveKanji :exec
 INSERT INTO lang_ja.kanji (item_id, symbol, meaning_vi, han_viet, radical, stroke_count)

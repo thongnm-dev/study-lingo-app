@@ -53,12 +53,6 @@ abstract class RouteNames {
   // Other feature pages
   static const String reminders = '/reminders';
 
-  // Japanese writing (hiragana / katakana / kanji)
-  static const String japaneseWritingHome = '/japanese/writing';
-  static const String japaneseTracing = '/japanese/writing/tracing';
-  static const String japaneseKanjiList = '/japanese/writing/kanji';
-  static const String japaneseKanjiDetail = '/japanese/writing/kanji/detail';
-
   // Chinese writing (simplified characters)
   static const String chineseTracing = '/chinese/writing/tracing';
 }

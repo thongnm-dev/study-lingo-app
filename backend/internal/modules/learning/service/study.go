@@ -180,19 +180,17 @@ func (s *Service) Submit(ctx context.Context, userID uuid.UUID, zone *time.Locat
 	if err != nil {
 		return domain.Result{}, err
 	}
-	var cards []uuid.UUID
+	cards := map[string][]uuid.UUID{}
 	for _, item := range items {
-		if domain.CardKind(item.Kind) != "" {
-			cards = append(cards, item.ID)
+		for _, facet := range domain.Facets(item.Kind, item.Label) {
+			cards[facet] = append(cards[facet], item.ID)
 		}
 	}
 	var result domain.Result
 	err = pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		q := s.q.WithTx(tx)
-		if _, err := q.LockEnrollment(ctx, repository.LockEnrollmentParams{UserID: userID, LanguageCode: lang}); errors.Is(err, pgx.ErrNoRows) {
-			return domain.ErrNotEnrolled
-		} else if err != nil {
-			return fmt.Errorf("lock enrollment: %w", err)
+		if err := lock(ctx, q, userID, lang); err != nil {
+			return err
 		}
 		before, err := path(ctx, q, userID, lang, level, units)
 		if err != nil {
@@ -201,9 +199,11 @@ func (s *Service) Submit(ctx context.Context, userID uuid.UUID, zone *time.Locat
 		if result, err = submit(ctx, q, userID, zone, before, questions, attempt, hash[:]); err != nil || !result.Passed {
 			return err
 		}
-		// Học xong bài thì từ và mẫu câu của bài vào lịch ôn, bắt đầu từ hôm sau.
-		if err := addCards(ctx, q, userID, lang, cards, midnight(attempt.CompletedAt, zone, 1)); err != nil {
-			return err
+		// Học xong bài thì từ, mẫu câu và chữ của bài vào lịch ôn, bắt đầu từ hôm sau.
+		for facet, items := range cards {
+			if err := addCards(ctx, q, userID, lang, facet, items, midnight(attempt.CompletedAt, zone, 1)); err != nil {
+				return err
+			}
 		}
 		after, err := path(ctx, q, userID, lang, level, units)
 		if err != nil {
@@ -300,7 +300,7 @@ func grade(questions []content.Question, answers []domain.Answer, passRatio floa
 
 func save(ctx context.Context, q *repository.Queries, userID uuid.UUID, lang string, attempt domain.Attempt, hash []byte, result domain.Result, marks []mark) error {
 	err := q.AddAttempt(ctx, repository.AddAttemptParams{
-		ID: attempt.ID, UserID: userID, LanguageCode: lang, UnitID: pgtype.UUID{Bytes: attempt.UnitID, Valid: true},
+		ID: attempt.ID, UserID: userID, LanguageCode: lang, Kind: "lesson", UnitID: pgtype.UUID{Bytes: attempt.UnitID, Valid: true},
 		StartedAt: attempt.StartedAt, CompletedAt: attempt.CompletedAt, ActiveSeconds: attempt.ActiveSeconds,
 		CorrectCount: int16(result.Correct), TotalCount: int16(result.Total), Passed: result.Passed, PayloadHash: hash, //nolint:gosec // một bài chỉ có vài chục câu
 	})

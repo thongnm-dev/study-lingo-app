@@ -34,13 +34,6 @@ import '../../features/japanese/center/japanese_center.dart';
 import '../../features/japanese/lessons/domain/entities/japanese_topic.dart';
 import '../../features/japanese/lessons/presentation/pages/japanese_lessons_page.dart';
 import '../../features/japanese/lessons/presentation/pages/japanese_topics_page.dart';
-import '../../features/japanese/writing/domain/entities/japanese_script.dart';
-import '../../features/japanese/writing/domain/entities/kanji.dart';
-import '../../features/japanese/writing/domain/entities/writing_character.dart';
-import '../../features/japanese/writing/presentation/pages/character_tracing_page.dart';
-import '../../features/japanese/writing/presentation/pages/kanji_detail_page.dart';
-import '../../features/japanese/writing/presentation/pages/kanji_list_page.dart';
-import '../../features/japanese/writing/presentation/pages/writing_home_page.dart';
 import '../../features/profile/presentation/pages/edit_profile_page.dart';
 import '../../features/profile/presentation/pages/profile_page.dart';
 import '../../features/quiz/domain/entities/quiz_question.dart';
@@ -54,15 +47,6 @@ import '../../features/study/domain/entities/study_topic.dart';
 import '../../features/study/presentation/pages/study_lessons_page.dart';
 import '../di/service_locator.dart';
 import 'route_names.dart';
-
-/// Type-safe payload for the CharacterTracingPage route's `extra`. Either
-/// [script] or [characters] must be non-null (the page asserts that).
-class CharacterTracingArgs {
-  const CharacterTracingArgs({this.script, this.characters, this.title});
-  final JapaneseScript? script;
-  final List<WritingCharacter>? characters;
-  final String? title;
-}
 
 /// Type-safe payload for the EnglishTopicsPage route.
 class EnglishTopicsPageArgs {
@@ -137,6 +121,8 @@ List<GoRoute> _exercises(CenterMenu menu) => [
       (_, state) => menu.practice(state.pathParameters['id']!),
     ),
     ('review', (context, _) => menu.review(context)),
+    for (final MapEntry(key: route, value: page) in menu.exercises.entries)
+      (route, (_, state) => page(state.uri.queryParameters)),
   ])
     GoRoute(
       path: '${menu.path}/$route',
@@ -365,44 +351,6 @@ final GoRouter appRouter = GoRouter(
     GoRoute(
       path: RouteNames.reminders,
       builder: (_, _) => const RemindersPage(),
-    ),
-    GoRoute(
-      path: RouteNames.japaneseWritingHome,
-      builder: (_, _) =>
-          const BrandTheme(languageCode: 'ja', child: WritingHomePage()),
-    ),
-    GoRoute(
-      path: RouteNames.japaneseTracing,
-      redirect: _needs<CharacterTracingArgs>(
-        RouteNames.centerSection('ja', 'writing'),
-      ),
-      builder: (_, state) {
-        final args = state.extra! as CharacterTracingArgs;
-        return BrandTheme(
-          languageCode: 'ja',
-          child: CharacterTracingPage(
-            script: args.script,
-            characters: args.characters,
-            title: args.title,
-          ),
-        );
-      },
-    ),
-    GoRoute(
-      path: RouteNames.japaneseKanjiList,
-      builder: (_, _) =>
-          const BrandTheme(languageCode: 'ja', child: KanjiListPage()),
-    ),
-    GoRoute(
-      path: RouteNames.japaneseKanjiDetail,
-      redirect: _needs<Kanji>(RouteNames.japaneseKanjiList),
-      builder: (_, state) {
-        final kanji = state.extra! as Kanji;
-        return BrandTheme(
-          languageCode: 'ja',
-          child: KanjiDetailPage(kanji: kanji),
-        );
-      },
     ),
     GoRoute(
       path: RouteNames.chineseTracing,

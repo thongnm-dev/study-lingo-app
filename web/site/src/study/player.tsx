@@ -21,13 +21,15 @@ interface Props { lang: Lang; lesson: Lesson; cards: Card[]; render: Render; bac
   /** Công cụ riêng của ngôn ngữ, ví dụ bật tắt furigana. */
   tools?: ReactNode;
   /** Hỏi máy chủ bài nên học tiếp sau khi hoàn thành. */
-  finish: () => Promise<{ href: string; label: string } | null> }
+  finish: () => Promise<{ href: string; label: string } | null>;
+  /** Việc nên làm thêm khi học xong bài, ví dụ luyện viết chữ. */
+  more?: { href: string; label: string } }
 
 const maxGap = 120_000;
 const fresh = (step = "intro"): Position => ({ step, startedAt: new Date().toISOString(), activeSeconds: 0, answers: {} });
 
 /** Khung học chung: lời dẫn, thẻ kiến thức, luyện tập, kiểm tra, kết quả. Thẻ kiến thức do từng ngôn ngữ tự vẽ. */
-export function Player({ lang, lesson, cards, render, back, tools, finish }: Props) {
+export function Player({ lang, lesson, cards, render, back, tools, finish, more }: Props) {
   const { user } = useSession();
   const router = useRouter();
   const quiz = lesson.questions.find((q) => q.stage !== "practice");
@@ -104,7 +106,7 @@ export function Player({ lang, lesson, cards, render, back, tools, finish }: Pro
     setPosition(fresh("quiz"));
   };
 
-  if (result) return <div className="player" data-center={lang} ref={stage} tabIndex={-1}><Summary lang={lang} lesson={lesson} result={result} answers={position.answers} render={render} back={back} finish={finish} onRetry={retry} /></div>;
+  if (result) return <div className="player" data-center={lang} ref={stage} tabIndex={-1}><Summary lang={lang} lesson={lesson} result={result} answers={position.answers} render={render} back={back} finish={finish} more={more} onRetry={retry} /></div>;
 
   const question = lesson.questions.find((q) => q.id === position.step);
   const card = cards.find((c) => c.id === position.step);
@@ -163,10 +165,10 @@ function Forward({ onClick, children = "Tiếp tục" }: { onClick: () => void; 
   return <div className="answer-bar"><button type="button" className="button wide-button" autoFocus onClick={onClick}>{children}</button></div>;
 }
 
-type SummaryProps = Pick<Props, "lang" | "lesson" | "render" | "back" | "finish"> & { result: Score; answers: Position["answers"]; onRetry: () => void };
+type SummaryProps = Pick<Props, "lang" | "lesson" | "render" | "back" | "finish" | "more"> & { result: Score; answers: Position["answers"]; onRetry: () => void };
 
 /** GM-07. Chỉ hiện kết quả thật. XP và chuỗi ngày thêm vào khi có phần thưởng. */
-function Summary({ lang, lesson, result, answers, render, back, finish, onRetry }: SummaryProps) {
+function Summary({ lang, lesson, result, answers, render, back, finish, more, onRetry }: SummaryProps) {
   const { user } = useSession();
   const [saved, setSaved] = useState<"sending" | "saved" | "waiting">("sending");
   const [following, setFollowing] = useState<{ href: string; label: string } | null>(null);
@@ -208,6 +210,7 @@ function Summary({ lang, lesson, result, answers, render, back, finish, onRetry 
         {passed
           ? <Link className="button wide-button" href={following?.href ?? back}>{following?.label ?? "Về lộ trình"}</Link>
           : <button type="button" className="button wide-button" onClick={onRetry}>Làm lại phần kiểm tra</button>}
+        {passed && more && <Link className="button secondary wide-button" href={more.href}>{more.label}</Link>}
         {(!passed || following) && <Link className="button text wide-button" href={back}>Về lộ trình</Link>}
       </div>
     </main>

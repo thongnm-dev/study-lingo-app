@@ -1,6 +1,7 @@
-import '../../../../../core/stroke/stroke_templates.dart';
+import '../entities/character_strokes.dart';
 
-/// Model strokes for the Japanese characters that can be checked.
 abstract class JapaneseStrokeRepository {
-  Future<StrokeTemplates> fetchTemplates();
+  /// Strokes by character, without those that have no data. Throws an
+  /// `AuthException` when they can't be loaded.
+  Future<Map<String, CharacterStrokes>> fetch(Iterable<String> symbols);
 }

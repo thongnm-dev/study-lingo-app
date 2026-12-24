@@ -56,12 +56,23 @@ ON CONFLICT (user_id, unit_id) DO UPDATE SET
   saved_at = CASE WHEN p.saved_at > excluded.finished_at THEN p.saved_at END,
   updated_at = now();
 
+-- name: WaiveUnits :exec
+-- Người học đã biết nội dung của các bài này. Bài đã xong thì giữ nguyên.
+INSERT INTO learning.unit_progress AS p (user_id, unit_id, language_code, status, completed_at)
+SELECT @user_id, unnest(@unit_ids::uuid[]), @language_code, 'completed', @completed_at::timestamptz
+ON CONFLICT (user_id, unit_id) DO UPDATE SET status = 'completed', completed_at = excluded.completed_at, updated_at = now()
+WHERE p.status <> 'completed';
+
+-- name: SetKnowsKana :exec
+UPDATE learning.enrollment SET settings = settings || '{"knowsKana": true}'
+WHERE user_id = @user_id AND language_code = @language_code;
+
 -- name: GetAttempt :one
 SELECT user_id, payload_hash, passed, correct_count, total_count FROM learning.attempt WHERE id = @id;
 
 -- name: AddAttempt :exec
 INSERT INTO learning.attempt (id, user_id, language_code, kind, unit_id, started_at, completed_at, active_seconds, correct_count, total_count, passed, payload_hash)
-VALUES (@id, @user_id, @language_code, 'lesson', @unit_id, @started_at, @completed_at, @active_seconds, @correct_count, @total_count, @passed, @payload_hash);
+VALUES (@id, @user_id, @language_code, @kind, @unit_id, @started_at, @completed_at, @active_seconds, @correct_count, @total_count, @passed, @payload_hash);
 
 -- name: AddAnswer :exec
 INSERT INTO learning.attempt_answer (attempt_id, question_version_id, answer, is_correct, answered_at)
@@ -73,26 +84,32 @@ VALUES (@id, @user_id, @language_code, @type, @occurred_at, @local_date, @payloa
 
 -- name: AddCards :exec
 -- Mục đã có thẻ thì giữ nguyên lịch.
-INSERT INTO learning.review_card (user_id, item_id, language_code, due_at)
-SELECT @user_id, unnest(@item_ids::uuid[]), @language_code, @due_at
-ON CONFLICT (user_id, item_id) DO NOTHING;
+INSERT INTO learning.review_card (user_id, item_id, language_code, facet, due_at)
+SELECT @user_id, unnest(@item_ids::uuid[]), @language_code, @facet, @due_at
+ON CONFLICT (user_id, item_id, facet) DO NOTHING;
+
+-- name: AddReadCards :exec
+-- Mỗi chữ có ngày tới hạn riêng.
+INSERT INTO learning.review_card (user_id, item_id, language_code, facet, due_at)
+SELECT @user_id, unnest(@item_ids::uuid[]), @language_code, 'read', unnest(@due_ats::timestamptz[])
+ON CONFLICT (user_id, item_id, facet) DO NOTHING;
 
 -- name: ListCards :many
-SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
-WHERE user_id = @user_id AND language_code = @language_code AND item_id = ANY(@item_ids::uuid[]);
+SELECT id, item_id, facet, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+WHERE user_id = @user_id AND language_code = @language_code AND item_id = ANY(@item_ids::uuid[]) AND facet = ANY(@facets::text[]);
 
 -- name: ListDueCards :many
-SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
-WHERE user_id = @user_id AND language_code = @language_code AND due_at < @before
+SELECT id, item_id, facet, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+WHERE user_id = @user_id AND language_code = @language_code AND facet = ANY(@facets::text[]) AND due_at < @before
 ORDER BY due_at, id;
 
 -- name: NextDue :one
 SELECT due_at FROM learning.review_card
-WHERE user_id = @user_id AND language_code = @language_code AND due_at >= @after
+WHERE user_id = @user_id AND language_code = @language_code AND facet = ANY(@facets::text[]) AND due_at >= @after
 ORDER BY due_at LIMIT 1;
 
 -- name: GetCard :one
-SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+SELECT id, item_id, facet, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
 WHERE id = @id AND user_id = @user_id AND language_code = @language_code;
 
 -- name: AddReviewLog :execrows
@@ -103,3 +120,9 @@ ON CONFLICT (id) DO NOTHING;
 -- name: ScheduleCard :exec
 UPDATE learning.review_card SET stability = @stability, difficulty = @difficulty, due_at = @due_at, last_reviewed_at = @last_reviewed_at
 WHERE id = @id;
+
+-- name: AddHandwriting :execrows
+INSERT INTO learning.handwriting_attempt
+  (id, user_id, item_id, language_code, passed, used_hint, tries, issues, evaluator_version, stroke_data_version, written_at)
+VALUES (@id, @user_id, @item_id, @language_code, @passed, @used_hint, @tries, @issues, @evaluator_version, @stroke_data_version, @written_at)
+ON CONFLICT (id) DO NOTHING;

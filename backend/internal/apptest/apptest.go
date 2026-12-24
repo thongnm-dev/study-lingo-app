@@ -48,7 +48,10 @@ func New(t *testing.T, opts content.Options) *App {
 	catalog := content.New(pool, opts, accounts.SignedIn())
 	study := learning.New(pool, catalog, accounts.SignedIn())
 	english := langen.New(pool, catalog, study, accounts.SignedIn())
-	japanese := langja.New(pool, catalog, study, accounts.SignedIn())
+	japanese, err := langja.New(pool, catalog, study, accounts.SignedIn())
+	if err != nil {
+		t.Fatal(err)
+	}
 	chinese := langzh.New(pool, catalog, study, accounts.SignedIn())
 	routes := []func(*echo.Echo){accounts.Routes, catalog.Routes, study.Routes, english.Routes, japanese.Routes, chinese.Routes}
 	return &App{t: t, Pool: pool, Catalog: catalog, http: server.New(pool, zerolog.Nop(), routes...)}

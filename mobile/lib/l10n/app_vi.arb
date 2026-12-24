@@ -216,10 +216,6 @@
       }
     }
   },
-  "writingStrokeOrder": "Thứ tự nét",
-  "@writingStrokeOrder": {
-    "description": "Opens the stroke order animation"
-  },
   "writingClear": "Xóa",
   "@writingClear": {
     "description": "Clears the drawing"
@@ -920,10 +916,6 @@
       "count": {"type": "int"}
     }
   },
-  "writingReplay": "Xem lại",
-  "@writingReplay": {
-    "description": "Replays the stroke order"
-  },
   "writingNotChecked": "Chữ này chưa có chấm nét, bạn tô theo mẫu nhé.",
   "@writingNotChecked": {
     "description": "Shown instead of the check button for a character without stroke data"
@@ -1061,41 +1053,6 @@
     "placeholders": {
       "minutes": {"type": "int"}
     }
-  },
-  "kanjiTitle": "Học Hán tự",
-  "@kanjiTitle": {
-    "description": "Kanji list title"
-  },
-  "kanjiDetailTitle": "Hán tự · {glyph}",
-  "@kanjiDetailTitle": {
-    "description": "Title of one kanji",
-    "placeholders": {
-      "glyph": {"type": "String"}
-    }
-  },
-  "kanjiLoadError": "Không tải được Hán tự.",
-  "@kanjiLoadError": {
-    "description": "Kanji list error"
-  },
-  "kanjiHanViet": "Âm Hán Việt",
-  "@kanjiHanViet": {
-    "description": "Reading label"
-  },
-  "kanjiOnyomi": "Âm On (音読み)",
-  "@kanjiOnyomi": {
-    "description": "Reading label"
-  },
-  "kanjiKunyomi": "Âm Kun (訓読み)",
-  "@kanjiKunyomi": {
-    "description": "Reading label"
-  },
-  "kanjiExample": "Ví dụ",
-  "@kanjiExample": {
-    "description": "Heading of the example word"
-  },
-  "kanjiPractice": "Luyện viết chữ này",
-  "@kanjiPractice": {
-    "description": "Opens the writing practice"
   },
   "notFoundTitle": "Không tìm thấy trang này",
   "@notFoundTitle": {
@@ -1950,6 +1907,692 @@
   },
   "zhReviewHintHanzi": "Gợi ý: hiện chữ",
   "@zhReviewHintHanzi": {
+    "description": "Button"
+  },
+  "jaCountMissing": "{count}, thiếu nét {strokes}",
+  "@jaCountMissing": {
+    "description": "Result of handwriting",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "jaCountExtra": "{count}, thừa {extra} nét",
+  "@jaCountExtra": {
+    "description": "Result of handwriting",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "extra": {
+        "type": "int"
+      }
+    }
+  },
+  "jaOrder": "Thứ tự",
+  "@jaOrder": {
+    "description": "Criterion of handwriting"
+  },
+  "jaOrderWrong": "Nét {strokes} chưa đúng lượt",
+  "@jaOrderWrong": {
+    "description": "Result of handwriting",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "jaDirection": "Hướng nét",
+  "@jaDirection": {
+    "description": "Criterion of handwriting"
+  },
+  "jaDirectionWrong": "Nét {strokes} ngược hướng",
+  "@jaDirectionWrong": {
+    "description": "Result of handwriting",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "jaShape": "Hình dạng",
+  "@jaShape": {
+    "description": "Criterion of handwriting"
+  },
+  "jaShapeRight": "Giống mẫu",
+  "@jaShapeRight": {
+    "description": "Result of handwriting"
+  },
+  "jaShapeWrong": "Nét {strokes} chưa giống",
+  "@jaShapeWrong": {
+    "description": "Result of handwriting",
+    "placeholders": {
+      "strokes": {
+        "type": "String"
+      }
+    }
+  },
+  "jaShapeOther": "Giống chữ {char} hơn",
+  "@jaShapeOther": {
+    "description": "Result of handwriting",
+    "placeholders": {
+      "char": {
+        "type": "String"
+      }
+    }
+  },
+  "jaAdviceMissing": "Xem lại nét {stroke}, rồi viết đủ {total} nét.",
+  "@jaAdviceMissing": {
+    "description": "Advice after writing",
+    "placeholders": {
+      "stroke": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jaAdviceExtra": "Chữ này chỉ có {total} nét. Nhấc bút ít hơn nhé.",
+  "@jaAdviceExtra": {
+    "description": "Advice after writing",
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jaAdviceOrder": "Viết các nét theo số thứ tự trên chữ mẫu.",
+  "@jaAdviceOrder": {
+    "description": "Advice after writing"
+  },
+  "jaAdviceDirection": "Nét {stroke} bắt đầu từ đầu có đánh số.",
+  "@jaAdviceDirection": {
+    "description": "Advice after writing",
+    "placeholders": {
+      "stroke": {
+        "type": "int"
+      }
+    }
+  },
+  "jaAdviceOther": "Đặt cạnh chữ {char} để thấy chỗ khác nhau.",
+  "@jaAdviceOther": {
+    "description": "Advice after writing",
+    "placeholders": {
+      "char": {
+        "type": "String"
+      }
+    }
+  },
+  "jaAdviceShape": "Nhìn độ cong và độ dài của nét {stroke} trên chữ mẫu.",
+  "@jaAdviceShape": {
+    "description": "Advice after writing",
+    "placeholders": {
+      "stroke": {
+        "type": "int"
+      }
+    }
+  },
+  "jaAdviceOffset": "Nét {stroke} đặt hơi lệch. Chữ vẫn đạt.",
+  "@jaAdviceOffset": {
+    "description": "Advice after writing",
+    "placeholders": {
+      "stroke": {
+        "type": "int"
+      }
+    }
+  },
+  "jaNotYet": "Chưa đúng, thử lại nhé",
+  "@jaNotYet": {
+    "description": "Verdict on handwriting"
+  },
+  "jaYours": "Chữ {char} bạn viết",
+  "@jaYours": {
+    "description": "Read out for a drawing",
+    "placeholders": {
+      "char": {
+        "type": "String"
+      }
+    }
+  },
+  "jaYourCharacter": "Chữ của bạn",
+  "@jaYourCharacter": {
+    "description": "Below a drawing"
+  },
+  "jaModelOf": "Chữ mẫu {char}",
+  "@jaModelOf": {
+    "description": "Read out for a drawing",
+    "placeholders": {
+      "char": {
+        "type": "String"
+      }
+    }
+  },
+  "jaModel": "Chữ mẫu",
+  "@jaModel": {
+    "description": "Below a drawing"
+  },
+  "jaModelStroke": "Chữ mẫu, xem nét {stroke}",
+  "@jaModelStroke": {
+    "description": "Below a drawing",
+    "placeholders": {
+      "stroke": {
+        "type": "int"
+      }
+    }
+  },
+  "jaOverlay": "Chồng hai chữ lên nhau",
+  "@jaOverlay": {
+    "description": "Switch"
+  },
+  "jaGlyphLabel": "Chữ {char}, {count} nét, có số thứ tự nét",
+  "@jaGlyphLabel": {
+    "description": "Read out for a drawing",
+    "placeholders": {
+      "char": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jaCanvasLabel": "Ô viết chữ {name}, đã viết {count} nét",
+  "@jaCanvasLabel": {
+    "description": "Read out for the canvas",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jaPlay": "Phát",
+  "@jaPlay": {
+    "description": "Button"
+  },
+  "jaPause": "Dừng",
+  "@jaPause": {
+    "description": "Button"
+  },
+  "jaStep": "Từng nét",
+  "@jaStep": {
+    "description": "Button"
+  },
+  "jaSlow": "Chậm",
+  "@jaSlow": {
+    "description": "Switch"
+  },
+  "jaNotLearned": "Chưa học. Viết đúng chữ này một lần thì chữ vào lịch ôn.",
+  "@jaNotLearned": {
+    "description": "State of a character"
+  },
+  "jaReadState": "Đọc: {state}",
+  "@jaReadState": {
+    "description": "State of a character",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "jaWriteState": "Viết: {state}",
+  "@jaWriteState": {
+    "description": "State of a character",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "jaStrokeSource": "Nét chữ: KanjiVG © Ulrich Apel, CC BY-SA 3.0.",
+  "@jaStrokeSource": {
+    "description": "Credit"
+  },
+  "jaScriptReview": "Ôn chữ",
+  "@jaScriptReview": {
+    "description": "Title"
+  },
+  "jaScriptDue": "Hôm nay: {counts}",
+  "@jaScriptDue": {
+    "description": "Characters to review by script",
+    "placeholders": {
+      "counts": {
+        "type": "String"
+      }
+    }
+  },
+  "jaScriptNext": "Chưa có chữ cần ôn. Chữ kế tiếp {when}.",
+  "@jaScriptNext": {
+    "description": "Review schedule",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "jaScriptNothing": "Chưa có chữ cần ôn",
+  "@jaScriptNothing": {
+    "description": "Title"
+  },
+  "jaScriptReviewIntro": "Học hoặc viết đúng chữ nào thì chữ đó vào lịch ôn.",
+  "@jaScriptReviewIntro": {
+    "description": "Before the first review"
+  },
+  "jaKnowKana": "Tôi đã biết Kana, cho tôi làm bài kiểm tra ngắn",
+  "@jaKnowKana": {
+    "description": "Button"
+  },
+  "jaChart": "Bảng chữ",
+  "@jaChart": {
+    "description": "Button"
+  },
+  "jaList": "Danh mục",
+  "@jaList": {
+    "description": "Button"
+  },
+  "jaLearnedBasic": "Đã học {count}/{total} chữ cơ bản",
+  "@jaLearnedBasic": {
+    "description": "Progress",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jaGroupBasic": "46 chữ cơ bản",
+  "@jaGroupBasic": {
+    "description": "Part of the chart"
+  },
+  "jaGroupVoiced": "Biến âm",
+  "@jaGroupVoiced": {
+    "description": "Part of the chart"
+  },
+  "jaGroupCombo": "Âm ghép",
+  "@jaGroupCombo": {
+    "description": "Part of the chart"
+  },
+  "jaGroupLoanword": "Âm từ mượn",
+  "@jaGroupLoanword": {
+    "description": "Part of the chart"
+  },
+  "jaPairs": "Kèm Hiragana cùng âm",
+  "@jaPairs": {
+    "description": "Switch"
+  },
+  "jaLoanwordNote": "Các âm này chỉ dùng để viết từ mượn. Dấu ー kéo dài nguyên âm đứng trước.",
+  "@jaLoanwordNote": {
+    "description": "Note on the chart"
+  },
+  "jaComboNote": "Âm ghép là một chữ cột i đi với ゃ, ゅ hoặc ょ viết nhỏ, đọc liền một nhịp.",
+  "@jaComboNote": {
+    "description": "Note on the chart"
+  },
+  "jaStartHere": "Bắt đầu ở đây: {row}",
+  "@jaStartHere": {
+    "description": "Above the first row",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "jaPracticeRow": "Luyện viết hàng {row}",
+  "@jaPracticeRow": {
+    "description": "Button",
+    "placeholders": {
+      "row": {
+        "type": "String"
+      }
+    }
+  },
+  "jaDetail": "Chi tiết",
+  "@jaDetail": {
+    "description": "Button"
+  },
+  "jaBackToChart": "Bảng {script}",
+  "@jaBackToChart": {
+    "description": "Button",
+    "placeholders": {
+      "script": {
+        "type": "String"
+      }
+    }
+  },
+  "jaBackToKanji": "Danh sách Kanji",
+  "@jaBackToKanji": {
+    "description": "Button"
+  },
+  "jaMnemonic": "Mẹo nhớ",
+  "@jaMnemonic": {
+    "description": "Heading"
+  },
+  "jaMadeOf": "Ghép từ hai chữ, chữ sau viết nhỏ hơn",
+  "@jaMadeOf": {
+    "description": "Heading"
+  },
+  "jaRivals": "Dễ nhầm với",
+  "@jaRivals": {
+    "description": "Heading"
+  },
+  "jaPracticeRivals": "Luyện viết các chữ này liền nhau",
+  "@jaPracticeRivals": {
+    "description": "Button"
+  },
+  "jaExampleWords": "Từ ví dụ",
+  "@jaExampleWords": {
+    "description": "Heading"
+  },
+  "jaLoanwords": "Từ mượn",
+  "@jaLoanwords": {
+    "description": "Heading"
+  },
+  "jaSameSound": "{script} cùng âm",
+  "@jaSameSound": {
+    "description": "Heading",
+    "placeholders": {
+      "script": {
+        "type": "String"
+      }
+    }
+  },
+  "jaNoteWo": "Đọc như お (o). Chỉ dùng làm trợ từ, gõ bằng wo.",
+  "@jaNoteWo": {
+    "description": "Note on a character"
+  },
+  "jaNoteHa": "Khi làm trợ từ thì đọc là wa.",
+  "@jaNoteHa": {
+    "description": "Note on a character"
+  },
+  "jaNoteHe": "Khi làm trợ từ thì đọc là e.",
+  "@jaNoteHe": {
+    "description": "Note on a character"
+  },
+  "jaNoteDi": "Đọc như じ. Ít gặp hơn じ nhiều.",
+  "@jaNoteDi": {
+    "description": "Note on a character"
+  },
+  "jaNoteDu": "Đọc như ず. Ít gặp hơn ず nhiều.",
+  "@jaNoteDu": {
+    "description": "Note on a character"
+  },
+  "jaKanjiLevelNote": "Xếp cấp theo LangLoop, JLPT không công bố danh sách Kanji chính thức.",
+  "@jaKanjiLevelNote": {
+    "description": "Note on the list"
+  },
+  "jaKanjiSearch": "Tìm Kanji",
+  "@jaKanjiSearch": {
+    "description": "Search field"
+  },
+  "jaKanjiNone": "Không thấy Kanji nào. Bạn tìm được bằng nghĩa, âm Hán Việt, romaji hoặc chính chữ đó.",
+  "@jaKanjiNone": {
+    "description": "Empty search"
+  },
+  "jaByLesson": "Theo bài",
+  "@jaByLesson": {
+    "description": "Grouping"
+  },
+  "jaByRadical": "Theo bộ thủ",
+  "@jaByRadical": {
+    "description": "Grouping"
+  },
+  "jaRadicalGroup": "Bộ {radical}",
+  "@jaRadicalGroup": {
+    "description": "Heading",
+    "placeholders": {
+      "radical": {
+        "type": "String"
+      }
+    }
+  },
+  "jaPracticeGroup": "Luyện viết nhóm này",
+  "@jaPracticeGroup": {
+    "description": "Button"
+  },
+  "jaNone": "Không có",
+  "@jaNone": {
+    "description": "A kanji without such a reading"
+  },
+  "jaLevel": "Cấp",
+  "@jaLevel": {
+    "description": "Label"
+  },
+  "jaWriteKana": "Viết chữ {romaji}",
+  "@jaWriteKana": {
+    "description": "What to write",
+    "placeholders": {
+      "romaji": {
+        "type": "String"
+      }
+    }
+  },
+  "jaWriteScript": "Viết chữ {script} {romaji}",
+  "@jaWriteScript": {
+    "description": "What to write",
+    "placeholders": {
+      "script": {
+        "type": "String"
+      },
+      "romaji": {
+        "type": "String"
+      }
+    }
+  },
+  "jaWriteKanji": "Viết Kanji {hanViet}: {meaning}",
+  "@jaWriteKanji": {
+    "description": "What to write",
+    "placeholders": {
+      "hanViet": {
+        "type": "String"
+      },
+      "meaning": {
+        "type": "String"
+      }
+    }
+  },
+  "jaStepWatch": "Xem nét",
+  "@jaStepWatch": {
+    "description": "Step of writing"
+  },
+  "jaStepTrace": "Tô theo",
+  "@jaStepTrace": {
+    "description": "Step of writing"
+  },
+  "jaStepWrite": "Tự viết",
+  "@jaStepWrite": {
+    "description": "Step of writing"
+  },
+  "jaWriteAgain": "Viết lại",
+  "@jaWriteAgain": {
+    "description": "Button"
+  },
+  "jaOneMoreTry": "Viết lại một lần",
+  "@jaOneMoreTry": {
+    "description": "Button"
+  },
+  "jaNextCharacter": "Chữ kế tiếp",
+  "@jaNextCharacter": {
+    "description": "Button"
+  },
+  "jaTiring": "Chữ này khó đấy. Bạn tô lại theo nét mờ, hoặc sang chữ khác, hôm khác quay lại cũng được.",
+  "@jaTiring": {
+    "description": "After several tries"
+  },
+  "jaTraceAgain": "Tô lại theo nét mờ",
+  "@jaTraceAgain": {
+    "description": "Button"
+  },
+  "jaTraced": "Tô xong rồi. Giờ thử viết mà không nhìn nét mờ.",
+  "@jaTraced": {
+    "description": "After tracing"
+  },
+  "jaStrokeOf": "Nét {index}/{total}",
+  "@jaStrokeOf": {
+    "description": "Progress",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jaUndo": "Hoàn tác",
+  "@jaUndo": {
+    "description": "Button"
+  },
+  "jaGhost": "Hiện nét mờ",
+  "@jaGhost": {
+    "description": "Switch"
+  },
+  "jaHintStroke": "Gợi ý nét",
+  "@jaHintStroke": {
+    "description": "Button"
+  },
+  "jaGrid": "Lưới",
+  "@jaGrid": {
+    "description": "Switch"
+  },
+  "jaSkip": "Bỏ qua",
+  "@jaSkip": {
+    "description": "Button"
+  },
+  "jaCannotWrite": "Không viết được lúc này",
+  "@jaCannotWrite": {
+    "description": "Button"
+  },
+  "jaSlipOrder": "Đó là nét {traced}. Tô nét {wanted} trước nhé.",
+  "@jaSlipOrder": {
+    "description": "After tracing",
+    "placeholders": {
+      "traced": {
+        "type": "int"
+      },
+      "wanted": {
+        "type": "int"
+      }
+    }
+  },
+  "jaSlipFar": "Tô sát nét mờ số {wanted} hơn một chút.",
+  "@jaSlipFar": {
+    "description": "After tracing",
+    "placeholders": {
+      "wanted": {
+        "type": "int"
+      }
+    }
+  },
+  "jaStrokesFailed": "Chưa tải được nét mẫu. Bạn cứ viết theo chữ bên dưới rồi tự so, LangLoop không chấm.",
+  "@jaStrokesFailed": {
+    "description": "Without stroke data"
+  },
+  "jaStrokesMissing": "Chữ này chưa có nét mẫu. Bạn cứ viết theo chữ bên dưới rồi tự so, LangLoop không chấm.",
+  "@jaStrokesMissing": {
+    "description": "Without stroke data"
+  },
+  "jaReviewNoStrokes": "Chưa tải được nét mẫu nên chưa chấm được chữ này. Chữ vẫn nằm trong lịch ôn.",
+  "@jaReviewNoStrokes": {
+    "description": "Without stroke data"
+  },
+  "jaPracticeDone": "Xong lượt luyện viết!",
+  "@jaPracticeDone": {
+    "description": "Title"
+  },
+  "jaWroteRight": "Viết đúng {count}/{total} chữ",
+  "@jaWroteRight": {
+    "description": "Result",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "jaScheduled": "Các chữ viết đúng đã vào lịch ôn đọc và viết, bắt đầu từ ngày mai.",
+  "@jaScheduled": {
+    "description": "Result"
+  },
+  "jaRewriteTitle": "Nên viết lại",
+  "@jaRewriteTitle": {
+    "description": "Heading"
+  },
+  "jaRewrite": "Viết lại {count} chữ",
+  "@jaRewrite": {
+    "description": "Button",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jaWriteLearned": "Luyện viết {count} chữ vừa học",
+  "@jaWriteLearned": {
+    "description": "Button after a lesson",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jaAskKana": "Đọc là gì?",
+  "@jaAskKana": {
+    "description": "Question"
+  },
+  "jaAskKanji": "Âm Hán Việt và nghĩa là gì?",
+  "@jaAskKanji": {
+    "description": "Question"
+  },
+  "jaTestTitle": "Bạn đã biết Kana?",
+  "@jaTestTitle": {
+    "description": "Title"
+  },
+  "jaTestIntro": "Đọc {count} chữ, nửa Hiragana, nửa Katakana. Đúng từ 18 chữ là bỏ qua được chặng Kana. Chưa đạt cũng không sao, bạn học từ hàng đầu tiên.",
+  "@jaTestIntro": {
+    "description": "Before the test",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "jaTestUnknown": "Tôi không biết chữ này",
+  "@jaTestUnknown": {
+    "description": "Button"
+  },
+  "jaTestPassed": "Bạn đọc tốt Kana rồi!",
+  "@jaTestPassed": {
+    "description": "Title"
+  },
+  "jaTestPassedBody": "Chặng Kana đã được tính là xong. Các chữ cơ bản sẽ vào lịch ôn dần trong bốn tuần để bạn không quên.",
+  "@jaTestPassedBody": {
+    "description": "Result"
+  },
+  "jaTestFailed": "Mình học Kana thêm một chút nhé",
+  "@jaTestFailed": {
+    "description": "Title"
+  },
+  "jaTestFailedBody": "Bạn cần đúng từ 18 chữ để bỏ qua chặng Kana. Lần sau đề sẽ khác.",
+  "@jaTestFailedBody": {
+    "description": "Result"
+  },
+  "jaTestAgain": "Làm lại với đề khác",
+  "@jaTestAgain": {
+    "description": "Button"
+  },
+  "jaOpenHiragana": "Mở bảng Hiragana",
+  "@jaOpenHiragana": {
     "description": "Button"
   }
 }

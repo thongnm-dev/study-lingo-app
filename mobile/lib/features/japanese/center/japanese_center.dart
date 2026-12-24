@@ -1,27 +1,37 @@
-import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
+import 'package:flutter/widgets.dart';
 
-import '../../../config/router/app_router.dart';
-import '../../../config/router/route_names.dart';
 import '../../../core/constants/app_icons.dart';
-import '../../../l10n/app_localizations.dart';
 import '../../center/presentation/center_menu.dart';
-import '../../center/presentation/widgets/center_tiles.dart';
 import '../study/japanese_library.dart';
 import '../study/japanese_pages.dart';
 import '../study/japanese_study.dart';
 import '../writing/domain/entities/japanese_script.dart';
+import '../writing/presentation/pages/kana_pages.dart';
+import '../writing/presentation/pages/kana_test_page.dart';
+import '../writing/presentation/pages/kanji_pages.dart';
+import '../writing/presentation/pages/script_review_page.dart';
+import '../writing/presentation/pages/writing_home.dart';
+import '../writing/presentation/pages/writing_practice_page.dart';
 
 /// Japanese center: the three scripts are the way in.
 final japaneseCenter = CenterMenu(
   lang: 'ja',
   levelsTitle: (l) => l.jaLevels,
-  home: (_) => const JapaneseScripts(),
+  home: (_) => const Column(
+    children: [ScriptReviewCard(onlyDue: true), JapaneseScripts()],
+  ),
   parseRoadmap: JapaneseRoadmap.fromJson,
   lessonRoute: 'lessons/:lesson',
   lesson: (ids) => JapaneseLessonPage(id: ids['lesson']!),
   practice: (id) => JapanesePracticePage(id: id),
   review: (_) => const JapaneseReviewPage(),
+  exercises: {
+    'writing/review': (_) => const ScriptReviewPage(),
+    'writing/test': (_) => const KanaTestPage(),
+    for (final script in JapaneseScript.values)
+      '${script.name}/practice': (query) =>
+          WritingPracticePage(script: script, chars: query['chars'] ?? ''),
+  },
   tabs: [
     CenterSection(
       slug: 'roadmap',
@@ -38,7 +48,7 @@ final japaneseCenter = CenterMenu(
       about: (l) => l.jaScriptHouse,
       icon: AppIcons.brush,
       selectedIcon: AppIcons.brushFilled,
-      body: (_) => const JapaneseScripts(),
+      body: (_) => const WritingHome(),
     ),
   ],
   more: [
@@ -46,10 +56,15 @@ final japaneseCenter = CenterMenu(
       CenterSection(
         slug: script.name,
         label: (_) => script.label,
-        about: (l) => _about(l, script),
+        about: (l) => l.jaScriptHouse,
         glyph: script.sample,
         group: (l) => l.jaScriptGroup,
-        open: (context) => _practise(context, script),
+        body: (_) => script == JapaneseScript.kanji
+            ? const KanjiList()
+            : KanaChart(script: script),
+        detail: (symbol) => script == JapaneseScript.kanji
+            ? KanjiDetail(symbol: symbol)
+            : KanaDetail(script: script, symbol: symbol),
       ),
     CenterSection(
       slug: 'grammar',
@@ -75,53 +90,3 @@ final japaneseCenter = CenterMenu(
     ),
   ],
 );
-
-String _about(AppLocalizations l, JapaneseScript script) => switch (script) {
-  JapaneseScript.hiragana => l.jaHiraganaAbout,
-  JapaneseScript.katakana => l.jaKatakanaAbout,
-  JapaneseScript.kanji => l.jaKanjiAbout,
-};
-
-/// Opens the writing practice that already exists for [script].
-void _practise(BuildContext context, JapaneseScript script) =>
-    script == JapaneseScript.kanji
-    ? context.push(RouteNames.japaneseKanjiList)
-    : context.push(
-        RouteNames.japaneseTracing,
-        extra: CharacterTracingArgs(script: script),
-      );
-
-/// The three scripts, each opening its writing practice.
-class JapaneseScripts extends StatelessWidget {
-  const JapaneseScripts({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return CenterCard(
-      title: l10n.jaScriptHouse,
-      children: [
-        TileGrid(
-          columns: 1,
-          tiles: [
-            for (final script in JapaneseScript.values)
-              CenterTile(
-                badge: Text(
-                  script.sample,
-                  locale: const Locale('ja'),
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w700,
-                    color: Theme.of(context).colorScheme.onPrimaryContainer,
-                  ),
-                ),
-                title: script.label,
-                about: _about(l10n, script),
-                onTap: () => _practise(context, script),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-}

@@ -6,16 +6,22 @@ import (
 	"math"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"github.com/google/uuid"
 	"github.com/open-spaced-repetition/go-fsrs/v4"
 )
 
-// Hai loại thẻ ôn. Chữ viết có lịch riêng và do đợt chữ viết làm.
+// Các loại thẻ ôn. Từ và mẫu câu ôn chung một phiên. Chữ viết có phiên riêng, với thẻ đọc và thẻ viết.
 const (
 	VocabCard   = "vocab"
 	GrammarCard = "grammar"
+	ReadCard    = "read"
+	WriteCard   = "write"
 )
+
+// RecallFacet là mặt nhớ nghĩa của từ và mẫu câu. Chữ viết dùng ReadCard và WriteCard làm mặt.
+const RecallFacet = "recall"
 
 // ErrBadReview là lỗi khi mức nhớ không nằm trong bốn mức.
 var ErrBadReview = errors.New("review rating must be between 1 and 4")
@@ -31,10 +37,24 @@ func CardKind(itemKind string) string {
 	return ""
 }
 
-// Card là thẻ ôn của một người cho một từ hoặc một mẫu câu.
+// Facets trả các mặt cần ôn của một mục học. Âm ghép như きゃ gồm hai chữ đã học viết riêng, nên chỉ ôn đọc.
+func Facets(itemKind, label string) []string {
+	switch {
+	case CardKind(itemKind) != "":
+		return []string{RecallFacet}
+	case !strings.HasSuffix(itemKind, "_kana") && !strings.HasSuffix(itemKind, "_kanji"):
+		return nil
+	case utf8.RuneCountInString(label) > 1:
+		return []string{ReadCard}
+	}
+	return []string{ReadCard, WriteCard}
+}
+
+// Card là thẻ ôn của một người cho một mặt của một mục học.
 type Card struct {
 	ID     uuid.UUID
 	ItemID uuid.UUID
+	Facet  string
 	// Stability là số ngày để khả năng nhớ giảm còn 90%. Bằng 0 khi chưa ôn lần nào.
 	Stability  float64
 	Difficulty float64
@@ -147,4 +167,34 @@ func (p ReviewPlan) Count(kind string) (n int) {
 		}
 	}
 	return n
+}
+
+// ScriptCards là thẻ đọc và thẻ viết của một chữ. nil nghĩa là chưa vào lịch ôn.
+type ScriptCards struct{ Read, Write *Card }
+
+// ErrBadHandwriting là lỗi khi kết quả viết thiếu thông tin hoặc mục học không phải chữ viết tay được.
+var ErrBadHandwriting = errors.New("malformed handwriting result")
+
+// Handwriting là kết quả viết một chữ, do thiết bị chấm.
+type Handwriting struct {
+	ID       uuid.UUID
+	ItemID   uuid.UUID
+	Passed   bool
+	UsedHint bool
+	// Tries là số lần đã viết chữ này trong lượt.
+	Tries             int16
+	Issues            []string
+	EvaluatorVersion  string
+	StrokeDataVersion string
+	WrittenAt         time.Time
+}
+
+// Waiver là kết quả kiểm tra để bỏ qua các bài đã biết.
+type Waiver struct {
+	Attempt        Attempt
+	Correct, Total int
+	Passed         bool
+	Units          []uuid.UUID
+	// Read là các chữ cần giữ trong lịch ôn đọc, theo thứ tự ôn.
+	Read []uuid.UUID
 }

@@ -3,6 +3,9 @@ import '../../../../../core/stroke/measure.dart';
 import '../../../../../core/stroke/stroke_templates.dart';
 import '../../../../../core/stroke/writing_result.dart';
 
+/// Sent with every result, so that old ones can be told apart.
+const japaneseScorerVersion = 'ja-0.1';
+
 // Trial thresholds (docs trial 0.2), tuned on simulated writers only.
 const _reorderGain = 0.05;
 const _reversedGain = 0.04;
@@ -12,31 +15,15 @@ const _maxLength = 2.2;
 const _rivalMargin = 0.004;
 const _maxOffset = 0.12;
 
-/// Easily confused characters, told apart by which model fits better.
-const _lookalikes = {
-  'シ': ['ツ'],
-  'ツ': ['シ'],
-  'ソ': ['ン'],
-  'ン': ['ソ'],
-  'ね': ['わ', 'れ'],
-  'れ': ['わ'],
-  'わ': ['れ'],
-  'ぬ': ['め'],
-  'め': ['ぬ'],
-  'さ': ['ち'],
-  'ち': ['さ'],
-  '本': ['未'],
-  '未': ['末'],
-  '末': ['未'],
-};
-
-/// Scores one Japanese character (kana or kanji). [char] must be in [templates]. Must give the same verdicts as `stroke-ja` on the web.
+/// Scores one Japanese character (kana or kanji) against its [template].
+/// [rivals] are the models of characters it is confused with. Must give the
+/// same verdicts as `stroke-ja` on the web.
 WritingResult scoreJapanese(
-  String char,
   List<Stroke> written,
-  StrokeTemplates templates,
+  List<Stroke> template,
+  StrokeTemplates rivals,
 ) {
-  final m = measure(written, templates[char]!);
+  final m = measure(written, template);
   final issues = <WritingIssue>[
     if (m.missing.isNotEmpty)
       WritingIssue(WritingIssueKind.missing, template: m.missing),
@@ -64,8 +51,8 @@ WritingResult scoreJapanese(
 
   var closest = m.fit - _rivalMargin;
   String? lookalike;
-  for (final other in _lookalikes[char] ?? const <String>[]) {
-    final fit = measure(written, templates[other]!).fit;
+  for (final MapEntry(key: other, value: strokes) in rivals.entries) {
+    final fit = measure(written, strokes).fit;
     if (fit < closest) {
       closest = fit;
       lookalike = other;

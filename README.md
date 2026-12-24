@@ -1,6 +1,6 @@
 # LangLoop
 
-Nền tảng học tiếng Anh, tiếng Nhật và tiếng Trung. Đã xong đợt M1 (tài khoản, chọn ngôn ngữ, khung điều hướng), M2 (lộ trình, màn học, tiến độ, nhập bài học) và M3 (tra cứu ngữ pháp và từ vựng, ôn ngắt quãng) của MVP. Các mục làm ở đợt sau ghi rõ "đang được xây".
+Nền tảng học tiếng Anh, tiếng Nhật và tiếng Trung. Đã xong đợt M1 (tài khoản, chọn ngôn ngữ, khung điều hướng), M2 (lộ trình, màn học, tiến độ, nhập bài học), M3 (tra cứu ngữ pháp và từ vựng, ôn ngắt quãng) và M4 (Kana, Kanji và luyện viết tiếng Nhật) của MVP. Các mục làm ở đợt sau ghi rõ "đang được xây".
 
 | Thư mục | Nội dung |
 |---|---|
@@ -93,11 +93,13 @@ Mỗi bước học được lưu trên máy trước rồi mới gửi đi. Bà
 Web chấm bằng TypeScript (`web/packages/stroke-*`), app chấm bằng Dart (`mobile/lib/core/stroke` và `chinese_stroke_scorer.dart`, `japanese_stroke_scorer.dart`). Khi sửa thuật toán hay ngưỡng, sửa cả hai bên rồi xuất lại ca kiểm thử chung:
 
 ```bash
-node web/tools/stroke-trial/export-cases.ts mobile/test/fixtures/stroke_cases.json
+node web/tools/stroke-trial/export-cases.ts mobile/test/fixtures/stroke_cases.json mobile/test/fixtures/trace_cases.json
 ```
 
 `flutter test` báo lỗi nếu hai bản cho kết quả khác nhau.
 
 ## Dữ liệu nét
 
-`web/packages/stroke-ja/data/trial.json` lấy từ KanjiVG (CC BY-SA 3.0), `web/packages/stroke-zh/data/trial.json` lấy từ Hanzi Writer Data (Arphic Public License). Chỉ dùng để thử nghiệm cho tới khi có ý kiến pháp lý (việc 0.3 trong roadmap).
+Web và app lấy nét chữ Nhật từ máy chủ (`GET /v1/ja/strokes`), không đóng gói sẵn. Dữ liệu nằm ở `backend/internal/modules/langja/strokes/strokes.json`, gồm Kana và 125 chữ Kanji, lấy từ KanjiVG (CC BY-SA 3.0). Trang nào hiện nét chữ phải ghi nguồn. Tạo lại bằng `web/tools/stroke-trial/build-data.py`.
+
+`web/packages/stroke-ja/data/trial.json` cũng lấy từ KanjiVG, `web/packages/stroke-zh/data/trial.json` lấy từ Hanzi Writer Data (Arphic Public License). Chỉ dùng để thử nghiệm cho tới khi có ý kiến pháp lý (việc 0.3 trong roadmap).

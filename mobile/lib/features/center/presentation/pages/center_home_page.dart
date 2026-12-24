@@ -127,7 +127,7 @@ class _Hero extends StatelessWidget {
               foregroundColor: theme.colorScheme.onPrimaryContainer,
             ),
             onPressed: error != null
-                ? cubit.load
+                ? context.read<SyncCubit>().changed
                 : next != null
                 ? () => context.push(next.path)
                 : () => context.go(RouteNames.centerSection(lang, 'roadmap')),
