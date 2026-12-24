@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
+import '../../../../core/session/session_keys.dart';
 import '../../domain/entities/auth_user.dart';
 import '../../domain/repositories/auth_repository.dart';
 import 'api_guard.dart';
@@ -12,9 +13,6 @@ import 'api_guard.dart';
 /// Keychain (iOS) or Keystore-encrypted storage (Android).
 class ApiAuthRepository implements AuthRepository {
   ApiAuthRepository(this._dio, this._storage, {required this.platform});
-
-  static const _tokenKey = 'session_token';
-  static const _userKey = 'session_user';
 
   final Dio _dio;
   final FlutterSecureStorage _storage;
@@ -79,8 +77,9 @@ class ApiAuthRepository implements AuthRepository {
   @override
   Future<AuthUser?> restoreSession() async {
     try {
-      final saved = await _storage.read(key: _userKey);
-      if (saved == null || await _storage.read(key: _tokenKey) == null) {
+      final saved = await _storage.read(key: SessionKeys.user);
+      if (saved == null ||
+          await _storage.read(key: SessionKeys.token) == null) {
         return null;
       }
       return _user(jsonDecode(saved) as Map<String, dynamic>);
@@ -94,7 +93,7 @@ class ApiAuthRepository implements AuthRepository {
 
   @override
   Future<bool> isSessionActive() async {
-    final token = await _storage.read(key: _tokenKey);
+    final token = await _storage.read(key: SessionKeys.token);
     if (token == null) return false;
     try {
       await _dio.get<void>('/v1/me', options: _bearer(token));
@@ -102,14 +101,16 @@ class ApiAuthRepository implements AuthRepository {
     } on DioException catch (e) {
       if (e.response?.statusCode != 401) return true;
       // The user may have signed in again while this request was running.
-      if (await _storage.read(key: _tokenKey) == token) await _clearSession();
+      if (await _storage.read(key: SessionKeys.token) == token) {
+        await _clearSession();
+      }
       return false;
     }
   }
 
   @override
   Future<void> signOut() async {
-    final token = await _storage.read(key: _tokenKey);
+    final token = await _storage.read(key: SessionKeys.token);
     await _clearSession();
     if (token == null) return;
     await guardApi(
@@ -119,14 +120,18 @@ class ApiAuthRepository implements AuthRepository {
 
   Future<AuthUser> _saveSession(Map<String, dynamic> session) async {
     final user = session['user'] as Map<String, dynamic>;
-    await _storage.write(key: _tokenKey, value: session['token'] as String);
-    await _storage.write(key: _userKey, value: jsonEncode(user));
+    await _storage.write(
+      key: SessionKeys.token,
+      value: session['token'] as String,
+    );
+    await _storage.write(key: SessionKeys.user, value: jsonEncode(user));
     return _user(user);
   }
 
   Future<void> _clearSession() async {
-    await _storage.delete(key: _tokenKey);
-    await _storage.delete(key: _userKey);
+    for (final key in SessionKeys.all) {
+      await _storage.delete(key: key);
+    }
   }
 
   static Options _bearer(String token) =>

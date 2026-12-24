@@ -1,159 +1,132 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
+import 'package:study_lingo/app/app.dart';
 import 'package:study_lingo/config/di/service_locator.dart';
+import 'package:study_lingo/config/router/app_router.dart';
 import 'package:study_lingo/config/router/route_names.dart';
 import 'package:study_lingo/features/auth/presentation/pages/login_page.dart';
-import 'package:study_lingo/features/reminders/presentation/pages/reminders_page.dart';
-import 'package:study_lingo/features/settings/domain/entities/app_theme_mode.dart';
 import 'package:study_lingo/features/settings/presentation/bloc/locale_cubit.dart';
-import 'package:study_lingo/features/settings/presentation/bloc/theme_cubit.dart';
-import 'package:study_lingo/features/settings/presentation/pages/settings_page.dart';
 
 import '../../helpers/test_di.dart';
-import '../../helpers/test_router.dart';
 
 void main() {
   setUp(useTestServiceLocator);
 
-  // "Cài đặt thông báo" routes to RemindersPage; "Ngôn ngữ" opens the
-  // language picker as a bottom sheet (AppBottomSheet) instead of a route.
-  // Both resolve their dependencies through GetIt. The display-language
-  // LocaleCubit is the app-wide singleton so we wrap SettingsPage with a
-  // BlocProvider.value pointing at that same instance. The test router wires
-  // the destinations Settings can push, plus an /auth landing for the
-  // logout flow.
-  Widget host() => MultiBlocProvider(
-    providers: [
-      BlocProvider<LocaleCubit>.value(value: getIt<LocaleCubit>()),
-      BlocProvider<ThemeCubit>.value(value: getIt<ThemeCubit>()),
-    ],
-    child: materialAppRouter(
-      router: buildTestRouter(
-        home: const SettingsPage(),
-        extraRoutes: [
-          GoRoute(
-            path: RouteNames.reminders,
-            builder: (_, _) => const RemindersPage(),
-          ),
-          GoRoute(path: RouteNames.auth, builder: (_, _) => const LoginPage()),
-        ],
-      ),
-    ),
-  );
+  Future<void> open(WidgetTester tester, String path) async {
+    tester.view.physicalSize = const Size(400, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await signInForTest();
+    appRouter.go(path);
+    await tester.pumpWidget(const StudyLingoApp());
+    await tester.pumpAndSettle();
+  }
 
-  testWidgets('lists every section and tile', (tester) async {
-    await tester.pumpWidget(host());
+  MaterialApp app(WidgetTester tester) =>
+      tester.widget(find.byType(MaterialApp));
 
-    // Section titles.
-    expect(find.text('Giao diện & ngôn ngữ'), findsOneWidget);
-    // "Thông báo" doubles as the notifications section title.
-    expect(find.text('Thông báo'), findsOneWidget);
+  testWidgets('saves the theme and text size to the account', (tester) async {
+    await open(tester, RouteNames.settings);
+    expect(app(tester).themeMode, ThemeMode.system);
 
-    // Tile labels (the first batch is on-screen by default).
-    expect(find.text('Ngôn ngữ'), findsOneWidget);
-    expect(find.text('Chế độ tối'), findsOneWidget);
-    expect(find.text('Cài đặt thông báo'), findsOneWidget);
-    expect(find.text('Email tổng kết'), findsOneWidget);
+    await tester.tap(find.text('Giao diện'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tối'));
+    await tester.pumpAndSettle();
+    expect(app(tester).themeMode, ThemeMode.dark);
+    expect(fakeAccount.current.settings.theme, ThemeMode.dark);
 
-    // The "Khác" section + logout sit below the fold on the test surface;
-    // scroll the list to bring them into view before asserting.
-    await tester.scrollUntilVisible(
-      find.text('Đăng xuất'),
-      200,
-      scrollable: find.descendant(
-        of: find.byType(ListView),
-        matching: find.byType(Scrollable),
-      ),
-    );
-    expect(find.text('Khác'), findsOneWidget);
-    expect(find.text('Chính sách bảo mật'), findsOneWidget);
-    expect(find.text('Điều khoản dịch vụ'), findsOneWidget);
-    expect(find.text('Đánh giá ứng dụng'), findsOneWidget);
-    expect(find.text('Đăng xuất'), findsOneWidget);
+    await tester.tap(find.text('Cỡ chữ'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Rất lớn'));
+    await tester.pumpAndSettle();
+    final text = tester.element(find.text('Cỡ chữ'));
+    expect(MediaQuery.textScalerOf(text).scale(16), 20);
   });
 
-  testWidgets('the language tile shows the current language as trailing', (
+  testWidgets('keeps the old value when saving fails', (tester) async {
+    await open(tester, RouteNames.settings);
+    fakeAccount.offline = true;
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Switch>(find.byType(Switch)).value, isFalse);
+    expect(find.text('Không kết nối được máy chủ.'), findsOneWidget);
+  });
+
+  testWidgets('hides a language after a confirmation and shows it again', (
     tester,
   ) async {
-    await tester.pumpWidget(host());
-
-    // Default locale is Vietnamese — the language row shows its autonym.
-    expect(find.text('Tiếng Việt'), findsOneWidget);
-  });
-
-  testWidgets('"Cài đặt thông báo" opens the reminders screen', (tester) async {
-    await tester.pumpWidget(host());
-
-    await tester.tap(find.text('Cài đặt thông báo'));
+    await open(tester, RouteNames.settings);
+    await tester.tap(find.text('Ẩn').first);
     await tester.pumpAndSettle();
-
-    expect(find.byType(RemindersPage), findsOneWidget);
+    expect(find.text('Ẩn Tiếng Anh?'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, 'Ẩn').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Đang ẩn, mục tiêu vẫn được giữ'), findsOneWidget);
+    await tester.tap(find.text('Hiện lại'));
+    await tester.pumpAndSettle();
+    expect(find.text('Đang ẩn, mục tiêu vẫn được giữ'), findsNothing);
   });
 
-  testWidgets('"Ngôn ngữ" opens the language picker as a bottom sheet', (
+  testWidgets('picking a display language re-localizes the app', (
     tester,
   ) async {
-    await tester.pumpWidget(host());
-
-    await tester.tap(find.text('Ngôn ngữ'));
+    await open(tester, RouteNames.settings);
+    await tester.tap(find.text('Ngôn ngữ hiển thị'));
     await tester.pumpAndSettle();
-
-    expect(find.byType(BottomSheet), findsOneWidget);
-    expect(find.text('English'), findsOneWidget);
-    expect(find.text('日本語'), findsOneWidget);
-    // "Tiếng Việt" now appears twice: the settings row's trailing label and
-    // the picker's own entry.
-    expect(find.text('Tiếng Việt'), findsNWidgets(2));
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+    expect(getIt<LocaleCubit>().state.code, 'en');
+    expect(find.text('Text size'), findsOneWidget);
   });
 
-  testWidgets(
-    'picking a language in the sheet re-localizes the UI and closes it',
-    (tester) async {
-      await tester.pumpWidget(host());
-
-      await tester.tap(find.text('Ngôn ngữ'));
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('English'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(BottomSheet), findsNothing);
-      expect(getIt<LocaleCubit>().state.code, 'en');
-    },
-  );
-
-  testWidgets('the dark-mode switch toggles the theme cubit', (tester) async {
-    await tester.pumpWidget(host());
-
-    final cubit = getIt<ThemeCubit>();
-    expect(cubit.state, AppThemeMode.light);
-
-    // The dark-mode switch is the first Switch in document order — the
-    // email-summary switch sits in the next section below it.
-    await tester.tap(find.byType(Switch).first);
-    await tester.pumpAndSettle();
-    expect(cubit.state, AppThemeMode.dark);
-
-    await tester.tap(find.byType(Switch).first);
-    await tester.pumpAndSettle();
-    expect(cubit.state, AppThemeMode.light);
-  });
-
-  testWidgets('"Đăng xuất" resets to the auth screen', (tester) async {
-    // The settings page is longer than the default test surface, so give it
-    // more vertical room so the logout tile is fully on-screen and tappable.
-    await tester.binding.setSurfaceSize(const Size(800, 1200));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-
-    await tester.pumpWidget(host());
-    await tester.pumpAndSettle();
-
+  testWidgets('signs out after a confirmation', (tester) async {
+    await open(tester, RouteNames.settings);
     await tester.tap(find.text('Đăng xuất'));
     await tester.pumpAndSettle();
-
+    await tester.tap(find.widgetWithText(TextButton, 'Đăng xuất'));
+    await tester.pumpAndSettle();
     expect(find.byType(LoginPage), findsOneWidget);
-    expect(find.byType(SettingsPage), findsNothing);
+  });
+
+  testWidgets('changes the password and signs out other devices', (
+    tester,
+  ) async {
+    await open(tester, RouteNames.security);
+    expect(find.text('Trình duyệt Web'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).at(0), 'sai');
+    await tester.enterText(find.byType(TextField).at(1), 'mat-khau-2');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Đổi mật khẩu'));
+    await tester.pumpAndSettle();
+    expect(find.text('Mật khẩu hiện tại chưa đúng.'), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField).at(0), 'mat-khau-1');
+    await tester.pump();
+    await tester.tap(find.widgetWithText(FilledButton, 'Đổi mật khẩu'));
+    await tester.pumpAndSettle();
+    expect(fakeAccount.password, 'mat-khau-2');
+    expect(find.text('Trình duyệt Web'), findsNothing);
+  });
+
+  testWidgets('signs out one other device', (tester) async {
+    await open(tester, RouteNames.security);
+    await tester.tap(find.text('Đăng xuất'));
+    await tester.pumpAndSettle();
+    expect(find.text('Trình duyệt Web'), findsNothing);
+    expect(find.text('App trên Android'), findsOneWidget);
+  });
+
+  testWidgets('renames the user', (tester) async {
+    await open(tester, RouteNames.profile);
+    await tester.tap(find.byTooltip('Chỉnh sửa hồ sơ'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), '  Thu An ');
+    await tester.pump();
+    await tester.tap(find.text('Lưu thay đổi'));
+    await tester.pumpAndSettle();
+    expect(find.text('Thu An'), findsOneWidget);
+    expect(fakeAccount.current.displayName, 'Thu An');
   });
 }

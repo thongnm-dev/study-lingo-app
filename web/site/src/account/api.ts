@@ -1,4 +1,16 @@
-export interface User { id: string; email: string; displayName: string }
+import type { Lang } from "../centers/languages";
+
+export interface Settings { theme: "system" | "light" | "dark"; textSize: "medium" | "large" | "xlarge"; reduceMotion: boolean }
+export interface User { id: string; email: string; displayName: string; timezone: string; settings: Settings }
+export interface ProfileChange { displayName?: string; timezone?: string; settings?: Partial<Settings> }
+export interface Device { id: string; platform: "web" | "ios" | "android"; current: boolean; createdAt: string; lastSeenAt: string }
+
+export type Reason = "travel" | "work" | "exam" | "hobby";
+export interface Enrollment {
+  lang: Lang; level: string; reason?: Reason; dailyMinutes: number; knowsKana: boolean; hidden: boolean; lastOpenedAt: string | null;
+}
+export type EnrollmentChange = Partial<Pick<Enrollment, "level" | "reason" | "dailyMinutes" | "knowsKana" | "hidden">>;
+export interface Language { lang: Lang; nameVi: string; levels: { code: string; open: boolean }[] }
 
 /** Lỗi có lời nhắn hiện được cho người dùng. fields là lỗi theo từng ô nhập. */
 export class ApiError extends Error {
@@ -40,6 +52,14 @@ export const api = {
     call<{ resetToken: string }>("POST", "/auth/password/verify", { verificationToken, code }),
   resetPassword: (resetToken: string, password: string) =>
     call<null>("POST", "/auth/password/reset", { resetToken, password }),
+  updateMe: (change: ProfileChange) => call<User>("PATCH", "/me", change),
+  changePassword: (currentPassword: string, password: string) => call<null>("POST", "/me/password", { currentPassword, password }),
+  devices: async () => (await call<{ items: Device[] }>("GET", "/me/sessions")).items,
+  revokeDevice: (id: string) => call<null>("DELETE", `/me/sessions/${id}`),
+  languages: async () => (await call<{ items: Language[] }>("GET", "/languages")).items,
+  enrollments: async () => (await call<{ items: Enrollment[] }>("GET", "/enrollments")).items,
+  saveEnrollment: (lang: Lang, change: EnrollmentChange) => call<Enrollment>("PUT", `/enrollments/${lang}`, change),
+  openCenter: (lang: Lang) => call<null>("POST", `/enrollments/${lang}/open`),
   /** null khi chưa đăng nhập. */
   me: () => call<User>("GET", "/me").catch((e: unknown) => {
     if (e instanceof ApiError && e.status === 401) return null;

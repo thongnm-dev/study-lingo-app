@@ -27,6 +27,9 @@ const (
 	// MaxCodeAttempts là số lần nhập mã tối đa cho một lần gửi.
 	MaxCodeAttempts = 5
 	sessionTTL      = 30 * 24 * time.Hour
+	renewAfter      = 24 * time.Hour
+	// defaultTimezone trùng với giá trị mặc định của identity.user_account.
+	defaultTimezone = "Asia/Ho_Chi_Minh"
 	// termsVersion là bản nháp. Đổi khi có điều khoản đã qua pháp lý.
 	termsVersion = "draft-1"
 
@@ -104,7 +107,9 @@ func (s *Service) VerifyEmail(ctx context.Context, token, code string, platform 
 		}); err != nil {
 			return fmt.Errorf("create consents: %w", err)
 		}
-		session, err = startSession(ctx, q, domain.User{ID: id, Email: pending.Email, DisplayName: name}, platform)
+		session, err = startSession(ctx, q, domain.User{
+			ID: id, Email: pending.Email, DisplayName: name, Timezone: defaultTimezone, Settings: domain.DefaultSettings(),
+		}, platform)
 		return err
 	})
 	var pgErr *pgconn.PgError
@@ -138,7 +143,13 @@ func (s *Service) Login(ctx context.Context, email, password, ip string, platfor
 	if !found || !match {
 		return domain.Session{}, domain.ErrInvalidCredentials
 	}
-	return startSession(ctx, s.q, domain.User{ID: account.ID, Email: account.Email, DisplayName: account.DisplayName}, platform)
+	settings, err := decodeSettings(account.Settings)
+	if err != nil {
+		return domain.Session{}, err
+	}
+	return startSession(ctx, s.q, domain.User{
+		ID: account.ID, Email: account.Email, DisplayName: account.DisplayName, Timezone: account.Timezone, Settings: settings,
+	}, platform)
 }
 
 // ForgotPassword gửi mã đặt lại nếu email có tài khoản. Kết quả trả về giống nhau trong cả hai trường hợp.
@@ -206,16 +217,29 @@ func (s *Service) ResetPassword(ctx context.Context, token, password string) err
 	})
 }
 
-// Authenticate trả người dùng của phiên.
-func (s *Service) Authenticate(ctx context.Context, token string) (domain.User, error) {
+// Authenticate trả phiên và người dùng. Phiên còn dùng thì tự gia hạn, mỗi ngày nhiều nhất một lần.
+func (s *Service) Authenticate(ctx context.Context, token string) (domain.ActiveSession, error) {
 	row, err := s.q.SessionUser(ctx, hashToken(token))
 	if errors.Is(err, pgx.ErrNoRows) {
-		return domain.User{}, domain.ErrNoSession
+		return domain.ActiveSession{}, domain.ErrNoSession
 	}
 	if err != nil {
-		return domain.User{}, fmt.Errorf("load session: %w", err)
+		return domain.ActiveSession{}, fmt.Errorf("load session: %w", err)
 	}
-	return domain.User{ID: row.ID, Email: row.Email, DisplayName: row.DisplayName}, nil
+	settings, err := decodeSettings(row.Settings)
+	if err != nil {
+		return domain.ActiveSession{}, err
+	}
+	session := domain.ActiveSession{ID: row.SessionID, ExpiresAt: row.ExpiresAt, User: domain.User{
+		ID: row.ID, Email: row.Email, DisplayName: row.DisplayName, Timezone: row.Timezone, Settings: settings,
+	}}
+	if time.Until(row.ExpiresAt) < sessionTTL-renewAfter {
+		session.ExpiresAt, session.Renewed = time.Now().Add(sessionTTL), true
+		if err := s.q.RenewSession(ctx, repository.RenewSessionParams{ID: row.SessionID, ExpiresAt: session.ExpiresAt}); err != nil {
+			return domain.ActiveSession{}, fmt.Errorf("renew session: %w", err)
+		}
+	}
+	return session, nil
 }
 
 // Logout thu hồi phiên, có hiệu lực ngay ở yêu cầu kế tiếp.

@@ -2,245 +2,350 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../app/session_restore.dart';
 import '../../../../config/di/service_locator.dart';
 import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/current_user.dart';
+import '../../../../core/session/language_names.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../../core/widgets/app_bottom_sheet.dart';
+import '../../../../core/widgets/mascot.dart';
+import '../../../../core/widgets/page_body.dart';
+import '../../../../core/widgets/show_message.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../account/domain/entities/account.dart';
+import '../../../account/domain/entities/enrollment.dart';
+import '../../../account/presentation/bloc/account_cubit.dart';
 import '../../../auth/domain/usecases/sign_out.dart';
 import '../../../catalog/domain/entities/app_language.dart';
 import '../bloc/locale_cubit.dart';
-import '../bloc/theme_cubit.dart';
 
-/// Settings hub opened from the profile screen's gear button. Grouped into
-/// three sections (Giao diện & ngôn ngữ / Thông báo / Khác) styled after the
-/// share_expenses settings page. The dark-mode switch is backed by
-/// [ThemeCubit]; the email-summary switch is still a local-only placeholder.
-class SettingsPage extends StatefulWidget {
+/// Settings, opened from the profile. Account changes are saved at once; when
+/// that fails the old value stays and a message explains why.
+class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
   @override
-  State<SettingsPage> createState() => _SettingsPageState();
-}
-
-class _SettingsPageState extends State<SettingsPage> {
-  bool _emailSummary = false;
-
-  @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
+    final cubit = context.watch<AccountCubit>();
+    final account = cubit.state.account;
     final language = context.watch<LocaleCubit>().state;
-    final themeMode = context.watch<ThemeCubit>().state;
+    // Gone for a moment while signing out.
+    if (account == null) return const Scaffold();
+    final settings = account.settings;
+    final themes = {
+      ThemeMode.system: l10n.themeSystem,
+      ThemeMode.light: l10n.themeLight,
+      ThemeMode.dark: l10n.themeDark,
+    };
+    final sizes = {
+      TextSize.medium: l10n.textMedium,
+      TextSize.large: l10n.textLarge,
+      TextSize.xlarge: l10n.textXlarge,
+    };
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
+      body: PageBody(
         children: [
-          _SectionTitle(l10n.settingsSectionAppearanceLanguage),
-          const SizedBox(height: 12),
           _Group(
+            title: l10n.settingsAccount,
             children: [
+              _NavTile(
+                icon: AppIcons.lock,
+                label: l10n.settingsSecurity,
+                note: account.email,
+                onTap: () => context.push(RouteNames.security),
+              ),
+              _TimezoneTile(timezone: account.timezone),
+            ],
+          ),
+          _Group(
+            title: l10n.settingsDisplay,
+            children: [
+              _NavTile(
+                icon: AppIcons.darkMode,
+                label: l10n.settingsTheme,
+                note: themes[settings.theme],
+                onTap: () => _choose(
+                  context,
+                  title: l10n.settingsTheme,
+                  options: themes,
+                  selected: settings.theme,
+                  onSelected: (v) =>
+                      trySave(context, () => cubit.update(theme: v)),
+                ),
+              ),
+              _NavTile(
+                icon: AppIcons.textSize,
+                label: l10n.settingsTextSize,
+                note: sizes[settings.textSize],
+                onTap: () => _choose(
+                  context,
+                  title: l10n.settingsTextSize,
+                  options: sizes,
+                  selected: settings.textSize,
+                  onSelected: (v) =>
+                      trySave(context, () => cubit.update(textSize: v)),
+                ),
+              ),
+              SwitchListTile(
+                secondary: const Icon(AppIcons.motion),
+                title: Text(l10n.settingsReduceMotion),
+                value: settings.reduceMotion,
+                onChanged: (v) =>
+                    trySave(context, () => cubit.update(reduceMotion: v)),
+              ),
               _NavTile(
                 icon: AppIcons.language,
-                iconColor: AppColors.settingsLanguage,
-                label: l10n.settingsLanguageRow,
-                trailing: language.nativeLabel,
-                onTap: () => _showLanguagePicker(context),
-              ),
-              _SwitchTile(
-                icon: AppIcons.darkMode,
-                iconColor: theme.colorScheme.onSurface,
-                label: l10n.settingsDarkMode,
-                subtitle: l10n.settingsDarkModeSubtitle,
-                value: themeMode.isDark,
-                onChanged: (_) => context.read<ThemeCubit>().toggle(),
+                label: l10n.settingsLanguage,
+                note: language.nativeLabel,
+                onTap: () => _choose(
+                  context,
+                  title: l10n.settingsLanguage,
+                  options: {
+                    for (final l in getIt<List<AppLanguage>>())
+                      l: l.nativeLabel,
+                  },
+                  selected: language,
+                  onSelected: context.read<LocaleCubit>().select,
+                ),
               ),
             ],
           ),
-          const SizedBox(height: 24),
-          _SectionTitle(l10n.settingsNotifications),
-          const SizedBox(height: 12),
           _Group(
+            title: l10n.settingsMyLanguages,
             children: [
-              _NavTile(
-                icon: AppIcons.notifications,
-                iconColor: AppColors.streak,
-                label: l10n.settingsNotificationSettings,
-                subtitle: l10n.settingsNotificationSettingsSubtitle,
-                onTap: () => context.push(RouteNames.reminders),
-              ),
-              _SwitchTile(
-                icon: AppIcons.email,
-                iconColor: AppColors.settingsEmail,
-                label: l10n.settingsEmailSummary,
-                subtitle: l10n.settingsEmailSummarySubtitle,
-                value: _emailSummary,
-                onChanged: (v) => setState(() => _emailSummary = v),
-              ),
+              for (final lang in learningLanguages)
+                if (cubit.state.enrollment(lang) case final e?)
+                  _LanguageTile(enrollment: e),
+              if (cubit.state.allEnrollments.length < learningLanguages.length)
+                _NavTile(
+                  icon: AppIcons.add,
+                  label: l10n.addLanguage,
+                  onTap: () => context.push(RouteNames.chooseLanguage),
+                ),
             ],
           ),
-          const SizedBox(height: 24),
-          _SectionTitle(l10n.settingsSectionOther),
-          const SizedBox(height: 12),
           _Group(
+            title: l10n.settingsSectionOther,
             children: [
-              _NavTile(
-                icon: AppIcons.shield,
-                iconColor: AppColors.settingsPrivacy,
-                label: l10n.settingsPrivacyPolicy,
-                onTap: () => context.push(
-                  RouteNames.settingsPlaceholder,
-                  extra: SettingsPlaceholderArgs(
-                    title: l10n.settingsPrivacyPolicy,
-                    icon: AppIcons.shield,
+              for (final (icon, title) in [
+                (AppIcons.shield, l10n.settingsPrivacyPolicy),
+                (AppIcons.fileText, l10n.settingsTermsOfService),
+              ])
+                _NavTile(
+                  icon: icon,
+                  label: title,
+                  onTap: () => context.push(
+                    RouteNames.settingsPlaceholder,
+                    extra: SettingsPlaceholderArgs(title: title, icon: icon),
                   ),
                 ),
-              ),
-              _NavTile(
-                icon: AppIcons.fileText,
-                iconColor: theme.colorScheme.onSurfaceVariant,
-                label: l10n.settingsTermsOfService,
-                onTap: () => context.push(
-                  RouteNames.settingsPlaceholder,
-                  extra: SettingsPlaceholderArgs(
-                    title: l10n.settingsTermsOfService,
-                    icon: AppIcons.fileText,
-                  ),
-                ),
-              ),
-              _NavTile(
-                icon: AppIcons.starOutline,
-                iconColor: AppColors.settingsRate,
-                label: l10n.settingsRateApp,
-                onTap: () => context.push(
-                  RouteNames.settingsPlaceholder,
-                  extra: SettingsPlaceholderArgs(
-                    title: l10n.settingsRateApp,
-                    icon: AppIcons.starOutline,
-                  ),
-                ),
-              ),
-              _NavTile(
-                icon: AppIcons.logout,
-                iconColor: theme.colorScheme.error,
-                label: l10n.settingsLogout,
-                onTap: () => _signOut(context),
-              ),
             ],
           ),
-          const SizedBox(height: 24),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => _confirmSignOut(context),
+            icon: const Icon(AppIcons.logout),
+            label: Text(l10n.settingsLogout),
+          ),
         ],
       ),
     );
   }
 
-  Future<void> _signOut(BuildContext context) async {
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await _confirm(
+      context,
+      title: l10n.settingsLogout,
+      body: l10n.profileLogoutConfirm,
+      action: l10n.settingsLogout,
+      cancel: l10n.dialogCancel,
+    );
+    if (!confirmed || !context.mounted) return;
     getIt<CurrentUser>().value = null;
     context.go(RouteNames.auth);
     await getIt<SignOutUseCase>()(const NoParams());
   }
 
-  void _showLanguagePicker(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    AppBottomSheet.show(
+  static Future<void> _choose<T>(
+    BuildContext context, {
+    required String title,
+    required Map<T, String> options,
+    required T selected,
+    required ValueChanged<T> onSelected,
+  }) => AppBottomSheet.show<void>(
+    context: context,
+    title: title,
+    builder: (sheet) => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final MapEntry(key: value, value: label) in options.entries)
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            selected: value == selected,
+            title: Text(label),
+            trailing: value == selected ? const Icon(AppIcons.check) : null,
+            onTap: () {
+              Navigator.of(sheet).pop();
+              onSelected(value);
+            },
+          ),
+      ],
+    ),
+  );
+}
+
+Future<bool> _confirm(
+  BuildContext context, {
+  required String title,
+  required String body,
+  required String action,
+  required String cancel,
+}) async =>
+    await showDialog<bool>(
       context: context,
-      title: l10n.settingsLanguage,
-      builder: (context) {
-        final theme = Theme.of(context);
-        return BlocBuilder<LocaleCubit, AppLanguage>(
-          builder: (context, selected) {
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l10n.languageSettingsDescription,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(action),
+          ),
+        ],
+      ),
+    ) ??
+    false;
+
+/// Offers the device's time zone when it differs from the account's.
+class _TimezoneTile extends StatefulWidget {
+  const _TimezoneTile({required this.timezone});
+
+  final String timezone;
+
+  @override
+  State<_TimezoneTile> createState() => _TimezoneTileState();
+}
+
+class _TimezoneTileState extends State<_TimezoneTile> {
+  final _device = deviceTimezone();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return FutureBuilder(
+      future: _device,
+      builder: (context, snapshot) {
+        final device = snapshot.data;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            ListTile(
+              leading: const Icon(AppIcons.schedule),
+              title: Text(l10n.settingsTimezone),
+              subtitle: Text(l10n.settingsTimezoneNote(widget.timezone)),
+            ),
+            if (device != null && device != widget.timezone)
+              Padding(
+                padding: const EdgeInsets.only(left: 44, bottom: 8),
+                child: TextButton(
+                  onPressed: () => trySave(
+                    context,
+                    () => context.read<AccountCubit>().update(timezone: device),
                   ),
+                  child: Text(l10n.settingsTimezoneUse(device)),
                 ),
-                const SizedBox(height: 8),
-                for (final language in getIt<List<AppLanguage>>())
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(
-                      language.nativeLabel,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    trailing: language == selected
-                        ? Icon(
-                            AppIcons.check,
-                            color: theme.colorScheme.onPrimaryContainer,
-                          )
-                        : null,
-                    onTap: () {
-                      context.read<LocaleCubit>().select(language);
-                      Navigator.of(context).pop();
-                    },
-                  ),
-              ],
-            );
-          },
+              ),
+          ],
         );
       },
     );
   }
 }
 
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.title);
+class _LanguageTile extends StatelessWidget {
+  const _LanguageTile({required this.enrollment});
 
-  final String title;
+  final Enrollment enrollment;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
-      child: Text(
-        title,
-        style: theme.textTheme.bodyMedium?.copyWith(
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-          color: theme.colorScheme.onSurfaceVariant,
-          letterSpacing: 0.5,
-        ),
+    final l10n = AppLocalizations.of(context);
+    final e = enrollment;
+    final name = l10n.languageName(e.lang);
+    return ListTile(
+      leading: Mascot(languageCode: e.lang, size: 36),
+      title: Text(name),
+      subtitle: Text(
+        e.hidden
+            ? l10n.enrollmentHidden
+            : l10n.enrollmentSummary(e.level, e.dailyMinutes),
       ),
+      trailing: TextButton(
+        onPressed: () => _toggle(context, name),
+        child: Text(e.hidden ? l10n.languageShow : l10n.languageHide),
+      ),
+    );
+  }
+
+  Future<void> _toggle(BuildContext context, String name) async {
+    final l10n = AppLocalizations.of(context);
+    final hide = !enrollment.hidden;
+    if (hide &&
+        !await _confirm(
+          context,
+          title: l10n.languageHideTitle(name),
+          body: l10n.languageHideBody(name),
+          action: l10n.languageHide,
+          cancel: l10n.languageHideCancel,
+        )) {
+      return;
+    }
+    if (!context.mounted) return;
+    final cubit = context.read<AccountCubit>();
+    await trySave(
+      context,
+      () => cubit.saveEnrollment(enrollment.lang, hidden: hide),
     );
   }
 }
 
 class _Group extends StatelessWidget {
-  const _Group({required this.children});
+  const _Group({required this.title, required this.children});
 
+  final String title;
   final List<Widget> children;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-      ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (var i = 0; i < children.length; i++) ...[
-            children[i],
-            if (i < children.length - 1)
-              const Padding(
-                padding: EdgeInsets.only(left: 64),
-                child: Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Text(
+              title,
+              style: theme.textTheme.titleSmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
-          ],
+            ),
+          ),
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(children: children),
+          ),
         ],
       ),
     );
@@ -250,162 +355,22 @@ class _Group extends StatelessWidget {
 class _NavTile extends StatelessWidget {
   const _NavTile({
     required this.icon,
-    required this.iconColor,
     required this.label,
-    this.subtitle,
-    this.trailing,
+    this.note,
     required this.onTap,
   });
 
   final IconData icon;
-  final Color iconColor;
   final String label;
-  final String? subtitle;
-  final String? trailing;
+  final String? note;
   final VoidCallback onTap;
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            children: [
-              _IconBadge(icon: icon, color: iconColor),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
-                        color: theme.colorScheme.onSurface,
-                      ),
-                    ),
-                    if (subtitle != null) ...[
-                      const SizedBox(height: 2),
-                      Text(
-                        subtitle!,
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (trailing != null) ...[
-                const SizedBox(width: 8),
-                Text(
-                  trailing!,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: theme.colorScheme.onSurfaceVariant,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-                const SizedBox(width: 6),
-              ],
-              Icon(
-                AppIcons.chevronRight,
-                size: 18,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SwitchTile extends StatelessWidget {
-  const _SwitchTile({
-    required this.icon,
-    required this.iconColor,
-    required this.label,
-    this.subtitle,
-    required this.value,
-    required this.onChanged,
-  });
-
-  final IconData icon;
-  final Color iconColor;
-  final String label;
-  final String? subtitle;
-  final bool value;
-  final ValueChanged<bool> onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Row(
-        children: [
-          _IconBadge(icon: icon, color: iconColor),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  label,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-                if (subtitle != null) ...[
-                  const SizedBox(height: 2),
-                  Text(
-                    subtitle!,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-          Switch(value: value, onChanged: onChanged),
-        ],
-      ),
-    );
-  }
-}
-
-class _IconBadge extends StatelessWidget {
-  const _IconBadge({required this.icon, required this.color});
-
-  final IconData icon;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 36,
-      height: 36,
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Icon(icon, size: 20, color: color),
-    );
-  }
+  Widget build(BuildContext context) => ListTile(
+    leading: Icon(icon),
+    title: Text(label),
+    subtitle: note == null ? null : Text(note!),
+    trailing: const Icon(AppIcons.chevronRight, size: 18),
+    onTap: onTap,
+  );
 }

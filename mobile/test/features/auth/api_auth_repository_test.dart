@@ -1,42 +1,10 @@
-import 'dart:convert';
-import 'dart:typed_data';
-
 import 'package:dio/dio.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:study_lingo/features/auth/data/repositories/api_auth_repository.dart';
 import 'package:study_lingo/features/auth/domain/repositories/auth_repository.dart';
 
-/// Answers every request with [reply], or fails like a lost network when null.
-class _Server implements HttpClientAdapter {
-  (int, Object?)? reply;
-  RequestOptions? last;
-
-  @override
-  Future<ResponseBody> fetch(
-    RequestOptions options,
-    Stream<Uint8List>? requestStream,
-    Future<void>? cancelFuture,
-  ) async {
-    last = options;
-    final (status, body) =
-        reply ??
-        (throw DioException.connectionError(
-          requestOptions: options,
-          reason: 'offline',
-        ));
-    return ResponseBody.fromString(
-      jsonEncode(body),
-      status,
-      headers: {
-        Headers.contentTypeHeader: [Headers.jsonContentType],
-      },
-    );
-  }
-
-  @override
-  void close({bool force = false}) {}
-}
+import '../../helpers/fake_server.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -48,7 +16,7 @@ void main() {
   const expired = {
     'error': {'code': 'SESSION_EXPIRED', 'message': 'Phiên đã hết hạn.'},
   };
-  late _Server server;
+  late FakeServer server;
 
   ApiAuthRepository build() => ApiAuthRepository(
     Dio(BaseOptions(baseUrl: 'http://api.test'))..httpClientAdapter = server,
@@ -65,7 +33,7 @@ void main() {
 
   setUp(() {
     FlutterSecureStorage.setMockInitialValues({});
-    server = _Server();
+    server = FakeServer();
   });
 
   test('keeps the session across app restarts, without the network', () async {

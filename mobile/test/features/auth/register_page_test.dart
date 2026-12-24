@@ -16,6 +16,7 @@ void main() {
   testWidgets('creates the account only after consent and the right code', (
     tester,
   ) async {
+    fakeAccount.languages = [];
     await tester.binding.setSurfaceSize(const Size(800, 1200));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await tester.pumpWidget(
@@ -24,8 +25,8 @@ void main() {
           home: const RegisterPage(),
           extraRoutes: [
             GoRoute(
-              path: RouteNames.overview,
-              builder: (_, _) => const Text('home'),
+              path: RouteNames.chooseLanguage,
+              builder: (_, _) => const Text('choose'),
             ),
           ],
         ),
@@ -57,6 +58,7 @@ void main() {
     await tester.enterText(find.byType(TextField), '123456');
     await tester.pumpAndSettle();
     expect(getIt<CurrentUser>().value, FakeAuthRepository.user);
-    expect(find.text('home'), findsOneWidget);
+    expect(find.text('choose'), findsOneWidget);
+    expect(fakeAccount.current.timezone, 'Asia/Tokyo');
   });
 }

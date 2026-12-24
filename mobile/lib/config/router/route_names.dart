@@ -4,6 +4,7 @@ abstract class RouteNames {
   const RouteNames._();
 
   // Auth flow
+  static const String welcome = '/welcome';
   static const String auth = '/auth';
   static const String register = '/auth/register';
   static const String forgotPassword = '/auth/forgot';
@@ -11,10 +12,18 @@ abstract class RouteNames {
   // Home shell + branches (one path per bottom-nav tab)
   static const String home = '/home';
   static const String overview = '/home/overview';
-  static const String study = '/home/study';
-  static const String chat = '/home/chat';
+  static const String rewards = '/home/rewards';
   static const String profile = '/home/profile';
   static const String editProfile = '/profile/edit';
+
+  static const String security = '/settings/security';
+
+  // Study languages and their centers
+  static const String chooseLanguage = '/languages/add';
+  static String goal(String lang) => '/languages/$lang/goal';
+  static String center(String lang) => '/center/$lang';
+  static String centerSection(String lang, String slug) =>
+      '${center(lang)}/$slug';
 
   // English learning flow
   static const String englishTopics = '/english/topics';

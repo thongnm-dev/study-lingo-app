@@ -55,6 +55,7 @@ dependencies:
   formz: ^0.8.0
   dio: ^5.9.0
   flutter_secure_storage: ^11.2.0
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:

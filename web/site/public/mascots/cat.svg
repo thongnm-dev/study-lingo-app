@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="M142 172 C176 176 188 150 178 128 C174 119 162 124 165 133 C169 148 158 156 140 152Z" fill="#C2315F"></path>
+<path d="M56 190 C46 146 64 108 100 108 C136 108 154 146 144 190Z" fill="#FFF7F2"></path>
+<path d="M118 112 C142 122 151 152 144 190 L122 190 C128 160 126 134 118 112Z" fill="#C2315F"></path>
+<path d="M46 70 L44 20 Q46 14 52 18 L88 38Z" fill="#C2315F"></path><path d="M154 70 L156 20 Q154 14 148 18 L112 38Z" fill="#C2315F"></path>
+<path d="M54 50 L53 30 L70 40Z M146 50 L147 30 L130 40Z" fill="#FFC2D3"></path>
+<path d="M100 32 C138 32 160 54 160 80 C160 108 134 124 100 124 C66 124 40 108 40 80 C40 54 62 32 100 32Z" fill="#FFF7F2"></path>
+<path d="M100 32 C138 32 160 54 160 80 C160 88 157 95 153 101 C132 100 114 84 108 62 C105 50 103 40 100 32Z" fill="#C2315F"></path>
+<path d="M60 80 Q71 91 82 80" fill="none" stroke="#1F2430" stroke-width="6" stroke-linecap="round"></path><path d="M120 80 Q131 91 142 80" fill="none" stroke="#FFF7F2" stroke-width="6" stroke-linecap="round"></path>
+<path d="M94 92 H106 L100 99Z" fill="#1F2430" stroke="#1F2430" stroke-width="3" stroke-linejoin="round"></path>
+<path d="M100 99 Q99 108 89 107 M100 99 Q101 108 111 107" fill="none" stroke="#1F2430" stroke-width="4" stroke-linecap="round"></path>
+<path d="M50 92 L26 88 M50 100 L28 104" stroke="#1F2430" stroke-width="3" stroke-linecap="round"></path><path d="M152 92 L174 88 M150 100 L172 104" stroke="#1F2430" stroke-width="3" stroke-linecap="round"></path>
+<path d="M66 122 Q100 138 134 122" fill="none" stroke="#F5A524" stroke-width="8" stroke-linecap="round"></path><circle cx="100" cy="136" r="7" fill="#F5A524"></circle>
+<path d="M30 122 L58 172" stroke="#8A4B00" stroke-width="8" stroke-linecap="round"></path>
+<path d="M56 168 L68 174 Q72 188 72 196 Q58 190 52 176Z" fill="#1F2430"></path>
+<ellipse cx="50" cy="152" rx="17" ry="12" transform="rotate(-24 50 152)" fill="#FFF7F2" stroke="#1F2430" stroke-width="3"></ellipse>
+<path d="M86 190 V176 M114 190 V176" stroke="#1F2430" stroke-width="3" stroke-linecap="round"></path></svg>

@@ -28,7 +28,7 @@ WHERE token_hash = @token_hash AND purpose = @purpose AND expires_at > now()
 RETURNING email, password_hash;
 
 -- name: PasswordLogin :one
-SELECT u.id, u.email, u.display_name, i.secret_hash FROM identity.user_account u
+SELECT u.id, u.email, u.display_name, u.timezone, u.settings, i.secret_hash FROM identity.user_account u
 JOIN identity.auth_identity i ON i.user_id = u.id AND i.provider = 'password'
 WHERE lower(u.email) = @email AND u.status = 'active';
 
@@ -59,7 +59,7 @@ INSERT INTO identity.session (user_id, token_hash, platform, expires_at)
 VALUES (@user_id, @token_hash, @platform, @expires_at);
 
 -- name: SessionUser :one
-SELECT u.id, u.email, u.display_name FROM identity.session s
+SELECT s.id AS session_id, s.expires_at, u.id, u.email, u.display_name, u.timezone, u.settings FROM identity.session s
 JOIN identity.user_account u ON u.id = s.user_id
 WHERE s.token_hash = @token_hash AND s.revoked_at IS NULL AND s.expires_at > now() AND u.status = 'active';
 
@@ -68,3 +68,31 @@ UPDATE identity.session SET revoked_at = now() WHERE token_hash = @token_hash AN
 
 -- name: RevokeUserSessions :exec
 UPDATE identity.session SET revoked_at = now() WHERE user_id = @user_id AND revoked_at IS NULL;
+
+-- name: RenewSession :exec
+UPDATE identity.session SET expires_at = @expires_at, last_seen_at = now() WHERE id = @id AND revoked_at IS NULL;
+
+-- name: ListSessions :many
+SELECT id, platform, created_at, last_seen_at FROM identity.session
+WHERE user_id = @user_id AND revoked_at IS NULL AND expires_at > now()
+ORDER BY last_seen_at DESC, id;
+
+-- name: RevokeUserSession :execrows
+UPDATE identity.session SET revoked_at = now() WHERE id = @id AND user_id = @user_id AND revoked_at IS NULL;
+
+-- name: RevokeOtherSessions :exec
+UPDATE identity.session SET revoked_at = now() WHERE user_id = @user_id AND id <> @keep_id AND revoked_at IS NULL;
+
+-- name: UpdateProfile :one
+UPDATE identity.user_account SET
+  display_name = coalesce(sqlc.narg(display_name), display_name),
+  timezone = coalesce(sqlc.narg(timezone), timezone),
+  settings = settings || @settings
+WHERE id = @id
+RETURNING display_name, timezone, settings;
+
+-- name: PasswordHash :one
+SELECT secret_hash FROM identity.auth_identity WHERE user_id = @user_id AND provider = 'password';
+
+-- name: SetPassword :exec
+UPDATE identity.auth_identity SET secret_hash = @secret_hash WHERE user_id = @user_id AND provider = 'password';

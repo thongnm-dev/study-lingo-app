@@ -14,6 +14,8 @@ class AppBottomSheet {
   }) {
     return showModalBottomSheet<T>(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
@@ -46,7 +48,7 @@ class AppBottomSheet {
                   ),
                   const SizedBox(height: 12),
                 ],
-                builder(context),
+                Flexible(child: SingleChildScrollView(child: builder(context))),
               ],
             ),
           ),

@@ -9,10 +9,12 @@ import (
 	"net/http"
 	"net/mail"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
 
+	"github.com/google/uuid"
 	"github.com/labstack/echo/v4"
 	"github.com/labstack/echo/v4/middleware"
 
@@ -37,7 +39,11 @@ type Service interface {
 	ForgotPassword(ctx context.Context, email, ip string) (string, error)
 	VerifyResetCode(ctx context.Context, token, code string) (string, error)
 	ResetPassword(ctx context.Context, token, password string) error
-	Authenticate(ctx context.Context, token string) (domain.User, error)
+	Authenticate(ctx context.Context, token string) (domain.ActiveSession, error)
+	UpdateProfile(ctx context.Context, userID uuid.UUID, change domain.ProfileChange) (domain.User, error)
+	ChangePassword(ctx context.Context, session domain.ActiveSession, current, next string) error
+	Devices(ctx context.Context, userID uuid.UUID) ([]domain.Device, error)
+	RevokeDevice(ctx context.Context, userID, id uuid.UUID) error
 	Logout(ctx context.Context, token string) error
 }
 
@@ -54,7 +60,7 @@ func New(svc Service, secureCookie bool) *Handler {
 
 // Routes khai báo đường dẫn.
 func (h *Handler) Routes(e *echo.Echo) {
-	g := e.Group("/v1", middleware.BodyLimit("16K"), rejectCrossOrigin, noStore)
+	g := e.Group("/v1", guard...)
 	g.POST("/auth/register", h.register)
 	g.POST("/auth/verify-email", h.verifyEmail)
 	g.POST("/auth/login", h.login)
@@ -62,8 +68,42 @@ func (h *Handler) Routes(e *echo.Echo) {
 	g.POST("/auth/password/forgot", h.forgotPassword)
 	g.POST("/auth/password/verify", h.verifyResetCode)
 	g.POST("/auth/password/reset", h.resetPassword)
-	g.GET("/me", h.me)
+
+	me := e.Group("/v1/me", h.SignedIn()...)
+	me.GET("", h.me)
+	me.PATCH("", h.updateMe)
+	me.POST("/password", h.changePassword)
+	me.GET("/sessions", h.devices)
+	me.DELETE("/sessions/:id", h.revokeDevice)
 }
+
+// guard áp dụng cho mọi đường dẫn nhận yêu cầu từ trình duyệt hoặc app.
+var guard = []echo.MiddlewareFunc{middleware.BodyLimit("16K"), rejectCrossOrigin, noStore}
+
+// SignedIn là lớp bảo vệ cho đường dẫn cần đăng nhập, dùng cho cả module khác.
+func (h *Handler) SignedIn() []echo.MiddlewareFunc {
+	return append(slices.Clone(guard), h.requireSession)
+}
+
+const sessionKey = "identity.session"
+
+func (h *Handler) requireSession(next echo.HandlerFunc) echo.HandlerFunc {
+	return func(c echo.Context) error {
+		token, fromCookie := sessionToken(c)
+		session, err := h.svc.Authenticate(c.Request().Context(), token)
+		if err != nil {
+			return publicError(err)
+		}
+		if fromCookie && session.Renewed {
+			h.setCookie(c, token, session.ExpiresAt)
+		}
+		c.Set(sessionKey, session)
+		return next(c)
+	}
+}
+
+// Session trả phiên của yêu cầu. Chỉ gọi trong đường dẫn có SignedIn.
+func Session(c echo.Context) domain.ActiveSession { return c.Get(sessionKey).(domain.ActiveSession) }
 
 // rejectCrossOrigin chặn trang Web khác gửi yêu cầu kèm cookie của người dùng. App không gửi
 // Origin và Sec-Fetch-Site nên không bị ảnh hưởng.
@@ -174,7 +214,7 @@ func (h *Handler) login(c echo.Context) error {
 }
 
 func (h *Handler) logout(c echo.Context) error {
-	if token := sessionToken(c); token != "" {
+	if token, _ := sessionToken(c); token != "" {
 		if err := h.svc.Logout(c.Request().Context(), token); err != nil {
 			return err
 		}
@@ -241,29 +281,11 @@ func (h *Handler) resetPassword(c echo.Context) error {
 	return c.NoContent(http.StatusNoContent)
 }
 
-func (h *Handler) me(c echo.Context) error {
-	user, err := h.svc.Authenticate(c.Request().Context(), sessionToken(c))
-	if err != nil {
-		return publicError(err)
-	}
-	return c.JSON(http.StatusOK, toUser(user))
-}
-
-type userResponse struct {
-	ID          string `json:"id"`
-	Email       string `json:"email"`
-	DisplayName string `json:"displayName"`
-}
-
 type sessionResponse struct {
 	User      userResponse `json:"user"`
 	ExpiresAt time.Time    `json:"expiresAt"`
 	// Token chỉ có với app. Web nhận phiên qua cookie HttpOnly.
 	Token string `json:"token,omitempty"`
-}
-
-func toUser(u domain.User) userResponse {
-	return userResponse{ID: u.ID.String(), Email: u.Email, DisplayName: u.DisplayName}
 }
 
 func (h *Handler) signedIn(c echo.Context, status int, session domain.Session, platform domain.Platform) error {
@@ -283,14 +305,14 @@ func (h *Handler) setCookie(c echo.Context, value string, expires time.Time) {
 	})
 }
 
-func sessionToken(c echo.Context) string {
+func sessionToken(c echo.Context) (token string, fromCookie bool) {
 	if token, ok := strings.CutPrefix(c.Request().Header.Get(echo.HeaderAuthorization), "Bearer "); ok {
-		return token
+		return token, false
 	}
 	if cookie, err := c.Cookie(cookieName); err == nil {
-		return cookie.Value
+		return cookie.Value, true
 	}
-	return ""
+	return "", false
 }
 
 func checkEmail(fields map[string]any, email string) {
@@ -340,6 +362,10 @@ func publicError(err error) error {
 		return &apierror.Error{Status: http.StatusBadRequest, Code: "CODE_INVALID", Message: "Mã không đúng hoặc đã hết hạn."}
 	case errors.Is(err, domain.ErrNoSession):
 		return &apierror.Error{Status: http.StatusUnauthorized, Code: "SESSION_EXPIRED", Message: "Phiên đăng nhập đã hết hạn. Bạn đăng nhập lại nhé."}
+	case errors.Is(err, domain.ErrWrongPassword):
+		return invalid(map[string]any{"currentPassword": "Mật khẩu hiện tại chưa đúng."})
+	case errors.Is(err, domain.ErrNotFound):
+		return echo.ErrNotFound
 	case errors.As(err, &limited):
 		minutes := int(math.Ceil(limited.RetryAfter.Minutes()))
 		return &apierror.Error{

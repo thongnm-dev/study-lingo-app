@@ -94,3 +94,15 @@ class BrandColors {
   /// Text and icons, on neutral surfaces and on [soft].
   final Color text;
 }
+
+/// The large brand-colored areas behind a mascot. Dark mode uses the soft
+/// color, as in the approved mockups: the primary one is too bright there.
+extension BrandHero on ThemeData {
+  Color get heroColor => brightness == Brightness.light
+      ? colorScheme.primary
+      : colorScheme.primaryContainer;
+
+  Color get onHeroColor => brightness == Brightness.light
+      ? colorScheme.onPrimary
+      : colorScheme.onSurface;
+}
