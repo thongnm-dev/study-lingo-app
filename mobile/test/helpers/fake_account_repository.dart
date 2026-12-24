@@ -50,6 +50,8 @@ class FakeAccountRepository implements AccountRepository {
     ThemeMode? theme,
     TextSize? textSize,
     bool? reduceMotion,
+    bool? soundEffects,
+    bool? autoplayAudio,
   }) async {
     _check();
     return current = Account(
@@ -61,6 +63,8 @@ class FakeAccountRepository implements AccountRepository {
         theme: theme ?? current.settings.theme,
         textSize: textSize ?? current.settings.textSize,
         reduceMotion: reduceMotion ?? current.settings.reduceMotion,
+        soundEffects: soundEffects ?? current.settings.soundEffects,
+        autoplayAudio: autoplayAudio ?? current.settings.autoplayAudio,
       ),
     );
   }

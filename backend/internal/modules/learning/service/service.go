@@ -15,20 +15,23 @@ import (
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/learning/repository"
 )
 
-// Catalog là danh mục ngôn ngữ và cấp học.
+// Catalog là danh mục ngôn ngữ, cấp học và bài học.
 type Catalog interface {
 	Languages(ctx context.Context) ([]content.Language, error)
+	Units(ctx context.Context, lang string, level uuid.UUID) ([]content.Unit, error)
+	Questions(ctx context.Context, unit uuid.UUID) ([]content.Question, error)
 }
 
 // Service là nghiệp vụ học tập.
 type Service struct {
+	pool    *pgxpool.Pool
 	q       *repository.Queries
 	catalog Catalog
 }
 
 // New tạo Service.
 func New(pool *pgxpool.Pool, catalog Catalog) *Service {
-	return &Service{q: repository.New(pool), catalog: catalog}
+	return &Service{pool: pool, q: repository.New(pool), catalog: catalog}
 }
 
 type settings struct {

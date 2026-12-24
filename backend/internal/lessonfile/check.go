@@ -20,49 +20,75 @@ type Problem struct {
 
 func (p Problem) String() string { return fmt.Sprintf("dòng %d: %s", p.Line, p.Message) }
 
+// Document là nội dung của một tệp hợp lệ. Chỉ một trường khác nil.
+type Document struct {
+	Outline  *Outline
+	English  *EnglishLesson
+	Japanese *JapaneseLesson
+	Chinese  *ChineseUnit
+}
+
 // Check trả về mọi lỗi trong một tệp bài học. Danh sách rỗng nghĩa là tệp hợp lệ.
 func Check(data []byte) []Problem {
+	_, problems := Parse(data)
+	return problems
+}
+
+// Parse đọc và kiểm tra một tệp. Chỉ dùng nội dung khi danh sách lỗi rỗng.
+func Parse(data []byte) (Document, []Problem) {
+	var doc Document
 	var root yaml.Node
 	if err := yaml.Unmarshal(data, &root); err != nil {
-		return []Problem{{1, "không đọc được YAML: " + err.Error()}}
+		return doc, []Problem{{1, "không đọc được YAML: " + err.Error()}}
 	}
 	if root.Kind != yaml.DocumentNode || root.Content[0].Kind != yaml.MappingNode {
-		return []Problem{{1, "tệp phải là các cặp tên trường và giá trị"}}
+		return doc, []Problem{{1, "tệp phải là các cặp tên trường và giá trị"}}
 	}
-	c := &checker{root: root.Content[0], items: map[string]bool{}, audio: map[string]audio{}, used: map[string]bool{}, questions: map[string]bool{}}
+	c := &checker{root: root.Content[0], items: map[string]bool{}, audio: map[string]Audio{}, used: map[string]bool{}, questions: map[string]bool{}}
 
+	if child(c.root, "outline") != nil {
+		doc.Outline = &Outline{}
+		if c.decode(data, doc.Outline) {
+			c.outline(*doc.Outline)
+		}
+		return doc, c.sorted()
+	}
 	language := ""
 	if n := child(c.root, "language"); n != nil {
 		language = n.Value
 	}
 	switch language {
 	case "en":
-		var l enLesson
-		if c.decode(data, &l) {
-			c.header(l.header)
-			c.english(l)
+		doc.English = &EnglishLesson{}
+		if c.decode(data, doc.English) {
+			c.header(doc.English.Header)
+			c.english(*doc.English)
 		}
 	case "ja":
-		var l jaLesson
-		if c.decode(data, &l) {
-			c.header(l.header)
-			c.japanese(l)
+		doc.Japanese = &JapaneseLesson{}
+		if c.decode(data, doc.Japanese) {
+			c.header(doc.Japanese.Header)
+			c.japanese(*doc.Japanese)
 		}
 	case "zh":
-		var u zhUnit
-		if c.decode(data, &u) {
-			c.header(u.header)
-			c.chinese(u)
+		doc.Chinese = &ChineseUnit{}
+		if c.decode(data, doc.Chinese) {
+			c.header(doc.Chinese.Header)
+			c.chinese(*doc.Chinese)
 		}
 	default:
 		c.add("language phải là en, ja hoặc zh", "language")
-		return c.problems
+		return doc, c.problems
 	}
 	for i, a := range c.audioList {
 		if !c.used[a.ID] {
 			c.add(fmt.Sprintf("âm thanh %q không được dùng ở đâu", a.ID), "audio", i, "id")
 		}
 	}
+	return doc, c.sorted()
+}
+
+func (c *checker) sorted() []Problem {
 	sort.SliceStable(c.problems, func(i, j int) bool { return c.problems[i].Line < c.problems[j].Line })
 	return c.problems
 }
@@ -72,8 +98,8 @@ type checker struct {
 	problems  []Problem
 	status    string
 	items     map[string]bool
-	audio     map[string]audio
-	audioList []audio
+	audio     map[string]Audio
+	audioList []Audio
 	used      map[string]bool
 	questions map[string]bool
 }
@@ -178,7 +204,7 @@ func (c *checker) sound(id, text string, path ...any) {
 	}
 }
 
-func (c *checker) header(h header) {
+func (c *checker) header(h Header) {
 	c.status = h.Status
 	if h.Schema != 1 {
 		c.add("schema phải là 1", "schema")
@@ -189,17 +215,10 @@ func (c *checker) header(h header) {
 	c.require(h.Framework.Version, "version", "framework")
 	c.require(h.TitleVI, "title_vi")
 	c.require(h.GoalVI, "goal_vi")
-	c.require(h.Author, "author")
 	if h.Minutes <= 0 {
 		c.add("minutes phải lớn hơn 0", "minutes")
 	}
-	c.oneOf(h.Status, "status", []string{"draft", "in_review", "published"})
-	if h.Reviewer != "" && strings.EqualFold(strings.TrimSpace(h.Reviewer), strings.TrimSpace(h.Author)) {
-		c.add("người duyệt phải khác người soạn", "reviewer")
-	}
-	if h.Status == "published" {
-		c.require(h.Reviewer, "reviewer")
-	}
+	c.review(h.Status, h.Author, h.Reviewer)
 	if slices.Contains(h.Requires, h.Slug) {
 		c.add("bài không thể cần chính nó", "requires")
 	}
@@ -222,7 +241,41 @@ func (c *checker) header(h header) {
 		c.audio[a.ID] = a
 		if h.Status == "published" {
 			c.require(a.File, "file", "audio", i)
+		}
+		if a.File != "" {
 			c.require(a.License, "license", "audio", i)
+		}
+	}
+}
+
+func (c *checker) review(status, author, reviewer string) {
+	c.require(author, "author")
+	c.oneOf(status, "status", []string{"draft", "in_review", "published"})
+	if reviewer != "" && strings.EqualFold(strings.TrimSpace(reviewer), strings.TrimSpace(author)) {
+		c.add("người duyệt phải khác người soạn", "reviewer")
+	}
+	if status == "published" {
+		c.require(reviewer, "reviewer")
+	}
+}
+
+// outline kiểm tra danh sách chương hoặc chặng.
+func (c *checker) outline(o Outline) {
+	c.oneOf(o.Language, "outline", []string{"en", "ja"})
+	if o.Schema != 1 {
+		c.add("schema phải là 1", "schema")
+	}
+	c.require(o.Level, "level")
+	c.review(o.Status, o.Author, o.Reviewer)
+	if len(o.Groups) == 0 {
+		c.add("cần ít nhất một chương hoặc chặng", "groups")
+	}
+	for i, g := range o.Groups {
+		c.item(g.Slug, "groups", i)
+		c.require(g.TitleVI, "title_vi", "groups", i)
+		c.require(g.GoalVI, "goal_vi", "groups", i)
+		if g.Kana && o.Language != "ja" {
+			c.add("chỉ tiếng Nhật có chặng Kana", "groups", i, "kana")
 		}
 	}
 }
@@ -230,7 +283,7 @@ func (c *checker) header(h header) {
 var skills = []string{"listening", "speaking", "reading", "writing", "grammar", "vocabulary", "script", "sound"}
 
 // question kiểm tra một câu theo các dạng mà ngôn ngữ đó cho phép.
-func (c *checker) question(q question, types []string, path ...any) {
+func (c *checker) question(q Question, types []string, path ...any) {
 	c.require(q.ID, "id", path...)
 	if c.questions[q.ID] {
 		c.add(fmt.Sprintf("mã câu %q bị trùng", q.ID), at(path, "id")...)
@@ -320,7 +373,7 @@ func duplicate(list []string) (string, bool) {
 }
 
 // drills kiểm tra phần luyện có gợi ý và phần quiz không gợi ý của bài tiếng Anh và tiếng Nhật.
-func (c *checker) drills(practice, quiz []question) {
+func (c *checker) drills(practice, quiz []Question) {
 	types := []string{"choice", "fill", "match", "order", "speak"}
 	if len(practice) == 0 {
 		c.add("bài cần phần practice", "practice")
@@ -345,7 +398,7 @@ func (c *checker) drills(practice, quiz []question) {
 	}
 }
 
-func (c *checker) mistakes(list []mistake, path ...any) {
+func (c *checker) mistakes(list []Mistake, path ...any) {
 	for i, m := range list {
 		c.require(m.Wrong, "wrong", at(path, i)...)
 		c.require(m.Right, "right", at(path, i)...)

@@ -1,6 +1,6 @@
 package lessonfile
 
-func (c *checker) english(l enLesson) {
+func (c *checker) english(l EnglishLesson) {
 	c.require(l.Chapter, "chapter")
 	if l.Ordinal <= 0 {
 		c.add("ordinal phải lớn hơn 0", "ordinal")
@@ -12,7 +12,7 @@ func (c *checker) english(l enLesson) {
 	if l.LessonType == "vocabulary" && len(l.Vocab) == 0 {
 		c.add("bài từ vựng cần phần vocab", "vocab")
 	}
-	examples := func(list []example, path ...any) {
+	examples := func(list []Example, path ...any) {
 		if len(list) == 0 {
 			c.add("cần ít nhất một ví dụ", at(path, "examples")...)
 		}

@@ -1,0 +1,9 @@
+# Danh sách chương của một cấp, theo đúng thứ tự học. Nhập cùng lúc hoặc trước các bài.
+schema: 1
+outline: en
+level: A1
+status: draft
+author: tên người soạn
+reviewer: ""
+groups:
+  - { slug: en-a1-chuong-mau, title_vi: Tên chương, goal_vi: Học xong chương thì làm được gì }

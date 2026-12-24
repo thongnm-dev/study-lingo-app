@@ -416,11 +416,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String centerFirstLesson(int minutes) {
-    return '目標は1日$minutes分です。最初のレッスンは作成中で、ここに表示されます。';
-  }
-
-  @override
   String get levelHere => 'ここから';
 
   @override
@@ -460,16 +455,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get enSkillsTitle => '四技能';
 
   @override
-  String get enSkillsOpen => '技能を開く';
+  String get enListeningAbout => '場面ごとの短い会話';
 
   @override
-  String get enListeningAbout => '短い会話を、くり返しや速度変更で';
+  String get enSpeakingAbout => 'お手本を聞いて話す';
 
   @override
-  String get enSpeakingAbout => '録音してお手本と比べる';
-
-  @override
-  String get enReadingAbout => '単語をタップして意味を調べる';
+  String get enReadingAbout => '習った単語の短い文章';
 
   @override
   String get enWritingAbout => '並べ替えて文を作る';
@@ -846,4 +838,387 @@ class AppLocalizationsJa extends AppLocalizations {
   String deviceSignOutBody(String device) {
     return '$deviceで続けるには、もう一度ログインが必要です。';
   }
+
+  @override
+  String get centerLoading => 'レッスンを探しています…';
+
+  @override
+  String get centerLoadFailed => 'レッスンを読み込めませんでした';
+
+  @override
+  String get centerAllDone => '今あるレッスンはすべて完了です';
+
+  @override
+  String get centerAllDoneBody => '新しいレッスンはここに表示されます。それまではコースで復習しましょう。';
+
+  @override
+  String get centerNoLessons => '最初のレッスンを作成中です';
+
+  @override
+  String get centerNoLessonsBody => '先生の確認が終わると、ここに表示されます。';
+
+  @override
+  String get centerStart => '学習を始める';
+
+  @override
+  String get centerContinue => '続きを学ぶ';
+
+  @override
+  String get centerOpenRoadmap => 'コースを開く';
+
+  @override
+  String levelProgress(int percent) {
+    return '$percent%完了';
+  }
+
+  @override
+  String enNextDetail(String chapter, String kind, int minutes) {
+    return '$chapter・$kind・約$minutes分';
+  }
+
+  @override
+  String jaNextDetail(String stage, String kind, int minutes) {
+    return 'ステージ「$stage」・$kind・約$minutes分';
+  }
+
+  @override
+  String zhNextDetail(int number, String step, int minutes) {
+    return 'ステップ$number/5：$step・約$minutes分';
+  }
+
+  @override
+  String zhNextText(String title) {
+    return '次の課：$title';
+  }
+
+  @override
+  String zhNextStep(int number, String title) {
+    return 'ステップ$number：$title';
+  }
+
+  @override
+  String enChapter(int number) {
+    return '第$number章';
+  }
+
+  @override
+  String get enSkillSoon => 'この技能のレッスンは作成中です。';
+
+  @override
+  String get enIpaUs => '米';
+
+  @override
+  String get enIpaUk => '英';
+
+  @override
+  String jaStage(int number) {
+    return 'ステージ$number';
+  }
+
+  @override
+  String get jaFurigana => 'ふりがな';
+
+  @override
+  String get jaReading => '読み';
+
+  @override
+  String get jaOn => '音読み';
+
+  @override
+  String get jaKun => '訓読み';
+
+  @override
+  String get jaPitch => 'アクセント';
+
+  @override
+  String get jaPoliteness => '文体';
+
+  @override
+  String get jaPlain => '普通体';
+
+  @override
+  String get jaPolite => '丁寧';
+
+  @override
+  String get jaHonorific => '尊敬';
+
+  @override
+  String get jaHumble => '謙譲';
+
+  @override
+  String zhText(int number, int minutes) {
+    return '第$number課・$minutes分';
+  }
+
+  @override
+  String zhStep(int number) {
+    return 'ステップ$number';
+  }
+
+  @override
+  String get zhDialogue => '会話';
+
+  @override
+  String get zhMeaning => '意味';
+
+  @override
+  String get zhHanziWrite => '漢字（書く）';
+
+  @override
+  String get zhHanziRead => '漢字（読むだけ）';
+
+  @override
+  String get studyDraft => '下書き';
+
+  @override
+  String get studyDraftLesson => '下書き（先生の確認前）';
+
+  @override
+  String get studyLevelTest => 'レベルテスト';
+
+  @override
+  String get studyStateLocked => 'ロック中';
+
+  @override
+  String get studyStateOpen => '未学習';
+
+  @override
+  String get studyStateInProgress => '学習中';
+
+  @override
+  String get studyStateDone => '完了';
+
+  @override
+  String studyUnitNote(String kind, int minutes, String state) {
+    return '$kind・$minutes分・$state';
+  }
+
+  @override
+  String studyRequires(String titles) {
+    return '先に完了：$titles';
+  }
+
+  @override
+  String get studySoon => 'この部分のレッスンは作成中です。';
+
+  @override
+  String get studyEmptyTitle => 'レッスンを作成中です';
+
+  @override
+  String get studyEmptyBody => '先生の確認が終わると、ここに表示されます。';
+
+  @override
+  String get studyGoneTitle => 'レッスンが見つかりません';
+
+  @override
+  String get studyGoneBody => '変更または削除された可能性があります。';
+
+  @override
+  String get studyLockedTitle => 'このレッスンはロック中です';
+
+  @override
+  String get studyToRoadmap => 'コースに戻る';
+
+  @override
+  String get studyProgress => '進み具合';
+
+  @override
+  String studyMinutes(int minutes) {
+    return '約$minutes分';
+  }
+
+  @override
+  String studyWaiting(int count) {
+    return '$count件の結果が送信待ちです。オンラインになると送信します。';
+  }
+
+  @override
+  String get studyStart => '始める';
+
+  @override
+  String get studyContinue => '次へ';
+
+  @override
+  String get studyCheck => '答え合わせ';
+
+  @override
+  String get studyPractice => '練習';
+
+  @override
+  String get studyQuiz => 'テスト';
+
+  @override
+  String get studyQuizTitle => 'レッスンのまとめテスト';
+
+  @override
+  String studyQuizBody(int percent) {
+    return 'ここではヒントが出ません。$percent%以上正解でレッスン完了です。';
+  }
+
+  @override
+  String get studyQuizStart => 'テストを始める';
+
+  @override
+  String get studyResumed => '前回の続きから始めます。';
+
+  @override
+  String get studyLeave => 'レッスンを終了';
+
+  @override
+  String get studyLeaveTitle => 'レッスンを中断しますか？';
+
+  @override
+  String get studyLeaveBody => '今の場所は保存されています。次回はここから続けられます。';
+
+  @override
+  String get studyLeaveConfirm => '中断する';
+
+  @override
+  String get studyKeepGoing => '続ける';
+
+  @override
+  String get studyListen => '聞く';
+
+  @override
+  String get studyListenModel => 'お手本を聞く';
+
+  @override
+  String get studyNoRecording => '音声はまだありません。今は文章を読んでください。';
+
+  @override
+  String get studyNoModel => 'お手本の音声はまだありません。';
+
+  @override
+  String get studyFillHint => 'ここに入力';
+
+  @override
+  String get studyMatchLeft => 'まず左の列から選んでください。';
+
+  @override
+  String get studyMatchRight => '次に右の列から意味を選んでください。';
+
+  @override
+  String get studyYourSentence => 'あなたの文';
+
+  @override
+  String get studyShowHint => 'ヒントを見る';
+
+  @override
+  String studyHint(String hint) {
+    return 'ヒント：$hint';
+  }
+
+  @override
+  String get studyCorrect => '正解';
+
+  @override
+  String get studyIncorrect => '惜しい';
+
+  @override
+  String studyKey(String answer) {
+    return '答え：$answer';
+  }
+
+  @override
+  String studyYourAnswer(String answer) {
+    return 'あなたの答え：$answer';
+  }
+
+  @override
+  String get studySayAloud => '声に出して言って、自分で確認しましょう：';
+
+  @override
+  String get studyWriteFirst => 'まず紙に書いてから、お手本と比べましょう。';
+
+  @override
+  String get studyShowModel => 'お手本を見る';
+
+  @override
+  String get studyAgain => 'もっと練習';
+
+  @override
+  String get studySaidIt => '言えました';
+
+  @override
+  String get studyWroteIt => '書けました';
+
+  @override
+  String get studyPassed => 'レッスン完了！';
+
+  @override
+  String get studyAlmost => 'あと少しです';
+
+  @override
+  String studyAlmostBody(int percent) {
+    return '完了には$percent%以上の正解が必要です。間違いを見直して、もう一度挑戦しましょう。';
+  }
+
+  @override
+  String studyScore(int correct, int total) {
+    return '$total問中$correct問正解';
+  }
+
+  @override
+  String get studySaving => '結果を保存しています…';
+
+  @override
+  String get studySaved => '結果を保存しました。';
+
+  @override
+  String get studySavedHere => '結果はこの端末に保存されました。オンラインになると送信します。';
+
+  @override
+  String studyReview(int count) {
+    return '間違えた$count問を見直す';
+  }
+
+  @override
+  String get studyRetryQuiz => 'テストをやり直す';
+
+  @override
+  String studyNextLesson(String title) {
+    return '次へ：$title';
+  }
+
+  @override
+  String get studyNewWord => '新しい単語';
+
+  @override
+  String get studyPattern => '文型';
+
+  @override
+  String get studyWordClass => '品詞';
+
+  @override
+  String get studyHanViet => '漢越音';
+
+  @override
+  String get studyRadical => '部首';
+
+  @override
+  String get studyStrokes => '画数';
+
+  @override
+  String get studyMistakes => 'よくある間違い';
+
+  @override
+  String get studyWrong => '誤り';
+
+  @override
+  String get studyRight => '正しい';
+
+  @override
+  String get settingsStudy => '学習';
+
+  @override
+  String get settingsSoundEffects => '効果音';
+
+  @override
+  String get settingsSoundEffectsNote => '正解・不正解のときに鳴る音';
+
+  @override
+  String get settingsAutoplay => '音声の自動再生';
+
+  @override
+  String get settingsAutoplayNote => '新しい単語やリスニング問題を開くとすぐに再生します';
 }

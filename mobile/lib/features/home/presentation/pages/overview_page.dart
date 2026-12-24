@@ -16,6 +16,7 @@ import '../../../../core/widgets/skeleton.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/domain/entities/enrollment.dart';
 import '../../../account/presentation/bloc/account_cubit.dart';
+import '../../../learning/presentation/widgets/sync_banner.dart';
 
 /// Overview tab: today's total goal and the way into each language center,
 /// last opened first. Progress appears here once there are lessons.
@@ -63,6 +64,7 @@ class OverviewPage extends StatelessWidget {
                     ),
                   ]
                 : [
+                    const SyncBanner(),
                     _Hero(
                       name: account.hasName ? account.displayName : null,
                       enrollments: state.enrollments,

@@ -1,28 +1,20 @@
 import 'dart:convert';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart' show ThemeMode;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../../../core/session/session_keys.dart';
-import '../../../auth/data/repositories/api_guard.dart';
 import '../../domain/entities/account.dart';
 import '../../domain/entities/enrollment.dart';
 import '../../domain/repositories/account_repository.dart';
+import '../session_api.dart';
 
 /// [AccountRepository] backed by the LangLoop API.
 class ApiAccountRepository implements AccountRepository {
-  const ApiAccountRepository(
-    this._dio,
-    this._storage, {
-    required this.onSessionExpired,
-  });
+  const ApiAccountRepository(this._api, this._storage);
 
-  final Dio _dio;
+  final SessionApi _api;
   final FlutterSecureStorage _storage;
-
-  /// Called when the server no longer accepts the session.
-  final void Function() onSessionExpired;
 
   @override
   Future<(Account, List<Enrollment>)?> cached() async {
@@ -37,7 +29,7 @@ class ApiAccountRepository implements AccountRepository {
 
   @override
   Future<Account> account() async =>
-      _account(await _send('GET', '/v1/me', cacheKey: SessionKeys.account));
+      _account(await _api.send('GET', '/v1/me', cacheKey: SessionKeys.account));
 
   @override
   Future<Account> updateAccount({
@@ -46,14 +38,18 @@ class ApiAccountRepository implements AccountRepository {
     ThemeMode? theme,
     TextSize? textSize,
     bool? reduceMotion,
+    bool? soundEffects,
+    bool? autoplayAudio,
   }) async {
     final settings = {
       'theme': ?theme?.name,
       'textSize': ?textSize?.name,
       'reduceMotion': ?reduceMotion,
+      'soundEffects': ?soundEffects,
+      'autoplayAudio': ?autoplayAudio,
     };
     return _account(
-      await _send(
+      await _api.send(
         'PATCH',
         '/v1/me',
         data: {
@@ -70,7 +66,7 @@ class ApiAccountRepository implements AccountRepository {
   Future<void> changePassword({
     required String current,
     required String next,
-  }) => _send(
+  }) => _api.send(
     'POST',
     '/v1/me/password',
     data: {'currentPassword': current, 'password': next},
@@ -78,7 +74,7 @@ class ApiAccountRepository implements AccountRepository {
 
   @override
   Future<List<Device>> devices() async {
-    final data = await _send('GET', '/v1/me/sessions');
+    final data = await _api.send('GET', '/v1/me/sessions');
     return [
       for (final json in _items(data))
         Device(
@@ -93,11 +89,15 @@ class ApiAccountRepository implements AccountRepository {
 
   @override
   Future<void> signOutDevice(String id) =>
-      _send('DELETE', '/v1/me/sessions/$id');
+      _api.send('DELETE', '/v1/me/sessions/$id');
 
   @override
   Future<List<Enrollment>> enrollments() async => _enrollments(
-    await _send('GET', '/v1/enrollments', cacheKey: SessionKeys.enrollments),
+    await _api.send(
+      'GET',
+      '/v1/enrollments',
+      cacheKey: SessionKeys.enrollments,
+    ),
   );
 
   @override
@@ -107,7 +107,7 @@ class ApiAccountRepository implements AccountRepository {
     int? dailyMinutes,
     bool? knowsKana,
     bool? hidden,
-  }) => _send(
+  }) => _api.send(
     'PUT',
     '/v1/enrollments/$lang',
     data: {
@@ -120,49 +120,17 @@ class ApiAccountRepository implements AccountRepository {
 
   @override
   Future<void> openCenter(String lang) =>
-      _send('POST', '/v1/enrollments/$lang/open');
+      _api.send('POST', '/v1/enrollments/$lang/open');
 
   @override
   Future<List<String>> levels(String lang) async {
-    final data = await _send('GET', '/v1/languages');
+    final data = await _api.send('GET', '/v1/languages');
     final language = _items(data).firstWhere((l) => l['lang'] == lang);
     return [
       for (final level in language['levels'] as List)
         (level as Map<String, dynamic>)['code'] as String,
     ];
   }
-
-  Future<Map<String, dynamic>> _send(
-    String method,
-    String path, {
-    Map<String, dynamic>? data,
-    String? cacheKey,
-  }) => guardApi(() async {
-    final token = await _storage.read(key: SessionKeys.token);
-    try {
-      final res = await _dio.request<dynamic>(
-        path,
-        data: data,
-        options: Options(
-          method: method,
-          headers: {'Authorization': 'Bearer $token'},
-        ),
-      );
-      final body = switch (res.data) {
-        final Map<String, dynamic> json => json,
-        _ => const <String, dynamic>{},
-      };
-      // The user may have signed out while this request was running.
-      if (cacheKey != null &&
-          await _storage.read(key: SessionKeys.token) == token) {
-        await _storage.write(key: cacheKey, value: jsonEncode(body));
-      }
-      return body;
-    } on DioException catch (e) {
-      if (e.response?.statusCode == 401) onSessionExpired();
-      rethrow;
-    }
-  });
 
   static Iterable<Map<String, dynamic>> _items(Map<String, dynamic> json) =>
       (json['items'] as List).cast<Map<String, dynamic>>();
@@ -178,6 +146,9 @@ class ApiAccountRepository implements AccountRepository {
         theme: ThemeMode.values.byName(settings['theme'] as String),
         textSize: TextSize.values.byName(settings['textSize'] as String),
         reduceMotion: settings['reduceMotion'] as bool,
+        // Missing from an answer saved by an earlier version of the app.
+        soundEffects: settings['soundEffects'] as bool? ?? true,
+        autoplayAudio: settings['autoplayAudio'] as bool? ?? true,
       ),
     );
   }

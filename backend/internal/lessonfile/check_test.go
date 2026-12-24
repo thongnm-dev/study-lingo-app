@@ -16,7 +16,7 @@ func template(t *testing.T, language string) string {
 }
 
 func TestCheck_Templates(t *testing.T) {
-	for _, language := range []string{"en", "ja", "zh"} {
+	for _, language := range []string{"en", "ja", "zh", "en-outline", "ja-outline"} {
 		for _, p := range Check([]byte(template(t, language))) {
 			t.Errorf("%s: %s", language, p)
 		}
@@ -52,6 +52,9 @@ func TestCheck_Invalid(t *testing.T) {
 		{"sai tổng phút", "zh", "minutes: 10", "minutes: 12", "tổng các bước là 10"},
 		{"sai thứ tự bước", "zh", "type: words", "type: listen", "đúng thứ tự"},
 		{"viết chữ chỉ cần đọc", "zh", "skills: [read, write]", "skills: [read]", "không được đánh dấu write"},
+		{"bản thu thiếu giấy phép", "en", `file: ""`, "file: a.mp3", "thiếu license"},
+		{"chặng Kana ở tiếng Anh", "en-outline", "slug: en-a1", "kana: true, slug: en-a1", "chỉ tiếng Nhật có chặng Kana"},
+		{"trùng chặng", "ja-outline", "ja-n5-chang-mau", "ja-n5-s0-kana", "bị trùng"},
 		{"thiếu nhãn đề cương", "zh", "    in_syllabus: true # có trong đề cương HSK của cấp này không\n", "", "thiếu in_syllabus"},
 	}
 	for _, tt := range tests {

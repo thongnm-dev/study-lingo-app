@@ -9,6 +9,7 @@ import '../../core/session/language_cubit.dart';
 import '../../core/usecases/usecase.dart';
 import '../../app/session_restore.dart';
 import '../../features/account/data/repositories/api_account_repository.dart';
+import '../../features/account/data/session_api.dart';
 import '../../features/account/domain/repositories/account_repository.dart';
 import '../../features/account/presentation/bloc/account_cubit.dart';
 import '../../features/auth/data/repositories/api_auth_repository.dart';
@@ -93,6 +94,13 @@ import '../../features/settings/domain/repositories/locale_repository.dart';
 import '../../features/settings/domain/usecases/load_locale.dart';
 import '../../features/settings/domain/usecases/save_locale.dart';
 import '../../features/settings/presentation/bloc/locale_cubit.dart';
+import '../../features/learning/data/api_study_repository.dart';
+import '../../features/learning/data/just_audio_sound_player.dart';
+import '../../features/learning/data/prefs_study_store.dart';
+import '../../features/learning/domain/repositories/study_repository.dart';
+import '../../features/learning/domain/repositories/study_store.dart';
+import '../../features/learning/domain/services/sound_player.dart';
+import '../../features/learning/presentation/bloc/sync_cubit.dart';
 import '../../features/learning_path/data/datasources/learning_path_local_data_source.dart';
 import '../../features/learning_path/data/repositories/learning_path_repository_impl.dart';
 import '../../features/learning_path/domain/repositories/learning_path_repository.dart';
@@ -123,6 +131,13 @@ void setupServiceLocator() {
   // ── Network ────────────────────────────────────────────────────────────
   getIt.registerLazySingleton<DioClient>(
     () => DioClient(baseUrl: AppConstants.apiBaseUrl),
+  );
+  getIt.registerLazySingleton<SessionApi>(
+    () => SessionApi(
+      getIt<DioClient>().dio,
+      const FlutterSecureStorage(),
+      onSessionExpired: signOutIfRevoked,
+    ),
   );
 
   // ── Data sources ───────────────────────────────────────────────────────
@@ -157,11 +172,14 @@ void setupServiceLocator() {
     ),
   );
   getIt.registerLazySingleton<AccountRepository>(
-    () => ApiAccountRepository(
-      getIt<DioClient>().dio,
-      const FlutterSecureStorage(),
-      onSessionExpired: signOutIfRevoked,
-    ),
+    () => ApiAccountRepository(getIt(), const FlutterSecureStorage()),
+  );
+  getIt.registerLazySingleton<StudyRepository>(
+    () => ApiStudyRepository(getIt()),
+  );
+  getIt.registerLazySingleton<StudyStore>(() => const PrefsStudyStore());
+  getIt.registerLazySingleton<SoundPlayer>(
+    () => JustAudioSoundPlayer(baseUrl: AppConstants.apiBaseUrl),
   );
   getIt.registerLazySingleton<PasswordResetRepository>(
     () => ApiPasswordResetRepository(getIt<DioClient>().dio),
@@ -277,6 +295,10 @@ void setupServiceLocator() {
     dispose: (cubit) => cubit.close(),
   );
   getIt.registerLazySingleton<LanguageCubit>(() => LanguageCubit());
+  getIt.registerLazySingleton<SyncCubit>(
+    () => SyncCubit(getIt(), getIt(), getIt()),
+    dispose: (cubit) => cubit.close(),
+  );
 
   // ── Page-scoped Blocs/Cubits (new instance per page) ──────────────────
   // AuthBloc is mode-scoped: LoginPage resolves with `AuthMode.login`,

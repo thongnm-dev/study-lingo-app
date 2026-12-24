@@ -1,6 +1,6 @@
 # LangLoop
 
-Nền tảng học tiếng Anh, tiếng Nhật và tiếng Trung. Đang ở đợt M1 của MVP: tài khoản, chọn ngôn ngữ, giao diện và khung điều hướng. Bài học bắt đầu từ đợt M2, nên các mục chưa có nội dung ghi rõ "đang được xây".
+Nền tảng học tiếng Anh, tiếng Nhật và tiếng Trung. Đã xong đợt M1 (tài khoản, chọn ngôn ngữ, khung điều hướng) và M2 (lộ trình, màn học, tiến độ, nhập bài học) của MVP. Các mục làm ở đợt sau ghi rõ "đang được xây".
 
 | Thư mục | Nội dung |
 |---|---|
@@ -43,9 +43,22 @@ Email không gửi ra ngoài. Mở http://localhost:8025 để lấy mã xác mi
 | `pnpm -C web trial 2 1` | Đo bộ chấm nét: hạt giống 2, mức viết ẩu 1 |
 | `pnpm -C web lab` | Gói trang thử viết tay vào `web/tools/stroke-lab/dist/` |
 
+## Bài học
+
+Bài học là tệp YAML, mỗi ngôn ngữ một cấu trúc. Mẫu ở `backend/internal/lessonfile/testdata/`. Kiểm tra, rồi nhập vào cơ sở dữ liệu:
+
+```bash
+make -C backend lessons FILES="đường dẫn tuyệt đối"
+cd backend && go run ./cmd/langloop import <tệp hoặc thư mục>
+```
+
+Nhập lại một tệp đã sửa thì câu hỏi có phiên bản mới, tiến độ của người học được giữ. Nhập `en-outline` và `ja-outline` (danh sách chương và chặng) cùng lúc với bài.
+
+Bài `draft` và `in_review` không hiện cho người học. Để xem thử trên máy cá nhân, chạy API với `SHOW_DRAFTS=true`; bài sẽ mang nhãn "Bản nháp".
+
 ## Môi trường
 
-`APP_ENV` là `local`, `staging` hoặc `production`. Ngoài máy cá nhân, backend dừng ngay nếu thiếu `DATABASE_URL`, `SMTP_ADDR`, `SMTP_USERNAME`, `SMTP_PASSWORD` hoặc `MAIL_FROM`. Web đọc địa chỉ backend từ `API_URL` lúc dựng.
+`APP_ENV` là `local`, `staging` hoặc `production`. Ngoài máy cá nhân, backend dừng ngay nếu thiếu `DATABASE_URL`, `SMTP_ADDR`, `SMTP_USERNAME`, `SMTP_PASSWORD` hoặc `MAIL_FROM`. Ngoài máy cá nhân cần thêm `MEDIA_DIR` là thư mục bản thu âm, mặc định `media`. `SHOW_DRAFTS` không dùng được khi `APP_ENV=production`. Web đọc địa chỉ backend từ `API_URL` lúc dựng.
 
 ## Đăng nhập
 
@@ -60,9 +73,17 @@ Tiếng Anh, tiếng Nhật và tiếng Trung có menu và trang chủ riêng, k
 | | Web | App |
 |---|---|---|
 | Menu và trang chủ riêng | `web/site/src/centers/{en,ja,zh}/` | `mobile/lib/features/{english,japanese,chinese}/center/` |
+| Lộ trình và thẻ bài học riêng | `web/site/src/centers/{en,ja,zh}/` | `mobile/lib/features/{english,japanese,chinese}/study/` |
 | Khung chung | `web/site/src/shell/`, `web/site/src/centers/center.tsx` | `mobile/lib/features/center/` |
+| Màn học, chấm bài, gửi kết quả | `web/site/src/study/` | `mobile/lib/features/learning/` |
 
-App không còn dẫn tới bài học mẫu, tab Học, Trò chuyện và nhắc học của bản đầu, vì đó là dữ liệu giả. Mã của các phần này vẫn được giữ để dùng lại từ đợt M2.
+App không còn dẫn tới bài học mẫu, tab Học, Trò chuyện và nhắc học của bản đầu, vì đó là dữ liệu giả. Mã của các phần này vẫn được giữ, đợt M2 không dùng tới.
+
+## Chấm bài và học khi mất mạng
+
+Web và app chấm ngay trên máy để phản hồi tức thì, máy chủ chấm lại và quyết định kết quả. Cả ba dùng chung ca kiểm thử `backend/internal/modules/learning/domain/testdata/grading_cases.json`; sửa luật chấm thì sửa cả ba nơi.
+
+Mỗi bước học được lưu trên máy trước rồi mới gửi đi. Bài học xong khi mất mạng nằm trong hàng đợi và tự gửi khi có mạng. Mã lượt học do máy tạo, nên gửi trùng không tính hai lần. Mở một bài mới vẫn cần mạng.
 
 ## Hai bản bộ chấm nét
 

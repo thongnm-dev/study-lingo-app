@@ -39,3 +39,17 @@ class SectionPage extends StatelessWidget {
     );
   }
 }
+
+/// Page of one chapter, stage or text below a section.
+class SectionDetailPage extends StatelessWidget {
+  const SectionDetailPage({super.key, required this.menu, required this.child});
+
+  final CenterMenu menu;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: CenterAppBar(lang: menu.lang),
+    body: PageBody(children: [child]),
+  );
+}

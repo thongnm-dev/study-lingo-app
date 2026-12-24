@@ -1,4 +1,6 @@
-// Lệnh langloop chạy backend ở ba chế độ: api, worker và migrate.
+// Lệnh langloop chạy backend: api, worker, migrate, và import để nhập tệp bài học.
+//
+//	go run ./cmd/langloop import đường-dẫn [đường-dẫn ...]
 package main
 
 import (
@@ -17,8 +19,12 @@ import (
 	"github.com/rs/zerolog"
 
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/config"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/lessonimport"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/content"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/identity"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/langen"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/langja"
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/langzh"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/learning"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/database"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/mail"
@@ -40,8 +46,8 @@ func main() {
 }
 
 func run(ctx context.Context, args []string, log zerolog.Logger) error {
-	if len(args) != 1 {
-		return errors.New("usage: langloop api|worker|migrate")
+	if len(args) == 0 || (args[0] == "import") != (len(args) > 1) {
+		return errors.New("usage: langloop api|worker|migrate, or langloop import <paths>")
 	}
 	cfg, err := config.Load(os.Getenv)
 	if err != nil {
@@ -63,6 +69,11 @@ func run(ctx context.Context, args []string, log zerolog.Logger) error {
 			return err
 		}
 		return queue.Migrate(ctx, pool)
+	case "import":
+		importer := lessonimport.Importer{
+			Pool: pool, Catalog: content.New(pool, content.Options{}, nil), MediaDir: cfg.MediaDir, Report: func(line string) { fmt.Println(line) },
+		}
+		return importer.Run(ctx, args[1:])
 	default:
 		return fmt.Errorf("unknown mode %q", args[0])
 	}
@@ -77,9 +88,12 @@ func runAPI(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, log zero
 	if err != nil {
 		return err
 	}
-	catalog := content.New(pool, accounts.SignedIn())
+	catalog := content.New(pool, content.Options{ShowDrafts: cfg.ShowDrafts, MediaDir: cfg.MediaDir}, accounts.SignedIn())
 	study := learning.New(pool, catalog, accounts.SignedIn())
-	e := server.New(pool, log, accounts.Routes, catalog.Routes, study.Routes)
+	english := langen.New(pool, catalog, study, accounts.SignedIn())
+	japanese := langja.New(pool, catalog, study, accounts.SignedIn())
+	chinese := langzh.New(pool, catalog, study, accounts.SignedIn())
+	e := server.New(pool, log, accounts.Routes, catalog.Routes, study.Routes, english.Routes, japanese.Routes, chinese.Routes)
 	failed := make(chan error, 1)
 	go func() { failed <- e.Start(fmt.Sprintf(":%d", cfg.Port)) }()
 	log.Info().Int("port", cfg.Port).Str("env", cfg.Env).Msg("api started")

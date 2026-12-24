@@ -51,6 +51,7 @@ class AppIcons {
   static const IconData arrowBack = PhosphorIconsRegular.arrowLeft;
   static const IconData arrowForward = PhosphorIconsRegular.arrowRight;
   static const IconData check = PhosphorIconsRegular.check;
+  static const IconData close = PhosphorIconsRegular.x;
   static const IconData checkCircle = PhosphorIconsFill.checkCircle;
   static const IconData cancel = PhosphorIconsFill.xCircle;
   static const IconData errorOutline = PhosphorIconsRegular.warningCircle;

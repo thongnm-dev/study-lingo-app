@@ -1,0 +1,10 @@
+# Danh sách chặng của một cấp, theo đúng thứ tự học. Nhập cùng lúc hoặc trước các bài.
+schema: 1
+outline: ja
+level: N5
+status: draft
+author: tên người soạn
+reviewer: ""
+groups:
+  - { slug: ja-n5-s0-kana, title_vi: Bảng chữ Kana, goal_vi: Đọc và viết được Hiragana và Katakana, kana: true }
+  - { slug: ja-n5-chang-mau, title_vi: Tên chặng, goal_vi: Học xong chặng thì làm được gì }

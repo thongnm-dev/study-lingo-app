@@ -44,7 +44,7 @@ class _CenterShellState extends State<CenterShell> {
     final menu = widget.menu;
     final l10n = AppLocalizations.of(context);
     final tab = menu.tabs.indexWhere(
-      (t) => widget.location == '${menu.path}/${t.slug}',
+      (t) => '${widget.location}/'.startsWith('${menu.path}/${t.slug}/'),
     );
     final more = menu.tabs.length + 1;
     return BrandTheme(

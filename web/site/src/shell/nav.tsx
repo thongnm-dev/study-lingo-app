@@ -7,10 +7,13 @@ import { useSession } from "../account/session";
 import { languages, type CenterMenu, type Section } from "../centers/languages";
 import { Mascot } from "../ui/state";
 
+/** Trang chương, chặng và bài khóa mở từ Lộ trình, nên menu sáng mục Lộ trình. */
+const useMenuPath = () => usePathname().replace(/^\/(en)\/chapters\/|^\/(ja)\/stages\/|^\/(zh)\/units\//, (_, en, ja, zh) => `/${en ?? ja ?? zh}/roadmap/`);
+
 interface NavLinkProps { href: string; label: string; icon: LucideIcon | { glyph: string }; lang?: string; exact?: boolean; className?: string }
 
 function NavLink({ href, label, icon: Icon, lang, exact, className = "nav-link" }: NavLinkProps) {
-  const path = usePathname();
+  const path = useMenuPath();
   const current = path === href || (!exact && path.startsWith(`${href}/`));
   return (
     <Link href={href} className={className} aria-current={current ? "page" : undefined} title={label}>
@@ -152,7 +155,7 @@ function LanguageSwitcher({ current }: { current: CenterMenu["lang"] }) {
 /** Tấm trượt "Thêm" trên điện thoại: các mục còn lại và lối về Tổng quan. */
 function MoreSheet({ menu, children }: { menu: CenterMenu; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const path = usePathname();
+  const path = useMenuPath();
   const inside = !menu.tabs.some((t) => (t.slug ? path.startsWith(href(menu, t.slug)) : path === href(menu, "")));
   const close = () => ref.current?.close();
   return (

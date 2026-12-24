@@ -90,6 +90,8 @@ class AccountCubit extends Cubit<AccountState> {
     ThemeMode? theme,
     TextSize? textSize,
     bool? reduceMotion,
+    bool? soundEffects,
+    bool? autoplayAudio,
   }) async {
     final account = await _repository.updateAccount(
       displayName: displayName,
@@ -97,6 +99,8 @@ class AccountCubit extends Cubit<AccountState> {
       theme: theme,
       textSize: textSize,
       reduceMotion: reduceMotion,
+      soundEffects: soundEffects,
+      autoplayAudio: autoplayAudio,
     );
     if (_user.value == null) return;
     emit(AccountState(account: account, allEnrollments: state.allEnrollments));

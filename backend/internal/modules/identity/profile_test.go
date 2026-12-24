@@ -13,6 +13,8 @@ type profile struct {
 	Settings                     struct {
 		Theme, TextSize string
 		ReduceMotion    bool
+		SoundEffects    bool
+		AutoplayAudio   bool
 	}
 }
 
@@ -36,13 +38,15 @@ func TestIdentity_ProfileIsSharedByDevices(t *testing.T) {
 	phone := a.signUp("an@example.com", "mat-khau-1")
 	tablet := a.post("login", login("an@example.com", "mat-khau-1", "ios")).body.Token
 	first := decode[profile](t, a.as(phone, http.MethodGet, "", ""))
-	if first.Timezone != "Asia/Ho_Chi_Minh" || first.Settings.Theme != "system" || first.Settings.TextSize != "medium" {
+	if first.Timezone != "Asia/Ho_Chi_Minh" || first.Settings.Theme != "system" || first.Settings.TextSize != "medium" ||
+		!first.Settings.SoundEffects || !first.Settings.AutoplayAudio {
 		t.Fatalf("defaults = %+v", first)
 	}
-	a.want(a.as(phone, http.MethodPatch, "", `{"displayName":"  Thu An ","settings":{"theme":"dark"}}`), http.StatusOK, "")
+	a.want(a.as(phone, http.MethodPatch, "", `{"displayName":"  Thu An ","settings":{"theme":"dark","autoplayAudio":false}}`), http.StatusOK, "")
 	a.want(a.as(tablet, http.MethodPatch, "", `{"timezone":"Asia/Tokyo","settings":{"reduceMotion":true}}`), http.StatusOK, "")
 	got := decode[profile](t, a.as(phone, http.MethodGet, "", ""))
-	if got.DisplayName != "Thu An" || got.Timezone != "Asia/Tokyo" || got.Settings.Theme != "dark" || !got.Settings.ReduceMotion || got.Email != "an@example.com" {
+	if got.DisplayName != "Thu An" || got.Timezone != "Asia/Tokyo" || got.Settings.Theme != "dark" || !got.Settings.ReduceMotion ||
+		!got.Settings.SoundEffects || got.Settings.AutoplayAudio || got.Email != "an@example.com" {
 		t.Errorf("profile = %+v", got)
 	}
 }

@@ -44,7 +44,7 @@ func (c *checker) pinyin(text, pinyin string, path ...any) {
 	}
 }
 
-func (c *checker) chinese(u zhUnit) {
+func (c *checker) chinese(u ChineseUnit) {
 	if u.Ordinal <= 0 {
 		c.add("ordinal phải lớn hơn 0", "ordinal")
 	}
@@ -67,7 +67,7 @@ func (c *checker) chinese(u zhUnit) {
 		}
 	}
 
-	examples := func(list []zhExample, path ...any) {
+	examples := func(list []ChineseExample, path ...any) {
 		if len(list) == 0 {
 			c.add("cần ít nhất một ví dụ", at(path, "examples")...)
 		}
@@ -130,7 +130,7 @@ func (c *checker) chinese(u zhUnit) {
 			}
 		}
 		writable[h.Simplified] = slices.Contains(h.Skills, "write")
-		if !slices.ContainsFunc(u.Vocab, func(v zhVocab) bool { return strings.Contains(v.Simplified, h.Simplified) }) {
+		if !slices.ContainsFunc(u.Vocab, func(v ChineseVocab) bool { return strings.Contains(v.Simplified, h.Simplified) }) {
 			c.add(fmt.Sprintf("chữ %q không nằm trong từ mới nào của bài", h.Simplified), at(p, "simplified")...)
 		}
 	}

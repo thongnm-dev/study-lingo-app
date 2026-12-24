@@ -426,11 +426,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String centerFirstLesson(int minutes) {
-    return 'Your goal is $minutes minutes a day. The first lesson is being written and will appear here.';
-  }
-
-  @override
   String get levelHere => 'Start here';
 
   @override
@@ -470,16 +465,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enSkillsTitle => 'Four skills';
 
   @override
-  String get enSkillsOpen => 'Open skills';
+  String get enListeningAbout => 'Short dialogues by situation';
 
   @override
-  String get enListeningAbout => 'Short dialogues, replay and change speed';
+  String get enSpeakingAbout => 'Listen to a model and say it';
 
   @override
-  String get enSpeakingAbout => 'Record and compare with a model voice';
-
-  @override
-  String get enReadingAbout => 'Tap a word to look it up';
+  String get enReadingAbout => 'Short texts with words you know';
 
   @override
   String get enWritingAbout => 'Order words and build sentences';
@@ -881,4 +873,406 @@ class AppLocalizationsEn extends AppLocalizations {
   String deviceSignOutBody(String device) {
     return '$device will have to sign in again to keep learning.';
   }
+
+  @override
+  String get centerLoading => 'Finding your lesson…';
+
+  @override
+  String get centerLoadFailed => 'Couldn\'t load your lesson';
+
+  @override
+  String get centerAllDone => 'You\'ve finished every lesson so far';
+
+  @override
+  String get centerAllDoneBody =>
+      'New lessons will appear here. Until then, open the path to review.';
+
+  @override
+  String get centerNoLessons => 'The first lesson is being written';
+
+  @override
+  String get centerNoLessonsBody =>
+      'It will appear here once a teacher has reviewed it.';
+
+  @override
+  String get centerStart => 'Start learning';
+
+  @override
+  String get centerContinue => 'Continue';
+
+  @override
+  String get centerOpenRoadmap => 'Open the path';
+
+  @override
+  String levelProgress(int percent) {
+    return '$percent% done';
+  }
+
+  @override
+  String enNextDetail(String chapter, String kind, int minutes) {
+    return '$chapter. $kind, about $minutes min.';
+  }
+
+  @override
+  String jaNextDetail(String stage, String kind, int minutes) {
+    return 'Stage $stage. $kind, about $minutes min.';
+  }
+
+  @override
+  String zhNextDetail(int number, String step, int minutes) {
+    return 'Step $number/5: $step, about $minutes min.';
+  }
+
+  @override
+  String zhNextText(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String zhNextStep(int number, String title) {
+    return 'Step $number: $title';
+  }
+
+  @override
+  String enChapter(int number) {
+    return 'Chapter $number';
+  }
+
+  @override
+  String get enSkillSoon => 'Lessons for this skill are being written.';
+
+  @override
+  String get enIpaUs => 'US';
+
+  @override
+  String get enIpaUk => 'UK';
+
+  @override
+  String jaStage(int number) {
+    return 'Stage $number';
+  }
+
+  @override
+  String get jaFurigana => 'Furigana';
+
+  @override
+  String get jaReading => 'Reading';
+
+  @override
+  String get jaOn => 'On reading';
+
+  @override
+  String get jaKun => 'Kun reading';
+
+  @override
+  String get jaPitch => 'Pitch accent';
+
+  @override
+  String get jaPoliteness => 'Tone';
+
+  @override
+  String get jaPlain => 'Casual';
+
+  @override
+  String get jaPolite => 'Polite';
+
+  @override
+  String get jaHonorific => 'Honorific';
+
+  @override
+  String get jaHumble => 'Humble';
+
+  @override
+  String zhText(int number, int minutes) {
+    return 'Text $number, $minutes min';
+  }
+
+  @override
+  String zhStep(int number) {
+    return 'Step $number';
+  }
+
+  @override
+  String get zhDialogue => 'Dialogue';
+
+  @override
+  String get zhMeaning => 'Meaning';
+
+  @override
+  String get zhHanziWrite => 'Character to write';
+
+  @override
+  String get zhHanziRead => 'Character to read';
+
+  @override
+  String get studyDraft => 'Draft';
+
+  @override
+  String get studyDraftLesson => 'Draft, not reviewed by a teacher';
+
+  @override
+  String get studyLevelTest => 'Level test';
+
+  @override
+  String get studyStateLocked => 'Locked';
+
+  @override
+  String get studyStateOpen => 'Not started';
+
+  @override
+  String get studyStateInProgress => 'In progress';
+
+  @override
+  String get studyStateDone => 'Done';
+
+  @override
+  String studyUnitNote(String kind, int minutes, String state) {
+    return '$kind, $minutes min. $state';
+  }
+
+  @override
+  String studyRequires(String titles) {
+    return 'Finish first: $titles';
+  }
+
+  @override
+  String get studySoon => 'Lessons for this part are being written.';
+
+  @override
+  String get studyEmptyTitle => 'Lessons are being written';
+
+  @override
+  String get studyEmptyBody =>
+      'They will appear here once a teacher has reviewed them.';
+
+  @override
+  String get studyGoneTitle => 'Lesson not found';
+
+  @override
+  String get studyGoneBody => 'It may have been changed or removed.';
+
+  @override
+  String get studyLockedTitle => 'This lesson is locked';
+
+  @override
+  String get studyToRoadmap => 'Back to the path';
+
+  @override
+  String get studyProgress => 'Progress';
+
+  @override
+  String studyMinutes(int minutes) {
+    return 'About $minutes min';
+  }
+
+  @override
+  String studyWaiting(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lessons are waiting',
+      one: '1 lesson is waiting',
+    );
+    return '$_temp0 to be sent. LangLoop will send when you\'re online.';
+  }
+
+  @override
+  String get studyStart => 'Start';
+
+  @override
+  String get studyContinue => 'Continue';
+
+  @override
+  String get studyCheck => 'Check';
+
+  @override
+  String get studyPractice => 'Practice';
+
+  @override
+  String get studyQuiz => 'Test';
+
+  @override
+  String get studyQuizTitle => 'End-of-lesson test';
+
+  @override
+  String studyQuizBody(int percent) {
+    return 'No hints in this part. Get $percent% right to finish the lesson.';
+  }
+
+  @override
+  String get studyQuizStart => 'Take the test';
+
+  @override
+  String get studyResumed => 'Continuing from where you stopped.';
+
+  @override
+  String get studyLeave => 'Leave the lesson';
+
+  @override
+  String get studyLeaveTitle => 'Leave the lesson?';
+
+  @override
+  String get studyLeaveBody =>
+      'Your place is saved. You\'ll continue from here next time.';
+
+  @override
+  String get studyLeaveConfirm => 'Leave';
+
+  @override
+  String get studyKeepGoing => 'Keep going';
+
+  @override
+  String get studyListen => 'Listen';
+
+  @override
+  String get studyListenModel => 'Listen to the model';
+
+  @override
+  String get studyNoRecording => 'No recording yet, so read the text for now.';
+
+  @override
+  String get studyNoModel => 'No model recording yet.';
+
+  @override
+  String get studyFillHint => 'Type here';
+
+  @override
+  String get studyMatchLeft => 'First pick one on the left.';
+
+  @override
+  String get studyMatchRight => 'Now pick its meaning on the right.';
+
+  @override
+  String get studyYourSentence => 'Your sentence';
+
+  @override
+  String get studyShowHint => 'Show hint';
+
+  @override
+  String studyHint(String hint) {
+    return 'Hint: $hint';
+  }
+
+  @override
+  String get studyCorrect => 'Correct';
+
+  @override
+  String get studyIncorrect => 'Not quite';
+
+  @override
+  String studyKey(String answer) {
+    return 'Answer: $answer';
+  }
+
+  @override
+  String studyYourAnswer(String answer) {
+    return 'You answered: $answer';
+  }
+
+  @override
+  String get studySayAloud => 'Say it aloud, then check yourself:';
+
+  @override
+  String get studyWriteFirst =>
+      'Write it on paper first, then open the model to compare.';
+
+  @override
+  String get studyShowModel => 'Show the model';
+
+  @override
+  String get studyAgain => 'Needs practice';
+
+  @override
+  String get studySaidIt => 'I can say it';
+
+  @override
+  String get studyWroteIt => 'I wrote it right';
+
+  @override
+  String get studyPassed => 'Lesson complete!';
+
+  @override
+  String get studyAlmost => 'Almost there';
+
+  @override
+  String studyAlmostBody(int percent) {
+    return 'You need $percent% to finish. Review your mistakes, then try again.';
+  }
+
+  @override
+  String studyScore(int correct, int total) {
+    return '$correct/$total correct';
+  }
+
+  @override
+  String get studySaving => 'Saving your result…';
+
+  @override
+  String get studySaved => 'Result saved.';
+
+  @override
+  String get studySavedHere =>
+      'Your result is saved on this device and will be sent when you\'re online.';
+
+  @override
+  String studyReview(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Review $count mistakes',
+      one: 'Review 1 mistake',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get studyRetryQuiz => 'Retake the test';
+
+  @override
+  String studyNextLesson(String title) {
+    return 'Next: $title';
+  }
+
+  @override
+  String get studyNewWord => 'New word';
+
+  @override
+  String get studyPattern => 'Sentence pattern';
+
+  @override
+  String get studyWordClass => 'Word class';
+
+  @override
+  String get studyHanViet => 'Sino-Vietnamese';
+
+  @override
+  String get studyRadical => 'Radical';
+
+  @override
+  String get studyStrokes => 'Strokes';
+
+  @override
+  String get studyMistakes => 'Common mistakes';
+
+  @override
+  String get studyWrong => 'Wrong';
+
+  @override
+  String get studyRight => 'Right';
+
+  @override
+  String get settingsStudy => 'Learning';
+
+  @override
+  String get settingsSoundEffects => 'Sound effects';
+
+  @override
+  String get settingsSoundEffectsNote => 'A sound for right and wrong answers';
+
+  @override
+  String get settingsAutoplay => 'Autoplay audio';
+
+  @override
+  String get settingsAutoplayNote =>
+      'Plays the recording as a new word or listening question opens';
 }

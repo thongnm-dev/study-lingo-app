@@ -34,4 +34,10 @@ var (
 	ErrLevelClosed = errors.New("level is not open")
 	// ErrNotEnrolled là ngôn ngữ người học chưa thêm hoặc đã ẩn.
 	ErrNotEnrolled = errors.New("not enrolled")
+	// ErrNotFound là bài không có, chưa phát hành hoặc thuộc cấp khác.
+	ErrNotFound = errors.New("unit not found")
+	// ErrAttemptConflict là mã lượt học đã dùng cho nội dung khác.
+	ErrAttemptConflict = errors.New("attempt id already used")
+	// ErrBadAnswer là câu trả lời sai định dạng.
+	ErrBadAnswer = errors.New("malformed answer")
 )

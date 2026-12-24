@@ -3,7 +3,7 @@ package transport
 
 import (
 	"context"
-	"errors"
+	"encoding/json"
 	"net/http"
 	"slices"
 	"time"
@@ -25,6 +25,8 @@ type Service interface {
 	Enrollments(ctx context.Context, userID uuid.UUID) ([]domain.Enrollment, error)
 	Save(ctx context.Context, userID uuid.UUID, lang string, change domain.Change) (domain.Enrollment, error)
 	Open(ctx context.Context, userID uuid.UUID, lang string) error
+	SavePosition(ctx context.Context, userID uuid.UUID, lang string, unitID uuid.UUID, position json.RawMessage, savedAt time.Time) error
+	Submit(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string, attempt domain.Attempt) (domain.Result, error)
 }
 
 // Handler phục vụ các đường dẫn học tập.
@@ -39,6 +41,12 @@ func (h *Handler) Routes(e *echo.Echo, signedIn []echo.MiddlewareFunc) {
 	g.GET("", h.list)
 	g.PUT("/:lang", h.save)
 	g.POST("/:lang/open", h.open)
+	// Lưu chỗ học và nộp bài giống nhau ở ba ngôn ngữ. Nội dung bài do module của từng ngôn ngữ trả.
+	for _, lang := range []string{"en", "ja", "zh"} {
+		study := e.Group("/v1/"+lang, signedIn...)
+		study.PUT("/units/:id/position", h.savePosition(lang))
+		study.POST("/attempts", h.submit(lang))
+	}
 }
 
 type enrollmentResponse struct {
@@ -92,14 +100,14 @@ func (h *Handler) save(c echo.Context) error {
 	}
 	enrollment, err := h.svc.Save(c.Request().Context(), identity.UserID(c), lang, domain.Change(req))
 	if err != nil {
-		return publicError(err)
+		return PublicError(err)
 	}
 	return c.JSON(http.StatusOK, enrollmentResponse(enrollment))
 }
 
 func (h *Handler) open(c echo.Context) error {
 	if err := h.svc.Open(c.Request().Context(), identity.UserID(c), c.Param("lang")); err != nil {
-		return publicError(err)
+		return PublicError(err)
 	}
 	return c.NoContent(http.StatusNoContent)
 }
@@ -109,16 +117,4 @@ func invalid(fields map[string]any) error {
 		Status: http.StatusBadRequest, Code: "VALIDATION_FAILED",
 		Message: "Thông tin chưa hợp lệ. Bạn kiểm tra lại nhé.", Details: map[string]any{"fields": fields},
 	}
-}
-
-func publicError(err error) error {
-	switch {
-	case errors.Is(err, domain.ErrUnknownLanguage):
-		return echo.ErrNotFound
-	case errors.Is(err, domain.ErrLevelClosed):
-		return invalid(map[string]any{"level": "Cấp này chưa mở."})
-	case errors.Is(err, domain.ErrNotEnrolled):
-		return &apierror.Error{Status: http.StatusForbidden, Code: "NOT_ENROLLED", Message: "Bạn chưa thêm ngôn ngữ này."}
-	}
-	return err
 }
