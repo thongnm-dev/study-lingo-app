@@ -13,8 +13,8 @@ import { percent } from "../study/unit";
 import { Empty, ErrorCard, Mascot } from "../ui/state";
 import { languages, type CenterMenu } from "./languages";
 
-/** Đường dẫn của màn học: một bài tiếng Anh, tiếng Nhật, một bước tiếng Trung, phần luyện mẫu câu và màn ôn. */
-const playing = /^\/(en|ja)\/lessons\/|^\/zh\/units\/[^/]+\/steps\/|^\/(en|ja|zh)\/(review$|grammar\/[^/]+\/practice$)/;
+/** Đường dẫn của màn học: một bài tiếng Anh, tiếng Nhật, một bước tiếng Trung, phần luyện mẫu câu và màn ôn, luyện viết chữ. */
+const playing = /^\/(en|ja)\/lessons\/|^\/ja\/((hiragana|katakana|kanji)\/practice|writing\/(review|test))$|^\/zh\/units\/[^/]+\/steps\/|^\/(en|ja|zh)\/(review$|grammar\/[^/]+\/practice$)/;
 
 /** Chỉ mở trung tâm đã thêm. Chưa thêm thì tới màn chọn với ngôn ngữ này được chọn sẵn. */
 export function Center({ menu, children }: { menu: CenterMenu; children: ReactNode }) {

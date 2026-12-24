@@ -51,6 +51,12 @@ importers:
       '@langloop/design-tokens':
         specifier: workspace:*
         version: link:../packages/design-tokens
+      '@langloop/stroke-core':
+        specifier: workspace:*
+        version: link:../packages/stroke-core
+      '@langloop/stroke-ja':
+        specifier: workspace:*
+        version: link:../packages/stroke-ja
       lucide-react:
         specifier: ^1.96.0
         version: 1.96.0(@types/react@19.3.4)(react@19.3.0)

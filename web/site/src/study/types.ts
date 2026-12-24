@@ -35,8 +35,13 @@ export interface Attempt {
 }
 /** Một lần tự đánh giá thẻ ôn. rating từ 1 (Quên) tới 4 (Dễ). */
 export interface Review { id: string; cardId: string; rating: number; reviewedAt: string; usedHint: boolean }
-/** Một việc đang chờ gửi: một lượt học hoặc một lần ôn. */
-export type Outgoing = { lang: Lang } & ({ attempt: Attempt } | { review: Review })
+/** Kết quả viết tay một chữ, chấm trên thiết bị. issues là loại lỗi ở lần viết đầu. */
+export interface Handwriting {
+  id: string; itemId: string; passed: boolean; usedHint: boolean; tries: number; issues: string[];
+  evaluatorVersion: string; strokeDataVersion: string; writtenAt: string;
+}
+/** Một việc đang chờ gửi: một lượt học, một lần ôn hoặc một chữ viết tay. */
+export type Outgoing = { lang: Lang } & ({ attempt: Attempt } | { review: Review } | { handwriting: Handwriting })
 
 /** Trạng thái ôn của một từ hoặc mẫu câu. strength từ 0 (chưa ôn) tới 4. */
 export interface ReviewState { dueAt: string; strength: number }
