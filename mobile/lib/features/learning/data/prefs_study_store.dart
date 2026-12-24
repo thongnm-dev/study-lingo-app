@@ -41,11 +41,11 @@ class PrefsStudyStore implements StudyStore {
   }
 
   @override
-  Future<void> dequeue(String user, String attemptId) async {
+  Future<void> dequeue(String user, Set<String> ids) async {
     final prefs = await _prefs;
     await _write(prefs, user, [
       for (final o in _read(prefs, user))
-        if (o.id != attemptId) o,
+        if (!ids.contains(o.id)) o,
     ]);
   }
 

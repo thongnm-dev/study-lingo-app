@@ -14,6 +14,7 @@ import '../../../account/presentation/bloc/account_cubit.dart';
 import '../../../learning/domain/entities/unit.dart';
 import '../../../learning/presentation/bloc/study_cubit.dart';
 import '../../../learning/presentation/bloc/sync_cubit.dart';
+import '../../../learning/presentation/widgets/review_card.dart';
 import '../../../learning/presentation/widgets/sync_banner.dart';
 import '../center_menu.dart';
 import '../center_shell.dart';
@@ -56,6 +57,7 @@ class CenterHomePage extends StatelessWidget {
                 const SyncBanner(),
                 _Hero(enrollment: enrollment),
                 const SizedBox(height: 16),
+                ReviewCard(lang: menu.lang, onlyDue: true),
                 menu.home(context),
                 const SizedBox(height: 10),
                 BlocBuilder<StudyCubit<Roadmap>, StudyState<Roadmap>>(

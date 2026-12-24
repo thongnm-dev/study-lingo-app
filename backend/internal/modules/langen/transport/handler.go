@@ -40,12 +40,8 @@ type roadmapResponse struct {
 	Chapters []chapterView         `json:"chapters"`
 }
 
-// Roadmap trả lộ trình theo chương và bài nên học tiếp.
-func (h *Handler) Roadmap(c echo.Context) error {
-	path, chapters, err := h.svc.Roadmap(c.Request().Context(), identity.UserID(c))
-	if err != nil {
-		return learning.PublicError(err)
-	}
+// newRoadmap dựng lộ trình, và mô tả từng bài theo mã bài để các màn khác dẫn tới.
+func newRoadmap(path learning.Path, chapters []service.Chapter) (roadmapResponse, map[uuid.UUID]nextView) {
 	response := roadmapResponse{Level: path.Level, Chapters: make([]chapterView, len(chapters))}
 	var all []uuid.UUID
 	views := map[uuid.UUID]nextView{}
@@ -64,6 +60,16 @@ func (h *Handler) Roadmap(c echo.Context) error {
 		view := views[next.ID]
 		response.Next = &view
 	}
+	return response, views
+}
+
+// Roadmap trả lộ trình theo chương và bài nên học tiếp.
+func (h *Handler) Roadmap(c echo.Context) error {
+	path, chapters, err := h.svc.Roadmap(c.Request().Context(), identity.UserID(c))
+	if err != nil {
+		return learning.PublicError(err)
+	}
+	response, _ := newRoadmap(path, chapters)
 	return c.JSON(http.StatusOK, response)
 }
 

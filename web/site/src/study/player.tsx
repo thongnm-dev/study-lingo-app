@@ -112,11 +112,7 @@ export function Player({ lang, lesson, cards, render, back, tools, finish }: Pro
   return (
     <div className="player" data-center={lang}>
       <title>{`${lesson.titleVi} | LangLoop`}</title>
-      <header className="player-head">
-        <button type="button" className="icon-button" aria-label="Thoát bài" onClick={leave}><X aria-hidden /></button>
-        <progress value={index} max={steps.length} aria-label="Tiến độ bài">{Math.round((index / steps.length) * 100)}%</progress>
-        <span className="muted" aria-hidden>{index + 1}/{steps.length}</span>
-      </header>
+      <PlayerHead index={index} total={steps.length} label="Tiến độ bài" onLeave={leave} />
       <main className="stage" ref={stage} tabIndex={-1} key={position.step}>
         {(lesson.draft || tools) && <div className="stage-top">{lesson.draft && <p className="tag draft">Bản nháp, chưa có giáo viên duyệt</p>}{tools}</div>}
         {question && (
@@ -149,6 +145,17 @@ export function Player({ lang, lesson, cards, render, back, tools, finish }: Pro
         </div>
       </dialog>
     </div>
+  );
+}
+
+/** Đầu màn học: nút thoát, thanh tiến độ và số bước. */
+export function PlayerHead({ index, total, label, onLeave }: { index: number; total: number; label: string; onLeave: () => void }) {
+  return (
+    <header className="player-head">
+      <button type="button" className="icon-button" aria-label="Thoát bài" onClick={onLeave}><X aria-hidden /></button>
+      <progress value={index} max={total} aria-label={label}>{Math.round((index / total) * 100)}%</progress>
+      <span className="muted" aria-hidden>{Math.min(index + 1, total)}/{total}</span>
+    </header>
   );
 }
 

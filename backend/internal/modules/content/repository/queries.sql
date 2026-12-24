@@ -12,10 +12,14 @@ FROM content.unit u
 WHERE u.language_code = @language_code AND u.level_id = @level_id AND u.status = ANY(@statuses::text[]);
 
 -- name: ListUnitItems :many
-SELECT i.id, i.kind, i.slug, i.label FROM content.unit_item ui
+SELECT i.id, i.kind, i.slug, i.label, ui.unit_id FROM content.unit_item ui
 JOIN content.item i ON i.id = ui.item_id
-WHERE ui.unit_id = @unit_id AND i.status = ANY(@statuses::text[])
-ORDER BY ui.ordinal;
+WHERE ui.unit_id = ANY(@unit_ids::uuid[]) AND i.status = ANY(@statuses::text[])
+ORDER BY array_position(@unit_ids::uuid[], ui.unit_id), ui.ordinal;
+
+-- name: ListItems :many
+SELECT i.id, i.kind, i.slug, i.label FROM content.item i
+WHERE i.language_code = @language_code AND i.id = ANY(@ids::uuid[]) AND i.status = ANY(@statuses::text[]);
 
 -- name: ListExamples :many
 SELECT e.item_id, e.text, coalesce(e.annotation->>'pinyin', '')::text AS pinyin, e.translation_vi, coalesce(a.storage_key, '')::text AS audio
@@ -32,6 +36,15 @@ JOIN content.question q ON q.id = uq.question_id
 JOIN content.question_version v ON v.question_id = q.id
 WHERE uq.unit_id = @unit_id
 ORDER BY array_position(ARRAY['practice','quiz','level_test'], uq.stage), uq.ordinal, v.revision;
+
+-- name: ListItemQuestions :many
+SELECT v.id, q.id AS question_id, q.slug, uq.stage, q.skill, q.type, v.prompt, v.answer_key, v.explanation_vi, v.status
+FROM content.item_question iq
+JOIN content.question q ON q.id = iq.question_id
+JOIN content.unit_question uq ON uq.question_id = q.id
+JOIN content.question_version v ON v.question_id = q.id
+WHERE iq.item_id = @item_id AND v.status = ANY(@statuses::text[])
+ORDER BY array_position(ARRAY['practice','quiz','level_test'], uq.stage), uq.ordinal;
 
 -- name: ListAssets :many
 SELECT id, storage_key FROM content.asset WHERE id = ANY(@ids::uuid[]);

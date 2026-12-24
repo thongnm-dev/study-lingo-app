@@ -2,8 +2,10 @@
 package service
 
 import (
+	"cmp"
 	"context"
 	"fmt"
+	"slices"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -61,26 +63,77 @@ func (s *Service) Units(ctx context.Context, lang string, level uuid.UUID) ([]do
 	return units, nil
 }
 
-// Items trả các mục học của một bài kèm câu ví dụ, theo thứ tự trong bài.
-func (s *Service) Items(ctx context.Context, unit uuid.UUID) ([]domain.Item, error) {
-	rows, err := s.q.ListUnitItems(ctx, repository.ListUnitItemsParams{UnitID: unit, Statuses: s.statuses})
+// Items trả các mục học của các bài kèm câu ví dụ, theo thứ tự bài rồi thứ tự trong bài.
+func (s *Service) Items(ctx context.Context, units ...uuid.UUID) ([]domain.Item, error) {
+	rows, err := s.q.ListUnitItems(ctx, repository.ListUnitItemsParams{UnitIds: units, Statuses: s.statuses})
 	if err != nil {
 		return nil, fmt.Errorf("list items: %w", err)
 	}
-	items, ids, index := make([]domain.Item, len(rows)), make([]uuid.UUID, len(rows)), map[uuid.UUID]int{}
+	items := make([]domain.Item, len(rows))
 	for i, r := range rows {
-		items[i] = domain.Item{ID: r.ID, Kind: r.Kind, Slug: r.Slug, Label: r.Label, Examples: []domain.Example{}}
-		ids[i], index[r.ID] = r.ID, i
+		items[i] = domain.Item{ID: r.ID, UnitID: r.UnitID, Kind: r.Kind, Slug: r.Slug, Label: r.Label}
+	}
+	return items, s.addExamples(ctx, items)
+}
+
+// ItemsByID trả các mục học mà người học được thấy, theo thứ tự của ids. Mục đã gỡ thì bị bỏ qua.
+func (s *Service) ItemsByID(ctx context.Context, lang string, ids []uuid.UUID) ([]domain.Item, error) {
+	rows, err := s.q.ListItems(ctx, repository.ListItemsParams{LanguageCode: lang, Ids: ids, Statuses: s.statuses})
+	if err != nil {
+		return nil, fmt.Errorf("list items by id: %w", err)
+	}
+	items := make([]domain.Item, len(rows))
+	for i, r := range rows {
+		items[i] = domain.Item{ID: r.ID, Kind: r.Kind, Slug: r.Slug, Label: r.Label}
+	}
+	slices.SortFunc(items, func(a, b domain.Item) int { return cmp.Compare(slices.Index(ids, a.ID), slices.Index(ids, b.ID)) })
+	return items, s.addExamples(ctx, items)
+}
+
+// ItemKinds trả loại của các mục học mà người học được thấy, theo mã mục.
+func (s *Service) ItemKinds(ctx context.Context, lang string, ids []uuid.UUID) (map[uuid.UUID]string, error) {
+	rows, err := s.q.ListItems(ctx, repository.ListItemsParams{LanguageCode: lang, Ids: ids, Statuses: s.statuses})
+	if err != nil {
+		return nil, fmt.Errorf("list item kinds: %w", err)
+	}
+	kinds := make(map[uuid.UUID]string, len(rows))
+	for _, r := range rows {
+		kinds[r.ID] = r.Kind
+	}
+	return kinds, nil
+}
+
+func (s *Service) addExamples(ctx context.Context, items []domain.Item) error {
+	ids, index := make([]uuid.UUID, len(items)), map[uuid.UUID]int{}
+	for i := range items {
+		items[i].Examples = []domain.Example{}
+		ids[i], index[items[i].ID] = items[i].ID, i
 	}
 	examples, err := s.q.ListExamples(ctx, ids)
 	if err != nil {
-		return nil, fmt.Errorf("list examples: %w", err)
+		return fmt.Errorf("list examples: %w", err)
 	}
 	for _, e := range examples {
 		item := &items[index[e.ItemID]]
 		item.Examples = append(item.Examples, domain.Example{Text: e.Text, Pinyin: e.Pinyin, Vi: e.TranslationVi, Audio: e.Audio})
 	}
-	return items, nil
+	return nil
+}
+
+// ItemQuestions trả các câu đang dùng để luyện một mục học.
+func (s *Service) ItemQuestions(ctx context.Context, item uuid.UUID) ([]domain.Question, error) {
+	rows, err := s.q.ListItemQuestions(ctx, repository.ListItemQuestionsParams{ItemID: item, Statuses: s.statuses})
+	if err != nil {
+		return nil, fmt.Errorf("list item questions: %w", err)
+	}
+	questions := make([]domain.Question, len(rows))
+	for i, r := range rows {
+		questions[i] = domain.Question{
+			ID: r.ID, QuestionID: r.QuestionID, Slug: r.Slug, Stage: r.Stage, Skill: r.Skill, Type: r.Type, Prompt: r.Prompt,
+			Answer: r.AnswerKey, ExplainVi: r.ExplanationVi.String, Status: r.Status, Current: true,
+		}
+	}
+	return questions, nil
 }
 
 // Questions trả câu hỏi của một bài, kể cả bản cũ.

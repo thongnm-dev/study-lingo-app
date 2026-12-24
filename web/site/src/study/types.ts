@@ -33,4 +33,14 @@ export interface Attempt {
   id: string; unitId: string; startedAt: string; completedAt: string; activeSeconds: number;
   answers: { questionVersionId: string; answer: Answer; answeredAt: string }[];
 }
-export interface Outgoing { lang: Lang; attempt: Attempt }
+/** Một lần tự đánh giá thẻ ôn. rating từ 1 (Quên) tới 4 (Dễ). */
+export interface Review { id: string; cardId: string; rating: number; reviewedAt: string; usedHint: boolean }
+/** Một việc đang chờ gửi: một lượt học hoặc một lần ôn. */
+export type Outgoing = { lang: Lang } & ({ attempt: Attempt } | { review: Review })
+
+/** Trạng thái ôn của một từ hoặc mẫu câu. strength từ 0 (chưa ôn) tới 4. */
+export interface ReviewState { dueAt: string; strength: number }
+/** Phần chung khi tra cứu một từ hoặc mẫu câu. lesson là bài dạy mục đó. */
+export interface LibraryItem { id: string; card: ReviewState | null; lesson: Unit; search: string }
+/** Thẻ tới hạn. days là số ngày hẹn lại nếu chọn Quên, Khó, Nhớ, Dễ. */
+export interface DueCard { cardId: string; days: [number, number, number, number] }

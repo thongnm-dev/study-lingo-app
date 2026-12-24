@@ -51,7 +51,9 @@ func (u Unit) Draft() bool { return u.Status != Published }
 
 // Item là một mục học của bài: từ, chữ hoặc mẫu câu. Phần riêng của từng ngôn ngữ nằm ở module ngôn ngữ.
 type Item struct {
-	ID       uuid.UUID
+	ID uuid.UUID
+	// UnitID là bài dạy mục này. Chỉ có khi đọc theo bài.
+	UnitID   uuid.UUID
 	Lang     string
 	LevelID  uuid.UUID
 	Kind     string

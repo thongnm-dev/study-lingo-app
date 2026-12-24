@@ -57,6 +57,8 @@ class CenterMenu {
     required this.parseRoadmap,
     required this.lessonRoute,
     required this.lesson,
+    required this.practice,
+    required this.review,
   });
 
   final String lang;
@@ -78,6 +80,10 @@ class CenterMenu {
   /// Where lessons are played, below the center.
   final String lessonRoute;
   final Widget Function(Map<String, String> ids) lesson;
+
+  /// The exercises of one grammar point, by its id.
+  final Widget Function(String id) practice;
+  final WidgetBuilder review;
 
   List<CenterSection> get sections => [...tabs, ...more];
 

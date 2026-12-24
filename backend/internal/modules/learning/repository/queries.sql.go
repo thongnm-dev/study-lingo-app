@@ -73,6 +73,30 @@ func (q *Queries) AddAttempt(ctx context.Context, arg AddAttemptParams) error {
 	return err
 }
 
+const addCards = `-- name: AddCards :exec
+INSERT INTO learning.review_card (user_id, item_id, language_code, due_at)
+SELECT $1, unnest($2::uuid[]), $3, $4
+ON CONFLICT (user_id, item_id) DO NOTHING
+`
+
+type AddCardsParams struct {
+	UserID       uuid.UUID
+	ItemIds      []uuid.UUID
+	LanguageCode string
+	DueAt        time.Time
+}
+
+// Mục đã có thẻ thì giữ nguyên lịch.
+func (q *Queries) AddCards(ctx context.Context, arg AddCardsParams) error {
+	_, err := q.db.Exec(ctx, addCards,
+		arg.UserID,
+		arg.ItemIds,
+		arg.LanguageCode,
+		arg.DueAt,
+	)
+	return err
+}
+
 const addEvent = `-- name: AddEvent :exec
 INSERT INTO platform.learning_event (id, user_id, language_code, type, occurred_at, local_date, payload)
 VALUES ($1, $2, $3, $4, $5, $6, $7)
@@ -99,6 +123,34 @@ func (q *Queries) AddEvent(ctx context.Context, arg AddEventParams) error {
 		arg.Payload,
 	)
 	return err
+}
+
+const addReviewLog = `-- name: AddReviewLog :execrows
+INSERT INTO learning.review_log (id, card_id, rating, reviewed_at, used_hint)
+VALUES ($1, $2, $3, $4, $5)
+ON CONFLICT (id) DO NOTHING
+`
+
+type AddReviewLogParams struct {
+	ID         uuid.UUID
+	CardID     uuid.UUID
+	Rating     int16
+	ReviewedAt time.Time
+	UsedHint   bool
+}
+
+func (q *Queries) AddReviewLog(ctx context.Context, arg AddReviewLogParams) (int64, error) {
+	result, err := q.db.Exec(ctx, addReviewLog,
+		arg.ID,
+		arg.CardID,
+		arg.Rating,
+		arg.ReviewedAt,
+		arg.UsedHint,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
 }
 
 const finishUnit = `-- name: FinishUnit :exec
@@ -162,6 +214,40 @@ func (q *Queries) GetAttempt(ctx context.Context, id uuid.UUID) (GetAttemptRow, 
 	return i, err
 }
 
+const getCard = `-- name: GetCard :one
+SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+WHERE id = $1 AND user_id = $2 AND language_code = $3
+`
+
+type GetCardParams struct {
+	ID           uuid.UUID
+	UserID       uuid.UUID
+	LanguageCode string
+}
+
+type GetCardRow struct {
+	ID             uuid.UUID
+	ItemID         uuid.UUID
+	Stability      pgtype.Float8
+	Difficulty     pgtype.Float8
+	DueAt          time.Time
+	LastReviewedAt *time.Time
+}
+
+func (q *Queries) GetCard(ctx context.Context, arg GetCardParams) (GetCardRow, error) {
+	row := q.db.QueryRow(ctx, getCard, arg.ID, arg.UserID, arg.LanguageCode)
+	var i GetCardRow
+	err := row.Scan(
+		&i.ID,
+		&i.ItemID,
+		&i.Stability,
+		&i.Difficulty,
+		&i.DueAt,
+		&i.LastReviewedAt,
+	)
+	return i, err
+}
+
 const getEnrollment = `-- name: GetEnrollment :one
 SELECT current_level_id FROM learning.enrollment
 WHERE user_id = $1 AND language_code = $2 AND NOT is_hidden
@@ -199,6 +285,101 @@ func (q *Queries) GetProgress(ctx context.Context, arg GetProgressParams) (GetPr
 	var i GetProgressRow
 	err := row.Scan(&i.Position, &i.SavedAt, &i.FinishedAt)
 	return i, err
+}
+
+const listCards = `-- name: ListCards :many
+SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+WHERE user_id = $1 AND language_code = $2 AND item_id = ANY($3::uuid[])
+`
+
+type ListCardsParams struct {
+	UserID       uuid.UUID
+	LanguageCode string
+	ItemIds      []uuid.UUID
+}
+
+type ListCardsRow struct {
+	ID             uuid.UUID
+	ItemID         uuid.UUID
+	Stability      pgtype.Float8
+	Difficulty     pgtype.Float8
+	DueAt          time.Time
+	LastReviewedAt *time.Time
+}
+
+func (q *Queries) ListCards(ctx context.Context, arg ListCardsParams) ([]ListCardsRow, error) {
+	rows, err := q.db.Query(ctx, listCards, arg.UserID, arg.LanguageCode, arg.ItemIds)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListCardsRow
+	for rows.Next() {
+		var i ListCardsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.ItemID,
+			&i.Stability,
+			&i.Difficulty,
+			&i.DueAt,
+			&i.LastReviewedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listDueCards = `-- name: ListDueCards :many
+SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+WHERE user_id = $1 AND language_code = $2 AND due_at < $3
+ORDER BY due_at, id
+`
+
+type ListDueCardsParams struct {
+	UserID       uuid.UUID
+	LanguageCode string
+	Before       time.Time
+}
+
+type ListDueCardsRow struct {
+	ID             uuid.UUID
+	ItemID         uuid.UUID
+	Stability      pgtype.Float8
+	Difficulty     pgtype.Float8
+	DueAt          time.Time
+	LastReviewedAt *time.Time
+}
+
+func (q *Queries) ListDueCards(ctx context.Context, arg ListDueCardsParams) ([]ListDueCardsRow, error) {
+	rows, err := q.db.Query(ctx, listDueCards, arg.UserID, arg.LanguageCode, arg.Before)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListDueCardsRow
+	for rows.Next() {
+		var i ListDueCardsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.ItemID,
+			&i.Stability,
+			&i.Difficulty,
+			&i.DueAt,
+			&i.LastReviewedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const listEnrollments = `-- name: ListEnrollments :many
@@ -296,6 +477,25 @@ func (q *Queries) LockEnrollment(ctx context.Context, arg LockEnrollmentParams) 
 	var column_1 int32
 	err := row.Scan(&column_1)
 	return column_1, err
+}
+
+const nextDue = `-- name: NextDue :one
+SELECT due_at FROM learning.review_card
+WHERE user_id = $1 AND language_code = $2 AND due_at >= $3
+ORDER BY due_at LIMIT 1
+`
+
+type NextDueParams struct {
+	UserID       uuid.UUID
+	LanguageCode string
+	After        time.Time
+}
+
+func (q *Queries) NextDue(ctx context.Context, arg NextDueParams) (time.Time, error) {
+	row := q.db.QueryRow(ctx, nextDue, arg.UserID, arg.LanguageCode, arg.After)
+	var due_at time.Time
+	err := row.Scan(&due_at)
+	return due_at, err
 }
 
 const openEnrollment = `-- name: OpenEnrollment :execrows
@@ -398,6 +598,30 @@ func (q *Queries) SavePosition(ctx context.Context, arg SavePositionParams) erro
 		arg.LanguageCode,
 		arg.Position,
 		arg.SavedAt,
+	)
+	return err
+}
+
+const scheduleCard = `-- name: ScheduleCard :exec
+UPDATE learning.review_card SET stability = $1, difficulty = $2, due_at = $3, last_reviewed_at = $4
+WHERE id = $5
+`
+
+type ScheduleCardParams struct {
+	Stability      pgtype.Float8
+	Difficulty     pgtype.Float8
+	DueAt          time.Time
+	LastReviewedAt *time.Time
+	ID             uuid.UUID
+}
+
+func (q *Queries) ScheduleCard(ctx context.Context, arg ScheduleCardParams) error {
+	_, err := q.db.Exec(ctx, scheduleCard,
+		arg.Stability,
+		arg.Difficulty,
+		arg.DueAt,
+		arg.LastReviewedAt,
+		arg.ID,
 	)
 	return err
 }

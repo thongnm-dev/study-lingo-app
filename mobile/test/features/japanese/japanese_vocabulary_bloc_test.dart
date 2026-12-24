@@ -31,8 +31,7 @@ void main() {
 
   void stubSuccess() {
     when(() => fetchWords(any())).thenAnswer(
-      (_) async =>
-          const Right<Failure, List<JapaneseVocabularyWord>>([word]),
+      (_) async => const Right<Failure, List<JapaneseVocabularyWord>>([word]),
     );
   }
 
@@ -55,8 +54,7 @@ void main() {
       'carries the JLPT filter into state and the query',
       setUp: stubSuccess,
       build: () => JapaneseVocabularyBloc(fetchWords),
-      act: (bloc) =>
-          bloc.add(const JapaneseVocabularyRequested(jlptLevel: 5)),
+      act: (bloc) => bloc.add(const JapaneseVocabularyRequested(jlptLevel: 5)),
       expect: () => const [
         JapaneseVocabularyState(
           status: JapaneseVocabularyStatus.loading,
@@ -69,9 +67,8 @@ void main() {
         ),
       ],
       verify: (_) => verify(
-        () => fetchWords(
-          const FetchJapaneseVocabularyWordsParams(jlptLevel: 5),
-        ),
+        () =>
+            fetchWords(const FetchJapaneseVocabularyWordsParams(jlptLevel: 5)),
       ).called(1),
     );
 

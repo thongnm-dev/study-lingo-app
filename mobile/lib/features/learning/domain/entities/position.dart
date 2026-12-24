@@ -92,22 +92,26 @@ class Draft extends Equatable {
   List<Object?> get props => [position, savedAt];
 }
 
-/// A finished run through a lesson, waiting to be sent. [attempt] is the body
-/// of the request, with an id made here so that sending twice is safe.
+/// What waits to be sent: either a finished run through a lesson or one
+/// reviewed card. Its id is made here, so that sending twice is safe.
 class Outgoing extends Equatable {
-  const Outgoing(this.lang, this.attempt);
+  const Outgoing(this.lang, Json this.attempt) : review = null;
+
+  const Outgoing.review(this.lang, Json this.review) : attempt = null;
 
   Outgoing.fromJson(Json json)
     : lang = json['lang'] as String,
-      attempt = json['attempt'] as Json;
+      attempt = json['attempt'] as Json?,
+      review = json['review'] as Json?;
 
   final String lang;
-  final Json attempt;
+  final Json? attempt;
+  final Json? review;
 
-  String get id => attempt['id'] as String;
+  String get id => (attempt ?? review)!['id'] as String;
 
-  Json toJson() => {'lang': lang, 'attempt': attempt};
+  Json toJson() => {'lang': lang, 'attempt': ?attempt, 'review': ?review};
 
   @override
-  List<Object?> get props => [lang, attempt];
+  List<Object?> get props => [lang, attempt, review];
 }

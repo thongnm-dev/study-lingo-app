@@ -47,6 +47,8 @@ class AppIcons {
   // Common chrome
   static const IconData chevronDown = PhosphorIconsRegular.caretDown;
   static const IconData add = PhosphorIconsRegular.plus;
+  static const IconData chevronLeft = PhosphorIconsRegular.caretLeft;
+  static const IconData search = PhosphorIconsRegular.magnifyingGlass;
   static const IconData chevronRight = PhosphorIconsRegular.caretRight;
   static const IconData arrowBack = PhosphorIconsRegular.arrowLeft;
   static const IconData arrowForward = PhosphorIconsRegular.arrowRight;

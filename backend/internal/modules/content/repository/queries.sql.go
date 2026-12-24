@@ -333,6 +333,108 @@ func (q *Queries) ListExamples(ctx context.Context, itemIds []uuid.UUID) ([]List
 	return items, nil
 }
 
+const listItemQuestions = `-- name: ListItemQuestions :many
+SELECT v.id, q.id AS question_id, q.slug, uq.stage, q.skill, q.type, v.prompt, v.answer_key, v.explanation_vi, v.status
+FROM content.item_question iq
+JOIN content.question q ON q.id = iq.question_id
+JOIN content.unit_question uq ON uq.question_id = q.id
+JOIN content.question_version v ON v.question_id = q.id
+WHERE iq.item_id = $1 AND v.status = ANY($2::text[])
+ORDER BY array_position(ARRAY['practice','quiz','level_test'], uq.stage), uq.ordinal
+`
+
+type ListItemQuestionsParams struct {
+	ItemID   uuid.UUID
+	Statuses []string
+}
+
+type ListItemQuestionsRow struct {
+	ID            uuid.UUID
+	QuestionID    uuid.UUID
+	Slug          string
+	Stage         string
+	Skill         string
+	Type          string
+	Prompt        []byte
+	AnswerKey     []byte
+	ExplanationVi pgtype.Text
+	Status        string
+}
+
+func (q *Queries) ListItemQuestions(ctx context.Context, arg ListItemQuestionsParams) ([]ListItemQuestionsRow, error) {
+	rows, err := q.db.Query(ctx, listItemQuestions, arg.ItemID, arg.Statuses)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListItemQuestionsRow
+	for rows.Next() {
+		var i ListItemQuestionsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.QuestionID,
+			&i.Slug,
+			&i.Stage,
+			&i.Skill,
+			&i.Type,
+			&i.Prompt,
+			&i.AnswerKey,
+			&i.ExplanationVi,
+			&i.Status,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listItems = `-- name: ListItems :many
+SELECT i.id, i.kind, i.slug, i.label FROM content.item i
+WHERE i.language_code = $1 AND i.id = ANY($2::uuid[]) AND i.status = ANY($3::text[])
+`
+
+type ListItemsParams struct {
+	LanguageCode string
+	Ids          []uuid.UUID
+	Statuses     []string
+}
+
+type ListItemsRow struct {
+	ID    uuid.UUID
+	Kind  string
+	Slug  string
+	Label string
+}
+
+func (q *Queries) ListItems(ctx context.Context, arg ListItemsParams) ([]ListItemsRow, error) {
+	rows, err := q.db.Query(ctx, listItems, arg.LanguageCode, arg.Ids, arg.Statuses)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListItemsRow
+	for rows.Next() {
+		var i ListItemsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Kind,
+			&i.Slug,
+			&i.Label,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listLevels = `-- name: ListLevels :many
 SELECT la.code AS language_code, la.name_vi, le.id, le.code, le.is_open FROM content.language la
 JOIN content.framework f ON f.language_code = la.code AND f.is_current
@@ -433,26 +535,27 @@ func (q *Queries) ListQuestions(ctx context.Context, unitID uuid.UUID) ([]ListQu
 }
 
 const listUnitItems = `-- name: ListUnitItems :many
-SELECT i.id, i.kind, i.slug, i.label FROM content.unit_item ui
+SELECT i.id, i.kind, i.slug, i.label, ui.unit_id FROM content.unit_item ui
 JOIN content.item i ON i.id = ui.item_id
-WHERE ui.unit_id = $1 AND i.status = ANY($2::text[])
-ORDER BY ui.ordinal
+WHERE ui.unit_id = ANY($1::uuid[]) AND i.status = ANY($2::text[])
+ORDER BY array_position($1::uuid[], ui.unit_id), ui.ordinal
 `
 
 type ListUnitItemsParams struct {
-	UnitID   uuid.UUID
+	UnitIds  []uuid.UUID
 	Statuses []string
 }
 
 type ListUnitItemsRow struct {
-	ID    uuid.UUID
-	Kind  string
-	Slug  string
-	Label string
+	ID     uuid.UUID
+	Kind   string
+	Slug   string
+	Label  string
+	UnitID uuid.UUID
 }
 
 func (q *Queries) ListUnitItems(ctx context.Context, arg ListUnitItemsParams) ([]ListUnitItemsRow, error) {
-	rows, err := q.db.Query(ctx, listUnitItems, arg.UnitID, arg.Statuses)
+	rows, err := q.db.Query(ctx, listUnitItems, arg.UnitIds, arg.Statuses)
 	if err != nil {
 		return nil, err
 	}
@@ -465,6 +568,7 @@ func (q *Queries) ListUnitItems(ctx context.Context, arg ListUnitItemsParams) ([
 			&i.Kind,
 			&i.Slug,
 			&i.Label,
+			&i.UnitID,
 		); err != nil {
 			return nil, err
 		}

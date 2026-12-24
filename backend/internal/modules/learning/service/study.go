@@ -176,6 +176,16 @@ func (s *Service) Submit(ctx context.Context, userID uuid.UUID, zone *time.Locat
 	if err != nil {
 		return domain.Result{}, err
 	}
+	items, err := s.catalog.Items(ctx, attempt.UnitID)
+	if err != nil {
+		return domain.Result{}, err
+	}
+	var cards []uuid.UUID
+	for _, item := range items {
+		if domain.CardKind(item.Kind) != "" {
+			cards = append(cards, item.ID)
+		}
+	}
 	var result domain.Result
 	err = pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error {
 		q := s.q.WithTx(tx)
@@ -189,6 +199,10 @@ func (s *Service) Submit(ctx context.Context, userID uuid.UUID, zone *time.Locat
 			return err
 		}
 		if result, err = submit(ctx, q, userID, zone, before, questions, attempt, hash[:]); err != nil || !result.Passed {
+			return err
+		}
+		// Học xong bài thì từ và mẫu câu của bài vào lịch ôn, bắt đầu từ hôm sau.
+		if err := addCards(ctx, q, userID, lang, cards, midnight(attempt.CompletedAt, zone, 1)); err != nil {
 			return err
 		}
 		after, err := path(ctx, q, userID, lang, level, units)
@@ -319,9 +333,13 @@ func addEvent(ctx context.Context, q *repository.Queries, userID uuid.UUID, zone
 	if err != nil {
 		return fmt.Errorf("encode event: %w", err)
 	}
-	y, m, d := attempt.CompletedAt.In(zone).Date()
-	err = q.AddEvent(ctx, repository.AddEventParams{
-		ID: attempt.ID, UserID: userID, LanguageCode: lang, Type: "unit.completed", OccurredAt: attempt.CompletedAt,
+	return saveEvent(ctx, q, userID, zone, lang, "unit.completed", attempt.ID, attempt.CompletedAt, payload)
+}
+
+func saveEvent(ctx context.Context, q *repository.Queries, userID uuid.UUID, zone *time.Location, lang, kind string, id uuid.UUID, at time.Time, payload json.RawMessage) error {
+	y, m, d := at.In(zone).Date()
+	err := q.AddEvent(ctx, repository.AddEventParams{
+		ID: id, UserID: userID, LanguageCode: lang, Type: kind, OccurredAt: at,
 		LocalDate: pgtype.Date{Time: time.Date(y, m, d, 0, 0, 0, 0, time.UTC), Valid: true}, Payload: payload,
 	})
 	if err != nil {

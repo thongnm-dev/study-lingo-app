@@ -3,11 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/service_locator.dart';
-import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/current_user.dart';
-import '../../../../core/theme/brand.dart';
 import '../../../../core/widgets/confirm_dialog.dart';
-import '../../../../core/widgets/mascot.dart';
 import '../../../../core/widgets/page_body.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/entities/lesson.dart';
@@ -19,6 +16,7 @@ import '../bloc/player_cubit.dart';
 import '../bloc/sync_cubit.dart';
 import '../widgets/lesson_card.dart';
 import '../widgets/player_frame.dart';
+import '../widgets/player_head.dart';
 import '../widgets/question_view.dart';
 import '../widgets/study_text.dart';
 import '../widgets/study_view.dart';
@@ -62,7 +60,9 @@ class LessonPlayerPage<T extends Lesson> extends StatelessWidget {
       live: false,
       // A lesson has its own frame; loading and errors get a plain page.
       placeholder: (child) => Scaffold(
-        appBar: AppBar(leading: _CloseButton(onPressed: () => _leave(context))),
+        appBar: AppBar(
+          leading: PlayerCloseButton(onPressed: () => _leave(context)),
+        ),
         body: PageBody(children: [child]),
       ),
       builder: (context, lesson) {
@@ -125,19 +125,6 @@ class _ResumeState extends State<_Resume> {
   );
 }
 
-class _CloseButton extends StatelessWidget {
-  const _CloseButton({required this.onPressed});
-
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: AppLocalizations.of(context).studyLeave,
-    icon: const Icon(AppIcons.close),
-    onPressed: onPressed,
-  );
-}
-
 class _Player extends StatelessWidget {
   const _Player({
     required this.lang,
@@ -189,7 +176,7 @@ class _Player extends StatelessWidget {
           child: Column(
             children: [
               if (score == null)
-                _Head(
+                PlayerHead(
                   index: cubit.index,
                   total: cubit.steps.length,
                   onLeave: leave,
@@ -275,7 +262,7 @@ class _Player extends StatelessWidget {
       ),
       children: [
         ...header,
-        _Cover(
+        PlayerCover(
           lang: lang,
           title: quiz ? l10n.studyQuizTitle : lesson.title,
           children: [
@@ -289,74 +276,6 @@ class _Player extends StatelessWidget {
             if (!quiz) Text(l10n.studyMinutes(lesson.minutes)),
           ],
         ),
-      ],
-    );
-  }
-}
-
-class _Head extends StatelessWidget {
-  const _Head({
-    required this.index,
-    required this.total,
-    required this.onLeave,
-  });
-
-  final int index;
-  final int total;
-  final VoidCallback onLeave;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(8, 8, 16, 8),
-    child: Row(
-      children: [
-        _CloseButton(onPressed: onLeave),
-        const SizedBox(width: 8),
-        Expanded(
-          child: LinearProgressIndicator(
-            value: index / total,
-            minHeight: 10,
-            borderRadius: BorderRadius.circular(5),
-            semanticsLabel: AppLocalizations.of(context).studyProgress,
-          ),
-        ),
-        const SizedBox(width: 12),
-        ExcludeSemantics(child: Text('${index + 1}/$total')),
-      ],
-    ),
-  );
-}
-
-/// The mascot with a title and a few lines under it.
-class _Cover extends StatelessWidget {
-  const _Cover({
-    required this.lang,
-    required this.title,
-    required this.children,
-  });
-
-  final String lang;
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Column(
-      children: [
-        ClipOval(
-          child: ColoredBox(
-            color: theme.heroColor,
-            child: MascotHalo(languageCode: lang, size: 160),
-          ),
-        ),
-        const SizedBox(height: 16),
-        Text(
-          title,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineSmall,
-        ),
-        for (final child in children) ...[const SizedBox(height: 12), child],
       ],
     );
   }
@@ -425,17 +344,12 @@ class _SummaryState extends State<_Summary> {
         ),
         children: [
           const SizedBox(height: 16),
-          _Cover(
+          PlayerCover(
             lang: widget.lang,
             title: score.passed ? l10n.studyPassed : l10n.studyAlmost,
             children: [
               if (score.total > 0)
-                Text(
-                  l10n.studyScore(score.correct, score.total),
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: theme.colorScheme.onPrimaryContainer,
-                  ),
-                ),
+                PlayerScore(l10n.studyScore(score.correct, score.total)),
               if (!score.passed)
                 Text(
                   l10n.studyAlmostBody((widget.lesson.passRatio * 100).round()),

@@ -75,7 +75,7 @@ void main() {
 
     await tester.tap(bar('Thêm'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Ngữ pháp'));
+    await tester.tap(find.text('Kỹ năng'));
     await tester.pumpAndSettle();
     expect(find.text('Phần này đang được xây'), findsOneWidget);
 

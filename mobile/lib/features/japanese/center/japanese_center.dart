@@ -7,6 +7,7 @@ import '../../../core/constants/app_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../center/presentation/center_menu.dart';
 import '../../center/presentation/widgets/center_tiles.dart';
+import '../study/japanese_library.dart';
 import '../study/japanese_pages.dart';
 import '../study/japanese_study.dart';
 import '../writing/domain/entities/japanese_script.dart';
@@ -19,6 +20,8 @@ final japaneseCenter = CenterMenu(
   parseRoadmap: JapaneseRoadmap.fromJson,
   lessonRoute: 'lessons/:lesson',
   lesson: (ids) => JapaneseLessonPage(id: ids['lesson']!),
+  practice: (id) => JapanesePracticePage(id: id),
+  review: (_) => const JapaneseReviewPage(),
   tabs: [
     CenterSection(
       slug: 'roadmap',
@@ -53,12 +56,16 @@ final japaneseCenter = CenterMenu(
       label: (l) => l.sectionGrammar,
       about: (l) => l.jaGrammarAbout,
       icon: AppIcons.grammarText,
+      body: (_) => const JapaneseGrammarList(),
+      detail: (id) => JapanesePointView(id: id),
     ),
     CenterSection(
       slug: 'vocabulary',
       label: (l) => l.sectionVocabulary,
       about: (l) => l.jaVocabularyAbout,
       icon: AppIcons.cards,
+      body: (_) => const JapaneseVocabularyList(),
+      detail: (id) => JapaneseWordView(id: id),
     ),
     CenterSection(
       slug: 'skills',

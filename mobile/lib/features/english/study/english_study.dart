@@ -81,58 +81,54 @@ class EnglishRoadmap extends Roadmap {
   List<Object?> get props => [progress, chapters, _next];
 }
 
+EnglishWord englishWord(Json v) => (
+  id: v['id'] as String,
+  word: v['headword'] as String,
+  kind: v['pos'] as String,
+  ipaUs: v['ipaUs'] as String,
+  ipaUk: v['ipaUk'] as String? ?? '',
+  meaning: v['vi'] as String,
+  audio: v['audio'] as String? ?? '',
+  examples: listOf(v['examples'], Example.fromJson),
+);
+
+typedef EnglishWord = ({
+  String id,
+  String word,
+  String kind,
+  String ipaUs,
+  String ipaUk,
+  String meaning,
+  String audio,
+  List<Example> examples,
+});
+
+EnglishPoint englishPoint(Json g) => (
+  id: g['id'] as String,
+  title: g['titleVi'] as String,
+  formula: strings(g['formula']),
+  usage: g['usageVi'] as String,
+  explanation: g['explanationVi'] as String,
+  examples: listOf(g['examples'], Example.fromJson),
+  mistakes: listOf(g['mistakes'], Mistake.fromJson),
+);
+
+typedef EnglishPoint = ({
+  String id,
+  String title,
+  List<String> formula,
+  String usage,
+  String explanation,
+  List<Example> examples,
+  List<Mistake> mistakes,
+});
+
 class EnglishLesson extends Lesson {
   EnglishLesson.fromJson(super.json)
-    : vocab = listOf(
-        json['vocab'],
-        (v) => (
-          id: v['id'] as String,
-          word: v['headword'] as String,
-          kind: v['pos'] as String,
-          ipaUs: v['ipaUs'] as String,
-          ipaUk: v['ipaUk'] as String? ?? '',
-          meaning: v['vi'] as String,
-          audio: v['audio'] as String? ?? '',
-          examples: listOf(v['examples'], Example.fromJson),
-        ),
-      ),
-      grammar = listOf(
-        json['grammar'],
-        (g) => (
-          id: g['id'] as String,
-          title: g['titleVi'] as String,
-          formula: strings(g['formula']),
-          usage: g['usageVi'] as String,
-          explanation: g['explanationVi'] as String,
-          examples: listOf(g['examples'], Example.fromJson),
-          mistakes: listOf(g['mistakes'], Mistake.fromJson),
-        ),
-      ),
+    : vocab = listOf(json['vocab'], englishWord),
+      grammar = listOf(json['grammar'], englishPoint),
       super.fromJson();
 
-  final List<
-    ({
-      String id,
-      String word,
-      String kind,
-      String ipaUs,
-      String ipaUk,
-      String meaning,
-      String audio,
-      List<Example> examples,
-    })
-  >
-  vocab;
-  final List<
-    ({
-      String id,
-      String title,
-      List<String> formula,
-      String usage,
-      String explanation,
-      List<Example> examples,
-      List<Mistake> mistakes,
-    })
-  >
-  grammar;
+  final List<EnglishWord> vocab;
+  final List<EnglishPoint> grammar;
 }

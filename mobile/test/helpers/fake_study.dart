@@ -14,10 +14,41 @@ class FakeStudyRepository implements StudyRepository {
   /// Ids of finished lessons.
   final done = <String>{};
 
+  final reviews = <Json>[];
+
+  /// Ids of words and grammar points in the review schedule.
+  final saved = <String>{};
+
   @override
   Future<Json> fetch(String lang, String path) async {
     _check();
     if (path == '/roadmap') return _roadmap(lang);
+    if (path == '/reviews/summary') {
+      final due = _due(lang);
+      return {
+        'vocab': due.where((c) => c['kind'] == 'vocab').length,
+        'grammar': due.where((c) => c['kind'] == 'grammar').length,
+        'nextAt': null,
+      };
+    }
+    if (path == '/reviews/due') {
+      final due = _due(lang);
+      return {
+        'total': due.length,
+        'nextAt': null,
+        'cards': due.take(20).toList(),
+      };
+    }
+    if (path.split('/') case [
+      '',
+      final kind,
+      ...final id,
+    ] when kind == 'vocabulary' || kind == 'grammar') {
+      final items = _library(lang, kind);
+      return id.isEmpty
+          ? {'level': 'A1', 'items': items}
+          : items.firstWhere((i) => i['id'] == id.single);
+    }
     return switch (path.split('/').last) {
       'en-1' => _lesson('en-1', englishLesson),
       'en-2' => throw const AuthException('Bài này còn khóa.', status: 409),
@@ -35,11 +66,54 @@ class FakeStudyRepository implements StudyRepository {
   }
 
   @override
-  Future<void> sendAttempt(Outgoing outgoing) async {
+  Future<void> sendAttempt(String lang, Json attempt) async {
     _check();
-    sent.add(outgoing);
-    done.add(outgoing.attempt['unitId'] as String);
+    sent.add(Outgoing(lang, attempt));
+    done.add(attempt['unitId'] as String);
   }
+
+  @override
+  Future<void> sendReviews(String lang, List<Json> reviews) async {
+    _check();
+    this.reviews.addAll(reviews);
+  }
+
+  @override
+  Future<void> saveItem(String lang, String itemId) async {
+    _check();
+    saved.add(itemId);
+  }
+
+  List<Json> _library(String lang, String kind) {
+    final next = _roadmap(lang)['next'];
+    return [
+      for (final item in _items[lang]![kind]!)
+        {
+          ...item,
+          'lesson': next,
+          'card': saved.contains(item['id'])
+              ? {'dueAt': DateTime.now().toIso8601String(), 'strength': 0}
+              : null,
+        },
+    ];
+  }
+
+  /// Everything saved and not reviewed yet.
+  List<Json> _due(String lang) => [
+    for (final (kind, path) in const [
+      ('vocab', 'vocabulary'),
+      ('grammar', 'grammar'),
+    ])
+      for (final item in _library(lang, path))
+        if (item['card'] != null &&
+            !reviews.any((r) => r['cardId'] == 'card-${item['id']}'))
+          {
+            'cardId': 'card-${item['id']}',
+            'kind': kind,
+            'days': [1, 2, 3, 45],
+            kind: item,
+          },
+  ];
 
   void _check() {
     if (status case final status?) {
@@ -315,6 +389,94 @@ final Json chineseLesson = {
     ),
     question('q2', 'write_hanzi', {'hanzi': '叫'}, {}, practice: true),
   ],
+};
+
+/// Words and grammar points by language, without schedule and lesson.
+final Map<String, Map<String, List<Json>>> _items = {
+  'en': {
+    'vocabulary': [
+      {
+        ...(englishLesson['vocab'] as List<Json>).single,
+        'search': 'student | hoc sinh',
+      },
+      {
+        'id': 'v2',
+        'headword': 'teacher',
+        'pos': 'danh từ',
+        'ipaUs': '/ˈtiːtʃər/',
+        'vi': 'giáo viên',
+        'examples': <Json>[],
+        'search': 'teacher | giao vien',
+      },
+    ],
+    'grammar': [
+      {
+        'id': 'g1',
+        'titleVi': 'Động từ be',
+        'usageVi': 'Nói mình là ai.',
+        'formula': ['I am'],
+        'explanationVi': 'Đi với I.',
+        'examples': <Json>[],
+        'mistakes': <Json>[],
+        'search': 'dong tu be',
+        'questions': [
+          question(
+            'q1',
+            'fill',
+            {'text': 'I ____ An.'},
+            {
+              'accept': ['am'],
+            },
+          ),
+        ],
+      },
+    ],
+  },
+  'ja': {
+    'vocabulary': [
+      {
+        ...(japaneseLesson['vocab'] as List<Json>).single,
+        'search': '先生 | せんせい | sensei | thay, co giao',
+        'characters': [
+          {
+            'id': 'k1',
+            'symbol': '先',
+            'vi': 'trước',
+            'hanViet': 'tiên',
+            'radical': '儿',
+            'strokeCount': 6,
+          },
+        ],
+        'related': [
+          {
+            'id': 'v2',
+            'written': '学生',
+            'kana': 'がくせい',
+            'pos': 'danh từ',
+            'pitchAccent': 0,
+            'vi': 'sinh viên',
+          },
+        ],
+      },
+    ],
+    'grammar': <Json>[],
+  },
+  'zh': {
+    'vocabulary': [
+      {
+        'id': 'v1',
+        'simplified': '叫',
+        'pinyin': 'jiào',
+        'hanViet': 'khiếu',
+        'pos': 'động từ',
+        'vi': 'tên là',
+        'audio': 'jiao.mp3',
+        'examples': <Json>[],
+        'search': '叫 | jiao | ten la',
+      },
+    ],
+    'grammar': <Json>[],
+  },
 };
 
 class FakeSoundPlayer implements SoundPlayer {

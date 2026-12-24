@@ -127,16 +127,27 @@ GoRouterRedirect _studies(String lang) => (_, _) {
   return state.studies(lang) ? null : '${RouteNames.chooseLanguage}?lang=$lang';
 };
 
-/// Lessons cover the whole screen, without the navigation of the center.
-GoRoute _lesson(CenterMenu menu) => GoRoute(
-  path: '${menu.path}/${menu.lessonRoute}',
-  redirect: _studies(menu.lang),
-  builder: (_, state) => BrandTheme(
-    key: ValueKey(state.uri.path),
-    languageCode: menu.lang,
-    child: menu.lesson(state.pathParameters),
-  ),
-);
+/// Lessons, practice and review cover the whole screen, without the navigation
+/// of the center.
+List<GoRoute> _exercises(CenterMenu menu) => [
+  for (final (route, page) in <(String, GoRouterWidgetBuilder)>[
+    (menu.lessonRoute, (_, state) => menu.lesson(state.pathParameters)),
+    (
+      'grammar/:id/practice',
+      (_, state) => menu.practice(state.pathParameters['id']!),
+    ),
+    ('review', (context, _) => menu.review(context)),
+  ])
+    GoRoute(
+      path: '${menu.path}/$route',
+      redirect: _studies(menu.lang),
+      builder: (context, state) => BrandTheme(
+        key: ValueKey(state.uri.path),
+        languageCode: menu.lang,
+        child: page(context, state),
+      ),
+    ),
+];
 
 /// Navigation of one language center. It opens only for a language the user
 /// studies; any other leads to the language choice.
@@ -241,7 +252,7 @@ final GoRouter appRouter = GoRouter(
       ],
     ),
     for (final menu in [englishCenter, japaneseCenter, chineseCenter]) ...[
-      _lesson(menu),
+      ..._exercises(menu),
       _center(menu),
     ],
     GoRoute(

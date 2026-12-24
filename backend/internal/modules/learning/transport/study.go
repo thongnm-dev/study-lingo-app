@@ -9,6 +9,7 @@ import (
 	"github.com/google/uuid"
 	"github.com/labstack/echo/v4"
 
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/content"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/identity"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/learning/domain"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/platform/apierror"
@@ -86,6 +87,15 @@ type QuestionView struct {
 	ExplainVi string          `json:"explainVi"`
 }
 
+// NewQuestionViews đổi các câu hỏi sang dạng trả cho thiết bị.
+func NewQuestionViews(list []content.Question) []QuestionView {
+	views := make([]QuestionView, len(list))
+	for i, q := range list {
+		views[i] = QuestionView{ID: q.ID, Stage: q.Stage, Skill: q.Skill, Type: q.Type, Prompt: q.Prompt, Answer: q.Answer, ExplainVi: q.ExplainVi}
+	}
+	return views
+}
+
 // LessonView là phần chung của một bài khi mở để học.
 type LessonView struct {
 	UnitView
@@ -98,12 +108,8 @@ type LessonView struct {
 
 // NewLessonView tạo LessonView.
 func NewLessonView(l domain.Lesson) LessonView {
-	questions := make([]QuestionView, len(l.Questions))
-	for i, q := range l.Questions {
-		questions[i] = QuestionView{ID: q.ID, Stage: q.Stage, Skill: q.Skill, Type: q.Type, Prompt: q.Prompt, Answer: q.Answer, ExplainVi: q.ExplainVi}
-	}
 	return LessonView{
-		UnitView: NewUnitView(l.UnitState), PassRatio: l.PassRatio, Questions: questions,
+		UnitView: NewUnitView(l.UnitState), PassRatio: l.PassRatio, Questions: NewQuestionViews(l.Questions),
 		Position: l.Position, SavedAt: l.SavedAt, FinishedAt: l.FinishedAt,
 	}
 }
@@ -215,6 +221,8 @@ func PublicError(err error) error {
 		}
 	case errors.Is(err, domain.ErrAttemptConflict):
 		return &apierror.Error{Status: http.StatusConflict, Code: "ATTEMPT_CONFLICT", Message: "Lượt học này đã được ghi với nội dung khác."}
+	case errors.Is(err, domain.ErrBadReview):
+		return invalid(map[string]any{"reviews": "Kết quả ôn không hợp lệ."})
 	case errors.Is(err, domain.ErrBadAnswer):
 		return invalid(map[string]any{"answers": "Câu trả lời không hợp lệ."})
 	}

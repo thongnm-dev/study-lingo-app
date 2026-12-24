@@ -4,6 +4,7 @@ import 'package:study_lingo/core/session/current_user.dart';
 import 'package:study_lingo/features/auth/domain/repositories/auth_repository.dart';
 import 'package:study_lingo/features/learning/data/prefs_study_store.dart';
 import 'package:study_lingo/features/learning/domain/entities/position.dart';
+import 'package:study_lingo/features/learning/domain/entities/unit.dart';
 import 'package:study_lingo/features/learning/presentation/bloc/sync_cubit.dart';
 
 import '../../helpers/fake_auth_repository.dart';
@@ -15,12 +16,20 @@ class _PickyServer extends FakeStudyRepository {
   void Function()? onSend;
 
   @override
-  Future<void> sendAttempt(Outgoing outgoing) async {
+  Future<void> sendAttempt(String lang, Json attempt) async {
     onSend?.call();
-    if (refuse.containsKey(outgoing.id)) {
-      throw AuthException('Lỗi', status: refuse[outgoing.id]);
+    if (refuse.containsKey(attempt['id'])) {
+      throw AuthException('Lỗi', status: refuse[attempt['id']]);
     }
-    await super.sendAttempt(outgoing);
+    await super.sendAttempt(lang, attempt);
+  }
+
+  final batches = <String>[];
+
+  @override
+  Future<void> sendReviews(String lang, List<Json> reviews) async {
+    batches.add('$lang ${reviews.map((r) => r['id']).join('+')}');
+    await super.sendReviews(lang, reviews);
   }
 }
 
@@ -85,6 +94,22 @@ void main() {
     }
     await sync.flush();
     expect(server.sent.single.id, 'd');
+    expect(await waiting(), isEmpty);
+  });
+
+  test('sends reviews of one language together, up to 50', () async {
+    for (var i = 0; i < 51; i++) {
+      await sync.add(Outgoing.review('en', {'id': '$i'}));
+    }
+    await sync.add(const Outgoing.review('ja', {'id': 'x'}));
+    await sync.add(attempt('a'));
+    await sync.flush();
+    expect(server.batches, [
+      'en ${[for (var i = 0; i < 50; i++) i].join('+')}',
+      'en 50',
+      'ja x',
+    ]);
+    expect(server.sent.single.id, 'a');
     expect(await waiting(), isEmpty);
   });
 

@@ -27,6 +27,9 @@ type Service interface {
 	Open(ctx context.Context, userID uuid.UUID, lang string) error
 	SavePosition(ctx context.Context, userID uuid.UUID, lang string, unitID uuid.UUID, position json.RawMessage, savedAt time.Time) error
 	Submit(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string, attempt domain.Attempt) (domain.Result, error)
+	Reviews(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string) (domain.ReviewPlan, error)
+	SaveItem(ctx context.Context, userID uuid.UUID, lang string, item uuid.UUID) error
+	Review(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string, reviews []domain.Review) error
 }
 
 // Handler phục vụ các đường dẫn học tập.
@@ -41,11 +44,14 @@ func (h *Handler) Routes(e *echo.Echo, signedIn []echo.MiddlewareFunc) {
 	g.GET("", h.list)
 	g.PUT("/:lang", h.save)
 	g.POST("/:lang/open", h.open)
-	// Lưu chỗ học và nộp bài giống nhau ở ba ngôn ngữ. Nội dung bài do module của từng ngôn ngữ trả.
+	// Lưu chỗ học, nộp bài và ghi kết quả ôn giống nhau ở ba ngôn ngữ. Nội dung bài do module của từng ngôn ngữ trả.
 	for _, lang := range []string{"en", "ja", "zh"} {
 		study := e.Group("/v1/"+lang, signedIn...)
 		study.PUT("/units/:id/position", h.savePosition(lang))
 		study.POST("/attempts", h.submit(lang))
+		study.POST("/saved-items", h.saveItem(lang))
+		study.GET("/reviews/summary", h.reviewSummary(lang))
+		study.POST("/reviews", h.review(lang))
 	}
 }
 
