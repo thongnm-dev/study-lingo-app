@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/router/route_names.dart';
 import '../../../../core/session/language_names.dart';
+import '../../../../core/widgets/inline_error.dart';
+import '../../../../core/widgets/labeled_field.dart';
 import '../../../../core/widgets/mascot.dart';
 import '../../../../core/widgets/page_body.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -32,18 +34,32 @@ class _GoalPageState extends State<GoalPage> {
   late StudyReason? _reason = _before?.reason;
   late int _minutes = _before?.dailyMinutes ?? 10;
   late bool _knowsKana = _before?.knowsKana ?? false;
+  // Only on the way in, not when an existing goal is changed.
+  late final bool _askName =
+      _before == null &&
+      context.read<AccountCubit>().state.account?.hasName == false;
+  final _name = TextEditingController();
   bool _saving = false;
 
   // Shown above the button: a snack bar would cover it.
   String? _error;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
 
   Future<void> _save() async {
     setState(() {
       _saving = true;
       _error = null;
     });
+    final cubit = context.read<AccountCubit>();
+    final name = _name.text.trim();
     try {
-      await context.read<AccountCubit>().saveEnrollment(
+      if (name.isNotEmpty) await cubit.update(displayName: name);
+      await cubit.saveEnrollment(
         widget.lang,
         reason: _reason,
         dailyMinutes: _minutes,
@@ -83,6 +99,19 @@ class _GoalPageState extends State<GoalPage> {
             ],
           ),
           const SizedBox(height: 24),
+          if (_askName) ...[
+            LabeledField(
+              label: l10n.goalName,
+              child: TextField(
+                controller: _name,
+                maxLength: 50,
+                textCapitalization: TextCapitalization.words,
+                autofillHints: const [AutofillHints.givenName],
+                decoration: const InputDecoration(counterText: ''),
+              ),
+            ),
+            const SizedBox(height: 24),
+          ],
           _Question<StudyReason>(
             title: l10n.goalReason,
             selected: _reason,
@@ -116,18 +145,7 @@ class _GoalPageState extends State<GoalPage> {
             ),
           ),
           const SizedBox(height: 24),
-          if (_error case final error?) ...[
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                error,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.error,
-                ),
-              ),
-            ),
-            const SizedBox(height: 12),
-          ],
+          if (_error case final error?) InlineError(error),
           FilledButton(
             onPressed: _saving ? null : _save,
             child: Text(editing ? l10n.goalSave : l10n.goalEnter),

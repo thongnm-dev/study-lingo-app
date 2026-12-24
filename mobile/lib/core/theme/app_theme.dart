@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../constants/app_icons.dart';
 import 'app_palette.dart';
 import 'brand.dart';
 
@@ -65,6 +66,11 @@ class AppTheme {
       borderRadius: BorderRadius.circular(12),
     );
     const buttonSize = Size(64, 48);
+    OutlineInputBorder fieldBorder(Color color, [double width = 1]) =>
+        OutlineInputBorder(
+          borderRadius: BorderRadius.circular(8),
+          borderSide: BorderSide(color: color, width: width),
+        );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
@@ -105,6 +111,30 @@ class AppTheme {
           shape: buttonShape,
         ),
       ),
+      inputDecorationTheme: InputDecorationThemeData(
+        isDense: true,
+        contentPadding: const EdgeInsets.all(12),
+        filled: true,
+        fillColor: scheme.surfaceContainer,
+        border: fieldBorder(scheme.outline),
+        enabledBorder: fieldBorder(scheme.outline),
+        focusedBorder: fieldBorder(scheme.primary, 2),
+        errorBorder: fieldBorder(scheme.error),
+        focusedErrorBorder: fieldBorder(scheme.error, 2),
+      ),
+      chipTheme: ChipThemeData(
+        shape: buttonShape,
+        side: WidgetStateBorderSide.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? BorderSide(color: scheme.onPrimaryContainer, width: 2)
+              : BorderSide(color: scheme.outline),
+        ),
+      ),
+      popupMenuTheme: PopupMenuThemeData(shape: buttonShape),
+      appBarTheme: const AppBarTheme(scrolledUnderElevation: 0),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(AppIcons.arrowBack),
+      ),
       progressIndicatorTheme: ProgressIndicatorThemeData(
         linearTrackColor: scheme.outlineVariant,
       ),
@@ -112,42 +142,49 @@ class AppTheme {
     );
   }
 
+  // Material spaces small text out, which reads loose with Vietnamese accents.
   static const TextTheme _textTheme = TextTheme(
     headlineLarge: TextStyle(
+      letterSpacing: 0,
       fontSize: 32,
       height: 40 / 32,
       fontWeight: FontWeight.w700,
     ),
     headlineSmall: TextStyle(
+      letterSpacing: 0,
       fontSize: 24,
       height: 32 / 24,
       fontWeight: FontWeight.w700,
     ),
     titleLarge: TextStyle(
+      letterSpacing: 0,
       fontSize: 20,
       height: 28 / 20,
       fontWeight: FontWeight.w700,
     ),
     titleMedium: TextStyle(
+      letterSpacing: 0,
       fontSize: 18,
       height: 26 / 18,
       fontWeight: FontWeight.w600,
     ),
     titleSmall: TextStyle(
+      letterSpacing: 0,
       fontSize: 14,
       height: 20 / 14,
       fontWeight: FontWeight.w600,
     ),
-    bodyLarge: TextStyle(fontSize: 16, height: 24 / 16),
-    bodyMedium: TextStyle(fontSize: 14, height: 20 / 14),
-    bodySmall: TextStyle(fontSize: 13, height: 18 / 13),
+    bodyLarge: TextStyle(letterSpacing: 0, fontSize: 16, height: 24 / 16),
+    bodyMedium: TextStyle(letterSpacing: 0, fontSize: 14, height: 20 / 14),
+    bodySmall: TextStyle(letterSpacing: 0, fontSize: 13, height: 18 / 13),
     labelLarge: TextStyle(
+      letterSpacing: 0,
       fontSize: 14,
       height: 20 / 14,
       fontWeight: FontWeight.w600,
     ),
-    labelMedium: TextStyle(fontSize: 13, height: 18 / 13),
-    labelSmall: TextStyle(fontSize: 13, height: 18 / 13),
+    labelMedium: TextStyle(letterSpacing: 0, fontSize: 13, height: 18 / 13),
+    labelSmall: TextStyle(letterSpacing: 0, fontSize: 13, height: 18 / 13),
   );
 
   // Smooth, modern page transitions across platforms.

@@ -1,11 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/di/service_locator.dart';
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/widgets/code_field.dart';
+import '../../../../core/widgets/inline_error.dart';
+import '../../../../core/widgets/labeled_field.dart';
+import '../../../../core/widgets/primary_button.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../bloc/forgot_password_bloc.dart';
+import '../widgets/auth_form_widgets.dart';
 
 /// Password recovery: enter an email → receive and
 /// enter a one-time code → set a new password. Owns its [BlocProvider] so the
@@ -27,17 +32,15 @@ class ForgotPasswordView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Khôi phục mật khẩu'),
+        title: Text(AppLocalizations.of(context).forgotTitle),
         leading: BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
           buildWhen: (a, b) => a.step != b.step,
           builder: (context, state) {
             return IconButton(
               icon: const Icon(AppIcons.arrowBack),
-              tooltip: 'Quay lại',
+              tooltip: MaterialLocalizations.of(context).backButtonTooltip,
               // On the first/last step, leave the flow; otherwise step back.
               onPressed: state.isSubmitting
                   ? null
@@ -57,35 +60,7 @@ class ForgotPasswordView extends StatelessWidget {
           },
         ),
       ),
-      body: BlocConsumer<ForgotPasswordBloc, ForgotPasswordState>(
-        listenWhen: (a, b) => a.status != b.status,
-        listener: (context, state) {
-          if (state.status == ForgotPasswordStatus.failure) {
-            ScaffoldMessenger.of(context)
-              ..hideCurrentSnackBar()
-              ..showSnackBar(
-                SnackBar(
-                  behavior: SnackBarBehavior.floating,
-                  backgroundColor: scheme.errorContainer,
-                  content: Row(
-                    children: [
-                      Icon(
-                        AppIcons.errorOutline,
-                        color: scheme.onErrorContainer,
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Text(
-                          state.errorMessage ?? 'Đã có lỗi xảy ra.',
-                          style: TextStyle(color: scheme.onErrorContainer),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              );
-          }
-        },
+      body: BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
         builder: (context, state) {
           return SingleChildScrollView(
             child: Center(
@@ -172,12 +147,7 @@ class _StepHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
-        ),
+        Text(title, style: theme.textTheme.headlineSmall),
         const SizedBox(height: 6),
         Text(
           subtitle,
@@ -198,28 +168,17 @@ class _RequestStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _StepHeader(
-          title: 'Quên mật khẩu?',
-          subtitle:
-              'Nhập email của bạn. Chúng tôi sẽ gửi một mã '
-              'gồm 6 chữ số để xác minh đó là bạn.',
-        ),
+        _StepHeader(title: l10n.forgotLink, subtitle: l10n.forgotRequestBody),
         const _DestinationField(),
-        const SizedBox(height: 28),
-        BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
-          builder: (context, state) {
-            return _PrimaryButton(
-              label: 'Gửi mã xác nhận',
-              enabled: state.canRequest,
-              loading: state.isSubmitting,
-              onTap: () => context.read<ForgotPasswordBloc>().add(
-                const ForgotOtpRequested(),
-              ),
-            );
-          },
+        const SizedBox(height: 24),
+        _SubmitButton(
+          label: l10n.forgotSend,
+          event: const ForgotOtpRequested(),
+          enabled: (state) => state.canRequest,
         ),
       ],
     );
@@ -231,41 +190,43 @@ class _DestinationField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
-      buildWhen: (a, b) =>
-          a.destination != b.destination || a.isSubmitting != b.isSubmitting,
-      builder: (context, state) {
-        final showError =
-            state.destination.isNotEmpty && !state.isDestinationValid;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const _FieldLabel('Email'),
-            TextField(
-              enabled: !state.isSubmitting,
-              keyboardType: TextInputType.emailAddress,
-              textInputAction: TextInputAction.done,
-              autofillHints: const [AutofillHints.email],
-              onChanged: (v) => context.read<ForgotPasswordBloc>().add(
-                ForgotDestinationChanged(v),
-              ),
-              onSubmitted: (_) {
-                if (state.canRequest) {
-                  context.read<ForgotPasswordBloc>().add(
-                    const ForgotOtpRequested(),
-                  );
-                }
-              },
-              decoration: _fieldDecoration(
-                context,
-                hint: 'Nhập email',
-                icon: AppIcons.email,
-                errorText: showError ? 'Vui lòng nhập email hợp lệ' : null,
+    final l10n = AppLocalizations.of(context);
+    return ErrorAfterLeaving(
+      builder: (context, hasLeft) =>
+          BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
+            buildWhen: (a, b) =>
+                a.destination != b.destination ||
+                a.isSubmitting != b.isSubmitting,
+            builder: (context, state) => LabeledField(
+              label: l10n.fieldEmail,
+              child: TextField(
+                enabled: !state.isSubmitting,
+                keyboardType: TextInputType.emailAddress,
+                textInputAction: TextInputAction.done,
+                autofillHints: const [AutofillHints.email],
+                onChanged: (v) => context.read<ForgotPasswordBloc>().add(
+                  ForgotDestinationChanged(v),
+                ),
+                onSubmitted: (_) {
+                  if (state.canRequest) {
+                    context.read<ForgotPasswordBloc>().add(
+                      const ForgotOtpRequested(),
+                    );
+                  }
+                },
+                decoration: authFieldDecoration(
+                  hint: l10n.fieldEmailHint,
+                  icon: AppIcons.email,
+                  error:
+                      hasLeft &&
+                          state.destination.isNotEmpty &&
+                          !state.isDestinationValid
+                      ? l10n.fieldEmailInvalid
+                      : null,
+                ),
               ),
             ),
-          ],
-        );
-      },
+          ),
     );
   }
 }
@@ -277,89 +238,44 @@ class _VerifyStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
       builder: (context, state) {
+        final bloc = context.read<ForgotPasswordBloc>();
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _StepHeader(
-              title: 'Nhập mã xác nhận',
-              subtitle:
-                  'Nếu ${state.destination.trim()} có tài khoản, bạn sẽ nhận '
-                  'được thư chứa mã gồm 6 chữ số.',
+              title: l10n.forgotCodeTitle,
+              subtitle: l10n.forgotCodeBody(state.destination.trim()),
             ),
-            const _CodeField(),
-            const SizedBox(height: 12),
+            CodeField(
+              // A new code starts with an empty field.
+              key: ValueKey(state.verificationToken),
+              label: l10n.fieldCode,
+              readOnly: state.isSubmitting,
+              hasError: state.status == ForgotPasswordStatus.failure,
+              onChanged: (v) => bloc.add(ForgotCodeChanged(v)),
+              onSubmitted: () {
+                if (state.canVerify) bloc.add(const ForgotOtpSubmitted());
+              },
+            ),
+            const SizedBox(height: 8),
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
                 onPressed: state.isSubmitting
                     ? null
-                    : () => context.read<ForgotPasswordBloc>().add(
-                        const ForgotOtpRequested(),
-                      ),
+                    : () => bloc.add(const ForgotOtpRequested()),
                 icon: const Icon(AppIcons.refresh, size: 20),
-                label: const Text('Gửi lại mã'),
+                label: Text(l10n.verifyEmailResend),
               ),
             ),
-            const SizedBox(height: 20),
-            _PrimaryButton(
-              label: 'Xác nhận',
-              enabled: state.canVerify,
-              loading: state.isSubmitting,
-              onTap: () => context.read<ForgotPasswordBloc>().add(
-                const ForgotOtpSubmitted(),
-              ),
-            ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-class _CodeField extends StatelessWidget {
-  const _CodeField();
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
-      buildWhen: (a, b) => a.code != b.code || a.isSubmitting != b.isSubmitting,
-      builder: (context, state) {
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const _FieldLabel('Mã xác nhận'),
-            TextField(
-              enabled: !state.isSubmitting,
-              keyboardType: TextInputType.number,
-              textInputAction: TextInputAction.done,
-              maxLength: 6,
-              autofillHints: const [AutofillHints.oneTimeCode],
-              style: theme.textTheme.headlineSmall?.copyWith(
-                letterSpacing: 8,
-                fontWeight: FontWeight.w600,
-              ),
-              textAlign: TextAlign.center,
-              inputFormatters: [
-                FilteringTextInputFormatter.digitsOnly,
-                LengthLimitingTextInputFormatter(6),
-              ],
-              onChanged: (v) =>
-                  context.read<ForgotPasswordBloc>().add(ForgotCodeChanged(v)),
-              onSubmitted: (_) {
-                if (state.canVerify) {
-                  context.read<ForgotPasswordBloc>().add(
-                    const ForgotOtpSubmitted(),
-                  );
-                }
-              },
-              decoration: _fieldDecoration(
-                context,
-                hint: '••••••',
-                icon: AppIcons.password,
-              ).copyWith(counterText: ''),
+            const SizedBox(height: 12),
+            _SubmitButton(
+              label: l10n.forgotConfirm,
+              event: const ForgotOtpSubmitted(),
+              enabled: (state) => state.canVerify,
             ),
           ],
         );
@@ -375,28 +291,22 @@ class _ResetStep extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const _StepHeader(
-          title: 'Đặt lại mật khẩu',
-          subtitle: 'Tạo mật khẩu mới cho tài khoản của bạn.',
+        _StepHeader(
+          title: l10n.forgotResetTitle,
+          subtitle: l10n.forgotResetBody,
         ),
         const _NewPasswordField(),
-        const SizedBox(height: 18),
+        const SizedBox(height: 12),
         const _ConfirmNewPasswordField(),
-        const SizedBox(height: 28),
-        BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
-          builder: (context, state) {
-            return _PrimaryButton(
-              label: 'Đặt lại mật khẩu',
-              enabled: state.canReset,
-              loading: state.isSubmitting,
-              onTap: () => context.read<ForgotPasswordBloc>().add(
-                const ForgotPasswordSubmitted(),
-              ),
-            );
-          },
+        const SizedBox(height: 24),
+        _SubmitButton(
+          label: l10n.forgotResetTitle,
+          event: const ForgotPasswordSubmitted(),
+          enabled: (state) => state.canReset,
         ),
       ],
     );
@@ -415,37 +325,39 @@ class _NewPasswordFieldState extends State<_NewPasswordField> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
-      buildWhen: (a, b) =>
-          a.newPassword != b.newPassword || a.isSubmitting != b.isSubmitting,
-      builder: (context, state) {
-        final showError =
-            state.newPassword.isNotEmpty && !state.isPasswordValid;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const _FieldLabel('Mật khẩu mới'),
-            TextField(
-              enabled: !state.isSubmitting,
-              obscureText: _obscure,
-              autofillHints: const [AutofillHints.newPassword],
-              onChanged: (v) => context.read<ForgotPasswordBloc>().add(
-                ForgotNewPasswordChanged(v),
-              ),
-              decoration: _fieldDecoration(
-                context,
-                hint: 'Nhập mật khẩu mới',
-                icon: AppIcons.lock,
-                errorText: showError ? 'Tối thiểu 8 ký tự' : null,
-                suffixIcon: _ObscureToggle(
-                  obscure: _obscure,
-                  onPressed: () => setState(() => _obscure = !_obscure),
+    final l10n = AppLocalizations.of(context);
+    return ErrorAfterLeaving(
+      builder: (context, hasLeft) =>
+          BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
+            buildWhen: (a, b) =>
+                a.newPassword != b.newPassword ||
+                a.isSubmitting != b.isSubmitting,
+            builder: (context, state) => LabeledField(
+              label: l10n.forgotNewPassword,
+              child: TextField(
+                enabled: !state.isSubmitting,
+                obscureText: _obscure,
+                autofillHints: const [AutofillHints.newPassword],
+                onChanged: (v) => context.read<ForgotPasswordBloc>().add(
+                  ForgotNewPasswordChanged(v),
+                ),
+                decoration: authFieldDecoration(
+                  hint: l10n.fieldPasswordRule,
+                  icon: AppIcons.lock,
+                  error:
+                      hasLeft &&
+                          state.newPassword.isNotEmpty &&
+                          !state.isPasswordValid
+                      ? l10n.fieldPasswordRule
+                      : null,
+                  suffixIcon: ObscureToggle(
+                    obscure: _obscure,
+                    onPressed: () => setState(() => _obscure = !_obscure),
+                  ),
                 ),
               ),
             ),
-          ],
-        );
-      },
+          ),
     );
   }
 }
@@ -463,38 +375,39 @@ class _ConfirmNewPasswordFieldState extends State<_ConfirmNewPasswordField> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
-      buildWhen: (a, b) =>
-          a.confirmPassword != b.confirmPassword ||
-          a.newPassword != b.newPassword ||
-          a.isSubmitting != b.isSubmitting,
-      builder: (context, state) {
-        final showError =
-            state.confirmPassword.isNotEmpty && !state.doPasswordsMatch;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const _FieldLabel('Xác nhận mật khẩu mới'),
-            TextField(
-              enabled: !state.isSubmitting,
-              obscureText: _obscure,
-              onChanged: (v) => context.read<ForgotPasswordBloc>().add(
-                ForgotConfirmPasswordChanged(v),
-              ),
-              decoration: _fieldDecoration(
-                context,
-                hint: 'Nhập lại mật khẩu mới',
-                icon: AppIcons.lock,
-                errorText: showError ? 'Mật khẩu không khớp' : null,
-                suffixIcon: _ObscureToggle(
-                  obscure: _obscure,
-                  onPressed: () => setState(() => _obscure = !_obscure),
+    final l10n = AppLocalizations.of(context);
+    return ErrorAfterLeaving(
+      builder: (context, hasLeft) =>
+          BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
+            buildWhen: (a, b) =>
+                a.confirmPassword != b.confirmPassword ||
+                a.newPassword != b.newPassword ||
+                a.isSubmitting != b.isSubmitting,
+            builder: (context, state) => LabeledField(
+              label: l10n.fieldPasswordConfirm,
+              child: TextField(
+                enabled: !state.isSubmitting,
+                obscureText: _obscure,
+                onChanged: (v) => context.read<ForgotPasswordBloc>().add(
+                  ForgotConfirmPasswordChanged(v),
+                ),
+                decoration: authFieldDecoration(
+                  hint: l10n.fieldPasswordConfirmHint,
+                  icon: AppIcons.lock,
+                  error:
+                      hasLeft &&
+                          state.confirmPassword.isNotEmpty &&
+                          !state.doPasswordsMatch
+                      ? l10n.fieldPasswordMismatch
+                      : null,
+                  suffixIcon: ObscureToggle(
+                    obscure: _obscure,
+                    onPressed: () => setState(() => _obscure = !_obscure),
+                  ),
                 ),
               ),
             ),
-          ],
-        );
-      },
+          ),
     );
   }
 }
@@ -507,6 +420,7 @@ class _DoneStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
     final scheme = theme.colorScheme;
     return Column(
       children: [
@@ -526,167 +440,62 @@ class _DoneStep extends StatelessWidget {
         ),
         const SizedBox(height: 24),
         Text(
-          'Đổi mật khẩu thành công!',
+          l10n.forgotDoneTitle,
           textAlign: TextAlign.center,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.bold,
-          ),
+          style: theme.textTheme.headlineSmall,
         ),
         const SizedBox(height: 8),
         Text(
-          'Mật khẩu của bạn đã được cập nhật. Hãy đăng nhập bằng mật khẩu mới.',
+          l10n.forgotDoneBody,
           textAlign: TextAlign.center,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: scheme.onSurfaceVariant,
           ),
         ),
         const SizedBox(height: 32),
-        _PrimaryButton(
-          label: 'Quay lại đăng nhập',
-          enabled: true,
-          loading: false,
-          // The AuthPage that pushed this is still beneath us — just pop back.
-          onTap: () => context.pop(),
+        SizedBox(
+          width: double.infinity,
+          child: PrimaryButton(
+            label: l10n.forgotBackToSignIn,
+            // The AuthPage that pushed this is still beneath us — just pop back.
+            onPressed: () => context.pop(),
+          ),
         ),
       ],
     );
   }
 }
 
-// ── Shared widgets / helpers (mirroring auth_page.dart) ──────────────────────
-
-/// Large rounded gradient action button — matches the auth screen's submit CTA.
-class _PrimaryButton extends StatelessWidget {
-  const _PrimaryButton({
+/// Submits a step, under the reason why the last try failed.
+class _SubmitButton extends StatelessWidget {
+  const _SubmitButton({
     required this.label,
+    required this.event,
     required this.enabled,
-    required this.loading,
-    required this.onTap,
   });
 
   final String label;
-  final bool enabled;
-  final bool loading;
-  final VoidCallback onTap;
+  final ForgotPasswordEvent event;
+  final bool Function(ForgotPasswordState state) enabled;
 
   @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Opacity(
-      opacity: enabled || loading ? 1 : 0.5,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: scheme.primary,
-          borderRadius: BorderRadius.circular(18),
-          boxShadow: enabled
-              ? [
-                  BoxShadow(
-                    color: scheme.primary.withValues(alpha: 0.35),
-                    blurRadius: 16,
-                    offset: const Offset(0, 8),
-                  ),
-                ]
-              : null,
-        ),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(18),
-            onTap: enabled && !loading ? onTap : null,
-            child: SizedBox(
-              height: 56,
-              child: Center(
-                child: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 200),
-                  child: loading
-                      ? SizedBox(
-                          key: const ValueKey('loading'),
-                          height: 24,
-                          width: 24,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2.5,
-                            color: scheme.onPrimary,
-                          ),
-                        )
-                      : Text(
-                          label,
-                          key: ValueKey(label),
-                          style: Theme.of(context).textTheme.titleMedium
-                              ?.copyWith(
-                                color: scheme.onPrimary,
-                                fontWeight: FontWeight.w700,
-                              ),
-                        ),
-                ),
+  Widget build(BuildContext context) =>
+      BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
+        builder: (context, state) => Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (state.status == ForgotPasswordStatus.failure)
+              InlineError(
+                state.errorMessage ?? AppLocalizations.of(context).authFailed,
               ),
+            PrimaryButton(
+              label: label,
+              loading: state.isSubmitting,
+              onPressed: enabled(state)
+                  ? () => context.read<ForgotPasswordBloc>().add(event)
+                  : null,
             ),
-          ),
+          ],
         ),
-      ),
-    );
-  }
-}
-
-class _ObscureToggle extends StatelessWidget {
-  const _ObscureToggle({required this.obscure, required this.onPressed});
-  final bool obscure;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    return IconButton(
-      tooltip: obscure ? 'Hiện mật khẩu' : 'Ẩn mật khẩu',
-      icon: Icon(obscure ? AppIcons.visibility : AppIcons.visibilityOff),
-      onPressed: onPressed,
-    );
-  }
-}
-
-/// Small caption label rendered above a field (same style as auth_page).
-class _FieldLabel extends StatelessWidget {
-  const _FieldLabel(this.text);
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 8, left: 4),
-      child: Text(
-        text,
-        style: Theme.of(
-          context,
-        ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-      ),
-    );
-  }
-}
-
-/// Shared field decoration: a rounded, filled field with a placeholder hint —
-/// mirrors `_fieldDecoration` on the auth screen for a consistent look.
-InputDecoration _fieldDecoration(
-  BuildContext context, {
-  required String hint,
-  required IconData icon,
-  String? errorText,
-  Widget? suffixIcon,
-}) {
-  final scheme = Theme.of(context).colorScheme;
-  OutlineInputBorder border(Color color, [double width = 1]) =>
-      OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide(color: color, width: width),
       );
-  return InputDecoration(
-    hintText: hint,
-    prefixIcon: Icon(icon),
-    suffixIcon: suffixIcon,
-    errorText: errorText,
-    filled: true,
-    fillColor: scheme.surfaceContainerHighest.withValues(alpha: 0.45),
-    border: border(scheme.outline),
-    enabledBorder: border(scheme.outline),
-    focusedBorder: border(scheme.primary, 1.6),
-    errorBorder: border(scheme.error),
-    focusedErrorBorder: border(scheme.error, 1.6),
-  );
 }

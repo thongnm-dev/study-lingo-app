@@ -16,9 +16,37 @@ class WelcomePage extends StatelessWidget {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
     return Scaffold(
+      // Always in sight, however small the phone is.
+      bottomNavigationBar: SafeArea(
+        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                FilledButton(
+                  onPressed: () => context.push(RouteNames.register),
+                  child: Text(l10n.welcomeStart),
+                ),
+                const SizedBox(height: 8),
+                OutlinedButton(
+                  onPressed: () => context.push(RouteNames.auth),
+                  child: Text(l10n.welcomeHaveAccount),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
       body: Column(
         children: [
-          const AuthBannerHeader(),
+          AuthBannerHeader(
+            topInset: MediaQuery.paddingOf(context).top,
+            showName: true,
+          ),
           Expanded(
             child: PageBody(
               maxWidth: 480,
@@ -58,16 +86,6 @@ class WelcomePage extends StatelessWidget {
                       ],
                     ),
                   ),
-                const SizedBox(height: 8),
-                FilledButton(
-                  onPressed: () => context.push(RouteNames.register),
-                  child: Text(l10n.welcomeStart),
-                ),
-                const SizedBox(height: 8),
-                OutlinedButton(
-                  onPressed: () => context.push(RouteNames.auth),
-                  child: Text(l10n.welcomeHaveAccount),
-                ),
               ],
             ),
           ),

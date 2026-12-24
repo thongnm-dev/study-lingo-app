@@ -236,7 +236,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get registerAgeConfirm => '16歳以上です';
 
   @override
-  String get registerAcceptTerms => '利用規約とプライバシーポリシーに同意します';
+  String registerAcceptTerms(String terms, String privacy) {
+    return '$termsと$privacyに同意します';
+  }
 
   @override
   String get verifyEmailTitle => 'メールアドレスの確認';
@@ -682,9 +684,166 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String deviceDates(String created, String seen) {
-    return 'ログイン：$created、最終利用：$seen';
+    return 'ログイン：$created\n最終利用：$seen';
   }
 
   @override
   String get passwordSave => 'パスワードを変更';
+
+  @override
+  String get loading => '読み込み中';
+
+  @override
+  String writingStrokeCount(int count) {
+    return '$count画';
+  }
+
+  @override
+  String get writingReplay => 'もう一度見る';
+
+  @override
+  String get writingNotChecked => 'この文字はまだ採点できません。お手本をなぞってください。';
+
+  @override
+  String get legalPending => '本文は準備中です。LangLoopの公開前にここに掲載します。';
+
+  @override
+  String get fieldEmail => 'メールアドレス';
+
+  @override
+  String get fieldEmailHint => 'name@email.com';
+
+  @override
+  String get fieldEmailInvalid => 'メールアドレスを確認してください（例：name@email.com）';
+
+  @override
+  String get fieldPassword => 'パスワード';
+
+  @override
+  String get fieldPasswordHint => 'パスワードを入力';
+
+  @override
+  String get fieldPasswordRule => '8文字以上';
+
+  @override
+  String get fieldPasswordConfirm => 'パスワードの確認';
+
+  @override
+  String get fieldPasswordConfirmHint => 'もう一度入力';
+
+  @override
+  String get fieldPasswordMismatch => 'パスワードが一致しません';
+
+  @override
+  String get fieldCode => '確認コード';
+
+  @override
+  String get authSignIn => 'ログイン';
+
+  @override
+  String get authSignUp => '登録';
+
+  @override
+  String get authCreateAccount => 'アカウントを作成';
+
+  @override
+  String get authNoAccount => 'アカウントをお持ちでないですか？';
+
+  @override
+  String get authHaveAccount => 'アカウントをお持ちですか？';
+
+  @override
+  String get authFailed => 'エラーが発生しました。もう一度お試しください。';
+
+  @override
+  String get forgotLink => 'パスワードをお忘れですか？';
+
+  @override
+  String get forgotTitle => 'パスワードの再設定';
+
+  @override
+  String get forgotRequestBody => 'メールアドレスを入力してください。本人確認のため6桁のコードを送信します。';
+
+  @override
+  String get forgotSend => 'コードを送信';
+
+  @override
+  String get forgotCodeTitle => 'コードを入力';
+
+  @override
+  String forgotCodeBody(String email) {
+    return '$email のアカウントがある場合、6桁のコードが届きます。';
+  }
+
+  @override
+  String get forgotConfirm => '確認';
+
+  @override
+  String get forgotResetTitle => '新しいパスワードを設定';
+
+  @override
+  String get forgotResetBody => 'アカウントの新しいパスワードを決めてください。';
+
+  @override
+  String get forgotNewPassword => '新しいパスワード';
+
+  @override
+  String get forgotDoneTitle => 'パスワードを変更しました！';
+
+  @override
+  String get forgotDoneBody => '新しいパスワードでログインしてください。';
+
+  @override
+  String get forgotBackToSignIn => 'ログインに戻る';
+
+  @override
+  String get goalName => 'お名前（任意）';
+
+  @override
+  String overviewGreetingNoName(int minutes) {
+    return 'こんにちは！今日は$minutes分学びましょう。';
+  }
+
+  @override
+  String get kanjiTitle => '漢字';
+
+  @override
+  String kanjiDetailTitle(String glyph) {
+    return '漢字・$glyph';
+  }
+
+  @override
+  String get kanjiLoadError => '漢字を読み込めませんでした。';
+
+  @override
+  String get kanjiHanViet => '漢越音';
+
+  @override
+  String get kanjiOnyomi => '音読み';
+
+  @override
+  String get kanjiKunyomi => '訓読み';
+
+  @override
+  String get kanjiExample => '例';
+
+  @override
+  String get kanjiPractice => 'この漢字を書く';
+
+  @override
+  String get notFoundTitle => 'ページが見つかりません';
+
+  @override
+  String get notFoundBody => 'ページが移動したか、リンクが間違っています。';
+
+  @override
+  String get notFoundAction => 'ホームへ戻る';
+
+  @override
+  String get deviceSignOutTitle => 'この端末をログアウトしますか？';
+
+  @override
+  String deviceSignOutBody(String device) {
+    return '$deviceで続けるには、もう一度ログインが必要です。';
+  }
 }

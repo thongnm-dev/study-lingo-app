@@ -4,16 +4,16 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/session_restore.dart';
 import '../../../../config/di/service_locator.dart';
-import '../../../../config/router/app_router.dart';
 import '../../../../config/router/route_names.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/session/current_user.dart';
 import '../../../../core/session/language_names.dart';
 import '../../../../core/usecases/usecase.dart';
 import '../../../../core/widgets/app_bottom_sheet.dart';
+import '../../../../core/widgets/confirm_dialog.dart';
 import '../../../../core/widgets/mascot.dart';
 import '../../../../core/widgets/page_body.dart';
-import '../../../../core/widgets/show_message.dart';
+import '../../../../core/widgets/try_save.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/domain/entities/account.dart';
 import '../../../account/domain/entities/enrollment.dart';
@@ -132,17 +132,22 @@ class SettingsPage extends StatelessWidget {
           _Group(
             title: l10n.settingsSectionOther,
             children: [
-              for (final (icon, title) in [
-                (AppIcons.shield, l10n.settingsPrivacyPolicy),
-                (AppIcons.fileText, l10n.settingsTermsOfService),
+              for (final (icon, title, path) in [
+                (
+                  AppIcons.shield,
+                  l10n.settingsPrivacyPolicy,
+                  RouteNames.privacy,
+                ),
+                (
+                  AppIcons.fileText,
+                  l10n.settingsTermsOfService,
+                  RouteNames.terms,
+                ),
               ])
                 _NavTile(
                   icon: icon,
                   label: title,
-                  onTap: () => context.push(
-                    RouteNames.settingsPlaceholder,
-                    extra: SettingsPlaceholderArgs(title: title, icon: icon),
-                  ),
+                  onTap: () => context.push(path),
                 ),
             ],
           ),
@@ -159,12 +164,11 @@ class SettingsPage extends StatelessWidget {
 
   Future<void> _confirmSignOut(BuildContext context) async {
     final l10n = AppLocalizations.of(context);
-    final confirmed = await _confirm(
+    final confirmed = await confirm(
       context,
       title: l10n.settingsLogout,
       body: l10n.profileLogoutConfirm,
       action: l10n.settingsLogout,
-      cancel: l10n.dialogCancel,
     );
     if (!confirmed || !context.mounted) return;
     getIt<CurrentUser>().value = null;
@@ -199,32 +203,6 @@ class SettingsPage extends StatelessWidget {
     ),
   );
 }
-
-Future<bool> _confirm(
-  BuildContext context, {
-  required String title,
-  required String body,
-  required String action,
-  required String cancel,
-}) async =>
-    await showDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(title),
-        content: Text(body),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(cancel),
-          ),
-          TextButton(
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(action),
-          ),
-        ],
-      ),
-    ) ??
-    false;
 
 /// Offers the device's time zone when it differs from the account's.
 class _TimezoneTile extends StatefulWidget {
@@ -301,7 +279,7 @@ class _LanguageTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final hide = !enrollment.hidden;
     if (hide &&
-        !await _confirm(
+        !await confirm(
           context,
           title: l10n.languageHideTitle(name),
           body: l10n.languageHideBody(name),

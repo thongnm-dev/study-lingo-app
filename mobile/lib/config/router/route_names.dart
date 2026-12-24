@@ -42,7 +42,10 @@ abstract class RouteNames {
 
   // Settings
   static const String settings = '/settings';
-  static const String settingsPlaceholder = '/settings/placeholder';
+
+  // Open without signing in: sign-up links to them
+  static const String terms = '/legal/terms';
+  static const String privacy = '/legal/privacy';
 
   // Learning path
   static const String learningPath = '/learning-path';

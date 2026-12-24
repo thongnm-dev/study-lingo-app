@@ -103,21 +103,18 @@ class _Hero extends StatelessWidget {
                     const SizedBox(width: 24),
                   ],
                 )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+              // The mascot takes a corner, so what to learn stays in sight.
+              : Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
-                      child: text,
-                    ),
-                    // The mascot stands on the bottom edge.
-                    ClipRect(
-                      child: Align(
-                        alignment: Alignment.topCenter,
-                        heightFactor: 0.9,
-                        child: MascotHalo(languageCode: lang, size: 170),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
+                        child: text,
                       ),
                     ),
+                    MascotHalo(languageCode: lang, size: 112),
+                    const SizedBox(width: 8),
                   ],
                 ),
         ),

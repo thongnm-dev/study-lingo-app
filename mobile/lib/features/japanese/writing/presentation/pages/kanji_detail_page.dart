@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../../config/router/app_router.dart';
 import '../../../../../config/router/route_names.dart';
 import '../../../../../core/constants/app_icons.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../domain/entities/kanji.dart';
 import '../../domain/entities/writing_character.dart';
 
@@ -17,22 +18,33 @@ class KanjiDetailPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    final meaning = kanji.meaningIn(language);
     return Scaffold(
-      appBar: AppBar(title: Text('Hán tự · ${kanji.glyph}')),
+      appBar: AppBar(title: Text(l10n.kanjiDetailTitle(kanji.glyph))),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           Center(
-            child: Text(kanji.glyph, style: const TextStyle(fontSize: 120)),
+            child: Text(
+              kanji.glyph,
+              locale: const Locale('ja'),
+              style: const TextStyle(fontSize: 120),
+            ),
           ),
-          Center(
-            child: Text(kanji.meaning, style: theme.textTheme.headlineSmall),
+          Text(
+            meaning,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.headlineSmall,
           ),
           const SizedBox(height: 24),
-          _ReadingRow(label: 'Âm On (音読み)', value: kanji.onyomi),
-          _ReadingRow(label: 'Âm Kun (訓読み)', value: kanji.kunyomi),
+          if (language == 'vi')
+            _ReadingRow(label: l10n.kanjiHanViet, value: kanji.hanViet),
+          _ReadingRow(label: l10n.kanjiOnyomi, value: kanji.onyomi),
+          _ReadingRow(label: l10n.kanjiKunyomi, value: kanji.kunyomi),
           const Divider(height: 32),
-          Text('Ví dụ', style: theme.textTheme.titleMedium),
+          Text(l10n.kanjiExample, style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           Card(
             child: ListTile(
@@ -40,7 +52,7 @@ class KanjiDetailPage extends StatelessWidget {
                 '${kanji.exampleWord} (${kanji.exampleReading})',
                 style: theme.textTheme.titleMedium,
               ),
-              subtitle: Text(kanji.exampleMeaning),
+              subtitle: Text(kanji.exampleMeaningIn(language)),
             ),
           ),
           const SizedBox(height: 24),
@@ -48,18 +60,20 @@ class KanjiDetailPage extends StatelessWidget {
             onPressed: () => context.push(
               RouteNames.japaneseTracing,
               extra: CharacterTracingArgs(
-                title: 'Luyện viết · ${kanji.glyph}',
+                title: '${l10n.writingTitle} · ${kanji.glyph}',
                 characters: [
                   WritingCharacter(
                     glyph: kanji.glyph,
                     reading: kanji.kunyomi,
-                    meaning: kanji.meaning,
+                    meaning: language == 'vi'
+                        ? '${kanji.hanViet} · $meaning'
+                        : meaning,
                   ),
                 ],
               ),
             ),
             icon: const Icon(AppIcons.edit),
-            label: const Text('Luyện viết chữ này'),
+            label: Text(l10n.kanjiPractice),
             style: FilledButton.styleFrom(
               minimumSize: const Size.fromHeight(52),
             ),

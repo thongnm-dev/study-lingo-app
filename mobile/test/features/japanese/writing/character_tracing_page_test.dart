@@ -49,7 +49,7 @@ void main() {
     expect(find.text('Còn thiếu nét số 3'), findsOneWidget);
   });
 
-  testWidgets('hides the check for a character without stroke data', (
+  testWidgets('says when a character without stroke data can not be checked', (
     tester,
   ) async {
     await open(tester);
@@ -57,5 +57,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Kiểm tra'), findsNothing);
+    expect(find.textContaining('chưa có chấm nét'), findsOneWidget);
   });
 }

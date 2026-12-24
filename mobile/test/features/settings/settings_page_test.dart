@@ -114,6 +114,9 @@ void main() {
     await open(tester, RouteNames.security);
     await tester.tap(find.text('Đăng xuất'));
     await tester.pumpAndSettle();
+    expect(find.text('Đăng xuất thiết bị này?'), findsOneWidget);
+    await tester.tap(find.text('Đăng xuất').last);
+    await tester.pumpAndSettle();
     expect(find.text('Trình duyệt Web'), findsNothing);
     expect(find.text('App trên Android'), findsOneWidget);
   });
@@ -128,5 +131,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Thu An'), findsOneWidget);
     expect(fakeAccount.current.displayName, 'Thu An');
+
+    await tester.tap(find.text('Tổng quan'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Chào Thu An!'), findsOneWidget);
   });
 }

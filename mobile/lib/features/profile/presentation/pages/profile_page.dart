@@ -9,6 +9,7 @@ import '../../../../core/widgets/brand_theme.dart';
 import '../../../../core/widgets/error_retry_view.dart';
 import '../../../../core/widgets/mascot.dart';
 import '../../../../core/widgets/page_body.dart';
+import '../../../../core/widgets/skeleton.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/domain/entities/account.dart';
 import '../../../account/presentation/bloc/account_cubit.dart';
@@ -31,8 +32,10 @@ class ProfilePage extends StatelessWidget {
           message: errorMessage,
           onRetry: cubit.load,
         ),
-        _ when account == null => const Center(
-          child: CircularProgressIndicator(),
+        _ when account == null => const PageBody(
+          children: [
+            SkeletonList(heights: [104, 216, 56]),
+          ],
         ),
         _ => PageBody(
           children: [
@@ -123,6 +126,8 @@ class _ProfileCard extends StatelessWidget {
                   Text(account.displayName, style: theme.textTheme.titleLarge),
                   Text(
                     account.email,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: scheme.onSurfaceVariant,
                     ),

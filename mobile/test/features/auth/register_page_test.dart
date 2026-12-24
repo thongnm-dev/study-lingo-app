@@ -43,8 +43,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Xác minh email'), findsNothing);
 
-    await tester.tap(find.byType(CheckboxListTile).at(0));
-    await tester.tap(find.byType(CheckboxListTile).at(1));
+    await tester.tap(find.byType(Checkbox).at(0));
+    await tester.tap(find.byType(Checkbox).at(1));
     await tester.pump();
     await tester.tap(find.text('Tạo tài khoản'));
     await tester.pumpAndSettle();

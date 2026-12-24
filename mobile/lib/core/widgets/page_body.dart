@@ -10,7 +10,10 @@ class PageBody extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
-      final side = ((constraints.maxWidth - maxWidth) / 2).clamp(16.0, 1000.0);
+      final side = ((constraints.maxWidth - maxWidth) / 2).clamp(
+        constraints.maxWidth >= 600 ? 24.0 : 16.0,
+        1000.0,
+      );
       return ListView(
         padding: EdgeInsets.fromLTRB(side, 12, side, 32),
         children: children,

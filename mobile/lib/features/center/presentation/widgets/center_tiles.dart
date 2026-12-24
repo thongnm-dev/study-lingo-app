@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/constants/app_icons.dart';
+import '../../../../l10n/app_localizations.dart';
+
 /// A titled card of a center home.
 class CenterCard extends StatelessWidget {
   const CenterCard({
@@ -75,7 +78,7 @@ class TileGrid extends StatelessWidget {
   );
 }
 
-/// An outlined tile. Tappable when [onTap] is given.
+/// An outlined tile. Without [onTap] it is marked as not open yet.
 class CenterTile extends StatelessWidget {
   const CenterTile({
     super.key,
@@ -108,24 +111,37 @@ class CenterTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (badge case final badge?) ...[
-                Container(
-                  width: 48,
-                  height: 48,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.primaryContainer,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: IconTheme.merge(
-                    data: IconThemeData(
-                      color: theme.colorScheme.onPrimaryContainer,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: 48,
+                      height: 48,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.primaryContainer,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: IconTheme.merge(
+                        data: IconThemeData(
+                          color: theme.colorScheme.onPrimaryContainer,
+                        ),
+                        // A picture of the script, in a box of fixed size.
+                        child: MediaQuery.withNoTextScaling(child: badge),
+                      ),
                     ),
-                    child: badge,
-                  ),
+                    if (onTap != null)
+                      Icon(
+                        AppIcons.chevronRight,
+                        size: 18,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                  ],
                 ),
                 const SizedBox(height: 12),
               ],
               Text(title, style: theme.textTheme.titleMedium),
+              if (onTap == null) const _SoonTag(),
               const SizedBox(height: 2),
               Text(
                 about,
@@ -136,6 +152,27 @@ class CenterTile extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _SoonTag extends StatelessWidget {
+  const _SoonTag();
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.outlineVariant,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(
+        AppLocalizations.of(context).levelSoon,
+        style: theme.textTheme.bodySmall,
       ),
     );
   }
