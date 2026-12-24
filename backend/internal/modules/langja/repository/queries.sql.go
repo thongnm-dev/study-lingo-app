@@ -37,6 +37,40 @@ func (q *Queries) ClearReadings(ctx context.Context, kanjiID uuid.UUID) error {
 	return err
 }
 
+const describeKana = `-- name: DescribeKana :exec
+UPDATE lang_ja.kana SET audio_id = coalesce($1, audio_id), mnemonic_vi = coalesce($2, mnemonic_vi)
+WHERE item_id = $3
+`
+
+type DescribeKanaParams struct {
+	AudioID    pgtype.UUID
+	MnemonicVi pgtype.Text
+	ItemID     uuid.UUID
+}
+
+// Bảng Kana nạp sẵn, bài học chỉ bổ sung bản thu và mẹo nhớ.
+func (q *Queries) DescribeKana(ctx context.Context, arg DescribeKanaParams) error {
+	_, err := q.db.Exec(ctx, describeKana, arg.AudioID, arg.MnemonicVi, arg.ItemID)
+	return err
+}
+
+const findKana = `-- name: FindKana :one
+SELECT item_id, script, romaji FROM lang_ja.kana WHERE symbol = $1
+`
+
+type FindKanaRow struct {
+	ItemID uuid.UUID
+	Script string
+	Romaji string
+}
+
+func (q *Queries) FindKana(ctx context.Context, symbol string) (FindKanaRow, error) {
+	row := q.db.QueryRow(ctx, findKana, symbol)
+	var i FindKanaRow
+	err := row.Scan(&i.ItemID, &i.Script, &i.Romaji)
+	return i, err
+}
+
 const listGrammar = `-- name: ListGrammar :many
 SELECT item_id, pattern, meaning_vi, connection, politeness, explanation_vi, common_mistakes FROM lang_ja.grammar_point WHERE item_id = ANY($1::uuid[])
 `
@@ -80,7 +114,7 @@ func (q *Queries) ListGrammar(ctx context.Context, ids []uuid.UUID) ([]ListGramm
 }
 
 const listKana = `-- name: ListKana :many
-SELECT item_id, script, symbol, romaji, audio_id, mnemonic_vi FROM lang_ja.kana WHERE item_id = ANY($1::uuid[])
+SELECT item_id, script, symbol, romaji, group_kind, row_key, column_key, audio_id, mnemonic_vi FROM lang_ja.kana WHERE item_id = ANY($1::uuid[])
 `
 
 type ListKanaRow struct {
@@ -88,6 +122,9 @@ type ListKanaRow struct {
 	Script     string
 	Symbol     string
 	Romaji     string
+	GroupKind  string
+	RowKey     string
+	ColumnKey  string
 	AudioID    pgtype.UUID
 	MnemonicVi pgtype.Text
 }
@@ -106,12 +143,39 @@ func (q *Queries) ListKana(ctx context.Context, ids []uuid.UUID) ([]ListKanaRow,
 			&i.Script,
 			&i.Symbol,
 			&i.Romaji,
+			&i.GroupKind,
+			&i.RowKey,
+			&i.ColumnKey,
 			&i.AudioID,
 			&i.MnemonicVi,
 		); err != nil {
 			return nil, err
 		}
 		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listKanaIDs = `-- name: ListKanaIDs :many
+SELECT item_id FROM lang_ja.kana ORDER BY ordinal
+`
+
+func (q *Queries) ListKanaIDs(ctx context.Context) ([]uuid.UUID, error) {
+	rows, err := q.db.Query(ctx, listKanaIDs)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []uuid.UUID
+	for rows.Next() {
+		var item_id uuid.UUID
+		if err := rows.Scan(&item_id); err != nil {
+			return nil, err
+		}
+		items = append(items, item_id)
 	}
 	if err := rows.Err(); err != nil {
 		return nil, err
@@ -297,34 +361,6 @@ func (q *Queries) SaveGrammar(ctx context.Context, arg SaveGrammarParams) error 
 		arg.Politeness,
 		arg.ExplanationVi,
 		arg.CommonMistakes,
-	)
-	return err
-}
-
-const saveKana = `-- name: SaveKana :exec
-INSERT INTO lang_ja.kana (item_id, script, symbol, romaji, audio_id, mnemonic_vi)
-VALUES ($1, $2, $3, $4, $5, $6)
-ON CONFLICT (item_id) DO UPDATE SET script = excluded.script, symbol = excluded.symbol, romaji = excluded.romaji,
-  audio_id = excluded.audio_id, mnemonic_vi = excluded.mnemonic_vi
-`
-
-type SaveKanaParams struct {
-	ItemID     uuid.UUID
-	Script     string
-	Symbol     string
-	Romaji     string
-	AudioID    pgtype.UUID
-	MnemonicVi pgtype.Text
-}
-
-func (q *Queries) SaveKana(ctx context.Context, arg SaveKanaParams) error {
-	_, err := q.db.Exec(ctx, saveKana,
-		arg.ItemID,
-		arg.Script,
-		arg.Symbol,
-		arg.Romaji,
-		arg.AudioID,
-		arg.MnemonicVi,
 	)
 	return err
 }

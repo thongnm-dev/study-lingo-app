@@ -29,6 +29,7 @@ type Service interface {
 	Submit(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string, attempt domain.Attempt) (domain.Result, error)
 	Reviews(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string) (domain.ReviewPlan, error)
 	SaveItem(ctx context.Context, userID uuid.UUID, lang string, item uuid.UUID) error
+	SaveHandwriting(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string, h domain.Handwriting) error
 	Review(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string, reviews []domain.Review) error
 }
 
@@ -53,6 +54,7 @@ func (h *Handler) Routes(e *echo.Echo, signedIn []echo.MiddlewareFunc) {
 		study.GET("/reviews/summary", h.reviewSummary(lang))
 		study.POST("/reviews", h.review(lang))
 	}
+	e.POST("/v1/ja/handwriting", h.handwriting("ja"), signedIn...)
 }
 
 type enrollmentResponse struct {

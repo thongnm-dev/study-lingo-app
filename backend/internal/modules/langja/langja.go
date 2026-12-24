@@ -16,8 +16,12 @@ type Module struct {
 }
 
 // New nối các lớp của module. signedIn bảo vệ đường dẫn cần đăng nhập.
-func New(pool *pgxpool.Pool, catalog service.Catalog, study service.Study, signedIn []echo.MiddlewareFunc) *Module {
-	return &Module{Service: service.New(pool, catalog, study), signedIn: signedIn}
+func New(pool *pgxpool.Pool, catalog service.Catalog, study service.Study, signedIn []echo.MiddlewareFunc) (*Module, error) {
+	svc, err := service.New(pool, catalog, study)
+	if err != nil {
+		return nil, err
+	}
+	return &Module{Service: svc, signedIn: signedIn}, nil
 }
 
 // Routes khai báo đường dẫn của module.
@@ -30,5 +34,11 @@ func (m *Module) Routes(e *echo.Echo) {
 	g.GET("/grammar", h.Grammar)
 	g.GET("/grammar/:id", h.GrammarPoint)
 	g.GET("/reviews/due", h.Due)
+	g.GET("/kana", h.Kana)
+	g.GET("/kana-test", h.KanaTest)
+	g.POST("/kana-test", h.SubmitKanaTest)
+	g.GET("/kanji", h.Kanji)
+	g.GET("/strokes", h.Strokes)
+	g.GET("/script/reviews/due", h.ScriptDue)
 	g.GET("/units/:id", h.Lesson)
 }

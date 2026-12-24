@@ -14,6 +14,10 @@ abstract class StudyRepository {
 
   Future<void> sendReviews(String lang, List<Json> reviews);
 
+  /// Posts [body] to [path] of a language center, for what only that language
+  /// has.
+  Future<Json> post(String lang, String path, Json body);
+
   /// Puts a word or a grammar point in the review schedule, due today.
   Future<void> saveItem(String lang, String itemId);
 }

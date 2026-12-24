@@ -1,5 +1,6 @@
 import { Examples, Fact, Mistakes } from "../../study/cards";
 import { Listen } from "../../study/sound";
+import { Glyph } from "./strokes";
 import { politeness, type JapaneseLesson } from "./study";
 import { japanese } from "./text";
 
@@ -9,8 +10,8 @@ export function Kana({ k }: { k: JapaneseLesson["kana"][number] }) {
   return (
     <>
       <p className="stage-name">{scripts[k.script]}</p>
-      <div className="word"><h1 lang="ja" className="big-glyph">{k.symbol}</h1><Listen src={k.audio} auto label={`Nghe ${k.romaji}`} /></div>
-      <dl className="facts"><Fact name="Cách đọc">{k.romaji}</Fact></dl>
+      <div className="word"><h1><span lang="ja">{k.symbol}</span> đọc là {k.romaji}</h1><Listen src={k.audio} auto label={`Nghe ${k.romaji}`} /></div>
+      <Glyph symbol={k.symbol} />
       {k.mnemonicVi && <p>{japanese(k.mnemonicVi)}</p>}
     </>
   );
@@ -20,10 +21,10 @@ export function Kanji({ k }: { k: JapaneseLesson["kanji"][number] }) {
   return (
     <>
       <p className="stage-name">Kanji</p>
-      <h1 lang="ja" className="big-glyph">{k.symbol}</h1>
+      <h1><span lang="ja">{k.symbol}</span> {k.hanViet}</h1>
       <p className="meaning">{k.vi}</p>
+      <Glyph symbol={k.symbol} />
       <dl className="facts">
-        <Fact name="Hán Việt">{k.hanViet}</Fact>
         {k.on.length > 0 && <Fact name="Âm On"><span lang="ja">{k.on.join("、")}</span></Fact>}
         {k.kun.length > 0 && <Fact name="Âm Kun"><span lang="ja">{k.kun.join("、")}</span></Fact>}
         <Fact name="Bộ thủ"><span lang="ja">{k.radical}</span></Fact><Fact name="Số nét">{k.strokeCount}</Fact>

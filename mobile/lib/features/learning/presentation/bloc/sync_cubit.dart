@@ -73,6 +73,8 @@ class SyncCubit extends Cubit<SyncState> {
       try {
         if (first.attempt case final attempt?) {
           await _repository.sendAttempt(first.lang, attempt);
+        } else if (first.handwriting case final handwriting?) {
+          await _repository.post(first.lang, '/handwriting', handwriting);
         } else {
           await _repository.sendReviews(first.lang, [
             for (final o in reviews) o.review!,

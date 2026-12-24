@@ -1,5 +1,6 @@
 /** Xuất ca kiểm thử chung: chữ viết giả lập và kết quả của bản TypeScript. Bản Dart trong app phải cho cùng kết quả. */
 import { writeFileSync } from "node:fs";
+import { traceJa } from "../../packages/stroke-ja/src/index.ts";
 import type { Stroke } from "../../packages/stroke-core/src/index.ts";
 import { LOOKALIKE, LOOKZH, score, templates, type Lang } from "./run.ts";
 import { rng, write, writer } from "./simulate.ts";
@@ -31,4 +32,15 @@ for (const lang of ["ja", "zh"] as Lang[]) {
   for (const [target, other] of lang === "ja" ? LOOKALIKE : LOOKZH) add(target, write(data[other]!, writer(r, 0.5), r));
 }
 writeFileSync(process.argv[2]!, JSON.stringify(cases));
-console.log(`${cases.length} ca`);
+
+/** Ca tô theo nét mờ: tô đúng, tô nhầm nét kế và tô ngược hướng. */
+const traces: object[] = [];
+const t = rng(11);
+Object.entries(templates.ja).forEach(([char, model], n) => {
+  const drawn = round(write(model, writer(t, (n % 4) / 2), t));
+  const trace = (index: number, written: (typeof drawn)[number]) =>
+    traces.push({ char, index, written, result: traceJa(written.map(([x, y]) => ({ x, y })), model, index) });
+  drawn.forEach((s, i) => { trace(i, s); trace(i, [...s].reverse()); trace(i, drawn[(i + 1) % drawn.length]!); });
+});
+writeFileSync(process.argv[3]!, JSON.stringify(traces));
+console.log(`${cases.length} ca chấm, ${traces.length} ca tô`);

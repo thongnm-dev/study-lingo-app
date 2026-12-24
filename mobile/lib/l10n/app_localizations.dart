@@ -394,12 +394,6 @@ abstract class AppLocalizations {
   /// **'Chữ {index}/{total}'**
   String writingProgress(int index, int total);
 
-  /// Opens the stroke order animation
-  ///
-  /// In vi, this message translates to:
-  /// **'Thứ tự nét'**
-  String get writingStrokeOrder;
-
   /// Clears the drawing
   ///
   /// In vi, this message translates to:
@@ -1336,12 +1330,6 @@ abstract class AppLocalizations {
   /// **'{count} nét'**
   String writingStrokeCount(int count);
 
-  /// Replays the stroke order
-  ///
-  /// In vi, this message translates to:
-  /// **'Xem lại'**
-  String get writingReplay;
-
   /// Shown instead of the check button for a character without stroke data
   ///
   /// In vi, this message translates to:
@@ -1539,54 +1527,6 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Chào bạn! Hôm nay mình học {minutes} phút nhé.'**
   String overviewGreetingNoName(int minutes);
-
-  /// Kanji list title
-  ///
-  /// In vi, this message translates to:
-  /// **'Học Hán tự'**
-  String get kanjiTitle;
-
-  /// Title of one kanji
-  ///
-  /// In vi, this message translates to:
-  /// **'Hán tự · {glyph}'**
-  String kanjiDetailTitle(String glyph);
-
-  /// Kanji list error
-  ///
-  /// In vi, this message translates to:
-  /// **'Không tải được Hán tự.'**
-  String get kanjiLoadError;
-
-  /// Reading label
-  ///
-  /// In vi, this message translates to:
-  /// **'Âm Hán Việt'**
-  String get kanjiHanViet;
-
-  /// Reading label
-  ///
-  /// In vi, this message translates to:
-  /// **'Âm On (音読み)'**
-  String get kanjiOnyomi;
-
-  /// Reading label
-  ///
-  /// In vi, this message translates to:
-  /// **'Âm Kun (訓読み)'**
-  String get kanjiKunyomi;
-
-  /// Heading of the example word
-  ///
-  /// In vi, this message translates to:
-  /// **'Ví dụ'**
-  String get kanjiExample;
-
-  /// Opens the writing practice
-  ///
-  /// In vi, this message translates to:
-  /// **'Luyện viết chữ này'**
-  String get kanjiPractice;
 
   /// Broken link
   ///
@@ -2697,6 +2637,708 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Gợi ý: hiện chữ'**
   String get zhReviewHintHanzi;
+
+  /// Result of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'{count}, thiếu nét {strokes}'**
+  String jaCountMissing(String count, String strokes);
+
+  /// Result of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'{count}, thừa {extra} nét'**
+  String jaCountExtra(String count, int extra);
+
+  /// Criterion of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Thứ tự'**
+  String get jaOrder;
+
+  /// Result of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét {strokes} chưa đúng lượt'**
+  String jaOrderWrong(String strokes);
+
+  /// Criterion of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Hướng nét'**
+  String get jaDirection;
+
+  /// Result of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét {strokes} ngược hướng'**
+  String jaDirectionWrong(String strokes);
+
+  /// Criterion of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Hình dạng'**
+  String get jaShape;
+
+  /// Result of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Giống mẫu'**
+  String get jaShapeRight;
+
+  /// Result of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét {strokes} chưa giống'**
+  String jaShapeWrong(String strokes);
+
+  /// Result of handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Giống chữ {char} hơn'**
+  String jaShapeOther(String char);
+
+  /// Advice after writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lại nét {stroke}, rồi viết đủ {total} nét.'**
+  String jaAdviceMissing(int stroke, int total);
+
+  /// Advice after writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ này chỉ có {total} nét. Nhấc bút ít hơn nhé.'**
+  String jaAdviceExtra(int total);
+
+  /// Advice after writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết các nét theo số thứ tự trên chữ mẫu.'**
+  String get jaAdviceOrder;
+
+  /// Advice after writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét {stroke} bắt đầu từ đầu có đánh số.'**
+  String jaAdviceDirection(int stroke);
+
+  /// Advice after writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt cạnh chữ {char} để thấy chỗ khác nhau.'**
+  String jaAdviceOther(String char);
+
+  /// Advice after writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhìn độ cong và độ dài của nét {stroke} trên chữ mẫu.'**
+  String jaAdviceShape(int stroke);
+
+  /// Advice after writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét {stroke} đặt hơi lệch. Chữ vẫn đạt.'**
+  String jaAdviceOffset(int stroke);
+
+  /// Verdict on handwriting
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đúng, thử lại nhé'**
+  String get jaNotYet;
+
+  /// Read out for a drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ {char} bạn viết'**
+  String jaYours(String char);
+
+  /// Below a drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ của bạn'**
+  String get jaYourCharacter;
+
+  /// Read out for a drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ mẫu {char}'**
+  String jaModelOf(String char);
+
+  /// Below a drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ mẫu'**
+  String get jaModel;
+
+  /// Below a drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ mẫu, xem nét {stroke}'**
+  String jaModelStroke(int stroke);
+
+  /// Switch
+  ///
+  /// In vi, this message translates to:
+  /// **'Chồng hai chữ lên nhau'**
+  String get jaOverlay;
+
+  /// Read out for a drawing
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ {char}, {count} nét, có số thứ tự nét'**
+  String jaGlyphLabel(String char, int count);
+
+  /// Read out for the canvas
+  ///
+  /// In vi, this message translates to:
+  /// **'Ô viết chữ {name}, đã viết {count} nét'**
+  String jaCanvasLabel(String name, int count);
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Phát'**
+  String get jaPlay;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Dừng'**
+  String get jaPause;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Từng nét'**
+  String get jaStep;
+
+  /// Switch
+  ///
+  /// In vi, this message translates to:
+  /// **'Chậm'**
+  String get jaSlow;
+
+  /// State of a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa học. Viết đúng chữ này một lần thì chữ vào lịch ôn.'**
+  String get jaNotLearned;
+
+  /// State of a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc: {state}'**
+  String jaReadState(String state);
+
+  /// State of a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết: {state}'**
+  String jaWriteState(String state);
+
+  /// Credit
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét chữ: KanjiVG © Ulrich Apel, CC BY-SA 3.0.'**
+  String get jaStrokeSource;
+
+  /// Title
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn chữ'**
+  String get jaScriptReview;
+
+  /// Characters to review by script
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay: {counts}'**
+  String jaScriptDue(String counts);
+
+  /// Review schedule
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có chữ cần ôn. Chữ kế tiếp {when}.'**
+  String jaScriptNext(String when);
+
+  /// Title
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có chữ cần ôn'**
+  String get jaScriptNothing;
+
+  /// Before the first review
+  ///
+  /// In vi, this message translates to:
+  /// **'Học hoặc viết đúng chữ nào thì chữ đó vào lịch ôn.'**
+  String get jaScriptReviewIntro;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đã biết Kana, cho tôi làm bài kiểm tra ngắn'**
+  String get jaKnowKana;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng chữ'**
+  String get jaChart;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh mục'**
+  String get jaList;
+
+  /// Progress
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã học {count}/{total} chữ cơ bản'**
+  String jaLearnedBasic(int count, int total);
+
+  /// Part of the chart
+  ///
+  /// In vi, this message translates to:
+  /// **'46 chữ cơ bản'**
+  String get jaGroupBasic;
+
+  /// Part of the chart
+  ///
+  /// In vi, this message translates to:
+  /// **'Biến âm'**
+  String get jaGroupVoiced;
+
+  /// Part of the chart
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm ghép'**
+  String get jaGroupCombo;
+
+  /// Part of the chart
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm từ mượn'**
+  String get jaGroupLoanword;
+
+  /// Switch
+  ///
+  /// In vi, this message translates to:
+  /// **'Kèm Hiragana cùng âm'**
+  String get jaPairs;
+
+  /// Note on the chart
+  ///
+  /// In vi, this message translates to:
+  /// **'Các âm này chỉ dùng để viết từ mượn. Dấu ー kéo dài nguyên âm đứng trước.'**
+  String get jaLoanwordNote;
+
+  /// Note on the chart
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm ghép là một chữ cột i đi với ゃ, ゅ hoặc ょ viết nhỏ, đọc liền một nhịp.'**
+  String get jaComboNote;
+
+  /// Above the first row
+  ///
+  /// In vi, this message translates to:
+  /// **'Bắt đầu ở đây: {row}'**
+  String jaStartHere(String row);
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết hàng {row}'**
+  String jaPracticeRow(String row);
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi tiết'**
+  String get jaDetail;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Bảng {script}'**
+  String jaBackToChart(String script);
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh sách Kanji'**
+  String get jaBackToKanji;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẹo nhớ'**
+  String get jaMnemonic;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghép từ hai chữ, chữ sau viết nhỏ hơn'**
+  String get jaMadeOf;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Dễ nhầm với'**
+  String get jaRivals;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết các chữ này liền nhau'**
+  String get jaPracticeRivals;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ ví dụ'**
+  String get jaExampleWords;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ mượn'**
+  String get jaLoanwords;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'{script} cùng âm'**
+  String jaSameSound(String script);
+
+  /// Note on a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc như お (o). Chỉ dùng làm trợ từ, gõ bằng wo.'**
+  String get jaNoteWo;
+
+  /// Note on a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi làm trợ từ thì đọc là wa.'**
+  String get jaNoteHa;
+
+  /// Note on a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Khi làm trợ từ thì đọc là e.'**
+  String get jaNoteHe;
+
+  /// Note on a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc như じ. Ít gặp hơn じ nhiều.'**
+  String get jaNoteDi;
+
+  /// Note on a character
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc như ず. Ít gặp hơn ず nhiều.'**
+  String get jaNoteDu;
+
+  /// Note on the list
+  ///
+  /// In vi, this message translates to:
+  /// **'Xếp cấp theo LangLoop, JLPT không công bố danh sách Kanji chính thức.'**
+  String get jaKanjiLevelNote;
+
+  /// Search field
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm Kanji'**
+  String get jaKanjiSearch;
+
+  /// Empty search
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thấy Kanji nào. Bạn tìm được bằng nghĩa, âm Hán Việt, romaji hoặc chính chữ đó.'**
+  String get jaKanjiNone;
+
+  /// Grouping
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo bài'**
+  String get jaByLesson;
+
+  /// Grouping
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo bộ thủ'**
+  String get jaByRadical;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Bộ {radical}'**
+  String jaRadicalGroup(String radical);
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết nhóm này'**
+  String get jaPracticeGroup;
+
+  /// A kanji without such a reading
+  ///
+  /// In vi, this message translates to:
+  /// **'Không có'**
+  String get jaNone;
+
+  /// Label
+  ///
+  /// In vi, this message translates to:
+  /// **'Cấp'**
+  String get jaLevel;
+
+  /// What to write
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết chữ {romaji}'**
+  String jaWriteKana(String romaji);
+
+  /// What to write
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết chữ {script} {romaji}'**
+  String jaWriteScript(String script, String romaji);
+
+  /// What to write
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết Kanji {hanViet}: {meaning}'**
+  String jaWriteKanji(String hanViet, String meaning);
+
+  /// Step of writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem nét'**
+  String get jaStepWatch;
+
+  /// Step of writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Tô theo'**
+  String get jaStepTrace;
+
+  /// Step of writing
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự viết'**
+  String get jaStepWrite;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết lại'**
+  String get jaWriteAgain;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết lại một lần'**
+  String get jaOneMoreTry;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ kế tiếp'**
+  String get jaNextCharacter;
+
+  /// After several tries
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ này khó đấy. Bạn tô lại theo nét mờ, hoặc sang chữ khác, hôm khác quay lại cũng được.'**
+  String get jaTiring;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Tô lại theo nét mờ'**
+  String get jaTraceAgain;
+
+  /// After tracing
+  ///
+  /// In vi, this message translates to:
+  /// **'Tô xong rồi. Giờ thử viết mà không nhìn nét mờ.'**
+  String get jaTraced;
+
+  /// Progress
+  ///
+  /// In vi, this message translates to:
+  /// **'Nét {index}/{total}'**
+  String jaStrokeOf(int index, int total);
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get jaUndo;
+
+  /// Switch
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện nét mờ'**
+  String get jaGhost;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý nét'**
+  String get jaHintStroke;
+
+  /// Switch
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưới'**
+  String get jaGrid;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ qua'**
+  String get jaSkip;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Không viết được lúc này'**
+  String get jaCannotWrite;
+
+  /// After tracing
+  ///
+  /// In vi, this message translates to:
+  /// **'Đó là nét {traced}. Tô nét {wanted} trước nhé.'**
+  String jaSlipOrder(int traced, int wanted);
+
+  /// After tracing
+  ///
+  /// In vi, this message translates to:
+  /// **'Tô sát nét mờ số {wanted} hơn một chút.'**
+  String jaSlipFar(int wanted);
+
+  /// Without stroke data
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được nét mẫu. Bạn cứ viết theo chữ bên dưới rồi tự so, LangLoop không chấm.'**
+  String get jaStrokesFailed;
+
+  /// Without stroke data
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ này chưa có nét mẫu. Bạn cứ viết theo chữ bên dưới rồi tự so, LangLoop không chấm.'**
+  String get jaStrokesMissing;
+
+  /// Without stroke data
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa tải được nét mẫu nên chưa chấm được chữ này. Chữ vẫn nằm trong lịch ôn.'**
+  String get jaReviewNoStrokes;
+
+  /// Title
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong lượt luyện viết!'**
+  String get jaPracticeDone;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết đúng {count}/{total} chữ'**
+  String jaWroteRight(int count, int total);
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Các chữ viết đúng đã vào lịch ôn đọc và viết, bắt đầu từ ngày mai.'**
+  String get jaScheduled;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Nên viết lại'**
+  String get jaRewriteTitle;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Viết lại {count} chữ'**
+  String jaRewrite(int count);
+
+  /// Button after a lesson
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết {count} chữ vừa học'**
+  String jaWriteLearned(int count);
+
+  /// Question
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc là gì?'**
+  String get jaAskKana;
+
+  /// Question
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm Hán Việt và nghĩa là gì?'**
+  String get jaAskKanji;
+
+  /// Title
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã biết Kana?'**
+  String get jaTestTitle;
+
+  /// Before the test
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc {count} chữ, nửa Hiragana, nửa Katakana. Đúng từ 18 chữ là bỏ qua được chặng Kana. Chưa đạt cũng không sao, bạn học từ hàng đầu tiên.'**
+  String jaTestIntro(int count);
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi không biết chữ này'**
+  String get jaTestUnknown;
+
+  /// Title
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đọc tốt Kana rồi!'**
+  String get jaTestPassed;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Chặng Kana đã được tính là xong. Các chữ cơ bản sẽ vào lịch ôn dần trong bốn tuần để bạn không quên.'**
+  String get jaTestPassedBody;
+
+  /// Title
+  ///
+  /// In vi, this message translates to:
+  /// **'Mình học Kana thêm một chút nhé'**
+  String get jaTestFailed;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn cần đúng từ 18 chữ để bỏ qua chặng Kana. Lần sau đề sẽ khác.'**
+  String get jaTestFailedBody;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Làm lại với đề khác'**
+  String get jaTestAgain;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở bảng Hiragana'**
+  String get jaOpenHiragana;
 }
 
 class _AppLocalizationsDelegate

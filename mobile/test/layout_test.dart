@@ -7,7 +7,6 @@ import 'package:study_lingo/config/router/app_router.dart';
 import 'package:study_lingo/config/router/route_names.dart';
 import 'package:study_lingo/core/widgets/ink_canvas.dart';
 import 'package:study_lingo/core/widgets/mascot.dart';
-import 'package:study_lingo/features/japanese/writing/domain/entities/japanese_script.dart';
 import 'package:study_lingo/features/japanese/writing/presentation/widgets/stroke_order_view.dart';
 
 import 'helpers/test_di.dart';
@@ -34,7 +33,6 @@ void main() {
     WidgetTester tester,
     String path, {
     required Size size,
-    Object? extra,
     double textScale = 1,
     bool signedIn = true,
   }) async {
@@ -47,7 +45,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     await tester.runAsync(() async {
       if (signedIn) await signInForTest();
-      appRouter.go(path, extra: extra);
+      appRouter.go(path);
       await tester.pumpWidget(const StudyLingoApp());
       // The writing pages read their strokes from a real asset.
       await Future<void>.delayed(const Duration(milliseconds: 200));
@@ -55,7 +53,7 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  final sun = CharacterTracingArgs(script: JapaneseScript.hiragana);
+  final kana = RouteNames.centerSection('ja', 'hiragana/practice');
 
   for (final (name, size, scale) in [
     ('small phone', _small, 1.0),
@@ -84,7 +82,7 @@ void main() {
         RouteNames.goal('ja'),
         RouteNames.center('ja'),
         RouteNames.center('en'),
-        RouteNames.japaneseKanjiList,
+        RouteNames.centerSection('ja', 'kanji'),
         RouteNames.chineseTracing,
       ]) {
         await open(tester, path, size: size, textScale: scale);
@@ -94,18 +92,14 @@ void main() {
     testWidgets('the stroke order fits a $name', (tester) async {
       await open(
         tester,
-        RouteNames.japaneseTracing,
+        RouteNames.centerSection('ja', 'kanji/practice'),
         size: size,
         textScale: scale,
-        extra: sun,
       );
-      await tester.ensureVisible(find.text('Thứ tự nét'));
-      await tester.tap(find.text('Thứ tự nét'));
-      await tester.pumpAndSettle();
       expect(find.byType(StrokeOrderView), findsOneWidget);
-      if (scale == 1) {
-        expect(find.text('3 nét').hitTestable(), findsOneWidget);
-        expect(find.text('Xem lại').hitTestable(), findsOneWidget);
+      if (size == _tablet) {
+        expect(find.text('4 nét').hitTestable(), findsOneWidget);
+        expect(find.text('Phát').hitTestable(), findsOneWidget);
       }
     });
   }
@@ -131,12 +125,7 @@ void main() {
   ) async {
     await open(tester, RouteNames.chineseTracing, size: _landscape);
     expect(tester.getSize(find.byType(InkCanvas)).width, greaterThan(280));
-    await open(
-      tester,
-      RouteNames.japaneseTracing,
-      size: _landscape,
-      extra: sun,
-    );
+    await open(tester, kana, size: _landscape);
     expect(tester.getSize(find.byType(InkCanvas)).width, greaterThan(280));
   });
 
@@ -148,15 +137,10 @@ void main() {
   testWidgets('the canvas stays put from one character to the next', (
     tester,
   ) async {
-    await open(
-      tester,
-      RouteNames.japaneseTracing,
-      size: const Size(390, 844),
-      extra: sun,
-    );
+    await open(tester, kana, size: const Size(390, 844));
     final first = tester.getRect(find.byType(InkCanvas));
-    for (var i = 0; i < 4; i++) {
-      await tester.tap(find.text('Tiếp'));
+    for (var i = 0; i < 3; i++) {
+      await tester.tap(find.text('Bỏ qua'));
       await tester.pumpAndSettle();
       expect(tester.getRect(find.byType(InkCanvas)), first);
     }

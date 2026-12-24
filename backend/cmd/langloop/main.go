@@ -91,7 +91,10 @@ func runAPI(ctx context.Context, cfg config.Config, pool *pgxpool.Pool, log zero
 	catalog := content.New(pool, content.Options{ShowDrafts: cfg.ShowDrafts, MediaDir: cfg.MediaDir}, accounts.SignedIn())
 	study := learning.New(pool, catalog, accounts.SignedIn())
 	english := langen.New(pool, catalog, study, accounts.SignedIn())
-	japanese := langja.New(pool, catalog, study, accounts.SignedIn())
+	japanese, err := langja.New(pool, catalog, study, accounts.SignedIn())
+	if err != nil {
+		return err
+	}
 	chinese := langzh.New(pool, catalog, study, accounts.SignedIn())
 	e := server.New(pool, log, accounts.Routes, catalog.Routes, study.Routes, english.Routes, japanese.Routes, chinese.Routes)
 	failed := make(chan error, 1)

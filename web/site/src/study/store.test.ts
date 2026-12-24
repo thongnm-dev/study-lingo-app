@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { ApiError } from "../account/api";
 import { enqueue, flush, pending, resumeFrom, reviewedCards, type Draft } from "./store";
-import type { Attempt, Review } from "./types";
+import type { Attempt, Handwriting, Review } from "./types";
 
 const items = new Map<string, string>();
 const storage = { getItem: (k: string) => items.get(k) ?? null, setItem: (k: string, v: string) => void items.set(k, v), removeItem: (k: string) => void items.delete(k) };
 const attempt = (id: string): Attempt => ({ id, unitId: "u", startedAt: "", completedAt: "", activeSeconds: 0, answers: [] });
 const review = (id: string): Review => ({ id, cardId: `c${id}`, rating: 3, reviewedAt: "", usedHint: false });
-const idOf = (body: Attempt | { reviews: Review[] }) => ("reviews" in body ? body.reviews.map((r) => r.id).join("+") : body.id);
-const ids = () => pending("an", storage).map((o) => ("review" in o ? o.review.id : o.attempt.id));
+const idOf = (body: Attempt | Handwriting | { reviews: Review[] }) => ("reviews" in body ? body.reviews.map((r) => r.id).join("+") : body.id);
+const ids = () => pending("an", storage).map((o) => ("review" in o ? o.review : "handwriting" in o ? o.handwriting : o.attempt).id);
 beforeEach(() => { items.clear(); for (const id of ["1", "2", "3"]) enqueue("an", { lang: "en", attempt: attempt(id) }, storage); });
 
 describe("hàng đợi gửi bài", () => {
@@ -17,6 +17,15 @@ describe("hàng đợi gửi bài", () => {
     await flush("an", async (_, body) => { sent.push(idOf(body)); }, storage);
     expect(sent).toEqual(["1", "2", "3"]);
     expect(ids()).toEqual([]);
+  });
+  it("gửi từng chữ viết tay giữa các lần ôn", async () => {
+    const sent: string[] = [];
+    const written: Handwriting = { id: "v", itemId: "i", passed: true, usedHint: false, tries: 1, issues: [], evaluatorVersion: "", strokeDataVersion: "", writtenAt: "" };
+    enqueue("an", { lang: "ja", review: review("a") }, storage);
+    enqueue("an", { lang: "ja", handwriting: written }, storage);
+    enqueue("an", { lang: "ja", review: review("b") }, storage);
+    await flush("an", async (_, body) => { sent.push(idOf(body)); }, storage);
+    expect(sent).toEqual(["1", "2", "3", "a", "v", "b"]);
   });
   it.each([0, 401, 429, 503])("lỗi %i thì dừng và giữ lại", async (status) => {
     await flush("an", async (_, body) => { if (idOf(body) === "2") throw new ApiError(status, ""); }, storage);

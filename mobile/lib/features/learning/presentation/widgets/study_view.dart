@@ -73,7 +73,10 @@ class StudyView<T> extends StatelessWidget {
     return ErrorRetryView(
       languageCode: lang,
       message: error.message,
-      onRetry: context.read<StudyCubit<T>>().load,
+      // Other parts of the page failed for the same reason.
+      onRetry: live
+          ? context.read<SyncCubit>().changed
+          : context.read<StudyCubit<T>>().load,
     );
   }
 }
