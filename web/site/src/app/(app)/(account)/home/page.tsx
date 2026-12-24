@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useSession } from "../../../../account/session";
 import { languages } from "../../../../centers/languages";
+import { PendingSync } from "../../../../study/pending";
 import { Empty, Mascot, Trio } from "../../../../ui/state";
 
 /** GL-01. Tiến độ, nhiệm vụ và biểu đồ hiện từ khi có bài học. */
@@ -23,6 +24,7 @@ export default function Home() {
   return (
     <>
       <title>Tổng quan | LangLoop</title>
+      <PendingSync />
       <section className="hero">
         <div>
           <h1>Chào {user.displayName}! Hôm nay mình học {minutes} phút nhé.</h1>

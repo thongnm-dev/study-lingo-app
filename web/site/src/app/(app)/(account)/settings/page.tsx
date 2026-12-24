@@ -44,6 +44,13 @@ export default function SettingsPage() {
             <input type="checkbox" role="switch" className="switch" checked={user.settings.reduceMotion} disabled={busy} onChange={(e) => set({ reduceMotion: e.target.checked })} /></label>
         </section>
         <section className="card">
+          <h2>Học tập</h2>
+          <label className="row"><span><b>Hiệu ứng âm thanh</b><small className="muted">Tiếng báo khi trả lời đúng hoặc sai</small></span>
+            <input type="checkbox" role="switch" className="switch" checked={user.settings.soundEffects} disabled={busy} onChange={(e) => set({ soundEffects: e.target.checked })} /></label>
+          <label className="row"><span><b>Tự phát âm thanh</b><small className="muted">Phát bản thu ngay khi mở từ mới hoặc câu nghe</small></span>
+            <input type="checkbox" role="switch" className="switch" checked={user.settings.autoplayAudio} disabled={busy} onChange={(e) => set({ autoplayAudio: e.target.checked })} /></label>
+        </section>
+        <section className="card">
           <h2>Ngôn ngữ của tôi</h2>
           <ul className="rows">
             {mine.map((e) => (

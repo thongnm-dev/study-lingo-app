@@ -1,49 +1,85 @@
 "use client";
 import { Check, Lock } from "lucide-react";
 import Link from "next/link";
-import { notFound, useParams, useRouter } from "next/navigation";
+import { notFound, useParams, usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { api, ApiError, type Language } from "../account/api";
 import { useSession } from "../account/session";
 import { CenterShell } from "../shell/nav";
+import { PendingSync } from "../study/pending";
+import type { Progress } from "../study/types";
+import { percent } from "../study/unit";
 import { Empty, ErrorCard, Mascot } from "../ui/state";
 import { languages, type CenterMenu } from "./languages";
+
+/** Đường dẫn của màn học: một bài tiếng Anh, tiếng Nhật hoặc một bước tiếng Trung. */
+const playing = /^\/(en|ja)\/lessons\/|^\/zh\/units\/[^/]+\/steps\//;
 
 /** Chỉ mở trung tâm đã thêm. Chưa thêm thì tới màn chọn với ngôn ngữ này được chọn sẵn. */
 export function Center({ menu, children }: { menu: CenterMenu; children: ReactNode }) {
   const { enrollments, openCenter } = useSession();
   const router = useRouter();
+  const path = usePathname();
   const enrolled = enrollments.some((e) => e.lang === menu.lang);
   useEffect(() => {
     if (!enrolled) router.replace(`/languages/add?lang=${menu.lang}`);
     // Chỉ ảnh hưởng thứ tự trên Tổng quan, nên lỗi mạng không cần báo.
     else openCenter(menu.lang).catch(() => {});
   }, [enrolled, menu.lang]);
-  return enrolled ? <CenterShell menu={menu}>{children}</CenterShell> : null;
+  if (!enrolled) return null;
+  // Trong lúc học thì ẩn menu để tập trung vào bài.
+  return playing.test(path) ? children : <CenterShell menu={menu}>{children}</CenterShell>;
 }
 
-/** Trang chủ trung tâm: khung chung, phần giữa do từng ngôn ngữ quyết định. */
-export function CenterHome({ menu, roadmap, children }: { menu: CenterMenu; roadmap: string; children: ReactNode }) {
+/** Bài nên học tiếp, do từng trung tâm mô tả theo cấu trúc của mình. */
+export interface NextUp { href: string; title: string; detail: string; started: boolean }
+
+interface CenterHomeProps {
+  menu: CenterMenu; roadmap: string;
+  study: { data: { level: string; progress: Progress } | null; error: ApiError | null; retry: () => void };
+  next: NextUp | null; children: ReactNode;
+}
+
+/** Trang chủ trung tâm: học tiếp là việc chính, phần giữa do từng ngôn ngữ quyết định. */
+export function CenterHome({ menu, roadmap, study, next, children }: CenterHomeProps) {
   const enrollment = useSession().enrollments.find((e) => e.lang === menu.lang)!;
   const info = languages[menu.lang];
+  const { data, error, retry } = study;
   return (
     <>
       <title>{`${info.name} | LangLoop`}</title>
+      <PendingSync />
       <section className="hero">
         <div>
-          <h1>{info.name}, cấp {enrollment.level}</h1>
-          <p>Mục tiêu {enrollment.dailyMinutes} phút mỗi ngày. Bài học đầu tiên đang được soạn và sẽ hiện ở đây.</p>
-          <Link href={`/languages/${menu.lang}/goal`} className="button on-hero">Đổi mục tiêu</Link>
+          <p>{info.name}, cấp {enrollment.level}. Mục tiêu {enrollment.dailyMinutes} phút mỗi ngày.</p>
+          {next ? (
+            <>
+              <h1>{next.title}</h1>
+              <p>{next.detail}</p>
+              <Link href={next.href} className="button on-hero">{next.started ? "Học tiếp" : "Bắt đầu học"}</Link>
+            </>
+          ) : (
+            <>
+              <h1>{!data && !error ? "Đang tìm bài cho bạn…" : error ? "Chưa tải được bài học" : data?.progress.total ? "Bạn đã học hết bài hiện có" : "Bài học đầu tiên đang được soạn"}</h1>
+              {error && <><p role="alert">{error.message}</p><button type="button" className="button on-hero" onClick={retry}>Thử lại</button></>}
+              {data && <p>{data.progress.total ? "Bài mới sẽ hiện ở đây. Trong lúc chờ, bạn mở lộ trình để ôn lại." : "Bài sẽ hiện ở đây khi giáo viên duyệt xong."}</p>}
+              {data && <Link href={`/${menu.lang}/roadmap`} className="button on-hero">Mở lộ trình</Link>}
+            </>
+          )}
         </div>
         <span className="halo"><Mascot lang={menu.lang} size={190} /></span>
       </section>
       {children}
-      <section className="card"><h2>{roadmap}</h2><Levels lang={menu.lang} current={enrollment.level} kana={menu.lang === "ja" ? enrollment.knowsKana : undefined} /></section>
+      <section className="card">
+        <h2>{roadmap}</h2>
+        <Levels lang={menu.lang} current={enrollment.level} progress={data?.progress} kana={menu.lang === "ja" ? enrollment.knowsKana : undefined} />
+        <p className="home-links"><Link className="more" href={`/${menu.lang}/roadmap`}>Mở lộ trình</Link><Link className="more" href={`/languages/${menu.lang}/goal`}>Đổi mục tiêu</Link></p>
+      </section>
     </>
   );
 }
 
-function Levels({ lang, current, kana }: { lang: CenterMenu["lang"]; current: string; kana?: boolean }) {
+function Levels({ lang, current, progress, kana }: { lang: CenterMenu["lang"]; current: string; progress?: Progress; kana?: boolean }) {
   const [levels, setLevels] = useState<Language["levels"] | null>(null);
   const [error, setError] = useState("");
   const load = () => {
@@ -62,7 +98,7 @@ function Levels({ lang, current, kana }: { lang: CenterMenu["lang"]; current: st
         return (
           <li key={l.code} data-state={here ? "current" : "locked"}>
             <span>{here ? <i /> : <Lock size={16} aria-hidden />}</span><b>{l.code}</b>
-            <small>{here ? "Bắt đầu ở đây" : l.code === current ? "Sau Kana" : "Sắp có"}</small>
+            <small>{here ? (progress?.done ? `Xong ${percent(progress)}%` : "Bắt đầu ở đây") : l.code === current ? "Sau Kana" : "Sắp có"}</small>
           </li>
         );
       })}

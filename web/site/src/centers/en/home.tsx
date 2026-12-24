@@ -1,22 +1,26 @@
-import { BookOpen, Headphones, Mic, PencilLine } from "lucide-react";
+"use client";
 import Link from "next/link";
+import { useStudy } from "../../study/load";
+import { CenterHome } from "../center";
+import { menu } from "./menu";
+import { skills } from "./skills";
+import { kinds, lessonHref, type EnglishRoadmap } from "./study";
 
-const skills = [
-  [Headphones, "Nghe", "Hội thoại ngắn, nghe lại và đổi tốc độ"], [Mic, "Nói", "Ghi âm rồi so với giọng mẫu"],
-  [BookOpen, "Đọc", "Chạm vào từ để tra nghĩa"], [PencilLine, "Viết", "Sắp xếp và dựng câu"],
-] as const;
-
-/** Phần riêng của trang chủ tiếng Anh: bốn kỹ năng đứng ngang nhau. */
+/** EN-01. Phần riêng của trang chủ tiếng Anh: bốn kỹ năng đứng ngang nhau. */
 export function EnglishHome() {
+  const study = useStudy<EnglishRoadmap>("en", "/roadmap");
+  const next = study.data?.next;
   return (
-    <section className="card">
-      <h2>Bốn kỹ năng</h2>
-      <ul className="tiles tiles-4">
-        {skills.map(([Icon, name, about]) => (
-          <li key={name} className="tile"><span className="badge"><Icon aria-hidden /></span><h3>{name}</h3><p className="muted">{about}</p></li>
-        ))}
-      </ul>
-      <Link className="more" href="/en/skills">Mở kỹ năng</Link>
-    </section>
+    <CenterHome menu={menu} roadmap="Lộ trình CEFR" study={study}
+      next={next ? { href: lessonHref(next.id), title: next.titleVi, detail: `${next.chapterTitleVi}. ${kinds[next.type]}, khoảng ${next.minutes} phút.`, started: next.state === "in_progress" } : null}>
+      <section className="card">
+        <h2>Bốn kỹ năng</h2>
+        <ul className="tiles tiles-4">
+          {skills.map(({ type, icon: Icon, about }) => (
+            <li key={type}><Link href={`/en/skills#${type}`} className="tile"><span className="badge"><Icon aria-hidden /></span><h3>{kinds[type]}</h3><p className="muted">{about}</p></Link></li>
+          ))}
+        </ul>
+      </section>
+    </CenterHome>
   );
 }
