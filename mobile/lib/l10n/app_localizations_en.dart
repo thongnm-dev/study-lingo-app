@@ -1070,8 +1070,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count lessons are waiting',
-      one: '1 lesson is waiting',
+      other: '$count results are waiting',
+      one: '1 result is waiting',
     );
     return '$_temp0 to be sent. LangLoop will send when you\'re online.';
   }
@@ -1234,9 +1234,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get studyNewWord => 'New word';
-
-  @override
   String get studyPattern => 'Sentence pattern';
 
   @override
@@ -1275,4 +1272,269 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingsAutoplayNote =>
       'Plays the recording as a new word or listening question opens';
+
+  @override
+  String get reviewDueTitle => 'Due for review today';
+
+  @override
+  String get reviewTitle => 'Review';
+
+  @override
+  String get reviewNow => 'Review now';
+
+  @override
+  String reviewWords(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count words',
+      one: '1 word',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewPatterns(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count patterns',
+      one: '1 pattern',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewAllDone => 'You\'re done reviewing for today.';
+
+  @override
+  String reviewNext(String when) {
+    return 'Next card $when.';
+  }
+
+  @override
+  String get reviewIntro =>
+      'Finish a lesson and its words and patterns join your review schedule.';
+
+  @override
+  String get whenToday => 'today';
+
+  @override
+  String get whenTomorrow => 'tomorrow';
+
+  @override
+  String whenLater(String interval) {
+    return 'in $interval';
+  }
+
+  @override
+  String intervalDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String intervalMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String intervalYears(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count years',
+      one: '1 year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get strengthNew => 'New in your schedule';
+
+  @override
+  String get strengthLow => 'Just learned';
+
+  @override
+  String get strengthFair => 'Fairly well known';
+
+  @override
+  String get strengthGood => 'Well known';
+
+  @override
+  String get strengthLong => 'Known for good';
+
+  @override
+  String libraryNote(String strength, String when) {
+    return '$strength. Review $when.';
+  }
+
+  @override
+  String get librarySearchWords => 'Search words';
+
+  @override
+  String get librarySearchPatterns => 'Search patterns';
+
+  @override
+  String get libraryClearSearch => 'Clear the search';
+
+  @override
+  String get libraryClear => 'Clear filters';
+
+  @override
+  String get libraryNoWords => 'No words found';
+
+  @override
+  String get libraryNoPatterns => 'No patterns found';
+
+  @override
+  String get enSearchHelp =>
+      'Type in Vietnamese or English. Accents don\'t matter.';
+
+  @override
+  String get jaSearchHelp =>
+      'Type in Vietnamese, kana or romaji. Accents don\'t matter.';
+
+  @override
+  String get zhSearchHelp =>
+      'Type in Vietnamese, Chinese or pinyin. Accents don\'t matter.';
+
+  @override
+  String get librarySave => 'Save for review';
+
+  @override
+  String libraryOpenLesson(String title) {
+    return 'Open lesson: $title';
+  }
+
+  @override
+  String libraryLessonLocked(String title) {
+    return 'Taught in “$title”, which opens when you get there.';
+  }
+
+  @override
+  String get libraryRelated => 'Related words';
+
+  @override
+  String get enIpa => 'Phonetics';
+
+  @override
+  String get jaKanjiInWord => 'Kanji in this word';
+
+  @override
+  String get zhHanziInWord => 'Characters in this word';
+
+  @override
+  String get practicePassed => 'You\'ve got this pattern!';
+
+  @override
+  String get practiceAlmostBody =>
+      'Look at how it is used again, then practice once more.';
+
+  @override
+  String get practiceScheduled =>
+      'This pattern is already in your review schedule.';
+
+  @override
+  String get practiceAdding => 'Adding it to your review schedule…';
+
+  @override
+  String get practiceAdded => 'Added to your review schedule.';
+
+  @override
+  String get practiceNotAdded =>
+      'Couldn\'t add it to your review schedule. Tap Save for review on the pattern page.';
+
+  @override
+  String get practiceAgain => 'Practice again';
+
+  @override
+  String get practiceBack => 'Back to the pattern';
+
+  @override
+  String get practiceEmptyTitle => 'No exercises yet';
+
+  @override
+  String get practiceEmptyBody =>
+      'Exercises for this pattern are being written.';
+
+  @override
+  String get reviewRepeat => 'Forgotten card, once more';
+
+  @override
+  String get reviewShowAnswer => 'Show answer';
+
+  @override
+  String get reviewHintUsed =>
+      'You used a hint, so Hard is the highest rating.';
+
+  @override
+  String get ratingAgain => 'Forgot';
+
+  @override
+  String get ratingHard => 'Hard';
+
+  @override
+  String get ratingGood => 'Good';
+
+  @override
+  String get ratingEasy => 'Easy';
+
+  @override
+  String get reviewStillForgot => 'Still forgot';
+
+  @override
+  String get reviewGotIt => 'Got it now';
+
+  @override
+  String get reviewSessionDone => 'One session done!';
+
+  @override
+  String reviewRemembered(int count, int total) {
+    return '$count/$total cards remembered';
+  }
+
+  @override
+  String get reviewMore => 'Keep reviewing';
+
+  @override
+  String get reviewFinish => 'Done';
+
+  @override
+  String get reviewAskMeaning => 'What does it mean?';
+
+  @override
+  String get reviewAskReading => 'How is it read? What does it mean?';
+
+  @override
+  String get enReviewAskPoint => 'What is the form, and when is it used?';
+
+  @override
+  String get jaReviewAskPoint => 'What does it mean? How is it formed?';
+
+  @override
+  String get jaReviewHint => 'Hint: show the reading';
+
+  @override
+  String get zhReviewAskPoint => 'When is it used? What is the word order?';
+
+  @override
+  String get zhReviewAskSound => 'What does it mean, and which tone is it?';
+
+  @override
+  String get zhReviewHintPinyin => 'Hint: show pinyin';
+
+  @override
+  String get zhReviewHintHanzi => 'Hint: show the characters';
 }

@@ -69,7 +69,7 @@ void main() {
     });
     await cubit.next();
 
-    final attempt = server.sent.single.attempt;
+    final attempt = server.sent.single.attempt!;
     expect(attempt['unitId'], 'en-1');
     expect(
       [

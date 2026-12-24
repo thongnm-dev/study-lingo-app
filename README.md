@@ -1,6 +1,6 @@
 # LangLoop
 
-Nền tảng học tiếng Anh, tiếng Nhật và tiếng Trung. Đã xong đợt M1 (tài khoản, chọn ngôn ngữ, khung điều hướng) và M2 (lộ trình, màn học, tiến độ, nhập bài học) của MVP. Các mục làm ở đợt sau ghi rõ "đang được xây".
+Nền tảng học tiếng Anh, tiếng Nhật và tiếng Trung. Đã xong đợt M1 (tài khoản, chọn ngôn ngữ, khung điều hướng), M2 (lộ trình, màn học, tiến độ, nhập bài học) và M3 (tra cứu ngữ pháp và từ vựng, ôn ngắt quãng) của MVP. Các mục làm ở đợt sau ghi rõ "đang được xây".
 
 | Thư mục | Nội dung |
 |---|---|
@@ -76,12 +76,15 @@ Tiếng Anh, tiếng Nhật và tiếng Trung có menu và trang chủ riêng, k
 | Lộ trình và thẻ bài học riêng | `web/site/src/centers/{en,ja,zh}/` | `mobile/lib/features/{english,japanese,chinese}/study/` |
 | Khung chung | `web/site/src/shell/`, `web/site/src/centers/center.tsx` | `mobile/lib/features/center/` |
 | Màn học, chấm bài, gửi kết quả | `web/site/src/study/` | `mobile/lib/features/learning/` |
+| Từ vựng, ngữ pháp, mặt thẻ ôn riêng | `web/site/src/centers/{en,ja,zh}/library.tsx` | `*_library.dart` trong `study/` của từng ngôn ngữ |
 
 App không còn dẫn tới bài học mẫu, tab Học, Trò chuyện và nhắc học của bản đầu, vì đó là dữ liệu giả. Mã của các phần này vẫn được giữ, đợt M2 không dùng tới.
 
 ## Chấm bài và học khi mất mạng
 
 Web và app chấm ngay trên máy để phản hồi tức thì, máy chủ chấm lại và quyết định kết quả. Cả ba dùng chung ca kiểm thử `backend/internal/modules/learning/domain/testdata/grading_cases.json`; sửa luật chấm thì sửa cả ba nơi.
+
+Lịch ôn tính ở máy chủ bằng FSRS (`backend/internal/modules/learning/domain/review.go`), Web và app chỉ gửi mức nhớ. Luật tìm không dấu ở `search.go` của máy chủ, `schedule.ts` của Web và `schedule.dart` của app phải giống nhau.
 
 Mỗi bước học được lưu trên máy trước rồi mới gửi đi. Bài học xong khi mất mạng nằm trong hàng đợi và tự gửi khi có mạng. Mã lượt học do máy tạo, nên gửi trùng không tính hai lần. Mở một bài mới vẫn cần mạng.
 

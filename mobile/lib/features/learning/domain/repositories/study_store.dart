@@ -7,10 +7,10 @@ abstract class StudyStore {
   Future<void> saveDraft(String user, String unitId, Draft draft);
   Future<void> clearDraft(String user, String unitId);
 
-  /// Finished lessons not sent yet, oldest first.
+  /// Finished lessons and reviews not sent yet, oldest first.
   Future<List<Outgoing>> outbox(String user);
   Future<void> enqueue(String user, Outgoing outgoing);
-  Future<void> dequeue(String user, String attemptId);
+  Future<void> dequeue(String user, Set<String> ids);
 
   /// Reading aids of a language, such as furigana. On unless turned off.
   Future<bool> aid(String name);

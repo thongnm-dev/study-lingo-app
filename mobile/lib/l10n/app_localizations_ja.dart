@@ -1181,9 +1181,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get studyNewWord => '新しい単語';
-
-  @override
   String get studyPattern => '文型';
 
   @override
@@ -1221,4 +1218,230 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAutoplayNote => '新しい単語やリスニング問題を開くとすぐに再生します';
+
+  @override
+  String get reviewDueTitle => '今日の復習';
+
+  @override
+  String get reviewTitle => '復習';
+
+  @override
+  String get reviewNow => '復習する';
+
+  @override
+  String reviewWords(int count) {
+    return '単語$count個';
+  }
+
+  @override
+  String reviewPatterns(int count) {
+    return '文型$count個';
+  }
+
+  @override
+  String get reviewAllDone => '今日の復習は終わりです。';
+
+  @override
+  String reviewNext(String when) {
+    return '次のカード：$when';
+  }
+
+  @override
+  String get reviewIntro => 'レッスンを終えると、単語と文型が復習に加わります。';
+
+  @override
+  String get whenToday => '今日';
+
+  @override
+  String get whenTomorrow => '明日';
+
+  @override
+  String whenLater(String interval) {
+    return '$interval後';
+  }
+
+  @override
+  String intervalDays(int count) {
+    return '$count日';
+  }
+
+  @override
+  String intervalMonths(int count) {
+    return '$countか月';
+  }
+
+  @override
+  String intervalYears(int count) {
+    return '$count年';
+  }
+
+  @override
+  String get strengthNew => '復習に追加済み';
+
+  @override
+  String get strengthLow => '覚えはじめ';
+
+  @override
+  String get strengthFair => 'まあまあ';
+
+  @override
+  String get strengthGood => 'よく覚えている';
+
+  @override
+  String get strengthLong => 'しっかり定着';
+
+  @override
+  String libraryNote(String strength, String when) {
+    return '$strength・復習：$when';
+  }
+
+  @override
+  String get librarySearchWords => '単語を検索';
+
+  @override
+  String get librarySearchPatterns => '文型を検索';
+
+  @override
+  String get libraryClearSearch => '検索をクリア';
+
+  @override
+  String get libraryClear => '絞り込みを解除';
+
+  @override
+  String get libraryNoWords => '単語が見つかりません';
+
+  @override
+  String get libraryNoPatterns => '文型が見つかりません';
+
+  @override
+  String get enSearchHelp => 'ベトナム語か英語で入力できます。声調記号はなくても大丈夫です。';
+
+  @override
+  String get jaSearchHelp => 'ベトナム語、かな、ローマ字で入力できます。声調記号はなくても大丈夫です。';
+
+  @override
+  String get zhSearchHelp => 'ベトナム語、漢字、ピンインで入力できます。声調記号はなくても大丈夫です。';
+
+  @override
+  String get librarySave => '復習に追加';
+
+  @override
+  String libraryOpenLesson(String title) {
+    return 'レッスンを開く：$title';
+  }
+
+  @override
+  String libraryLessonLocked(String title) {
+    return '「$title」で学びます。そこまで進むと開きます。';
+  }
+
+  @override
+  String get libraryRelated => '関連する単語';
+
+  @override
+  String get enIpa => '発音記号';
+
+  @override
+  String get jaKanjiInWord => 'この単語の漢字';
+
+  @override
+  String get zhHanziInWord => 'この単語の漢字';
+
+  @override
+  String get practicePassed => 'この文型はもう大丈夫！';
+
+  @override
+  String get practiceAlmostBody => '使い方を見直して、もう一度練習しましょう。';
+
+  @override
+  String get practiceScheduled => 'この文型はすでに復習に入っています。';
+
+  @override
+  String get practiceAdding => '復習に追加しています…';
+
+  @override
+  String get practiceAdded => '復習に追加しました。';
+
+  @override
+  String get practiceNotAdded => '復習に追加できませんでした。文型のページで「復習に追加」を押してください。';
+
+  @override
+  String get practiceAgain => 'もう一度練習';
+
+  @override
+  String get practiceBack => '文型に戻る';
+
+  @override
+  String get practiceEmptyTitle => '練習問題はまだありません';
+
+  @override
+  String get practiceEmptyBody => 'この文型の練習問題は作成中です。';
+
+  @override
+  String get reviewRepeat => '忘れたカードをもう一度';
+
+  @override
+  String get reviewShowAnswer => '答えを見る';
+
+  @override
+  String get reviewHintUsed => 'ヒントを見たので、最高評価は「難しい」です。';
+
+  @override
+  String get ratingAgain => '忘れた';
+
+  @override
+  String get ratingHard => '難しい';
+
+  @override
+  String get ratingGood => '覚えた';
+
+  @override
+  String get ratingEasy => '簡単';
+
+  @override
+  String get reviewStillForgot => 'まだ忘れる';
+
+  @override
+  String get reviewGotIt => '覚えました';
+
+  @override
+  String get reviewSessionDone => '復習が1回終わりました！';
+
+  @override
+  String reviewRemembered(int count, int total) {
+    return '$total枚中$count枚を覚えていました';
+  }
+
+  @override
+  String get reviewMore => '続けて復習';
+
+  @override
+  String get reviewFinish => '完了';
+
+  @override
+  String get reviewAskMeaning => '意味は何ですか？';
+
+  @override
+  String get reviewAskReading => '読み方は？意味は？';
+
+  @override
+  String get enReviewAskPoint => '形と使い方は？';
+
+  @override
+  String get jaReviewAskPoint => '意味は？接続は？';
+
+  @override
+  String get jaReviewHint => 'ヒント：読みを表示';
+
+  @override
+  String get zhReviewAskPoint => 'いつ使う？語順は？';
+
+  @override
+  String get zhReviewAskSound => '意味は？声調は？';
+
+  @override
+  String get zhReviewHintPinyin => 'ヒント：ピンインを表示';
+
+  @override
+  String get zhReviewHintHanzi => 'ヒント：漢字を表示';
 }

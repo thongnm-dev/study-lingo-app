@@ -81,110 +81,102 @@ class JapaneseRoadmap extends Roadmap {
   List<Object?> get props => [progress, stages, _next];
 }
 
+JapaneseKana japaneseKana(Json k) => (
+  id: k['id'] as String,
+  script: k['script'] == 'katakana' ? 'Katakana' : 'Hiragana',
+  symbol: k['symbol'] as String,
+  romaji: k['romaji'] as String,
+  mnemonic: k['mnemonicVi'] as String? ?? '',
+  audio: k['audio'] as String? ?? '',
+);
+
+typedef JapaneseKana = ({
+  String id,
+  String script,
+  String symbol,
+  String romaji,
+  String mnemonic,
+  String audio,
+});
+
+JapaneseKanji japaneseKanji(Json k) => (
+  id: k['id'] as String,
+  symbol: k['symbol'] as String,
+  meaning: k['vi'] as String,
+  hanViet: k['hanViet'] as String,
+  radical: k['radical'] as String,
+  strokes: k['strokeCount'] as int,
+  on: strings(k['on']),
+  kun: strings(k['kun']),
+);
+
+typedef JapaneseKanji = ({
+  String id,
+  String symbol,
+  String meaning,
+  String hanViet,
+  String radical,
+  int strokes,
+  List<String> on,
+  List<String> kun,
+});
+
+JapaneseWord japaneseWord(Json v) => (
+  id: v['id'] as String,
+  written: v['written'] as String,
+  kana: v['kana'] as String,
+  kind: v['pos'] as String,
+  pitch: v['pitchAccent'] as int?,
+  hanViet: v['hanViet'] as String? ?? '',
+  meaning: v['vi'] as String,
+  audio: v['audio'] as String? ?? '',
+  examples: listOf(v['examples'], Example.fromJson),
+);
+
+typedef JapaneseWord = ({
+  String id,
+  String written,
+  String kana,
+  String kind,
+  int? pitch,
+  String hanViet,
+  String meaning,
+  String audio,
+  List<Example> examples,
+});
+
+JapanesePoint japanesePoint(Json g) => (
+  id: g['id'] as String,
+  pattern: g['pattern'] as String,
+  meaning: g['vi'] as String,
+  connection: strings(g['connection']),
+  politeness: g['politeness'] as String,
+  explanation: g['explanationVi'] as String,
+  examples: listOf(g['examples'], Example.fromJson),
+  mistakes: listOf(g['mistakes'], Mistake.fromJson),
+);
+
+typedef JapanesePoint = ({
+  String id,
+  String pattern,
+  String meaning,
+  List<String> connection,
+  String politeness,
+  String explanation,
+  List<Example> examples,
+  List<Mistake> mistakes,
+});
+
 class JapaneseLesson extends Lesson {
   JapaneseLesson.fromJson(super.json)
-    : kana = listOf(
-        json['kana'],
-        (k) => (
-          id: k['id'] as String,
-          script: k['script'] == 'katakana' ? 'Katakana' : 'Hiragana',
-          symbol: k['symbol'] as String,
-          romaji: k['romaji'] as String,
-          mnemonic: k['mnemonicVi'] as String? ?? '',
-          audio: k['audio'] as String? ?? '',
-        ),
-      ),
-      kanji = listOf(
-        json['kanji'],
-        (k) => (
-          id: k['id'] as String,
-          symbol: k['symbol'] as String,
-          meaning: k['vi'] as String,
-          hanViet: k['hanViet'] as String,
-          radical: k['radical'] as String,
-          strokes: k['strokeCount'] as int,
-          on: strings(k['on']),
-          kun: strings(k['kun']),
-        ),
-      ),
-      vocab = listOf(
-        json['vocab'],
-        (v) => (
-          id: v['id'] as String,
-          written: v['written'] as String,
-          kana: v['kana'] as String,
-          kind: v['pos'] as String,
-          pitch: v['pitchAccent'] as int?,
-          hanViet: v['hanViet'] as String? ?? '',
-          meaning: v['vi'] as String,
-          audio: v['audio'] as String? ?? '',
-          examples: listOf(v['examples'], Example.fromJson),
-        ),
-      ),
-      grammar = listOf(
-        json['grammar'],
-        (g) => (
-          id: g['id'] as String,
-          pattern: g['pattern'] as String,
-          meaning: g['vi'] as String,
-          connection: strings(g['connection']),
-          politeness: g['politeness'] as String,
-          explanation: g['explanationVi'] as String,
-          examples: listOf(g['examples'], Example.fromJson),
-          mistakes: listOf(g['mistakes'], Mistake.fromJson),
-        ),
-      ),
+    : kana = listOf(json['kana'], japaneseKana),
+      kanji = listOf(json['kanji'], japaneseKanji),
+      vocab = listOf(json['vocab'], japaneseWord),
+      grammar = listOf(json['grammar'], japanesePoint),
       super.fromJson();
 
-  final List<
-    ({
-      String id,
-      String script,
-      String symbol,
-      String romaji,
-      String mnemonic,
-      String audio,
-    })
-  >
-  kana;
-  final List<
-    ({
-      String id,
-      String symbol,
-      String meaning,
-      String hanViet,
-      String radical,
-      int strokes,
-      List<String> on,
-      List<String> kun,
-    })
-  >
-  kanji;
-  final List<
-    ({
-      String id,
-      String written,
-      String kana,
-      String kind,
-      int? pitch,
-      String hanViet,
-      String meaning,
-      String audio,
-      List<Example> examples,
-    })
-  >
-  vocab;
-  final List<
-    ({
-      String id,
-      String pattern,
-      String meaning,
-      List<String> connection,
-      String politeness,
-      String explanation,
-      List<Example> examples,
-      List<Mistake> mistakes,
-    })
-  >
-  grammar;
+  final List<JapaneseKana> kana;
+  final List<JapaneseKanji> kanji;
+  final List<JapaneseWord> vocab;
+  final List<JapanesePoint> grammar;
 }

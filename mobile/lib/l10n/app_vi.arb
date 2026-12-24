@@ -1385,7 +1385,7 @@
       "minutes": {"type": "int"}
     }
   },
-  "studyWaiting": "{count} bài học đang chờ gửi. LangLoop sẽ gửi khi có mạng.",
+  "studyWaiting": "{count} kết quả học đang chờ gửi. LangLoop sẽ gửi khi có mạng.",
   "@studyWaiting": {
     "description": "Finished lessons that are only on this device",
     "placeholders": {
@@ -1593,10 +1593,6 @@
       "title": {"type": "String"}
     }
   },
-  "studyNewWord": "Từ mới",
-  "@studyNewWord": {
-    "description": "Kind of card"
-  },
   "studyPattern": "Mẫu câu",
   "@studyPattern": {
     "description": "Kind of card"
@@ -1648,5 +1644,312 @@
   "settingsAutoplayNote": "Phát bản thu ngay khi mở từ mới hoặc câu nghe",
   "@settingsAutoplayNote": {
     "description": "Setting"
+  },
+  "reviewDueTitle": "Cần ôn hôm nay",
+  "@reviewDueTitle": {
+    "description": "Card title while something is due"
+  },
+  "reviewTitle": "Ôn tập",
+  "@reviewTitle": {
+    "description": "Review of words and patterns"
+  },
+  "reviewNow": "Ôn ngay",
+  "@reviewNow": {
+    "description": "Starts the review"
+  },
+  "reviewWords": "{count} từ",
+  "@reviewWords": {
+    "description": "Due words",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "reviewPatterns": "{count} mẫu câu",
+  "@reviewPatterns": {
+    "description": "Due patterns",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "reviewAllDone": "Hôm nay bạn đã ôn xong.",
+  "@reviewAllDone": {
+    "description": "Nothing is due any more"
+  },
+  "reviewNext": "Thẻ kế tiếp {when}.",
+  "@reviewNext": {
+    "description": "After reviewAllDone. when is whenToday, whenTomorrow or whenLater",
+    "placeholders": {
+      "when": {"type": "String"}
+    }
+  },
+  "reviewIntro": "Học xong một bài thì từ và mẫu câu của bài vào lịch ôn.",
+  "@reviewIntro": {
+    "description": "Before anything is scheduled"
+  },
+  "whenToday": "hôm nay",
+  "@whenToday": {
+    "description": "Inside reviewNext and libraryNote"
+  },
+  "whenTomorrow": "ngày mai",
+  "@whenTomorrow": {
+    "description": "Inside reviewNext and libraryNote"
+  },
+  "whenLater": "sau {interval}",
+  "@whenLater": {
+    "description": "Inside reviewNext and libraryNote",
+    "placeholders": {
+      "interval": {"type": "String"}
+    }
+  },
+  "intervalDays": "{count} ngày",
+  "@intervalDays": {
+    "description": "Time until a card comes back",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "intervalMonths": "{count} tháng",
+  "@intervalMonths": {
+    "description": "Time until a card comes back",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "intervalYears": "{count} năm",
+  "@intervalYears": {
+    "description": "Time until a card comes back",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "strengthNew": "Mới vào lịch ôn",
+  "@strengthNew": {
+    "description": "Memory strength 0 of 4"
+  },
+  "strengthLow": "Mới nhớ",
+  "@strengthLow": {
+    "description": "Memory strength 1 of 4"
+  },
+  "strengthFair": "Nhớ khá",
+  "@strengthFair": {
+    "description": "Memory strength 2 of 4"
+  },
+  "strengthGood": "Nhớ tốt",
+  "@strengthGood": {
+    "description": "Memory strength 3 of 4"
+  },
+  "strengthLong": "Nhớ lâu",
+  "@strengthLong": {
+    "description": "Memory strength 4 of 4"
+  },
+  "libraryNote": "{strength}. Ôn {when}.",
+  "@libraryNote": {
+    "description": "Memory strength and when to review",
+    "placeholders": {
+      "strength": {"type": "String"},
+      "when": {"type": "String"}
+    }
+  },
+  "librarySearchWords": "Tìm từ",
+  "@librarySearchWords": {
+    "description": "Search field"
+  },
+  "librarySearchPatterns": "Tìm mẫu câu",
+  "@librarySearchPatterns": {
+    "description": "Search field"
+  },
+  "libraryClearSearch": "Xóa chữ đã gõ",
+  "@libraryClearSearch": {
+    "description": "Button in the search field"
+  },
+  "libraryClear": "Xóa bộ lọc",
+  "@libraryClear": {
+    "description": "Button when nothing is found"
+  },
+  "libraryNoWords": "Không thấy từ nào",
+  "@libraryNoWords": {
+    "description": "Nothing is found"
+  },
+  "libraryNoPatterns": "Không thấy mẫu câu nào",
+  "@libraryNoPatterns": {
+    "description": "Nothing is found"
+  },
+  "enSearchHelp": "Bạn gõ không cần dấu, bằng tiếng Việt hoặc tiếng Anh đều được.",
+  "@enSearchHelp": {
+    "description": "Below libraryNoWords"
+  },
+  "jaSearchHelp": "Bạn gõ không cần dấu, bằng tiếng Việt, Kana hoặc romaji đều được.",
+  "@jaSearchHelp": {
+    "description": "Below libraryNoWords"
+  },
+  "zhSearchHelp": "Bạn gõ không cần dấu, bằng tiếng Việt, chữ Hán hoặc pinyin đều được.",
+  "@zhSearchHelp": {
+    "description": "Below libraryNoWords"
+  },
+  "librarySave": "Lưu để ôn",
+  "@librarySave": {
+    "description": "Puts a word or pattern in the review schedule"
+  },
+  "libraryOpenLesson": "Mở bài: {title}",
+  "@libraryOpenLesson": {
+    "description": "Opens the lesson that teaches it",
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "libraryLessonLocked": "Có trong bài “{title}”, sẽ mở khi bạn học tới.",
+  "@libraryLessonLocked": {
+    "description": "The lesson is still locked",
+    "placeholders": {
+      "title": {"type": "String"}
+    }
+  },
+  "libraryRelated": "Từ liên quan",
+  "@libraryRelated": {
+    "description": "Heading"
+  },
+  "enIpa": "Phiên âm",
+  "@enIpa": {
+    "description": "Switch for readings in the word list"
+  },
+  "jaKanjiInWord": "Kanji trong từ",
+  "@jaKanjiInWord": {
+    "description": "Heading"
+  },
+  "zhHanziInWord": "Chữ trong từ",
+  "@zhHanziInWord": {
+    "description": "Heading"
+  },
+  "practicePassed": "Bạn nắm được mẫu này rồi!",
+  "@practicePassed": {
+    "description": "Result of practicing one pattern"
+  },
+  "practiceAlmostBody": "Xem lại cách dùng rồi luyện thêm một lượt nhé.",
+  "@practiceAlmostBody": {
+    "description": "Result below the pass mark"
+  },
+  "practiceScheduled": "Mẫu này đã có trong lịch ôn.",
+  "@practiceScheduled": {
+    "description": "Result"
+  },
+  "practiceAdding": "Đang đưa vào lịch ôn…",
+  "@practiceAdding": {
+    "description": "Result"
+  },
+  "practiceAdded": "Mẫu này đã vào lịch ôn.",
+  "@practiceAdded": {
+    "description": "Result"
+  },
+  "practiceNotAdded": "Chưa đưa được vào lịch ôn. Bạn bấm Lưu để ôn ở trang mẫu câu nhé.",
+  "@practiceNotAdded": {
+    "description": "Result"
+  },
+  "practiceAgain": "Luyện lại",
+  "@practiceAgain": {
+    "description": "Button"
+  },
+  "practiceBack": "Về mẫu câu",
+  "@practiceBack": {
+    "description": "Button"
+  },
+  "practiceEmptyTitle": "Chưa có câu luyện tập",
+  "@practiceEmptyTitle": {
+    "description": "Pattern without exercises"
+  },
+  "practiceEmptyBody": "Câu luyện của mẫu này đang được soạn.",
+  "@practiceEmptyBody": {
+    "description": "Pattern without exercises"
+  },
+  "reviewRepeat": "Ôn lại thẻ vừa quên",
+  "@reviewRepeat": {
+    "description": "Above a card that is asked a second time"
+  },
+  "reviewShowAnswer": "Hiện đáp án",
+  "@reviewShowAnswer": {
+    "description": "Turns the card"
+  },
+  "reviewHintUsed": "Bạn đã mở gợi ý, nên mức cao nhất là Khó.",
+  "@reviewHintUsed": {
+    "description": "Above the ratings"
+  },
+  "ratingAgain": "Quên",
+  "@ratingAgain": {
+    "description": "Rating of a card"
+  },
+  "ratingHard": "Khó",
+  "@ratingHard": {
+    "description": "Rating of a card"
+  },
+  "ratingGood": "Nhớ",
+  "@ratingGood": {
+    "description": "Rating of a card"
+  },
+  "ratingEasy": "Dễ",
+  "@ratingEasy": {
+    "description": "Rating of a card"
+  },
+  "reviewStillForgot": "Vẫn quên",
+  "@reviewStillForgot": {
+    "description": "Rating of a repeated card"
+  },
+  "reviewGotIt": "Đã nhớ",
+  "@reviewGotIt": {
+    "description": "Rating of a repeated card"
+  },
+  "reviewSessionDone": "Xong một phiên ôn!",
+  "@reviewSessionDone": {
+    "description": "More cards are due"
+  },
+  "reviewRemembered": "Nhớ ngay {count}/{total} thẻ",
+  "@reviewRemembered": {
+    "description": "Result",
+    "placeholders": {
+      "count": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "reviewMore": "Ôn tiếp",
+  "@reviewMore": {
+    "description": "Starts the next session"
+  },
+  "reviewFinish": "Xong",
+  "@reviewFinish": {
+    "description": "Leaves the review"
+  },
+  "reviewAskMeaning": "Nghĩa là gì?",
+  "@reviewAskMeaning": {
+    "description": "Question on a card"
+  },
+  "reviewAskReading": "Đọc thế nào? Nghĩa là gì?",
+  "@reviewAskReading": {
+    "description": "Question on a card"
+  },
+  "enReviewAskPoint": "Công thức và cách dùng thế nào?",
+  "@enReviewAskPoint": {
+    "description": "Question on a card"
+  },
+  "jaReviewAskPoint": "Nghĩa là gì? Ghép thế nào?",
+  "@jaReviewAskPoint": {
+    "description": "Question on a card"
+  },
+  "jaReviewHint": "Gợi ý: hiện cách đọc",
+  "@jaReviewHint": {
+    "description": "Button"
+  },
+  "zhReviewAskPoint": "Dùng khi nào? Thứ tự từ ra sao?",
+  "@zhReviewAskPoint": {
+    "description": "Question on a card"
+  },
+  "zhReviewAskSound": "Từ này nghĩa là gì, mang thanh nào?",
+  "@zhReviewAskSound": {
+    "description": "Question on a card that is heard"
+  },
+  "zhReviewHintPinyin": "Gợi ý: hiện pinyin",
+  "@zhReviewHintPinyin": {
+    "description": "Button"
+  },
+  "zhReviewHintHanzi": "Gợi ý: hiện chữ",
+  "@zhReviewHintHanzi": {
+    "description": "Button"
   }
 }

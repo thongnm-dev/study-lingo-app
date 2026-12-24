@@ -8,6 +8,7 @@ import '../../learning/presentation/pages/lesson_player.dart';
 import '../../learning/presentation/widgets/lesson_card.dart';
 import '../../learning/presentation/widgets/study_view.dart';
 import '../../learning/presentation/widgets/unit_widgets.dart';
+import 'english_cards.dart';
 import 'english_study.dart';
 
 /// The path by chapters. With [chapterId], only that one.
@@ -153,44 +154,15 @@ class EnglishLessonPage extends StatelessWidget {
     parse: EnglishLesson.fromJson,
     parseRoadmap: EnglishRoadmap.fromJson,
     cards: _cards,
-    spans: (_, text) => [TextSpan(text: text)],
+    spans: englishSpans,
     backPath: RouteNames.centerSection('en', 'roadmap'),
   );
 
   static List<LessonCard> _cards(AppLocalizations l10n, EnglishLesson lesson) =>
       [
         for (final v in lesson.vocab)
-          LessonCard(
-            id: v.id,
-            builder: (_) => CardBody(
-              kind: l10n.studyNewWord,
-              title: v.word,
-              audio: v.audio,
-              children: [
-                Facts([
-                  (l10n.enIpaUs, v.ipaUs),
-                  (l10n.enIpaUk, v.ipaUk == v.ipaUs ? '' : v.ipaUk),
-                  (l10n.studyWordClass, v.kind),
-                ]),
-                Meaning(v.meaning),
-                Examples(v.examples),
-              ],
-            ),
-          ),
+          LessonCard(id: v.id, builder: (_) => EnglishWordCard(v)),
         for (final g in lesson.grammar)
-          LessonCard(
-            id: g.id,
-            builder: (_) => CardBody(
-              kind: l10n.sectionGrammar,
-              title: g.title,
-              children: [
-                Explanation(g.usage),
-                Formula(g.formula),
-                Explanation(g.explanation),
-                Examples(g.examples),
-                Mistakes(g.mistakes),
-              ],
-            ),
-          ),
+          LessonCard(id: g.id, builder: (_) => EnglishPointCard(g)),
       ];
 }

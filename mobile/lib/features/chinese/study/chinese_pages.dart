@@ -9,6 +9,7 @@ import '../../learning/presentation/widgets/lesson_card.dart';
 import '../../learning/presentation/widgets/study_text.dart';
 import '../../learning/presentation/widgets/study_view.dart';
 import '../../learning/presentation/widgets/unit_widgets.dart';
+import 'chinese_cards.dart';
 import 'chinese_study.dart';
 import 'dialogue_view.dart';
 
@@ -188,56 +189,10 @@ class ChineseLessonPage extends StatelessWidget {
             ),
           ),
         for (final v in lesson.vocab)
-          LessonCard(
-            id: v.id,
-            builder: (_) => CardBody(
-              kind: l10n.studyNewWord,
-              title: v.word,
-              audio: v.audio,
-              children: [
-                Facts([
-                  (l10n.zhPinyin, v.pinyin),
-                  (l10n.studyHanViet, v.hanViet),
-                  (l10n.studyWordClass, v.kind),
-                ]),
-                Meaning(v.meaning),
-                Examples(v.examples),
-              ],
-            ),
-          ),
+          LessonCard(id: v.id, builder: (_) => ChineseWordCard(v)),
         for (final g in lesson.grammar)
-          LessonCard(
-            id: g.id,
-            builder: (_) => CardBody(
-              kind: l10n.studyPattern,
-              title: g.pattern,
-              children: [
-                Formula(g.wordOrder),
-                if (g.contrast.isNotEmpty) Explanation(g.contrast),
-                Explanation(g.explanation),
-                Examples(g.examples),
-                Mistakes(g.mistakes),
-              ],
-            ),
-          ),
+          LessonCard(id: g.id, builder: (_) => ChinesePointCard(g)),
         for (final h in lesson.hanzi)
-          LessonCard(
-            id: h.id,
-            builder: (_) => CardBody(
-              kind: h.writable ? l10n.zhHanziWrite : l10n.zhHanziRead,
-              title: h.symbol,
-              glyph: true,
-              children: [
-                Meaning(h.meaning),
-                Facts([
-                  (l10n.zhPinyin, h.pinyin),
-                  (l10n.studyHanViet, h.hanViet),
-                  (l10n.studyRadical, h.radical),
-                  (l10n.studyStrokes, '${h.strokes}'),
-                ]),
-                if (h.mnemonic.isNotEmpty) Explanation(h.mnemonic),
-              ],
-            ),
-          ),
+          LessonCard(id: h.id, builder: (_) => ChineseHanziCard(h)),
       ];
 }

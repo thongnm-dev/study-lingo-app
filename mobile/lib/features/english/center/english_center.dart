@@ -6,6 +6,7 @@ import '../../../core/constants/app_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../center/presentation/center_menu.dart';
 import '../../center/presentation/widgets/center_tiles.dart';
+import '../study/english_library.dart';
 import '../study/english_pages.dart';
 import '../study/english_study.dart';
 
@@ -17,6 +18,8 @@ final englishCenter = CenterMenu(
   parseRoadmap: EnglishRoadmap.fromJson,
   lessonRoute: 'lessons/:lesson',
   lesson: (ids) => EnglishLessonPage(id: ids['lesson']!),
+  practice: (id) => EnglishPracticePage(id: id),
+  review: (_) => const EnglishReviewPage(),
   tabs: [
     CenterSection(
       slug: 'roadmap',
@@ -42,12 +45,16 @@ final englishCenter = CenterMenu(
       label: (l) => l.sectionGrammar,
       about: (l) => l.enGrammarAbout,
       icon: AppIcons.grammarText,
+      body: (_) => const EnglishGrammarList(),
+      detail: (id) => EnglishPointView(id: id),
     ),
     CenterSection(
       slug: 'vocabulary',
       label: (l) => l.sectionVocabulary,
       about: (l) => l.enVocabularyAbout,
       icon: AppIcons.cards,
+      body: (_) => const EnglishVocabularyList(),
+      detail: (id) => EnglishWordView(id: id),
     ),
   ],
 );

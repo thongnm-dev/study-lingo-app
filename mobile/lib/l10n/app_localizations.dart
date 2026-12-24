@@ -1945,7 +1945,7 @@ abstract class AppLocalizations {
   /// Finished lessons that are only on this device
   ///
   /// In vi, this message translates to:
-  /// **'{count} bài học đang chờ gửi. LangLoop sẽ gửi khi có mạng.'**
+  /// **'{count} kết quả học đang chờ gửi. LangLoop sẽ gửi khi có mạng.'**
   String studyWaiting(int count);
 
   /// Starts a lesson
@@ -2215,12 +2215,6 @@ abstract class AppLocalizations {
   /// Kind of card
   ///
   /// In vi, this message translates to:
-  /// **'Từ mới'**
-  String get studyNewWord;
-
-  /// Kind of card
-  ///
-  /// In vi, this message translates to:
   /// **'Mẫu câu'**
   String get studyPattern;
 
@@ -2295,6 +2289,414 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Phát bản thu ngay khi mở từ mới hoặc câu nghe'**
   String get settingsAutoplayNote;
+
+  /// Card title while something is due
+  ///
+  /// In vi, this message translates to:
+  /// **'Cần ôn hôm nay'**
+  String get reviewDueTitle;
+
+  /// Review of words and patterns
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn tập'**
+  String get reviewTitle;
+
+  /// Starts the review
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn ngay'**
+  String get reviewNow;
+
+  /// Due words
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} từ'**
+  String reviewWords(int count);
+
+  /// Due patterns
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} mẫu câu'**
+  String reviewPatterns(int count);
+
+  /// Nothing is due any more
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay bạn đã ôn xong.'**
+  String get reviewAllDone;
+
+  /// After reviewAllDone. when is whenToday, whenTomorrow or whenLater
+  ///
+  /// In vi, this message translates to:
+  /// **'Thẻ kế tiếp {when}.'**
+  String reviewNext(String when);
+
+  /// Before anything is scheduled
+  ///
+  /// In vi, this message translates to:
+  /// **'Học xong một bài thì từ và mẫu câu của bài vào lịch ôn.'**
+  String get reviewIntro;
+
+  /// Inside reviewNext and libraryNote
+  ///
+  /// In vi, this message translates to:
+  /// **'hôm nay'**
+  String get whenToday;
+
+  /// Inside reviewNext and libraryNote
+  ///
+  /// In vi, this message translates to:
+  /// **'ngày mai'**
+  String get whenTomorrow;
+
+  /// Inside reviewNext and libraryNote
+  ///
+  /// In vi, this message translates to:
+  /// **'sau {interval}'**
+  String whenLater(String interval);
+
+  /// Time until a card comes back
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} ngày'**
+  String intervalDays(int count);
+
+  /// Time until a card comes back
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} tháng'**
+  String intervalMonths(int count);
+
+  /// Time until a card comes back
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} năm'**
+  String intervalYears(int count);
+
+  /// Memory strength 0 of 4
+  ///
+  /// In vi, this message translates to:
+  /// **'Mới vào lịch ôn'**
+  String get strengthNew;
+
+  /// Memory strength 1 of 4
+  ///
+  /// In vi, this message translates to:
+  /// **'Mới nhớ'**
+  String get strengthLow;
+
+  /// Memory strength 2 of 4
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ khá'**
+  String get strengthFair;
+
+  /// Memory strength 3 of 4
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ tốt'**
+  String get strengthGood;
+
+  /// Memory strength 4 of 4
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ lâu'**
+  String get strengthLong;
+
+  /// Memory strength and when to review
+  ///
+  /// In vi, this message translates to:
+  /// **'{strength}. Ôn {when}.'**
+  String libraryNote(String strength, String when);
+
+  /// Search field
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm từ'**
+  String get librarySearchWords;
+
+  /// Search field
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm mẫu câu'**
+  String get librarySearchPatterns;
+
+  /// Button in the search field
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa chữ đã gõ'**
+  String get libraryClearSearch;
+
+  /// Button when nothing is found
+  ///
+  /// In vi, this message translates to:
+  /// **'Xóa bộ lọc'**
+  String get libraryClear;
+
+  /// Nothing is found
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thấy từ nào'**
+  String get libraryNoWords;
+
+  /// Nothing is found
+  ///
+  /// In vi, this message translates to:
+  /// **'Không thấy mẫu câu nào'**
+  String get libraryNoPatterns;
+
+  /// Below libraryNoWords
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn gõ không cần dấu, bằng tiếng Việt hoặc tiếng Anh đều được.'**
+  String get enSearchHelp;
+
+  /// Below libraryNoWords
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn gõ không cần dấu, bằng tiếng Việt, Kana hoặc romaji đều được.'**
+  String get jaSearchHelp;
+
+  /// Below libraryNoWords
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn gõ không cần dấu, bằng tiếng Việt, chữ Hán hoặc pinyin đều được.'**
+  String get zhSearchHelp;
+
+  /// Puts a word or pattern in the review schedule
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu để ôn'**
+  String get librarySave;
+
+  /// Opens the lesson that teaches it
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở bài: {title}'**
+  String libraryOpenLesson(String title);
+
+  /// The lesson is still locked
+  ///
+  /// In vi, this message translates to:
+  /// **'Có trong bài “{title}”, sẽ mở khi bạn học tới.'**
+  String libraryLessonLocked(String title);
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ liên quan'**
+  String get libraryRelated;
+
+  /// Switch for readings in the word list
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên âm'**
+  String get enIpa;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Kanji trong từ'**
+  String get jaKanjiInWord;
+
+  /// Heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ trong từ'**
+  String get zhHanziInWord;
+
+  /// Result of practicing one pattern
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn nắm được mẫu này rồi!'**
+  String get practicePassed;
+
+  /// Result below the pass mark
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lại cách dùng rồi luyện thêm một lượt nhé.'**
+  String get practiceAlmostBody;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu này đã có trong lịch ôn.'**
+  String get practiceScheduled;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang đưa vào lịch ôn…'**
+  String get practiceAdding;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu này đã vào lịch ôn.'**
+  String get practiceAdded;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đưa được vào lịch ôn. Bạn bấm Lưu để ôn ở trang mẫu câu nhé.'**
+  String get practiceNotAdded;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện lại'**
+  String get practiceAgain;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Về mẫu câu'**
+  String get practiceBack;
+
+  /// Pattern without exercises
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có câu luyện tập'**
+  String get practiceEmptyTitle;
+
+  /// Pattern without exercises
+  ///
+  /// In vi, this message translates to:
+  /// **'Câu luyện của mẫu này đang được soạn.'**
+  String get practiceEmptyBody;
+
+  /// Above a card that is asked a second time
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn lại thẻ vừa quên'**
+  String get reviewRepeat;
+
+  /// Turns the card
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện đáp án'**
+  String get reviewShowAnswer;
+
+  /// Above the ratings
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã mở gợi ý, nên mức cao nhất là Khó.'**
+  String get reviewHintUsed;
+
+  /// Rating of a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Quên'**
+  String get ratingAgain;
+
+  /// Rating of a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Khó'**
+  String get ratingHard;
+
+  /// Rating of a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ'**
+  String get ratingGood;
+
+  /// Rating of a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Dễ'**
+  String get ratingEasy;
+
+  /// Rating of a repeated card
+  ///
+  /// In vi, this message translates to:
+  /// **'Vẫn quên'**
+  String get reviewStillForgot;
+
+  /// Rating of a repeated card
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã nhớ'**
+  String get reviewGotIt;
+
+  /// More cards are due
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong một phiên ôn!'**
+  String get reviewSessionDone;
+
+  /// Result
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhớ ngay {count}/{total} thẻ'**
+  String reviewRemembered(int count, int total);
+
+  /// Starts the next session
+  ///
+  /// In vi, this message translates to:
+  /// **'Ôn tiếp'**
+  String get reviewMore;
+
+  /// Leaves the review
+  ///
+  /// In vi, this message translates to:
+  /// **'Xong'**
+  String get reviewFinish;
+
+  /// Question on a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghĩa là gì?'**
+  String get reviewAskMeaning;
+
+  /// Question on a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc thế nào? Nghĩa là gì?'**
+  String get reviewAskReading;
+
+  /// Question on a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Công thức và cách dùng thế nào?'**
+  String get enReviewAskPoint;
+
+  /// Question on a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Nghĩa là gì? Ghép thế nào?'**
+  String get jaReviewAskPoint;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý: hiện cách đọc'**
+  String get jaReviewHint;
+
+  /// Question on a card
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng khi nào? Thứ tự từ ra sao?'**
+  String get zhReviewAskPoint;
+
+  /// Question on a card that is heard
+  ///
+  /// In vi, this message translates to:
+  /// **'Từ này nghĩa là gì, mang thanh nào?'**
+  String get zhReviewAskSound;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý: hiện pinyin'**
+  String get zhReviewHintPinyin;
+
+  /// Button
+  ///
+  /// In vi, this message translates to:
+  /// **'Gợi ý: hiện chữ'**
+  String get zhReviewHintHanzi;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import '../../../core/constants/app_icons.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../center/presentation/center_menu.dart';
 import '../../center/presentation/widgets/center_tiles.dart';
+import '../study/chinese_library.dart';
 import '../study/chinese_pages.dart';
 import '../study/chinese_study.dart';
 
@@ -18,6 +19,8 @@ final chineseCenter = CenterMenu(
   lessonRoute: 'units/:text/steps/:step',
   lesson: (ids) =>
       ChineseLessonPage(textId: ids['text']!, stepId: ids['step']!),
+  practice: (id) => ChinesePracticePage(id: id),
+  review: (_) => const ChineseReviewPage(),
   tabs: [
     CenterSection(
       slug: 'roadmap',
@@ -44,12 +47,16 @@ final chineseCenter = CenterMenu(
       label: (l) => l.sectionVocabulary,
       about: (l) => l.zhVocabularyAbout,
       icon: AppIcons.cards,
+      body: (_) => const ChineseVocabularyList(),
+      detail: (id) => ChineseWordView(id: id),
     ),
     CenterSection(
       slug: 'grammar',
       label: (l) => l.sectionGrammar,
       about: (l) => l.zhGrammarAbout,
       icon: AppIcons.grammarText,
+      body: (_) => const ChineseGrammarList(),
+      detail: (id) => ChinesePointView(id: id),
     ),
     CenterSection(
       slug: 'skills',

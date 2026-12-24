@@ -1057,7 +1057,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String studyWaiting(int count) {
-    return '$count bài học đang chờ gửi. LangLoop sẽ gửi khi có mạng.';
+    return '$count kết quả học đang chờ gửi. LangLoop sẽ gửi khi có mạng.';
   }
 
   @override
@@ -1211,9 +1211,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get studyNewWord => 'Từ mới';
-
-  @override
   String get studyPattern => 'Mẫu câu';
 
   @override
@@ -1252,4 +1249,236 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsAutoplayNote =>
       'Phát bản thu ngay khi mở từ mới hoặc câu nghe';
+
+  @override
+  String get reviewDueTitle => 'Cần ôn hôm nay';
+
+  @override
+  String get reviewTitle => 'Ôn tập';
+
+  @override
+  String get reviewNow => 'Ôn ngay';
+
+  @override
+  String reviewWords(int count) {
+    return '$count từ';
+  }
+
+  @override
+  String reviewPatterns(int count) {
+    return '$count mẫu câu';
+  }
+
+  @override
+  String get reviewAllDone => 'Hôm nay bạn đã ôn xong.';
+
+  @override
+  String reviewNext(String when) {
+    return 'Thẻ kế tiếp $when.';
+  }
+
+  @override
+  String get reviewIntro =>
+      'Học xong một bài thì từ và mẫu câu của bài vào lịch ôn.';
+
+  @override
+  String get whenToday => 'hôm nay';
+
+  @override
+  String get whenTomorrow => 'ngày mai';
+
+  @override
+  String whenLater(String interval) {
+    return 'sau $interval';
+  }
+
+  @override
+  String intervalDays(int count) {
+    return '$count ngày';
+  }
+
+  @override
+  String intervalMonths(int count) {
+    return '$count tháng';
+  }
+
+  @override
+  String intervalYears(int count) {
+    return '$count năm';
+  }
+
+  @override
+  String get strengthNew => 'Mới vào lịch ôn';
+
+  @override
+  String get strengthLow => 'Mới nhớ';
+
+  @override
+  String get strengthFair => 'Nhớ khá';
+
+  @override
+  String get strengthGood => 'Nhớ tốt';
+
+  @override
+  String get strengthLong => 'Nhớ lâu';
+
+  @override
+  String libraryNote(String strength, String when) {
+    return '$strength. Ôn $when.';
+  }
+
+  @override
+  String get librarySearchWords => 'Tìm từ';
+
+  @override
+  String get librarySearchPatterns => 'Tìm mẫu câu';
+
+  @override
+  String get libraryClearSearch => 'Xóa chữ đã gõ';
+
+  @override
+  String get libraryClear => 'Xóa bộ lọc';
+
+  @override
+  String get libraryNoWords => 'Không thấy từ nào';
+
+  @override
+  String get libraryNoPatterns => 'Không thấy mẫu câu nào';
+
+  @override
+  String get enSearchHelp =>
+      'Bạn gõ không cần dấu, bằng tiếng Việt hoặc tiếng Anh đều được.';
+
+  @override
+  String get jaSearchHelp =>
+      'Bạn gõ không cần dấu, bằng tiếng Việt, Kana hoặc romaji đều được.';
+
+  @override
+  String get zhSearchHelp =>
+      'Bạn gõ không cần dấu, bằng tiếng Việt, chữ Hán hoặc pinyin đều được.';
+
+  @override
+  String get librarySave => 'Lưu để ôn';
+
+  @override
+  String libraryOpenLesson(String title) {
+    return 'Mở bài: $title';
+  }
+
+  @override
+  String libraryLessonLocked(String title) {
+    return 'Có trong bài “$title”, sẽ mở khi bạn học tới.';
+  }
+
+  @override
+  String get libraryRelated => 'Từ liên quan';
+
+  @override
+  String get enIpa => 'Phiên âm';
+
+  @override
+  String get jaKanjiInWord => 'Kanji trong từ';
+
+  @override
+  String get zhHanziInWord => 'Chữ trong từ';
+
+  @override
+  String get practicePassed => 'Bạn nắm được mẫu này rồi!';
+
+  @override
+  String get practiceAlmostBody =>
+      'Xem lại cách dùng rồi luyện thêm một lượt nhé.';
+
+  @override
+  String get practiceScheduled => 'Mẫu này đã có trong lịch ôn.';
+
+  @override
+  String get practiceAdding => 'Đang đưa vào lịch ôn…';
+
+  @override
+  String get practiceAdded => 'Mẫu này đã vào lịch ôn.';
+
+  @override
+  String get practiceNotAdded =>
+      'Chưa đưa được vào lịch ôn. Bạn bấm Lưu để ôn ở trang mẫu câu nhé.';
+
+  @override
+  String get practiceAgain => 'Luyện lại';
+
+  @override
+  String get practiceBack => 'Về mẫu câu';
+
+  @override
+  String get practiceEmptyTitle => 'Chưa có câu luyện tập';
+
+  @override
+  String get practiceEmptyBody => 'Câu luyện của mẫu này đang được soạn.';
+
+  @override
+  String get reviewRepeat => 'Ôn lại thẻ vừa quên';
+
+  @override
+  String get reviewShowAnswer => 'Hiện đáp án';
+
+  @override
+  String get reviewHintUsed => 'Bạn đã mở gợi ý, nên mức cao nhất là Khó.';
+
+  @override
+  String get ratingAgain => 'Quên';
+
+  @override
+  String get ratingHard => 'Khó';
+
+  @override
+  String get ratingGood => 'Nhớ';
+
+  @override
+  String get ratingEasy => 'Dễ';
+
+  @override
+  String get reviewStillForgot => 'Vẫn quên';
+
+  @override
+  String get reviewGotIt => 'Đã nhớ';
+
+  @override
+  String get reviewSessionDone => 'Xong một phiên ôn!';
+
+  @override
+  String reviewRemembered(int count, int total) {
+    return 'Nhớ ngay $count/$total thẻ';
+  }
+
+  @override
+  String get reviewMore => 'Ôn tiếp';
+
+  @override
+  String get reviewFinish => 'Xong';
+
+  @override
+  String get reviewAskMeaning => 'Nghĩa là gì?';
+
+  @override
+  String get reviewAskReading => 'Đọc thế nào? Nghĩa là gì?';
+
+  @override
+  String get enReviewAskPoint => 'Công thức và cách dùng thế nào?';
+
+  @override
+  String get jaReviewAskPoint => 'Nghĩa là gì? Ghép thế nào?';
+
+  @override
+  String get jaReviewHint => 'Gợi ý: hiện cách đọc';
+
+  @override
+  String get zhReviewAskPoint => 'Dùng khi nào? Thứ tự từ ra sao?';
+
+  @override
+  String get zhReviewAskSound => 'Từ này nghĩa là gì, mang thanh nào?';
+
+  @override
+  String get zhReviewHintPinyin => 'Gợi ý: hiện pinyin';
+
+  @override
+  String get zhReviewHintHanzi => 'Gợi ý: hiện chữ';
 }

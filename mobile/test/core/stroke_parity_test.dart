@@ -82,9 +82,7 @@ void main() {
     for (final lang in templates.keys) {
       expect(
         File('assets/strokes/$lang/trial.json').readAsStringSync(),
-        File(
-          '../web/packages/stroke-$lang/data/trial.json',
-        ).readAsStringSync(),
+        File('../web/packages/stroke-$lang/data/trial.json').readAsStringSync(),
       );
     }
   });

@@ -9,5 +9,11 @@ abstract class StudyRepository {
 
   Future<void> savePosition(String lang, String unitId, Draft draft);
 
-  Future<void> sendAttempt(Outgoing outgoing);
+  /// Sends a finished lesson.
+  Future<void> sendAttempt(String lang, Json attempt);
+
+  Future<void> sendReviews(String lang, List<Json> reviews);
+
+  /// Puts a word or a grammar point in the review schedule, due today.
+  Future<void> saveItem(String lang, String itemId);
 }

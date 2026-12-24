@@ -40,15 +40,15 @@ export const PointPage = () => (
   <Furigana>{(toggle) => <Entry<JapanesePoint> lang="ja" kind="grammar" name={(g) => g.pattern} view={(g) => <Point g={g} />} lesson={lesson} tools={toggle} />}</Furigana>
 );
 
-export const Practice = () => <PracticePage lang="ja" render={japanese} />;
+export const Practice = () => <Furigana>{() => <PracticePage lang="ja" render={japanese} />}</Furigana>;
 
 /** JA-21. Mặt trước không có furigana, mở gợi ý mới thấy cách đọc. */
 export const Review = () => (
-  <ReviewPage<JapaneseDue> lang="ja" faces={({ vocab: v, grammar: g }) => (v
+  <Furigana>{() => <ReviewPage<JapaneseDue> lang="ja" faces={({ vocab: v, grammar: g }) => (v
     ? {
         front: <h1 lang="ja">{v.written}</h1>, ask: v.kana === v.written ? "Nghĩa là gì?" : "Đọc thế nào? Nghĩa là gì?",
         hints: v.kana === v.written ? [] : [{ label: "Gợi ý: hiện cách đọc", view: <p className="sentence"><span lang="ja">{v.kana}</span> <Listen src={v.audio} label="Nghe từ này" /></p> }],
         back: <Word v={v} />,
       }
-    : { front: <h1 lang="ja">{g!.pattern}</h1>, ask: "Nghĩa là gì? Ghép thế nào?", back: <Point g={g!} /> })} />
+    : { front: <h1 lang="ja">{g!.pattern}</h1>, ask: "Nghĩa là gì? Ghép thế nào?", back: <Point g={g!} /> })} />}</Furigana>
 );

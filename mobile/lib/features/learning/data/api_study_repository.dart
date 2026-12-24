@@ -18,9 +18,14 @@ class ApiStudyRepository implements StudyRepository {
       .send('PUT', '/v1/$lang/units/$unitId/position', data: draft.toJson());
 
   @override
-  Future<void> sendAttempt(Outgoing outgoing) => _api.send(
-    'POST',
-    '/v1/${outgoing.lang}/attempts',
-    data: outgoing.attempt,
-  );
+  Future<void> sendAttempt(String lang, Json attempt) =>
+      _api.send('POST', '/v1/$lang/attempts', data: attempt);
+
+  @override
+  Future<void> sendReviews(String lang, List<Json> reviews) =>
+      _api.send('POST', '/v1/$lang/reviews', data: {'reviews': reviews});
+
+  @override
+  Future<void> saveItem(String lang, String itemId) =>
+      _api.send('POST', '/v1/$lang/saved-items', data: {'itemId': itemId});
 }

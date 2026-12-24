@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../config/di/service_locator.dart';
+import '../../../l10n/app_localizations.dart';
+import '../../learning/presentation/bloc/aid_cubit.dart';
 import '../../learning/presentation/widgets/study_text.dart';
 
 const _locale = Locale('ja');
@@ -63,4 +67,26 @@ class _Ruby extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Gives [builder] the spans the learner chose, with the switch to change them.
+class Furigana extends StatelessWidget {
+  const Furigana({super.key, required this.builder});
+
+  final Widget Function(Spans spans, Widget toggle) builder;
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    create: (_) => AidCubit(getIt(), 'furigana')..load(),
+    child: BlocBuilder<AidCubit, bool>(
+      builder: (context, readings) => builder(
+        furiganaSpans(readings: readings),
+        FilterChip(
+          label: Text(AppLocalizations.of(context).jaFurigana),
+          selected: readings,
+          onSelected: (_) => context.read<AidCubit>().toggle(),
+        ),
+      ),
+    ),
+  );
 }

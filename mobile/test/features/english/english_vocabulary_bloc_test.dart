@@ -60,9 +60,7 @@ void main() {
       build: () => EnglishVocabularyBloc(fetchWords),
       act: (bloc) => bloc.add(const EnglishVocabularyRequested()),
       expect: () => [
-        const EnglishVocabularyState(
-          status: EnglishVocabularyStatus.loading,
-        ),
+        const EnglishVocabularyState(status: EnglishVocabularyStatus.loading),
         isA<EnglishVocabularyState>().having(
           (s) => s.status,
           'status',
