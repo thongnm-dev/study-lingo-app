@@ -70,3 +70,36 @@ VALUES (@attempt_id, @question_version_id, @answer, @is_correct, @answered_at);
 -- name: AddEvent :exec
 INSERT INTO platform.learning_event (id, user_id, language_code, type, occurred_at, local_date, payload)
 VALUES (@id, @user_id, @language_code, @type, @occurred_at, @local_date, @payload);
+
+-- name: AddCards :exec
+-- Mục đã có thẻ thì giữ nguyên lịch.
+INSERT INTO learning.review_card (user_id, item_id, language_code, due_at)
+SELECT @user_id, unnest(@item_ids::uuid[]), @language_code, @due_at
+ON CONFLICT (user_id, item_id) DO NOTHING;
+
+-- name: ListCards :many
+SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+WHERE user_id = @user_id AND language_code = @language_code AND item_id = ANY(@item_ids::uuid[]);
+
+-- name: ListDueCards :many
+SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+WHERE user_id = @user_id AND language_code = @language_code AND due_at < @before
+ORDER BY due_at, id;
+
+-- name: NextDue :one
+SELECT due_at FROM learning.review_card
+WHERE user_id = @user_id AND language_code = @language_code AND due_at >= @after
+ORDER BY due_at LIMIT 1;
+
+-- name: GetCard :one
+SELECT id, item_id, stability, difficulty, due_at, last_reviewed_at FROM learning.review_card
+WHERE id = @id AND user_id = @user_id AND language_code = @language_code;
+
+-- name: AddReviewLog :execrows
+INSERT INTO learning.review_log (id, card_id, rating, reviewed_at, used_hint)
+VALUES (@id, @card_id, @rating, @reviewed_at, @used_hint)
+ON CONFLICT (id) DO NOTHING;
+
+-- name: ScheduleCard :exec
+UPDATE learning.review_card SET stability = @stability, difficulty = @difficulty, due_at = @due_at, last_reviewed_at = @last_reviewed_at
+WHERE id = @id;

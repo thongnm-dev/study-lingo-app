@@ -6,6 +6,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/labstack/echo/v4"
 
+	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/content"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/learning/domain"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/learning/service"
 	"github.com/thongnm-dev/study-lingo-app/backend/internal/modules/learning/transport"
@@ -26,6 +27,16 @@ type (
 	ProgressView = transport.ProgressView
 	// LessonView là phần chung của một bài đang mở trong phản hồi API.
 	LessonView = transport.LessonView
+	// QuestionView là một câu hỏi trong phản hồi API.
+	QuestionView = transport.QuestionView
+	// Card là thẻ ôn của một mục học.
+	Card = domain.Card
+	// ReviewPlan là các thẻ cần ôn hôm nay.
+	ReviewPlan = domain.ReviewPlan
+	// CardView là trạng thái ôn của một mục học trong phản hồi API.
+	CardView = transport.CardView
+	// DueView là phần chung của một thẻ tới hạn trong phản hồi API.
+	DueView = transport.DueView
 )
 
 // ErrNotFound là bài không có, chưa phát hành hoặc thuộc cấp khác.
@@ -47,6 +58,25 @@ func UnitID(c echo.Context) (uuid.UUID, error) { return transport.UnitID(c) }
 
 // NewLessonView tạo LessonView.
 func NewLessonView(l Lesson) LessonView { return transport.NewLessonView(l) }
+
+// NewQuestionViews đổi các câu hỏi sang dạng trả cho thiết bị.
+func NewQuestionViews(list []content.Question) []QuestionView {
+	return transport.NewQuestionViews(list)
+}
+
+// NewCardView trả trạng thái ôn của một mục, hoặc nil nếu mục chưa vào lịch ôn.
+func NewCardView(cards map[uuid.UUID]Card, item uuid.UUID) *CardView {
+	return transport.NewCardView(cards, item)
+}
+
+// NewDueView tạo DueView.
+func NewDueView(c domain.DueCard) DueView { return transport.NewDueView(c) }
+
+// SearchKey gộp các cách gọi của một mục thành chuỗi để thiết bị tìm không phân biệt hoa thường và dấu.
+func SearchKey(parts ...string) string { return domain.SearchKey(parts...) }
+
+// ShareHan cho biết hai từ có chung một chữ Hán.
+func ShareHan(a, b string) bool { return domain.ShareHan(a, b) }
 
 // PublicError đổi lỗi nghiệp vụ thành lỗi mà API trả cho thiết bị.
 func PublicError(err error) error { return transport.PublicError(err) }

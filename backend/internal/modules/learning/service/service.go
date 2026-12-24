@@ -19,6 +19,8 @@ import (
 type Catalog interface {
 	Languages(ctx context.Context) ([]content.Language, error)
 	Units(ctx context.Context, lang string, level uuid.UUID) ([]content.Unit, error)
+	Items(ctx context.Context, units ...uuid.UUID) ([]content.Item, error)
+	ItemKinds(ctx context.Context, lang string, ids []uuid.UUID) (map[uuid.UUID]string, error)
 	Questions(ctx context.Context, unit uuid.UUID) ([]content.Question, error)
 }
 

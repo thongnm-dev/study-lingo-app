@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"maps"
 	"slices"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -28,7 +29,9 @@ const (
 
 // Catalog là phần nội dung chung mà module cần.
 type Catalog interface {
-	Items(ctx context.Context, unit uuid.UUID) ([]content.Item, error)
+	Items(ctx context.Context, units ...uuid.UUID) ([]content.Item, error)
+	ItemsByID(ctx context.Context, lang string, ids []uuid.UUID) ([]content.Item, error)
+	ItemQuestions(ctx context.Context, item uuid.UUID) ([]content.Question, error)
 	Sounds(ctx context.Context, ids []uuid.UUID) (map[uuid.UUID]string, error)
 }
 
@@ -36,6 +39,8 @@ type Catalog interface {
 type Study interface {
 	Path(ctx context.Context, userID uuid.UUID, lang string) (learning.Path, error)
 	Lesson(ctx context.Context, userID uuid.UUID, lang, kind string, unitID uuid.UUID) (learning.Lesson, error)
+	Cards(ctx context.Context, userID uuid.UUID, lang string, items []uuid.UUID) (map[uuid.UUID]learning.Card, error)
+	Reviews(ctx context.Context, userID uuid.UUID, zone *time.Location, lang string) (learning.ReviewPlan, error)
 }
 
 // Service là nghiệp vụ tiếng Nhật.
@@ -147,34 +152,40 @@ type Content struct {
 
 // Lesson mở một bài để học.
 func (s *Service) Lesson(ctx context.Context, userID, unitID uuid.UUID) (learning.Lesson, Content, error) {
-	out := Content{Kana: []Kana{}, Kanji: []Kanji{}, Vocab: []Vocab{}, Grammar: []Grammar{}}
 	lesson, err := s.study.Lesson(ctx, userID, lang, kindLesson, unitID)
 	if err != nil {
-		return lesson, out, err
+		return lesson, Content{}, err
 	}
 	items, err := s.catalog.Items(ctx, unitID)
 	if err != nil {
-		return lesson, out, err
+		return lesson, Content{}, err
 	}
+	out, err := s.load(ctx, items)
+	return lesson, out, err
+}
+
+// load đọc phần riêng của các mục học, giữ nguyên thứ tự.
+func (s *Service) load(ctx context.Context, items []content.Item) (Content, error) {
+	out := Content{Kana: []Kana{}, Kanji: []Kanji{}, Vocab: []Vocab{}, Grammar: []Grammar{}}
 	ids := make([]uuid.UUID, len(items))
 	for i, item := range items {
 		ids[i] = item.ID
 	}
 	symbols, err := s.q.ListKana(ctx, ids)
 	if err != nil {
-		return lesson, out, fmt.Errorf("list kana: %w", err)
+		return out, fmt.Errorf("list kana: %w", err)
 	}
 	characters, err := s.q.ListKanji(ctx, ids)
 	if err != nil {
-		return lesson, out, fmt.Errorf("list kanji: %w", err)
+		return out, fmt.Errorf("list kanji: %w", err)
 	}
 	words, err := s.q.ListVocab(ctx, ids)
 	if err != nil {
-		return lesson, out, fmt.Errorf("list vocab: %w", err)
+		return out, fmt.Errorf("list vocab: %w", err)
 	}
 	points, err := s.q.ListGrammar(ctx, ids)
 	if err != nil {
-		return lesson, out, fmt.Errorf("list grammar: %w", err)
+		return out, fmt.Errorf("list grammar: %w", err)
 	}
 	var recorded []uuid.UUID
 	kana, kanji := map[uuid.UUID]repository.ListKanaRow{}, map[uuid.UUID]repository.ListKanjiRow{}
@@ -199,7 +210,7 @@ func (s *Service) Lesson(ctx context.Context, userID, unitID uuid.UUID) (learnin
 	}
 	sounds, err := s.catalog.Sounds(ctx, recorded)
 	if err != nil {
-		return lesson, out, err
+		return out, err
 	}
 	for _, item := range items {
 		if k, ok := kana[item.ID]; ok {
@@ -230,5 +241,5 @@ func (s *Service) Lesson(ctx context.Context, userID, unitID uuid.UUID) (learnin
 			})
 		}
 	}
-	return lesson, out, nil
+	return out, nil
 }

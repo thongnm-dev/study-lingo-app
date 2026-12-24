@@ -53,12 +53,8 @@ func newTextUnitView(path learning.Path, unit service.TextUnit) textUnitView {
 	return textUnitView{GroupView: learning.NewGroupView(path, group, ids), Minutes: group.Minutes, Steps: steps}
 }
 
-// Roadmap trả lộ trình theo bài khóa và bước nên học tiếp.
-func (h *Handler) Roadmap(c echo.Context) error {
-	path, units, err := h.svc.Roadmap(c.Request().Context(), identity.UserID(c))
-	if err != nil {
-		return learning.PublicError(err)
-	}
+// newRoadmap dựng lộ trình, và mô tả từng bài theo mã bài để các màn khác dẫn tới.
+func newRoadmap(path learning.Path, units []service.TextUnit) (roadmapResponse, map[uuid.UUID]nextView) {
 	response := roadmapResponse{Level: path.Level, Units: make([]textUnitView, len(units))}
 	var all []uuid.UUID
 	views := map[uuid.UUID]nextView{}
@@ -75,6 +71,16 @@ func (h *Handler) Roadmap(c echo.Context) error {
 		view := views[next.ID]
 		response.Next = &view
 	}
+	return response, views
+}
+
+// Roadmap trả lộ trình theo bài khóa và bước nên học tiếp.
+func (h *Handler) Roadmap(c echo.Context) error {
+	path, units, err := h.svc.Roadmap(c.Request().Context(), identity.UserID(c))
+	if err != nil {
+		return learning.PublicError(err)
+	}
+	response, _ := newRoadmap(path, units)
 	return c.JSON(http.StatusOK, response)
 }
 

@@ -25,5 +25,10 @@ func (m *Module) Routes(e *echo.Echo) {
 	h := transport.New(m.Service)
 	g := e.Group("/v1/en", m.signedIn...)
 	g.GET("/roadmap", h.Roadmap)
+	g.GET("/vocabulary", h.Vocabulary)
+	g.GET("/vocabulary/:id", h.Word)
+	g.GET("/grammar", h.Grammar)
+	g.GET("/grammar/:id", h.GrammarPoint)
+	g.GET("/reviews/due", h.Due)
 	g.GET("/units/:id", h.Lesson)
 }
