@@ -179,9 +179,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get writingStrokeOrder => 'Stroke order';
-
-  @override
   String get writingClear => 'Clear';
 
   @override
@@ -721,9 +718,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get writingReplay => 'Watch again';
-
-  @override
   String get writingNotChecked =>
       'This character can\'t be checked yet, so just trace the model.';
 
@@ -830,32 +824,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String overviewGreetingNoName(int minutes) {
     return 'Hi there! Let\'s study $minutes minutes today.';
   }
-
-  @override
-  String get kanjiTitle => 'Kanji';
-
-  @override
-  String kanjiDetailTitle(String glyph) {
-    return 'Kanji · $glyph';
-  }
-
-  @override
-  String get kanjiLoadError => 'Couldn\'t load the kanji.';
-
-  @override
-  String get kanjiHanViet => 'Sino-Vietnamese';
-
-  @override
-  String get kanjiOnyomi => 'On reading (音読み)';
-
-  @override
-  String get kanjiKunyomi => 'Kun reading (訓読み)';
-
-  @override
-  String get kanjiExample => 'Example';
-
-  @override
-  String get kanjiPractice => 'Practise writing it';
 
   @override
   String get notFoundTitle => 'Page not found';
@@ -1537,4 +1505,442 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zhReviewHintHanzi => 'Hint: show the characters';
+
+  @override
+  String jaCountMissing(String count, String strokes) {
+    return '$count, missing stroke $strokes';
+  }
+
+  @override
+  String jaCountExtra(String count, int extra) {
+    return '$count, $extra too many';
+  }
+
+  @override
+  String get jaOrder => 'Order';
+
+  @override
+  String jaOrderWrong(String strokes) {
+    return 'Stroke $strokes out of turn';
+  }
+
+  @override
+  String get jaDirection => 'Direction';
+
+  @override
+  String jaDirectionWrong(String strokes) {
+    return 'Stroke $strokes backwards';
+  }
+
+  @override
+  String get jaShape => 'Shape';
+
+  @override
+  String get jaShapeRight => 'Like the model';
+
+  @override
+  String jaShapeWrong(String strokes) {
+    return 'Stroke $strokes differs';
+  }
+
+  @override
+  String jaShapeOther(String char) {
+    return 'Looks more like $char';
+  }
+
+  @override
+  String jaAdviceMissing(int stroke, int total) {
+    return 'Look at stroke $stroke again, then write all $total strokes.';
+  }
+
+  @override
+  String jaAdviceExtra(int total) {
+    return 'This character has only $total strokes. Lift the pen less often.';
+  }
+
+  @override
+  String get jaAdviceOrder => 'Follow the numbers on the model.';
+
+  @override
+  String jaAdviceDirection(int stroke) {
+    return 'Stroke $stroke starts at the numbered end.';
+  }
+
+  @override
+  String jaAdviceOther(String char) {
+    return 'Compare with $char to see the difference.';
+  }
+
+  @override
+  String jaAdviceShape(int stroke) {
+    return 'Look at the curve and length of stroke $stroke in the model.';
+  }
+
+  @override
+  String jaAdviceOffset(int stroke) {
+    return 'Stroke $stroke is slightly off. The character still passes.';
+  }
+
+  @override
+  String get jaNotYet => 'Not yet, try again';
+
+  @override
+  String jaYours(String char) {
+    return 'The $char you wrote';
+  }
+
+  @override
+  String get jaYourCharacter => 'Yours';
+
+  @override
+  String jaModelOf(String char) {
+    return 'Model of $char';
+  }
+
+  @override
+  String get jaModel => 'Model';
+
+  @override
+  String jaModelStroke(int stroke) {
+    return 'Model, see stroke $stroke';
+  }
+
+  @override
+  String get jaOverlay => 'Lay them over each other';
+
+  @override
+  String jaGlyphLabel(String char, int count) {
+    return '$char, $count strokes, numbered';
+  }
+
+  @override
+  String jaCanvasLabel(String name, int count) {
+    return 'Canvas for $name, $count strokes written';
+  }
+
+  @override
+  String get jaPlay => 'Play';
+
+  @override
+  String get jaPause => 'Pause';
+
+  @override
+  String get jaStep => 'One stroke';
+
+  @override
+  String get jaSlow => 'Slow';
+
+  @override
+  String get jaNotLearned =>
+      'Not learned yet. Write it right once and it enters your reviews.';
+
+  @override
+  String jaReadState(String state) {
+    return 'Reading: $state';
+  }
+
+  @override
+  String jaWriteState(String state) {
+    return 'Writing: $state';
+  }
+
+  @override
+  String get jaStrokeSource => 'Strokes: KanjiVG © Ulrich Apel, CC BY-SA 3.0.';
+
+  @override
+  String get jaScriptReview => 'Character reviews';
+
+  @override
+  String jaScriptDue(String counts) {
+    return 'Today: $counts';
+  }
+
+  @override
+  String jaScriptNext(String when) {
+    return 'No characters to review right now. The next is due $when.';
+  }
+
+  @override
+  String get jaScriptNothing => 'No characters to review right now';
+
+  @override
+  String get jaScriptReviewIntro =>
+      'Characters you learn or write right enter your reviews.';
+
+  @override
+  String get jaKnowKana => 'I know Kana, give me a short test';
+
+  @override
+  String get jaChart => 'Chart';
+
+  @override
+  String get jaList => 'List';
+
+  @override
+  String jaLearnedBasic(int count, int total) {
+    return '$count of $total basic characters learned';
+  }
+
+  @override
+  String get jaGroupBasic => '46 basic';
+
+  @override
+  String get jaGroupVoiced => 'Voiced';
+
+  @override
+  String get jaGroupCombo => 'Combined';
+
+  @override
+  String get jaGroupLoanword => 'Loanword sounds';
+
+  @override
+  String get jaPairs => 'With the Hiragana';
+
+  @override
+  String get jaLoanwordNote =>
+      'These sounds are only for loanwords. The mark ー makes the vowel before it long.';
+
+  @override
+  String get jaComboNote =>
+      'A character of the i column with a small ゃ, ゅ or ょ, read as one beat.';
+
+  @override
+  String jaStartHere(String row) {
+    return 'Start here: $row';
+  }
+
+  @override
+  String jaPracticeRow(String row) {
+    return 'Write the $row row';
+  }
+
+  @override
+  String get jaDetail => 'Details';
+
+  @override
+  String jaBackToChart(String script) {
+    return '$script chart';
+  }
+
+  @override
+  String get jaBackToKanji => 'Kanji list';
+
+  @override
+  String get jaMnemonic => 'Memory aid';
+
+  @override
+  String get jaMadeOf => 'Made of two characters, the second written smaller';
+
+  @override
+  String get jaRivals => 'Easily confused with';
+
+  @override
+  String get jaPracticeRivals => 'Write these one after the other';
+
+  @override
+  String get jaExampleWords => 'Example words';
+
+  @override
+  String get jaLoanwords => 'Loanwords';
+
+  @override
+  String jaSameSound(String script) {
+    return 'Same sound in $script';
+  }
+
+  @override
+  String get jaNoteWo => 'Read like お (o). Only used as a particle, typed wo.';
+
+  @override
+  String get jaNoteHa => 'Read wa as a particle.';
+
+  @override
+  String get jaNoteHe => 'Read e as a particle.';
+
+  @override
+  String get jaNoteDi => 'Read like じ, but much rarer.';
+
+  @override
+  String get jaNoteDu => 'Read like ず, but much rarer.';
+
+  @override
+  String get jaKanjiLevelNote =>
+      'Levels are LangLoop\'s own. JLPT publishes no official kanji list.';
+
+  @override
+  String get jaKanjiSearch => 'Search kanji';
+
+  @override
+  String get jaKanjiNone =>
+      'No kanji found. Search by meaning, Sino-Vietnamese reading, romaji or the character itself.';
+
+  @override
+  String get jaByLesson => 'By lesson';
+
+  @override
+  String get jaByRadical => 'By radical';
+
+  @override
+  String jaRadicalGroup(String radical) {
+    return 'Radical $radical';
+  }
+
+  @override
+  String get jaPracticeGroup => 'Write this group';
+
+  @override
+  String get jaNone => 'None';
+
+  @override
+  String get jaLevel => 'Level';
+
+  @override
+  String jaWriteKana(String romaji) {
+    return 'Write $romaji';
+  }
+
+  @override
+  String jaWriteScript(String script, String romaji) {
+    return 'Write $romaji in $script';
+  }
+
+  @override
+  String jaWriteKanji(String hanViet, String meaning) {
+    return 'Write the kanji $hanViet: $meaning';
+  }
+
+  @override
+  String get jaStepWatch => 'Watch';
+
+  @override
+  String get jaStepTrace => 'Trace';
+
+  @override
+  String get jaStepWrite => 'Write';
+
+  @override
+  String get jaWriteAgain => 'Write again';
+
+  @override
+  String get jaOneMoreTry => 'One more try';
+
+  @override
+  String get jaNextCharacter => 'Next character';
+
+  @override
+  String get jaTiring =>
+      'This one is hard. Trace it again, or go on and come back another day.';
+
+  @override
+  String get jaTraceAgain => 'Trace it again';
+
+  @override
+  String get jaTraced => 'Traced. Now try without the faint model.';
+
+  @override
+  String jaStrokeOf(int index, int total) {
+    return 'Stroke $index/$total';
+  }
+
+  @override
+  String get jaUndo => 'Undo';
+
+  @override
+  String get jaGhost => 'Faint model';
+
+  @override
+  String get jaHintStroke => 'Show next stroke';
+
+  @override
+  String get jaGrid => 'Grid';
+
+  @override
+  String get jaSkip => 'Skip';
+
+  @override
+  String get jaCannotWrite => 'Can\'t write now';
+
+  @override
+  String jaSlipOrder(int traced, int wanted) {
+    return 'That is stroke $traced. Trace stroke $wanted first.';
+  }
+
+  @override
+  String jaSlipFar(int wanted) {
+    return 'Stay closer to the faint stroke $wanted.';
+  }
+
+  @override
+  String get jaStrokesFailed =>
+      'The model strokes could not be loaded. Write like the character below and compare by eye.';
+
+  @override
+  String get jaStrokesMissing =>
+      'There are no model strokes yet. Write like the character below and compare by eye.';
+
+  @override
+  String get jaReviewNoStrokes =>
+      'Without the model strokes this character can\'t be checked. It stays in your reviews.';
+
+  @override
+  String get jaPracticeDone => 'Writing practice done!';
+
+  @override
+  String jaWroteRight(int count, int total) {
+    return '$count of $total written right';
+  }
+
+  @override
+  String get jaScheduled =>
+      'Characters you wrote right enter your reading and writing reviews from tomorrow.';
+
+  @override
+  String get jaRewriteTitle => 'Write again';
+
+  @override
+  String jaRewrite(int count) {
+    return 'Write $count again';
+  }
+
+  @override
+  String jaWriteLearned(int count) {
+    return 'Write the $count new characters';
+  }
+
+  @override
+  String get jaAskKana => 'How is it read?';
+
+  @override
+  String get jaAskKanji => 'Which Sino-Vietnamese reading and meaning?';
+
+  @override
+  String get jaTestTitle => 'Do you know Kana?';
+
+  @override
+  String jaTestIntro(int count) {
+    return 'Read $count characters, half Hiragana, half Katakana. With 18 right you skip the Kana stage. If not, you start from the first row.';
+  }
+
+  @override
+  String get jaTestUnknown => 'I don\'t know this one';
+
+  @override
+  String get jaTestPassed => 'You read Kana well!';
+
+  @override
+  String get jaTestPassedBody =>
+      'The Kana stage counts as done. The basic characters come up for review over four weeks.';
+
+  @override
+  String get jaTestFailed => 'Let\'s study Kana a little more';
+
+  @override
+  String get jaTestFailedBody =>
+      'You need 18 right to skip the Kana stage. The next test will be different.';
+
+  @override
+  String get jaTestAgain => 'Try another test';
+
+  @override
+  String get jaOpenHiragana => 'Open the Hiragana chart';
 }

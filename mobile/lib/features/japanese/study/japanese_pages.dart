@@ -7,6 +7,9 @@ import '../../learning/presentation/pages/lesson_player.dart';
 import '../../learning/presentation/widgets/lesson_card.dart';
 import '../../learning/presentation/widgets/study_view.dart';
 import '../../learning/presentation/widgets/unit_widgets.dart';
+import '../writing/domain/entities/character.dart';
+import '../writing/domain/entities/japanese_script.dart';
+import '../writing/presentation/widgets/character_widgets.dart';
 import 'furigana.dart';
 import 'japanese_cards.dart';
 import 'japanese_study.dart';
@@ -91,8 +94,35 @@ class JapaneseLessonPage extends StatelessWidget {
       spans: spans,
       backPath: RouteNames.centerSection('ja', 'roadmap'),
       tools: toggle,
+      more: _writing,
     ),
   );
+
+  /// Writing what a lesson of characters taught. Combined sounds are not
+  /// written on their own.
+  static Widget? _writing(JapaneseLesson lesson) {
+    final script = lesson.kanji.isNotEmpty
+        ? JapaneseScript.kanji
+        : switch (lesson.kana.firstOrNull) {
+            final k? => JapaneseScript.values.byName(k.script.toLowerCase()),
+            null => null,
+          };
+    final symbols = [
+      for (final k in lesson.kanji) k.symbol,
+      if (lesson.kanji.isEmpty)
+        for (final k in lesson.kana)
+          if (isWritable(k.symbol)) k.symbol,
+    ];
+    if (script == null || symbols.isEmpty) return null;
+    return Builder(
+      builder: (context) => PracticeButton(
+        script: script,
+        symbols: symbols,
+        label: AppLocalizations.of(context).jaWriteLearned(symbols.length),
+        outlined: true,
+      ),
+    );
+  }
 
   static List<LessonCard> _cards(
     AppLocalizations l10n,

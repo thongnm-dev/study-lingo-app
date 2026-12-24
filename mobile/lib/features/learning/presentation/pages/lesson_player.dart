@@ -35,6 +35,7 @@ class LessonPlayerPage<T extends Lesson> extends StatelessWidget {
     required this.spans,
     required this.backPath,
     this.tools,
+    this.more,
   });
 
   final String lang;
@@ -49,6 +50,10 @@ class LessonPlayerPage<T extends Lesson> extends StatelessWidget {
 
   /// A control of the language, such as the furigana switch.
   final Widget? tools;
+
+  /// What else to do once the lesson is passed, such as writing its
+  /// characters.
+  final Widget? Function(T lesson)? more;
 
   @override
   Widget build(BuildContext context) => StudyScript(
@@ -87,6 +92,7 @@ class LessonPlayerPage<T extends Lesson> extends StatelessWidget {
               cards: cards,
               backPath: backPath,
               tools: tools,
+              more: more?.call(lesson),
               onLeave: () => _leave(context),
             ),
           ),
@@ -132,6 +138,7 @@ class _Player extends StatelessWidget {
     required this.cards,
     required this.backPath,
     required this.tools,
+    required this.more,
     required this.onLeave,
   });
 
@@ -140,6 +147,7 @@ class _Player extends StatelessWidget {
   final List<LessonCard> cards;
   final String backPath;
   final Widget? tools;
+  final Widget? more;
   final VoidCallback onLeave;
 
   @override
@@ -194,6 +202,7 @@ class _Player extends StatelessWidget {
                             lang: lang,
                             lesson: lesson,
                             backPath: backPath,
+                            more: more,
                           ),
                   ),
                 ),
@@ -287,11 +296,13 @@ class _Summary extends StatefulWidget {
     required this.lang,
     required this.lesson,
     required this.backPath,
+    required this.more,
   });
 
   final String lang;
   final Lesson lesson;
   final String backPath;
+  final Widget? more;
 
   @override
   State<_Summary> createState() => _SummaryState();
@@ -339,6 +350,10 @@ class _SummaryState extends State<_Summary> {
                 onPressed: () => context.go(widget.backPath),
                 child: Text(l10n.studyToRoadmap),
               ),
+            if (widget.more case final more? when score.passed) ...[
+              const SizedBox(height: 8),
+              more,
+            ],
             if (!score.passed || next != null) back,
           ],
         ),

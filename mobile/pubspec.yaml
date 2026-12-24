@@ -94,7 +94,6 @@ flutter:
   assets:
     - assets/mascots/
     - assets/sounds/
-    - assets/strokes/ja/
     - assets/strokes/zh/
 
   # An image asset can refer to one or more resolution-specific "variants", see

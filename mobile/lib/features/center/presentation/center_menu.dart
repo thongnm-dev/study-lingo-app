@@ -59,6 +59,7 @@ class CenterMenu {
     required this.lesson,
     required this.practice,
     required this.review,
+    this.exercises = const {},
   });
 
   final String lang;
@@ -84,6 +85,10 @@ class CenterMenu {
   /// The exercises of one grammar point, by its id.
   final Widget Function(String id) practice;
   final WidgetBuilder review;
+
+  /// Other full-screen exercises of the language, by their route below the
+  /// center.
+  final Map<String, Widget Function(Map<String, String> query)> exercises;
 
   List<CenterSection> get sections => [...tabs, ...more];
 

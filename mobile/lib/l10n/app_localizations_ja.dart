@@ -174,9 +174,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get writingStrokeOrder => '書き順';
-
-  @override
   String get writingClear => '消す';
 
   @override
@@ -691,9 +688,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get writingReplay => 'もう一度見る';
-
-  @override
   String get writingNotChecked => 'この文字はまだ採点できません。お手本をなぞってください。';
 
   @override
@@ -795,32 +789,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String overviewGreetingNoName(int minutes) {
     return 'こんにちは！今日は$minutes分学びましょう。';
   }
-
-  @override
-  String get kanjiTitle => '漢字';
-
-  @override
-  String kanjiDetailTitle(String glyph) {
-    return '漢字・$glyph';
-  }
-
-  @override
-  String get kanjiLoadError => '漢字を読み込めませんでした。';
-
-  @override
-  String get kanjiHanViet => '漢越音';
-
-  @override
-  String get kanjiOnyomi => '音読み';
-
-  @override
-  String get kanjiKunyomi => '訓読み';
-
-  @override
-  String get kanjiExample => '例';
-
-  @override
-  String get kanjiPractice => 'この漢字を書く';
 
   @override
   String get notFoundTitle => 'ページが見つかりません';
@@ -1444,4 +1412,429 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get zhReviewHintHanzi => 'ヒント：漢字を表示';
+
+  @override
+  String jaCountMissing(String count, String strokes) {
+    return '$count、$strokes画目が足りません';
+  }
+
+  @override
+  String jaCountExtra(String count, int extra) {
+    return '$count、$extra画多いです';
+  }
+
+  @override
+  String get jaOrder => '筆順';
+
+  @override
+  String jaOrderWrong(String strokes) {
+    return '$strokes画目の順番が違います';
+  }
+
+  @override
+  String get jaDirection => '方向';
+
+  @override
+  String jaDirectionWrong(String strokes) {
+    return '$strokes画目の向きが逆です';
+  }
+
+  @override
+  String get jaShape => '形';
+
+  @override
+  String get jaShapeRight => 'お手本どおり';
+
+  @override
+  String jaShapeWrong(String strokes) {
+    return '$strokes画目が違います';
+  }
+
+  @override
+  String jaShapeOther(String char) {
+    return '$charに近いです';
+  }
+
+  @override
+  String jaAdviceMissing(int stroke, int total) {
+    return '$stroke画目を確認して、$total画すべて書きましょう。';
+  }
+
+  @override
+  String jaAdviceExtra(int total) {
+    return 'この字は$total画です。ペンを離す回数を減らしましょう。';
+  }
+
+  @override
+  String get jaAdviceOrder => 'お手本の番号順に書きましょう。';
+
+  @override
+  String jaAdviceDirection(int stroke) {
+    return '$stroke画目は番号のある側から書きます。';
+  }
+
+  @override
+  String jaAdviceOther(String char) {
+    return '$charと比べて違いを見ましょう。';
+  }
+
+  @override
+  String jaAdviceShape(int stroke) {
+    return 'お手本で$stroke画目の曲がり方と長さを見ましょう。';
+  }
+
+  @override
+  String jaAdviceOffset(int stroke) {
+    return '$stroke画目の位置が少しずれています。字は合格です。';
+  }
+
+  @override
+  String get jaNotYet => 'もう一度書いてみましょう';
+
+  @override
+  String jaYours(String char) {
+    return 'あなたが書いた$char';
+  }
+
+  @override
+  String get jaYourCharacter => 'あなたの字';
+
+  @override
+  String jaModelOf(String char) {
+    return '$charのお手本';
+  }
+
+  @override
+  String get jaModel => 'お手本';
+
+  @override
+  String jaModelStroke(int stroke) {
+    return 'お手本、$stroke画目';
+  }
+
+  @override
+  String get jaOverlay => '重ねて見る';
+
+  @override
+  String jaGlyphLabel(String char, int count) {
+    return '$char、$count画、筆順の番号つき';
+  }
+
+  @override
+  String jaCanvasLabel(String name, int count) {
+    return '$nameを書く場所、$count画書きました';
+  }
+
+  @override
+  String get jaPlay => '再生';
+
+  @override
+  String get jaPause => '停止';
+
+  @override
+  String get jaStep => '一画ずつ';
+
+  @override
+  String get jaSlow => 'ゆっくり';
+
+  @override
+  String get jaNotLearned => 'まだ学んでいません。一度正しく書くと復習に入ります。';
+
+  @override
+  String jaReadState(String state) {
+    return '読み：$state';
+  }
+
+  @override
+  String jaWriteState(String state) {
+    return '書き：$state';
+  }
+
+  @override
+  String get jaStrokeSource => '筆順データ：KanjiVG © Ulrich Apel、CC BY-SA 3.0。';
+
+  @override
+  String get jaScriptReview => '文字の復習';
+
+  @override
+  String jaScriptDue(String counts) {
+    return '今日：$counts';
+  }
+
+  @override
+  String jaScriptNext(String when) {
+    return '今は復習する文字がありません。次は$whenです。';
+  }
+
+  @override
+  String get jaScriptNothing => '今は復習する文字がありません';
+
+  @override
+  String get jaScriptReviewIntro => '学んだ文字や正しく書いた文字が復習に入ります。';
+
+  @override
+  String get jaKnowKana => 'かなはもう知っているので、短いテストを受ける';
+
+  @override
+  String get jaChart => '文字表';
+
+  @override
+  String get jaList => '一覧';
+
+  @override
+  String jaLearnedBasic(int count, int total) {
+    return '基本の文字 $count/$total';
+  }
+
+  @override
+  String get jaGroupBasic => '基本の46字';
+
+  @override
+  String get jaGroupVoiced => '濁音・半濁音';
+
+  @override
+  String get jaGroupCombo => '拗音';
+
+  @override
+  String get jaGroupLoanword => '外来語の音';
+
+  @override
+  String get jaPairs => 'ひらがなも表示';
+
+  @override
+  String get jaLoanwordNote => '外来語だけに使う音です。「ー」は前の母音を伸ばします。';
+
+  @override
+  String get jaComboNote => 'イ段の字に小さい「ゃ・ゅ・ょ」をつけて、一拍で読みます。';
+
+  @override
+  String jaStartHere(String row) {
+    return 'ここから始めましょう：$row';
+  }
+
+  @override
+  String jaPracticeRow(String row) {
+    return '$row行を書く';
+  }
+
+  @override
+  String get jaDetail => '詳しく';
+
+  @override
+  String jaBackToChart(String script) {
+    return '$script表';
+  }
+
+  @override
+  String get jaBackToKanji => '漢字一覧';
+
+  @override
+  String get jaMnemonic => '覚え方';
+
+  @override
+  String get jaMadeOf => '二つの字の組み合わせ。後ろの字は小さく書きます';
+
+  @override
+  String get jaRivals => '間違えやすい字';
+
+  @override
+  String get jaPracticeRivals => '続けて書いて練習';
+
+  @override
+  String get jaExampleWords => '例の言葉';
+
+  @override
+  String get jaLoanwords => '外来語';
+
+  @override
+  String jaSameSound(String script) {
+    return '同じ音の$script';
+  }
+
+  @override
+  String get jaNoteWo => '「お」と同じ音です。助詞として使い、wo と入力します。';
+
+  @override
+  String get jaNoteHa => '助詞のときは「わ」と読みます。';
+
+  @override
+  String get jaNoteHe => '助詞のときは「え」と読みます。';
+
+  @override
+  String get jaNoteDi => '「じ」と同じ音ですが、あまり使いません。';
+
+  @override
+  String get jaNoteDu => '「ず」と同じ音ですが、あまり使いません。';
+
+  @override
+  String get jaKanjiLevelNote => '級はLangLoop独自の分類です。JLPTは公式の漢字リストを公開していません。';
+
+  @override
+  String get jaKanjiSearch => '漢字を探す';
+
+  @override
+  String get jaKanjiNone => '見つかりません。意味、漢越音、ローマ字、または漢字そのもので探せます。';
+
+  @override
+  String get jaByLesson => '課ごと';
+
+  @override
+  String get jaByRadical => '部首ごと';
+
+  @override
+  String jaRadicalGroup(String radical) {
+    return '部首 $radical';
+  }
+
+  @override
+  String get jaPracticeGroup => 'このグループを書く';
+
+  @override
+  String get jaNone => 'なし';
+
+  @override
+  String get jaLevel => '級';
+
+  @override
+  String jaWriteKana(String romaji) {
+    return '$romaji を書きましょう';
+  }
+
+  @override
+  String jaWriteScript(String script, String romaji) {
+    return '$scriptで $romaji を書きましょう';
+  }
+
+  @override
+  String jaWriteKanji(String hanViet, String meaning) {
+    return '漢字を書きましょう：$hanViet（$meaning）';
+  }
+
+  @override
+  String get jaStepWatch => '筆順';
+
+  @override
+  String get jaStepTrace => 'なぞる';
+
+  @override
+  String get jaStepWrite => '書く';
+
+  @override
+  String get jaWriteAgain => 'もう一度';
+
+  @override
+  String get jaOneMoreTry => 'もう一度だけ書く';
+
+  @override
+  String get jaNextCharacter => '次の字';
+
+  @override
+  String get jaTiring => '難しい字ですね。もう一度なぞるか、次の字に進んで別の日に戻りましょう。';
+
+  @override
+  String get jaTraceAgain => 'もう一度なぞる';
+
+  @override
+  String get jaTraced => 'なぞれました。次は薄い字なしで書いてみましょう。';
+
+  @override
+  String jaStrokeOf(int index, int total) {
+    return '$index/$total画目';
+  }
+
+  @override
+  String get jaUndo => '元に戻す';
+
+  @override
+  String get jaGhost => '薄い字';
+
+  @override
+  String get jaHintStroke => '次の画のヒント';
+
+  @override
+  String get jaGrid => 'グリッド';
+
+  @override
+  String get jaSkip => 'スキップ';
+
+  @override
+  String get jaCannotWrite => '今は書けません';
+
+  @override
+  String jaSlipOrder(int traced, int wanted) {
+    return 'それは$traced画目です。先に$wanted画目をなぞりましょう。';
+  }
+
+  @override
+  String jaSlipFar(int wanted) {
+    return '$wanted画目の薄い線にもう少し近づけましょう。';
+  }
+
+  @override
+  String get jaStrokesFailed => 'お手本を読み込めませんでした。下の字を見て書き、自分で比べてください。';
+
+  @override
+  String get jaStrokesMissing => 'この字のお手本はまだありません。下の字を見て書き、自分で比べてください。';
+
+  @override
+  String get jaReviewNoStrokes => 'お手本がないため採点できません。この字は復習に残ります。';
+
+  @override
+  String get jaPracticeDone => '書く練習が終わりました！';
+
+  @override
+  String jaWroteRight(int count, int total) {
+    return '$total字中$count字正しく書けました';
+  }
+
+  @override
+  String get jaScheduled => '正しく書けた字は、明日から読みと書きの復習に入ります。';
+
+  @override
+  String get jaRewriteTitle => 'もう一度書きたい字';
+
+  @override
+  String jaRewrite(int count) {
+    return '$count字をもう一度書く';
+  }
+
+  @override
+  String jaWriteLearned(int count) {
+    return '学んだ$count字を書く';
+  }
+
+  @override
+  String get jaAskKana => '何と読みますか。';
+
+  @override
+  String get jaAskKanji => '漢越音と意味はどれですか。';
+
+  @override
+  String get jaTestTitle => 'かなを知っていますか。';
+
+  @override
+  String jaTestIntro(int count) {
+    return 'ひらがなとカタカナを半分ずつ、$count字読みます。18字以上正解で、かなの段階を飛ばせます。';
+  }
+
+  @override
+  String get jaTestUnknown => 'この字は分かりません';
+
+  @override
+  String get jaTestPassed => 'かなはばっちりです！';
+
+  @override
+  String get jaTestPassedBody => 'かなの段階は完了です。基本の字は4週間かけて少しずつ復習に出ます。';
+
+  @override
+  String get jaTestFailed => 'もう少しかなを学びましょう';
+
+  @override
+  String get jaTestFailedBody => 'かなの段階を飛ばすには18字以上の正解が必要です。次は別の問題が出ます。';
+
+  @override
+  String get jaTestAgain => '別の問題でもう一度';
+
+  @override
+  String get jaOpenHiragana => 'ひらがな表を開く';
 }

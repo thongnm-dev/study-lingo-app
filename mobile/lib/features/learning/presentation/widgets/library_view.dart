@@ -432,7 +432,7 @@ class WordCharacters extends StatelessWidget {
   });
 
   final String title;
-  final List<({String symbol, String about})> characters;
+  final List<({String symbol, String about, String? path})> characters;
 
   @override
   Widget build(BuildContext context) => _Part(
@@ -440,6 +440,10 @@ class WordCharacters extends StatelessWidget {
     children: [
       for (final c in characters)
         ListTile(
+          onTap: c.path == null ? null : () => context.go(c.path!),
+          trailing: c.path == null
+              ? null
+              : const Icon(AppIcons.chevronRight, size: 18),
           leading: StudyText(
             c.symbol,
             style: Theme.of(context).textTheme.headlineMedium,

@@ -26,6 +26,10 @@ class ApiStudyRepository implements StudyRepository {
       _api.send('POST', '/v1/$lang/reviews', data: {'reviews': reviews});
 
   @override
+  Future<Json> post(String lang, String path, Json body) =>
+      _api.send('POST', '/v1/$lang$path', data: body);
+
+  @override
   Future<void> saveItem(String lang, String itemId) =>
       _api.send('POST', '/v1/$lang/saved-items', data: {'itemId': itemId});
 }

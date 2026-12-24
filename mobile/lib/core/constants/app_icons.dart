@@ -107,6 +107,11 @@ class AppIcons {
   static const IconData writing = PhosphorIconsRegular.pencilSimple;
   static const IconData edit = PhosphorIconsRegular.pencilSimple;
   static const IconData play = PhosphorIconsFill.play;
+  static const IconData pause = PhosphorIconsFill.pause;
+  static const IconData stepForward = PhosphorIconsFill.skipForward;
+  static const IconData undo = PhosphorIconsRegular.arrowUUpLeft;
+  static const IconData erase = PhosphorIconsRegular.eraser;
+  static const IconData hint = PhosphorIconsRegular.lightbulb;
   static const IconData tap = PhosphorIconsRegular.handTap;
   static const IconData bookmark = PhosphorIconsRegular.bookmark;
 

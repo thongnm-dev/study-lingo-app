@@ -99,6 +99,7 @@ class ChineseWordView extends StatelessWidget {
                 (
                   symbol: h.symbol,
                   about: '${h.pinyin}, ${h.hanViet}: ${h.meaning}',
+                  path: null,
                 ),
             ],
           ),

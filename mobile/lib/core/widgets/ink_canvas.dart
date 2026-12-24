@@ -15,12 +15,16 @@ class InkCanvas extends StatefulWidget {
     required this.strokes,
     required this.onStrokeStart,
     required this.onStrokePoint,
+    this.onStrokeEnd,
   });
 
   final CustomPainter guide;
   final List<List<Offset>> strokes;
   final ValueChanged<Offset> onStrokeStart;
   final ValueChanged<Offset> onStrokePoint;
+
+  /// The finger was lifted.
+  final VoidCallback? onStrokeEnd;
 
   @override
   State<InkCanvas> createState() => _InkCanvasState();
@@ -80,7 +84,9 @@ class _InkCanvasState extends State<InkCanvas> {
   }
 
   void _release(PointerEvent e) {
-    if (e.pointer == _pointer) _pointer = null;
+    if (e.pointer != _pointer) return;
+    _pointer = null;
+    widget.onStrokeEnd?.call();
   }
 }
 

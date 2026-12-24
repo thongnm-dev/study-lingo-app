@@ -6,7 +6,7 @@ import 'package:study_lingo/config/router/route_names.dart';
 import 'package:study_lingo/core/constants/app_icons.dart';
 import 'package:study_lingo/features/center/presentation/pages/center_home_page.dart';
 import 'package:study_lingo/features/chinese/writing/presentation/pages/chinese_tracing_page.dart';
-import 'package:study_lingo/features/japanese/writing/presentation/pages/character_tracing_page.dart';
+import 'package:study_lingo/features/japanese/writing/presentation/pages/kana_pages.dart';
 
 import '../../helpers/test_di.dart';
 
@@ -93,9 +93,9 @@ void main() {
     await start(tester);
     appRouter.go(RouteNames.centerSection('ja', 'writing'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Hiragana'));
+    await tester.tap(find.text('Bảng chữ').first);
     await tester.pumpAndSettle();
-    expect(find.byType(CharacterTracingPage), findsOneWidget);
+    expect(find.byType(KanaChart), findsOneWidget);
 
     await fakeAccount.saveEnrollment('zh');
     await signInForTest();
@@ -189,6 +189,7 @@ void main() {
         displayName: 'Nguyễn Thị Minh Khai',
       );
       await fakeAccount.saveEnrollment('zh');
+      fakeStudy.script.due.addAll([('さ', 'read'), ('日', 'write')]);
       await start(tester, size: size);
       for (final path in [
         RouteNames.overview,
@@ -203,7 +204,18 @@ void main() {
           RouteNames.center(lang),
           RouteNames.centerSection(lang, 'roadmap'),
         ],
-        RouteNames.centerSection('ja', 'writing'),
+        for (final page in [
+          'writing',
+          'writing/review',
+          'writing/test',
+          'hiragana',
+          'hiragana/%E3%81%95',
+          'hiragana/practice',
+          'kanji',
+          'kanji/%E6%97%A5',
+          'kanji/practice',
+        ])
+          RouteNames.centerSection('ja', page),
         RouteNames.centerSection('zh', 'sound-script'),
       ]) {
         appRouter.go(path);

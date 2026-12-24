@@ -11,6 +11,8 @@ import '../../learning/presentation/widgets/lesson_card.dart';
 import 'furigana.dart';
 import 'japanese_cards.dart';
 import 'japanese_study.dart';
+import '../writing/domain/entities/japanese_script.dart';
+import '../writing/presentation/widgets/character_widgets.dart';
 
 LessonLink _link(Json json) {
   final unit = JapaneseUnit.fromJson(json);
@@ -108,7 +110,11 @@ class JapaneseWordView extends StatelessWidget {
               title: AppLocalizations.of(context).jaKanjiInWord,
               characters: [
                 for (final k in d.characters)
-                  (symbol: k.symbol, about: '${k.hanViet}: ${k.meaning}'),
+                  (
+                    symbol: k.symbol,
+                    about: '${k.hanViet}: ${k.meaning}',
+                    path: characterPath(JapaneseScript.kanji, k.symbol),
+                  ),
               ],
             ),
             RelatedWords(

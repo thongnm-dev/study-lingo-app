@@ -1,19 +1,28 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../../../config/di/service_locator.dart';
 import '../../../../../core/constants/app_icons.dart';
+import '../../../../../core/stroke/geometry.dart';
 import '../../../../../l10n/app_localizations.dart';
-import 'stroke_guide.dart';
+import '../../domain/entities/japanese_script.dart';
+import '../bloc/strokes_cubit.dart';
+import 'character_painter.dart';
 
-/// Animates [strokes] (normalized 0..1 polylines) one after another over a
-/// faint model of the whole character, numbering each stroke at its start
-/// point, to demonstrate stroke order/direction.
-/// Auto-plays on build and on the replay button.
+/// A character with numbered strokes that can be played at once or one by one.
 class StrokeOrderView extends StatefulWidget {
-  const StrokeOrderView({super.key, required this.strokes});
+  const StrokeOrderView({
+    super.key,
+    required this.symbol,
+    required this.strokes,
+    this.compact = false,
+  });
 
-  final List<List<Offset>> strokes;
+  final String symbol;
+  final List<Stroke> strokes;
+
+  /// Smaller, with only the play button.
+  final bool compact;
 
   @override
   State<StrokeOrderView> createState() => _StrokeOrderViewState();
@@ -21,16 +30,16 @@ class StrokeOrderView extends StatefulWidget {
 
 class _StrokeOrderViewState extends State<StrokeOrderView>
     with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
+  late final _strokes = strokeOffsets(widget.strokes);
 
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: Duration(milliseconds: 700 * widget.strokes.length),
-    )..forward();
-  }
+  /// Counts the strokes shown.
+  late final _controller = AnimationController(
+    vsync: this,
+    upperBound: _strokes.length.toDouble(),
+    value: _strokes.length.toDouble(),
+  );
+  bool _slow = false;
+  bool _playing = false;
 
   @override
   void dispose() {
@@ -38,198 +47,149 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
     super.dispose();
   }
 
-  void _replay() => _controller.forward(from: 0);
+  Future<void> _run(double from, double to) async {
+    _controller.value = from;
+    setState(() => _playing = true);
+    try {
+      await _controller
+          .animateTo(
+            to,
+            duration: Duration(milliseconds: _slow ? 1400 : 700) * (to - from),
+          )
+          .orCancel;
+    } on TickerCanceled {
+      return;
+    }
+    if (mounted) setState(() => _playing = false);
+  }
+
+  void _play() {
+    if (!_playing) {
+      _run(0, _controller.upperBound);
+      return;
+    }
+    _controller.stop();
+    setState(() => _playing = false);
+  }
+
+  void _step() {
+    final shown = _controller.value.floorToDouble();
+    final from = shown >= _controller.upperBound ? 0.0 : shown;
+    _run(from, from + 1);
+  }
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context);
-    // Leaves room for the text and button below on a phone held sideways.
-    final side = min(360.0, MediaQuery.sizeOf(context).height * 0.5);
+    final scheme = Theme.of(context).colorScheme;
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: side),
-          child: AspectRatio(
-            aspectRatio: 1,
-            child: Card(
-              clipBehavior: Clip.antiAlias,
-              color: theme.colorScheme.surfaceContainerHighest,
-              child: AnimatedBuilder(
-                animation: _controller,
-                builder: (context, _) => CustomPaint(
-                  painter: _StrokeOrderPainter(
-                    strokes: widget.strokes,
-                    progress: _controller.value,
-                    guideColor: theme.colorScheme.onSurface.withValues(
-                      alpha: 0.10,
-                    ),
-                    inkColor: theme.colorScheme.onPrimaryContainer,
-                    numberColor: theme.colorScheme.error,
-                  ),
-                  size: Size.infinite,
-                ),
+          constraints: BoxConstraints(maxWidth: widget.compact ? 160 : 320),
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (_, _) => CharacterBox(
+              label: l10n.jaGlyphLabel(widget.symbol, _strokes.length),
+              painter: CharacterPainter(
+                scheme: scheme,
+                ghost: _strokes,
+                numbered: true,
+                ink: _strokes,
+                shown: _controller.value,
               ),
             ),
           ),
         ),
         const SizedBox(height: 12),
-        Text(
-          l10n.writingStrokeCount(widget.strokes.length),
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            OutlinedButton.icon(
+              onPressed: _play,
+              icon: Icon(_playing ? AppIcons.pause : AppIcons.play, size: 18),
+              label: Text(_playing ? l10n.jaPause : l10n.jaPlay),
+            ),
+            if (!widget.compact) ...[
+              OutlinedButton.icon(
+                onPressed: _step,
+                icon: const Icon(AppIcons.stepForward, size: 18),
+                label: Text(l10n.jaStep),
+              ),
+              FilterChip(
+                label: Text(l10n.jaSlow),
+                selected: _slow,
+                onSelected: (on) => setState(() => _slow = on),
+              ),
+            ],
+          ],
         ),
-        TextButton.icon(
-          onPressed: _replay,
-          icon: const Icon(AppIcons.replay),
-          label: Text(l10n.writingReplay),
+        const SizedBox(height: 4),
+        Text(
+          l10n.writingStrokeCount(_strokes.length),
+          style: TextStyle(color: scheme.onSurfaceVariant),
         ),
       ],
     );
   }
 }
 
-class _StrokeOrderPainter extends CustomPainter {
-  _StrokeOrderPainter({
-    required this.strokes,
-    required this.progress,
-    required this.guideColor,
-    required this.inkColor,
-    required this.numberColor,
+/// A large character with its strokes, or in the font while there are none.
+class CharacterGlyph extends StatelessWidget {
+  const CharacterGlyph(this.symbol, {super.key, this.compact = false});
+
+  final String symbol;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) => BlocProvider(
+    key: ValueKey(symbol),
+    create: (_) => StrokesCubit(getIt())..load([symbol]),
+    child: BlocBuilder<StrokesCubit, StrokesState>(
+      builder: (_, state) => switch (state.strokes?[symbol]) {
+        final found? => StrokeOrderView(
+          symbol: symbol,
+          strokes: found.model,
+          compact: compact,
+        ),
+        null => ScriptText(symbol, size: compact ? 72 : 112),
+      },
+    ),
+  );
+}
+
+/// Characters in the Japanese font, whatever the language of the app.
+class ScriptText extends StatelessWidget {
+  const ScriptText(
+    this.text, {
+    super.key,
+    required this.size,
+    this.color,
+    this.weight,
   });
 
-  final List<List<Offset>> strokes;
-  final double progress; // 0..1 across all strokes
-  final Color guideColor;
-  final Color inkColor;
-  final Color numberColor;
+  ScriptText.sample(JapaneseScript script, {super.key, this.color})
+    : text = script.sample,
+      size = 24,
+      weight = FontWeight.w700;
+
+  final String text;
+  final double size;
+  final Color? color;
+  final FontWeight? weight;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    paintStrokeGuide(canvas, size, strokes, guideColor);
-
-    final inkPaint = Paint()
-      ..color = inkColor
-      ..strokeWidth = size.width * 0.03
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-
-    final scaled = progress * strokes.length;
-    Offset toPx(Offset n) => Offset(n.dx * size.width, n.dy * size.height);
-
-    final numbers = <Offset>[];
-    for (var i = 0; i < strokes.length; i++) {
-      final points = strokes[i].map(toPx).toList();
-      final reveal = (scaled - i).clamp(0.0, 1.0);
-      if (reveal <= 0) break;
-      _drawPartialPolyline(canvas, points, reveal, inkPaint);
-      numbers.add(_numberCenter(points, size, numbers));
-    }
-    for (final (i, center) in numbers.indexed) {
-      _drawNumber(canvas, center, i + 1);
-    }
-  }
-
-  /// A spot just before the start of a stroke, clear of earlier numbers and,
-  /// where possible, of every stroke. Turns around the start to find it.
-  Offset _numberCenter(List<Offset> points, Size size, List<Offset> taken) {
-    const gap = 18.0;
-    final start = points.first;
-    final ahead = points.firstWhere(
-      (p) => (p - start).distance > size.width * 0.06,
-      orElse: () => points.last,
-    );
-    final back = (start - ahead).direction;
-    Offset at(double turn) => start + Offset.fromDirection(back + turn, gap);
-    bool isFree(Offset p) =>
-        p.dx > 8 &&
-        p.dy > 8 &&
-        p.dx < size.width - 8 &&
-        p.dy < size.height - 8 &&
-        taken.every((t) => (t - p).distance > gap);
-    final free = [
-      for (final turn in const [0, 45, -45, 90, -90, 135, -135])
-        at(turn * pi / 180),
-    ].where(isFree).toList();
-    if (free.isEmpty) return at(0);
-    return free.firstWhere(
-      (p) => _strokeDistance(p, size) > 12,
-      orElse: () => free.first,
-    );
-  }
-
-  /// Distance from [p] to the nearest stroke of the character.
-  double _strokeDistance(Offset p, Size size) {
-    var nearest = double.infinity;
-    for (final stroke in strokes) {
-      for (var i = 1; i < stroke.length; i++) {
-        final a = stroke[i - 1].scale(size.width, size.height);
-        final ab = stroke[i].scale(size.width, size.height) - a;
-        final ap = p - a;
-        final t = ab.distanceSquared == 0
-            ? 0.0
-            : ((ap.dx * ab.dx + ap.dy * ab.dy) / ab.distanceSquared).clamp(
-                0.0,
-                1.0,
-              );
-        nearest = min(nearest, (ap - ab * t).distance);
-      }
-    }
-    return nearest;
-  }
-
-  void _drawPartialPolyline(
-    Canvas canvas,
-    List<Offset> points,
-    double fraction,
-    Paint paint,
-  ) {
-    if (points.length < 2) {
-      canvas.drawCircle(points.first, paint.strokeWidth / 2, paint);
-      return;
-    }
-    // Total length, then draw up to fraction * total.
-    var total = 0.0;
-    for (var i = 1; i < points.length; i++) {
-      total += (points[i] - points[i - 1]).distance;
-    }
-    final target = total * fraction;
-    final path = Path()..moveTo(points.first.dx, points.first.dy);
-    var covered = 0.0;
-    for (var i = 1; i < points.length; i++) {
-      final seg = (points[i] - points[i - 1]).distance;
-      if (covered + seg <= target) {
-        path.lineTo(points[i].dx, points[i].dy);
-        covered += seg;
-      } else {
-        final remain = (target - covered) / seg;
-        final p = Offset.lerp(points[i - 1], points[i], remain)!;
-        path.lineTo(p.dx, p.dy);
-        break;
-      }
-    }
-    canvas.drawPath(path, paint);
-  }
-
-  void _drawNumber(Canvas canvas, Offset center, int number) {
-    final tp = TextPainter(
-      text: TextSpan(
-        text: '$number',
-        style: TextStyle(
-          color: numberColor,
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
-  }
-
-  @override
-  bool shouldRepaint(_StrokeOrderPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.strokes != strokes;
+  Widget build(BuildContext context) => Text(
+    text,
+    locale: const Locale('ja'),
+    textAlign: TextAlign.center,
+    style: TextStyle(
+      fontSize: size,
+      height: 1.25,
+      color: color,
+      fontWeight: weight,
+    ),
+  );
 }
