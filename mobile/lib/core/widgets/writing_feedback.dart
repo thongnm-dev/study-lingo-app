@@ -33,9 +33,11 @@ class WritingFeedback extends StatelessWidget {
                 size: 20,
               ),
               const SizedBox(width: 8),
-              Text(
-                result.accepted ? l10n.writingAccepted : l10n.writingTryAgain,
-                style: theme.textTheme.titleMedium?.copyWith(color: color),
+              Flexible(
+                child: Text(
+                  result.accepted ? l10n.writingAccepted : l10n.writingTryAgain,
+                  style: theme.textTheme.titleMedium?.copyWith(color: color),
+                ),
               ),
             ],
           ),

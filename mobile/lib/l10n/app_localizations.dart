@@ -247,7 +247,7 @@ abstract class AppLocalizations {
   /// Tile that opens the privacy-policy page
   ///
   /// In vi, this message translates to:
-  /// **'Chính sách bảo mật'**
+  /// **'Chính sách quyền riêng tư'**
   String get settingsPrivacyPolicy;
 
   /// Tile that opens the terms-of-service page
@@ -490,11 +490,11 @@ abstract class AppLocalizations {
   /// **'Tôi đủ 16 tuổi'**
   String get registerAgeConfirm;
 
-  /// No description provided for @registerAcceptTerms.
+  /// Consent at sign-up. Both names are links to their page.
   ///
   /// In vi, this message translates to:
-  /// **'Tôi đồng ý Điều khoản và Chính sách quyền riêng tư'**
-  String get registerAcceptTerms;
+  /// **'Tôi đồng ý {terms} và {privacy}'**
+  String registerAcceptTerms(String terms, String privacy);
 
   /// No description provided for @verifyEmailTitle.
   ///
@@ -1327,7 +1327,7 @@ abstract class AppLocalizations {
   /// Dates of a device
   ///
   /// In vi, this message translates to:
-  /// **'Đăng nhập ngày {created}, dùng gần nhất ngày {seen}'**
+  /// **'Đăng nhập {created}\nDùng gần nhất {seen}'**
   String deviceDates(String created, String seen);
 
   /// Saves the new password
@@ -1335,6 +1335,300 @@ abstract class AppLocalizations {
   /// In vi, this message translates to:
   /// **'Đổi mật khẩu'**
   String get passwordSave;
+
+  /// Read aloud while a page loads
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang tải'**
+  String get loading;
+
+  /// Number of strokes of a character
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} nét'**
+  String writingStrokeCount(int count);
+
+  /// Replays the stroke order
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem lại'**
+  String get writingReplay;
+
+  /// Shown instead of the check button for a character without stroke data
+  ///
+  /// In vi, this message translates to:
+  /// **'Chữ này chưa có chấm nét, bạn tô theo mẫu nhé.'**
+  String get writingNotChecked;
+
+  /// Terms and privacy pages before their text is approved
+  ///
+  /// In vi, this message translates to:
+  /// **'Nội dung đang được soạn và sẽ hiện ở đây trước khi LangLoop mở cho người dùng.'**
+  String get legalPending;
+
+  /// Email field
+  ///
+  /// In vi, this message translates to:
+  /// **'Email'**
+  String get fieldEmail;
+
+  /// Example address in the email field
+  ///
+  /// In vi, this message translates to:
+  /// **'vidu@email.com'**
+  String get fieldEmailHint;
+
+  /// Email field error
+  ///
+  /// In vi, this message translates to:
+  /// **'Email chưa đúng, ví dụ: ten@email.com'**
+  String get fieldEmailInvalid;
+
+  /// Password field
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu'**
+  String get fieldPassword;
+
+  /// Password field hint when signing in
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mật khẩu'**
+  String get fieldPasswordHint;
+
+  /// Password field hint and error when choosing a password
+  ///
+  /// In vi, this message translates to:
+  /// **'Ít nhất 8 ký tự'**
+  String get fieldPasswordRule;
+
+  /// Second password field
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận mật khẩu'**
+  String get fieldPasswordConfirm;
+
+  /// Second password field hint
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập lại mật khẩu'**
+  String get fieldPasswordConfirmHint;
+
+  /// Second password field error
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu không khớp'**
+  String get fieldPasswordMismatch;
+
+  /// 6-digit code field
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã xác nhận'**
+  String get fieldCode;
+
+  /// Signs in or opens the sign-in page
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng nhập'**
+  String get authSignIn;
+
+  /// Opens the sign-up page
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng ký'**
+  String get authSignUp;
+
+  /// Submits the sign-up form
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo tài khoản'**
+  String get authCreateAccount;
+
+  /// Before the sign-up link
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có tài khoản?'**
+  String get authNoAccount;
+
+  /// Before the sign-in link
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã có tài khoản?'**
+  String get authHaveAccount;
+
+  /// Error without a message from the server
+  ///
+  /// In vi, this message translates to:
+  /// **'Có lỗi xảy ra, bạn thử lại nhé.'**
+  String get authFailed;
+
+  /// Opens password recovery and heads its first step
+  ///
+  /// In vi, this message translates to:
+  /// **'Quên mật khẩu?'**
+  String get forgotLink;
+
+  /// Password recovery page title
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục mật khẩu'**
+  String get forgotTitle;
+
+  /// Password recovery, step 1
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập email của bạn. Chúng tôi sẽ gửi một mã gồm 6 chữ số để xác minh đó là bạn.'**
+  String get forgotRequestBody;
+
+  /// Password recovery, step 1 button
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi mã xác nhận'**
+  String get forgotSend;
+
+  /// Password recovery, step 2 heading
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mã xác nhận'**
+  String get forgotCodeTitle;
+
+  /// Password recovery, step 2
+  ///
+  /// In vi, this message translates to:
+  /// **'Nếu {email} có tài khoản, bạn sẽ nhận được thư chứa mã gồm 6 chữ số.'**
+  String forgotCodeBody(String email);
+
+  /// Password recovery, step 2 button
+  ///
+  /// In vi, this message translates to:
+  /// **'Xác nhận'**
+  String get forgotConfirm;
+
+  /// Password recovery, step 3 heading and button
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt lại mật khẩu'**
+  String get forgotResetTitle;
+
+  /// Password recovery, step 3
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo mật khẩu mới cho tài khoản của bạn.'**
+  String get forgotResetBody;
+
+  /// Password recovery, new password field
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu mới'**
+  String get forgotNewPassword;
+
+  /// Password recovery, done
+  ///
+  /// In vi, this message translates to:
+  /// **'Đổi mật khẩu thành công!'**
+  String get forgotDoneTitle;
+
+  /// Password recovery, done
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu của bạn đã được cập nhật. Hãy đăng nhập bằng mật khẩu mới.'**
+  String get forgotDoneBody;
+
+  /// Leaves password recovery
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại đăng nhập'**
+  String get forgotBackToSignIn;
+
+  /// Name field, shown until the user has a name
+  ///
+  /// In vi, this message translates to:
+  /// **'Mình gọi bạn là gì? (có thể bỏ qua)'**
+  String get goalName;
+
+  /// Overview greeting before the user has given a name
+  ///
+  /// In vi, this message translates to:
+  /// **'Chào bạn! Hôm nay mình học {minutes} phút nhé.'**
+  String overviewGreetingNoName(int minutes);
+
+  /// Kanji list title
+  ///
+  /// In vi, this message translates to:
+  /// **'Học Hán tự'**
+  String get kanjiTitle;
+
+  /// Title of one kanji
+  ///
+  /// In vi, this message translates to:
+  /// **'Hán tự · {glyph}'**
+  String kanjiDetailTitle(String glyph);
+
+  /// Kanji list error
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tải được Hán tự.'**
+  String get kanjiLoadError;
+
+  /// Reading label
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm Hán Việt'**
+  String get kanjiHanViet;
+
+  /// Reading label
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm On (音読み)'**
+  String get kanjiOnyomi;
+
+  /// Reading label
+  ///
+  /// In vi, this message translates to:
+  /// **'Âm Kun (訓読み)'**
+  String get kanjiKunyomi;
+
+  /// Heading of the example word
+  ///
+  /// In vi, this message translates to:
+  /// **'Ví dụ'**
+  String get kanjiExample;
+
+  /// Opens the writing practice
+  ///
+  /// In vi, this message translates to:
+  /// **'Luyện viết chữ này'**
+  String get kanjiPractice;
+
+  /// Broken link
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy trang này'**
+  String get notFoundTitle;
+
+  /// Broken link
+  ///
+  /// In vi, this message translates to:
+  /// **'Trang có thể đã đổi chỗ hoặc liên kết bị sai.'**
+  String get notFoundBody;
+
+  /// Leaves the broken link page
+  ///
+  /// In vi, this message translates to:
+  /// **'Về Tổng quan'**
+  String get notFoundAction;
+
+  /// Confirms signing out another device
+  ///
+  /// In vi, this message translates to:
+  /// **'Đăng xuất thiết bị này?'**
+  String get deviceSignOutTitle;
+
+  /// Confirms signing out another device
+  ///
+  /// In vi, this message translates to:
+  /// **'{device} sẽ phải đăng nhập lại để học tiếp.'**
+  String deviceSignOutBody(String device);
 }
 
 class _AppLocalizationsDelegate

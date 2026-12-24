@@ -35,7 +35,10 @@ void main() {
 
   testWidgets('the overview sums the goals and opens a center', (tester) async {
     await start(tester);
-    expect(find.text('Chào an! Hôm nay mình học 30 phút nhé.'), findsOneWidget);
+    expect(
+      find.text('Chào bạn! Hôm nay mình học 30 phút nhé.'),
+      findsOneWidget,
+    );
     expect(find.text('Thêm ngôn ngữ'), findsOneWidget);
 
     await tester.tap(find.text('Vào học').first);
@@ -149,6 +152,8 @@ void main() {
     expect(find.text('Không kết nối được máy chủ.'), findsOneWidget);
 
     fakeAccount.offline = false;
+    await tester.ensureVisible(find.text('Lưu mục tiêu'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Lưu mục tiêu'));
     await tester.pumpAndSettle();
     expect(find.byType(CenterHomePage), findsOneWidget);

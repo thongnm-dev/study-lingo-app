@@ -241,8 +241,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerAgeConfirm => 'I am at least 16 years old';
 
   @override
-  String get registerAcceptTerms =>
-      'I agree to the Terms and the Privacy Policy';
+  String registerAcceptTerms(String terms, String privacy) {
+    return 'I agree to the $terms and the $privacy';
+  }
 
   @override
   String get verifyEmailTitle => 'Verify your email';
@@ -707,9 +708,177 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deviceDates(String created, String seen) {
-    return 'Signed in $created, last used $seen';
+    return 'Signed in $created\nLast used $seen';
   }
 
   @override
   String get passwordSave => 'Change password';
+
+  @override
+  String get loading => 'Loading';
+
+  @override
+  String writingStrokeCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count strokes',
+      one: '1 stroke',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get writingReplay => 'Watch again';
+
+  @override
+  String get writingNotChecked =>
+      'This character can\'t be checked yet, so just trace the model.';
+
+  @override
+  String get legalPending =>
+      'This text is being written and will appear here before LangLoop opens to users.';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldEmailHint => 'name@email.com';
+
+  @override
+  String get fieldEmailInvalid =>
+      'Check the address, for example name@email.com';
+
+  @override
+  String get fieldPassword => 'Password';
+
+  @override
+  String get fieldPasswordHint => 'Enter your password';
+
+  @override
+  String get fieldPasswordRule => 'At least 8 characters';
+
+  @override
+  String get fieldPasswordConfirm => 'Confirm password';
+
+  @override
+  String get fieldPasswordConfirmHint => 'Enter the password again';
+
+  @override
+  String get fieldPasswordMismatch => 'The passwords don\'t match';
+
+  @override
+  String get fieldCode => 'Verification code';
+
+  @override
+  String get authSignIn => 'Sign in';
+
+  @override
+  String get authSignUp => 'Sign up';
+
+  @override
+  String get authCreateAccount => 'Create account';
+
+  @override
+  String get authNoAccount => 'No account yet?';
+
+  @override
+  String get authHaveAccount => 'Already have an account?';
+
+  @override
+  String get authFailed => 'Something went wrong, please try again.';
+
+  @override
+  String get forgotLink => 'Forgot your password?';
+
+  @override
+  String get forgotTitle => 'Recover password';
+
+  @override
+  String get forgotRequestBody =>
+      'Enter your email. We\'ll send a 6-digit code to check it\'s you.';
+
+  @override
+  String get forgotSend => 'Send code';
+
+  @override
+  String get forgotCodeTitle => 'Enter the code';
+
+  @override
+  String forgotCodeBody(String email) {
+    return 'If $email has an account, you\'ll get an email with a 6-digit code.';
+  }
+
+  @override
+  String get forgotConfirm => 'Confirm';
+
+  @override
+  String get forgotResetTitle => 'Set a new password';
+
+  @override
+  String get forgotResetBody => 'Choose a new password for your account.';
+
+  @override
+  String get forgotNewPassword => 'New password';
+
+  @override
+  String get forgotDoneTitle => 'Password changed!';
+
+  @override
+  String get forgotDoneBody =>
+      'Your password was updated. Sign in with the new one.';
+
+  @override
+  String get forgotBackToSignIn => 'Back to sign in';
+
+  @override
+  String get goalName => 'What should we call you? (optional)';
+
+  @override
+  String overviewGreetingNoName(int minutes) {
+    return 'Hi there! Let\'s study $minutes minutes today.';
+  }
+
+  @override
+  String get kanjiTitle => 'Kanji';
+
+  @override
+  String kanjiDetailTitle(String glyph) {
+    return 'Kanji · $glyph';
+  }
+
+  @override
+  String get kanjiLoadError => 'Couldn\'t load the kanji.';
+
+  @override
+  String get kanjiHanViet => 'Sino-Vietnamese';
+
+  @override
+  String get kanjiOnyomi => 'On reading (音読み)';
+
+  @override
+  String get kanjiKunyomi => 'Kun reading (訓読み)';
+
+  @override
+  String get kanjiExample => 'Example';
+
+  @override
+  String get kanjiPractice => 'Practise writing it';
+
+  @override
+  String get notFoundTitle => 'Page not found';
+
+  @override
+  String get notFoundBody => 'The page may have moved or the link is wrong.';
+
+  @override
+  String get notFoundAction => 'Go to the overview';
+
+  @override
+  String get deviceSignOutTitle => 'Sign out this device?';
+
+  @override
+  String deviceSignOutBody(String device) {
+    return '$device will have to sign in again to keep learning.';
+  }
 }

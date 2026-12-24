@@ -99,7 +99,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsSectionOther => 'Khác';
 
   @override
-  String get settingsPrivacyPolicy => 'Chính sách bảo mật';
+  String get settingsPrivacyPolicy => 'Chính sách quyền riêng tư';
 
   @override
   String get settingsTermsOfService => 'Điều khoản dịch vụ';
@@ -241,8 +241,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get registerAgeConfirm => 'Tôi đủ 16 tuổi';
 
   @override
-  String get registerAcceptTerms =>
-      'Tôi đồng ý Điều khoản và Chính sách quyền riêng tư';
+  String registerAcceptTerms(String terms, String privacy) {
+    return 'Tôi đồng ý $terms và $privacy';
+  }
 
   @override
   String get verifyEmailTitle => 'Xác minh email';
@@ -704,9 +705,170 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String deviceDates(String created, String seen) {
-    return 'Đăng nhập ngày $created, dùng gần nhất ngày $seen';
+    return 'Đăng nhập $created\nDùng gần nhất $seen';
   }
 
   @override
   String get passwordSave => 'Đổi mật khẩu';
+
+  @override
+  String get loading => 'Đang tải';
+
+  @override
+  String writingStrokeCount(int count) {
+    return '$count nét';
+  }
+
+  @override
+  String get writingReplay => 'Xem lại';
+
+  @override
+  String get writingNotChecked =>
+      'Chữ này chưa có chấm nét, bạn tô theo mẫu nhé.';
+
+  @override
+  String get legalPending =>
+      'Nội dung đang được soạn và sẽ hiện ở đây trước khi LangLoop mở cho người dùng.';
+
+  @override
+  String get fieldEmail => 'Email';
+
+  @override
+  String get fieldEmailHint => 'vidu@email.com';
+
+  @override
+  String get fieldEmailInvalid => 'Email chưa đúng, ví dụ: ten@email.com';
+
+  @override
+  String get fieldPassword => 'Mật khẩu';
+
+  @override
+  String get fieldPasswordHint => 'Nhập mật khẩu';
+
+  @override
+  String get fieldPasswordRule => 'Ít nhất 8 ký tự';
+
+  @override
+  String get fieldPasswordConfirm => 'Xác nhận mật khẩu';
+
+  @override
+  String get fieldPasswordConfirmHint => 'Nhập lại mật khẩu';
+
+  @override
+  String get fieldPasswordMismatch => 'Mật khẩu không khớp';
+
+  @override
+  String get fieldCode => 'Mã xác nhận';
+
+  @override
+  String get authSignIn => 'Đăng nhập';
+
+  @override
+  String get authSignUp => 'Đăng ký';
+
+  @override
+  String get authCreateAccount => 'Tạo tài khoản';
+
+  @override
+  String get authNoAccount => 'Chưa có tài khoản?';
+
+  @override
+  String get authHaveAccount => 'Đã có tài khoản?';
+
+  @override
+  String get authFailed => 'Có lỗi xảy ra, bạn thử lại nhé.';
+
+  @override
+  String get forgotLink => 'Quên mật khẩu?';
+
+  @override
+  String get forgotTitle => 'Khôi phục mật khẩu';
+
+  @override
+  String get forgotRequestBody =>
+      'Nhập email của bạn. Chúng tôi sẽ gửi một mã gồm 6 chữ số để xác minh đó là bạn.';
+
+  @override
+  String get forgotSend => 'Gửi mã xác nhận';
+
+  @override
+  String get forgotCodeTitle => 'Nhập mã xác nhận';
+
+  @override
+  String forgotCodeBody(String email) {
+    return 'Nếu $email có tài khoản, bạn sẽ nhận được thư chứa mã gồm 6 chữ số.';
+  }
+
+  @override
+  String get forgotConfirm => 'Xác nhận';
+
+  @override
+  String get forgotResetTitle => 'Đặt lại mật khẩu';
+
+  @override
+  String get forgotResetBody => 'Tạo mật khẩu mới cho tài khoản của bạn.';
+
+  @override
+  String get forgotNewPassword => 'Mật khẩu mới';
+
+  @override
+  String get forgotDoneTitle => 'Đổi mật khẩu thành công!';
+
+  @override
+  String get forgotDoneBody =>
+      'Mật khẩu của bạn đã được cập nhật. Hãy đăng nhập bằng mật khẩu mới.';
+
+  @override
+  String get forgotBackToSignIn => 'Quay lại đăng nhập';
+
+  @override
+  String get goalName => 'Mình gọi bạn là gì? (có thể bỏ qua)';
+
+  @override
+  String overviewGreetingNoName(int minutes) {
+    return 'Chào bạn! Hôm nay mình học $minutes phút nhé.';
+  }
+
+  @override
+  String get kanjiTitle => 'Học Hán tự';
+
+  @override
+  String kanjiDetailTitle(String glyph) {
+    return 'Hán tự · $glyph';
+  }
+
+  @override
+  String get kanjiLoadError => 'Không tải được Hán tự.';
+
+  @override
+  String get kanjiHanViet => 'Âm Hán Việt';
+
+  @override
+  String get kanjiOnyomi => 'Âm On (音読み)';
+
+  @override
+  String get kanjiKunyomi => 'Âm Kun (訓読み)';
+
+  @override
+  String get kanjiExample => 'Ví dụ';
+
+  @override
+  String get kanjiPractice => 'Luyện viết chữ này';
+
+  @override
+  String get notFoundTitle => 'Không tìm thấy trang này';
+
+  @override
+  String get notFoundBody => 'Trang có thể đã đổi chỗ hoặc liên kết bị sai.';
+
+  @override
+  String get notFoundAction => 'Về Tổng quan';
+
+  @override
+  String get deviceSignOutTitle => 'Đăng xuất thiết bị này?';
+
+  @override
+  String deviceSignOutBody(String device) {
+    return '$device sẽ phải đăng nhập lại để học tiếp.';
+  }
 }

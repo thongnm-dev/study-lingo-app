@@ -1,18 +1,18 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 
 import '../../../../../core/constants/app_icons.dart';
+import '../../../../../l10n/app_localizations.dart';
+import 'stroke_guide.dart';
 
-/// Animates [strokes] (normalized 0..1 polylines) one after another, numbering
-/// each stroke at its start point, to demonstrate stroke order/direction.
+/// Animates [strokes] (normalized 0..1 polylines) one after another over a
+/// faint model of the whole character, numbering each stroke at its start
+/// point, to demonstrate stroke order/direction.
 /// Auto-plays on build and on the replay button.
 class StrokeOrderView extends StatefulWidget {
-  const StrokeOrderView({
-    super.key,
-    required this.glyph,
-    required this.strokes,
-  });
+  const StrokeOrderView({super.key, required this.strokes});
 
-  final String glyph;
   final List<List<Offset>> strokes;
 
   @override
@@ -43,35 +43,40 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    // Leaves room for the text and button below on a phone held sideways.
+    final side = min(360.0, MediaQuery.sizeOf(context).height * 0.5);
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        AspectRatio(
-          aspectRatio: 1,
-          child: Card(
-            clipBehavior: Clip.antiAlias,
-            color: theme.colorScheme.surfaceContainerHighest,
-            child: AnimatedBuilder(
-              animation: _controller,
-              builder: (context, _) => CustomPaint(
-                painter: _StrokeOrderPainter(
-                  glyph: widget.glyph,
-                  strokes: widget.strokes,
-                  progress: _controller.value,
-                  guideColor: theme.colorScheme.onSurface.withValues(
-                    alpha: 0.10,
+        ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: side),
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: Card(
+              clipBehavior: Clip.antiAlias,
+              color: theme.colorScheme.surfaceContainerHighest,
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, _) => CustomPaint(
+                  painter: _StrokeOrderPainter(
+                    strokes: widget.strokes,
+                    progress: _controller.value,
+                    guideColor: theme.colorScheme.onSurface.withValues(
+                      alpha: 0.10,
+                    ),
+                    inkColor: theme.colorScheme.onPrimaryContainer,
+                    numberColor: theme.colorScheme.error,
                   ),
-                  inkColor: theme.colorScheme.onPrimaryContainer,
-                  numberColor: theme.colorScheme.error,
+                  size: Size.infinite,
                 ),
-                size: Size.infinite,
               ),
             ),
           ),
         ),
         const SizedBox(height: 12),
         Text(
-          '${widget.strokes.length} nét',
+          l10n.writingStrokeCount(widget.strokes.length),
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),
@@ -79,7 +84,7 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
         TextButton.icon(
           onPressed: _replay,
           icon: const Icon(AppIcons.replay),
-          label: const Text('Xem lại'),
+          label: Text(l10n.writingReplay),
         ),
       ],
     );
@@ -88,7 +93,6 @@ class _StrokeOrderViewState extends State<StrokeOrderView>
 
 class _StrokeOrderPainter extends CustomPainter {
   _StrokeOrderPainter({
-    required this.glyph,
     required this.strokes,
     required this.progress,
     required this.guideColor,
@@ -96,7 +100,6 @@ class _StrokeOrderPainter extends CustomPainter {
     required this.numberColor,
   });
 
-  final String glyph;
   final List<List<Offset>> strokes;
   final double progress; // 0..1 across all strokes
   final Color guideColor;
@@ -105,22 +108,11 @@ class _StrokeOrderPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Faint full glyph as a backdrop.
-    final tp = TextPainter(
-      text: TextSpan(
-        text: glyph,
-        style: TextStyle(fontSize: size.height * 0.7, color: guideColor),
-      ),
-      textDirection: TextDirection.ltr,
-    )..layout();
-    tp.paint(
-      canvas,
-      Offset((size.width - tp.width) / 2, (size.height - tp.height) / 2),
-    );
+    paintStrokeGuide(canvas, size, strokes, guideColor);
 
     final inkPaint = Paint()
       ..color = inkColor
-      ..strokeWidth = 9
+      ..strokeWidth = size.width * 0.03
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
@@ -128,14 +120,65 @@ class _StrokeOrderPainter extends CustomPainter {
     final scaled = progress * strokes.length;
     Offset toPx(Offset n) => Offset(n.dx * size.width, n.dy * size.height);
 
+    final numbers = <Offset>[];
     for (var i = 0; i < strokes.length; i++) {
       final points = strokes[i].map(toPx).toList();
       final reveal = (scaled - i).clamp(0.0, 1.0);
       if (reveal <= 0) break;
       _drawPartialPolyline(canvas, points, reveal, inkPaint);
-      // Number badge at the stroke's start, once the stroke has begun.
-      _drawNumber(canvas, points.first, i + 1);
+      numbers.add(_numberCenter(points, size, numbers));
     }
+    for (final (i, center) in numbers.indexed) {
+      _drawNumber(canvas, center, i + 1);
+    }
+  }
+
+  /// A spot just before the start of a stroke, clear of earlier numbers and,
+  /// where possible, of every stroke. Turns around the start to find it.
+  Offset _numberCenter(List<Offset> points, Size size, List<Offset> taken) {
+    const gap = 18.0;
+    final start = points.first;
+    final ahead = points.firstWhere(
+      (p) => (p - start).distance > size.width * 0.06,
+      orElse: () => points.last,
+    );
+    final back = (start - ahead).direction;
+    Offset at(double turn) => start + Offset.fromDirection(back + turn, gap);
+    bool isFree(Offset p) =>
+        p.dx > 8 &&
+        p.dy > 8 &&
+        p.dx < size.width - 8 &&
+        p.dy < size.height - 8 &&
+        taken.every((t) => (t - p).distance > gap);
+    final free = [
+      for (final turn in const [0, 45, -45, 90, -90, 135, -135])
+        at(turn * pi / 180),
+    ].where(isFree).toList();
+    if (free.isEmpty) return at(0);
+    return free.firstWhere(
+      (p) => _strokeDistance(p, size) > 12,
+      orElse: () => free.first,
+    );
+  }
+
+  /// Distance from [p] to the nearest stroke of the character.
+  double _strokeDistance(Offset p, Size size) {
+    var nearest = double.infinity;
+    for (final stroke in strokes) {
+      for (var i = 1; i < stroke.length; i++) {
+        final a = stroke[i - 1].scale(size.width, size.height);
+        final ab = stroke[i].scale(size.width, size.height) - a;
+        final ap = p - a;
+        final t = ab.distanceSquared == 0
+            ? 0.0
+            : ((ap.dx * ab.dx + ap.dy * ab.dy) / ab.distanceSquared).clamp(
+                0.0,
+                1.0,
+              );
+        nearest = min(nearest, (ap - ab * t).distance);
+      }
+    }
+    return nearest;
   }
 
   void _drawPartialPolyline(
@@ -171,7 +214,7 @@ class _StrokeOrderPainter extends CustomPainter {
     canvas.drawPath(path, paint);
   }
 
-  void _drawNumber(Canvas canvas, Offset at, int number) {
+  void _drawNumber(Canvas canvas, Offset center, int number) {
     final tp = TextPainter(
       text: TextSpan(
         text: '$number',
@@ -183,10 +226,10 @@ class _StrokeOrderPainter extends CustomPainter {
       ),
       textDirection: TextDirection.ltr,
     )..layout();
-    tp.paint(canvas, at - Offset(tp.width / 2 + 8, tp.height / 2 + 8));
+    tp.paint(canvas, center - Offset(tp.width / 2, tp.height / 2));
   }
 
   @override
   bool shouldRepaint(_StrokeOrderPainter oldDelegate) =>
-      oldDelegate.progress != progress || oldDelegate.glyph != glyph;
+      oldDelegate.progress != progress || oldDelegate.strokes != strokes;
 }

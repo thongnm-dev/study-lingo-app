@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/main_shell.dart';
 import '../../core/session/current_user.dart';
 import '../../core/widgets/brand_theme.dart';
+import '../../core/widgets/not_found_page.dart';
 import '../../features/account/presentation/bloc/account_cubit.dart';
 import '../../features/account/presentation/pages/choose_language_page.dart';
 import '../../features/account/presentation/pages/goal_page.dart';
@@ -48,18 +49,11 @@ import '../../features/quiz/presentation/pages/quiz_page.dart';
 import '../../features/rewards/presentation/pages/rewards_page.dart';
 import '../../features/reminders/presentation/pages/reminders_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
-import '../../features/settings/presentation/pages/settings_placeholder_page.dart';
+import '../../features/settings/presentation/pages/legal_page.dart';
 import '../../features/study/domain/entities/study_topic.dart';
 import '../../features/study/presentation/pages/study_lessons_page.dart';
 import '../di/service_locator.dart';
 import 'route_names.dart';
-
-/// Type-safe payload for the SettingsPlaceholderPage route's `extra`.
-class SettingsPlaceholderArgs {
-  const SettingsPlaceholderArgs({required this.title, required this.icon});
-  final String title;
-  final IconData icon;
-}
 
 /// Type-safe payload for the CharacterTracingPage route's `extra`. Either
 /// [script] or [characters] must be non-null (the page asserts that).
@@ -121,6 +115,11 @@ class QuizPageArgs {
   final String? languageCode;
 }
 
+/// A page's payload is lost when its address is opened directly or the browser
+/// reloads it. Leads to [fallback] then, where the user can pick again.
+GoRouterRedirect _needs<T>(String fallback) =>
+    (_, state) => state.extra is T ? null : fallback;
+
 /// Navigation of one language center. It opens only for a language the user
 /// studies; any other leads to the language choice.
 ShellRoute _center(CenterMenu menu) => ShellRoute(
@@ -170,9 +169,14 @@ final GoRouter appRouter = GoRouter(
         state.matchedLocation == RouteNames.auth ||
         state.matchedLocation == RouteNames.register ||
         state.matchedLocation == RouteNames.forgotPassword;
-    if (!isSignedIn && !goingToAuth) return RouteNames.welcome;
+    final isOpen =
+        goingToAuth ||
+        state.matchedLocation == RouteNames.terms ||
+        state.matchedLocation == RouteNames.privacy;
+    if (!isSignedIn && !isOpen) return RouteNames.welcome;
     return null;
   },
+  errorBuilder: (_, _) => const NotFoundPage(),
   routes: [
     GoRoute(path: RouteNames.welcome, builder: (_, _) => const WelcomePage()),
     GoRoute(path: RouteNames.auth, builder: (_, _) => const LoginPage()),
@@ -231,6 +235,7 @@ final GoRouter appRouter = GoRouter(
     GoRoute(path: RouteNames.security, builder: (_, _) => const SecurityPage()),
     GoRoute(
       path: RouteNames.englishTopics,
+      redirect: _needs<EnglishTopicsPageArgs>(RouteNames.overview),
       builder: (_, state) {
         final args = state.extra! as EnglishTopicsPageArgs;
         return BrandTheme(
@@ -241,6 +246,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.englishLessons,
+      redirect: _needs<EnglishLessonsPageArgs>(RouteNames.overview),
       builder: (_, state) {
         final args = state.extra! as EnglishLessonsPageArgs;
         return BrandTheme(
@@ -251,6 +257,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.japaneseTopics,
+      redirect: _needs<JapaneseTopicsPageArgs>(RouteNames.overview),
       builder: (_, state) {
         final args = state.extra! as JapaneseTopicsPageArgs;
         return BrandTheme(
@@ -261,6 +268,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.japaneseLessons,
+      redirect: _needs<JapaneseLessonsPageArgs>(RouteNames.overview),
       builder: (_, state) {
         final args = state.extra! as JapaneseLessonsPageArgs;
         return BrandTheme(
@@ -271,6 +279,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.studyLessons,
+      redirect: _needs<StudyLessonsPageArgs>(RouteNames.overview),
       builder: (_, state) {
         final args = state.extra! as StudyLessonsPageArgs;
         return BrandTheme(
@@ -281,6 +290,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.learningPath,
+      redirect: _needs<LearningPathPageArgs>(RouteNames.overview),
       builder: (_, state) {
         final args = state.extra! as LearningPathPageArgs;
         return BlocProvider(
@@ -294,6 +304,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.quiz,
+      redirect: _needs<QuizPageArgs>(RouteNames.overview),
       builder: (_, state) {
         final args = state.extra! as QuizPageArgs;
         return BlocProvider(
@@ -311,13 +322,8 @@ final GoRouter appRouter = GoRouter(
       builder: (_, _) => const EditProfilePage(),
     ),
     GoRoute(path: RouteNames.settings, builder: (_, _) => const SettingsPage()),
-    GoRoute(
-      path: RouteNames.settingsPlaceholder,
-      builder: (_, state) {
-        final args = state.extra! as SettingsPlaceholderArgs;
-        return SettingsPlaceholderPage(title: args.title, icon: args.icon);
-      },
-    ),
+    GoRoute(path: RouteNames.terms, builder: (_, _) => const TermsPage()),
+    GoRoute(path: RouteNames.privacy, builder: (_, _) => const PrivacyPage()),
     GoRoute(
       path: RouteNames.reminders,
       builder: (_, _) => const RemindersPage(),
@@ -329,6 +335,9 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.japaneseTracing,
+      redirect: _needs<CharacterTracingArgs>(
+        RouteNames.centerSection('ja', 'writing'),
+      ),
       builder: (_, state) {
         final args = state.extra! as CharacterTracingArgs;
         return BrandTheme(
@@ -348,6 +357,7 @@ final GoRouter appRouter = GoRouter(
     ),
     GoRoute(
       path: RouteNames.japaneseKanjiDetail,
+      redirect: _needs<Kanji>(RouteNames.japaneseKanjiList),
       builder: (_, state) {
         final kanji = state.extra! as Kanji;
         return BrandTheme(

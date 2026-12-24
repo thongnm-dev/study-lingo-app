@@ -1,9 +1,14 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../config/di/service_locator.dart';
 import '../../../../../config/router/route_names.dart';
+import '../../../../../core/widgets/error_retry_view.dart';
+import '../../../../../core/widgets/skeleton.dart';
+import '../../../../../l10n/app_localizations.dart';
 import '../../domain/entities/kanji.dart';
 import '../bloc/kanji_list_cubit.dart';
 
@@ -25,27 +30,39 @@ class _KanjiListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    // Room for the character and three lines of text at any text size.
+    final scaler = MediaQuery.textScalerOf(context);
+    final grid = SliverGridDelegateWithMaxCrossAxisExtent(
+      maxCrossAxisExtent: max(140, scaler.scale(100)),
+      mainAxisExtent: 84 + scaler.scale(52),
+      mainAxisSpacing: 12,
+      crossAxisSpacing: 12,
+    );
+    const padding = EdgeInsets.all(16);
     return Scaffold(
-      appBar: AppBar(title: const Text('Học Hán tự')),
+      appBar: AppBar(title: Text(l10n.kanjiTitle)),
       body: BlocBuilder<KanjiListCubit, KanjiListState>(
-        builder: (context, state) {
-          switch (state.status) {
-            case KanjiListStatus.loading:
-              return const Center(child: CircularProgressIndicator());
-            case KanjiListStatus.failure:
-              return const Center(child: Text('Không tải được Hán tự.'));
-            case KanjiListStatus.success:
-              return GridView.builder(
-                padding: const EdgeInsets.all(16),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 12,
-                  crossAxisSpacing: 12,
-                ),
-                itemCount: state.kanji.length,
-                itemBuilder: (context, i) => _KanjiCard(kanji: state.kanji[i]),
-              );
-          }
+        builder: (context, state) => switch (state.status) {
+          KanjiListStatus.loading => Loading(
+            child: GridView.builder(
+              padding: padding,
+              gridDelegate: grid,
+              itemCount: 12,
+              itemBuilder: (_, _) => const SkeletonBox(),
+            ),
+          ),
+          KanjiListStatus.failure => ErrorRetryView(
+            languageCode: 'ja',
+            message: l10n.kanjiLoadError,
+            onRetry: context.read<KanjiListCubit>().load,
+          ),
+          KanjiListStatus.success => GridView.builder(
+            padding: padding,
+            gridDelegate: grid,
+            itemCount: state.kanji.length,
+            itemBuilder: (context, i) => _KanjiCard(kanji: state.kanji[i]),
+          ),
         },
       ),
     );
@@ -60,7 +77,10 @@ class _KanjiCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final language = Localizations.localeOf(context).languageCode;
+    final meaning = kanji.meaningIn(language);
     return Card(
+      margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.push(RouteNames.japaneseKanjiDetail, extra: kanji),
@@ -69,12 +89,17 @@ class _KanjiCard extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text(kanji.glyph, style: const TextStyle(fontSize: 40)),
+              Text(
+                kanji.glyph,
+                locale: const Locale('ja'),
+                textScaler: TextScaler.noScaling,
+                style: const TextStyle(fontSize: 40, height: 1.3),
+              ),
               const SizedBox(height: 4),
               Text(
-                kanji.meaning,
+                language == 'vi' ? '${kanji.hanViet}\n$meaning' : meaning,
                 textAlign: TextAlign.center,
-                maxLines: 1,
+                maxLines: 3,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.labelSmall?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,

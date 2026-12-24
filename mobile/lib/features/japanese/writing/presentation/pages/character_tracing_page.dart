@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../../config/di/service_locator.dart';
 import '../../../../../core/constants/app_icons.dart';
+import '../../../../../core/widgets/app_bottom_sheet.dart';
 import '../../../../../core/widgets/writing_check_area.dart';
+import '../../../../../core/widgets/writing_practice_layout.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../../domain/entities/japanese_script.dart';
 import '../../domain/entities/writing_character.dart';
@@ -17,8 +19,9 @@ import '../widgets/tracing_canvas.dart';
 /// Tracing practice. Either walks a whole [script] (via the repository) or a
 /// fixed [characters] list (e.g. a single kanji from its detail page). Shows the
 /// character as a faint guide; the user traces it, can view stroke order, have
-/// the drawing checked (for characters with stroke data), clears and moves on. The character list/index lives in [WritingPracticeCubit]; the
-/// drawn strokes are local UI state.
+/// the drawing checked (for characters with stroke data), clears and moves on.
+/// The character list/index lives in [WritingPracticeCubit]; the drawn strokes
+/// are local UI state.
 class CharacterTracingPage extends StatelessWidget {
   const CharacterTracingPage({
     super.key,
@@ -84,14 +87,11 @@ class _TracingViewState extends State<_TracingView> {
     setState(_strokes.clear);
   }
 
-  void _showStrokeOrder(String glyph, List<List<Offset>> strokes) {
-    showModalBottomSheet<void>(
+  void _showStrokeOrder(List<List<Offset>> strokes) {
+    AppBottomSheet.show<void>(
       context: context,
-      showDragHandle: true,
-      builder: (_) => Padding(
-        padding: const EdgeInsets.fromLTRB(24, 0, 24, 24),
-        child: StrokeOrderView(glyph: glyph, strokes: strokes),
-      ),
+      title: AppLocalizations.of(context).writingStrokeOrder,
+      builder: (_) => Center(child: StrokeOrderView(strokes: strokes)),
     );
   }
 
@@ -109,109 +109,67 @@ class _TracingViewState extends State<_TracingView> {
         builder: (context, state) {
           final character = state.current;
           if (!state.loaded || character == null) {
-            return const Center(child: CircularProgressIndicator());
+            return const WritingPracticeLoading();
           }
           final cubit = context.read<WritingPracticeCubit>();
-          final strokeOrder = strokeOrderFor(character.glyph);
-          return Column(
-            children: [
-              LinearProgressIndicator(value: state.progress),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    Text(
-                      l10n.writingProgress(state.index + 1, state.total),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      character.reading,
-                      style: theme.textTheme.headlineSmall,
-                    ),
-                    if (character.meaning != null)
-                      Text(
-                        character.meaning!,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    if (strokeOrder != null)
-                      TextButton.icon(
-                        onPressed: () =>
-                            _showStrokeOrder(character.glyph, strokeOrder),
-                        icon: const Icon(AppIcons.gesture),
-                        label: Text(l10n.writingStrokeOrder),
-                      ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Center(
-                    child: TracingCanvas(
-                      glyph: character.glyph,
-                      strokes: _strokes,
-                      onStrokeStart: _startStroke,
-                      onStrokePoint: _appendPoint,
-                    ),
+          final template = check.templates[character.glyph]
+              ?.map((s) => [for (final p in s) Offset(p.x, p.y)])
+              .toList();
+          final strokeOrder = template ?? strokeOrderFor(character.glyph);
+          return WritingPracticeLayout(
+            progress: state.progress,
+            isLast: state.isLast,
+            nextIsMain: template == null || check.result?.accepted == true,
+            onClear: _clear,
+            onNext: state.isLast ? () => context.pop() : cubit.next,
+            header: Column(
+              children: [
+                Text(
+                  l10n.writingProgress(state.index + 1, state.total),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
-              ),
-              if (check.templates.containsKey(character.glyph))
-                WritingCheckArea(
-                  state: check,
-                  onCheck: _strokes.isEmpty
-                      ? null
-                      : () => context.read<JapaneseWritingCheckCubit>().check(
-                          character.glyph,
-                          _strokes,
-                        ),
-                ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _clear,
-                          icon: const Icon(AppIcons.refresh),
-                          label: Text(l10n.writingClear),
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size.fromHeight(52),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: state.isLast
-                              ? () => context.pop()
-                              : cubit.next,
-                          icon: Icon(
-                            state.isLast
-                                ? AppIcons.check
-                                : AppIcons.arrowForward,
-                          ),
-                          label: Text(
-                            state.isLast
-                                ? l10n.writingFinish
-                                : l10n.writingNext,
-                          ),
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(52),
-                          ),
-                        ),
-                      ),
-                    ],
+                const SizedBox(height: 4),
+                Text(character.reading, style: theme.textTheme.headlineSmall),
+                if (character.meaning != null)
+                  Text(
+                    character.meaning!,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                // Keeps its place when missing, so the canvas stays put from
+                // one character to the next.
+                Visibility.maintain(
+                  visible: strokeOrder != null,
+                  child: TextButton.icon(
+                    onPressed: strokeOrder == null
+                        ? null
+                        : () => _showStrokeOrder(strokeOrder),
+                    icon: const Icon(AppIcons.gesture),
+                    label: Text(l10n.writingStrokeOrder),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
+            canvas: TracingCanvas(
+              glyph: character.glyph,
+              template: template,
+              strokes: _strokes,
+              onStrokeStart: _startStroke,
+              onStrokePoint: _appendPoint,
+            ),
+            check: WritingCheckArea(
+              state: check,
+              available: template != null,
+              onCheck: _strokes.isEmpty
+                  ? null
+                  : () => context.read<JapaneseWritingCheckCubit>().check(
+                      character.glyph,
+                      _strokes,
+                    ),
+            ),
           );
         },
       ),

@@ -12,6 +12,7 @@ import '../../../../core/widgets/error_retry_view.dart';
 import '../../../../core/widgets/mascot.dart';
 import '../../../../core/widgets/message_view.dart';
 import '../../../../core/widgets/page_body.dart';
+import '../../../../core/widgets/skeleton.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/domain/entities/enrollment.dart';
 import '../../../account/presentation/bloc/account_cubit.dart';
@@ -42,8 +43,11 @@ class OverviewPage extends StatelessWidget {
           message: errorMessage,
           onRetry: cubit.load,
         ),
-        _ when account == null => const Center(
-          child: CircularProgressIndicator(),
+        _ when account == null => const PageBody(
+          maxWidth: 960,
+          children: [
+            SkeletonList(heights: [220, 230, 230]),
+          ],
         ),
         _ => RefreshIndicator(
           onRefresh: cubit.load,
@@ -60,7 +64,7 @@ class OverviewPage extends StatelessWidget {
                   ]
                 : [
                     _Hero(
-                      name: account.displayName,
+                      name: account.hasName ? account.displayName : null,
                       enrollments: state.enrollments,
                     ),
                     const SizedBox(height: 16),
@@ -76,7 +80,8 @@ class OverviewPage extends StatelessWidget {
 class _Hero extends StatelessWidget {
   const _Hero({required this.name, required this.enrollments});
 
-  final String name;
+  /// Null until the user has said how to call them.
+  final String? name;
   final List<Enrollment> enrollments;
 
   @override
@@ -97,7 +102,10 @@ class _Hero extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    l10n.overviewGreeting(name, minutes),
+                    switch (name) {
+                      final name? => l10n.overviewGreeting(name, minutes),
+                      null => l10n.overviewGreetingNoName(minutes),
+                    },
                     style: theme.textTheme.headlineSmall?.copyWith(
                       color: theme.onHeroColor,
                     ),

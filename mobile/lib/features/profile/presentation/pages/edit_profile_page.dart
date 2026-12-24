@@ -3,8 +3,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/constants/app_icons.dart';
+import '../../../../core/widgets/app_toast.dart';
+import '../../../../core/widgets/labeled_field.dart';
 import '../../../../core/widgets/page_body.dart';
-import '../../../../core/widgets/show_message.dart';
+import '../../../../core/widgets/try_save.dart';
 import '../../../../core/widgets/unsaved_changes_guard.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/presentation/bloc/account_cubit.dart';
@@ -42,7 +44,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
     );
     if (!mounted) return;
     if (saved) {
-      showMessage(context, AppLocalizations.of(context).editProfileSaved);
+      AppToast.success(context, AppLocalizations.of(context).editProfileSaved);
       context.pop();
     } else {
       setState(() => _saving = false);
@@ -72,16 +74,13 @@ class _EditProfilePageState extends State<EditProfilePage> {
           maxWidth: 480,
           children: [
             const SizedBox(height: 8),
-            TextField(
-              controller: _name,
-              maxLength: 50,
-              autofillHints: const [AutofillHints.name],
-              onChanged: (_) => setState(() {}),
-              decoration: InputDecoration(
-                labelText: l10n.editProfileNameLabel,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                ),
+            LabeledField(
+              label: l10n.editProfileNameLabel,
+              child: TextField(
+                controller: _name,
+                maxLength: 50,
+                autofillHints: const [AutofillHints.name],
+                onChanged: (_) => setState(() {}),
               ),
             ),
             const SizedBox(height: 16),

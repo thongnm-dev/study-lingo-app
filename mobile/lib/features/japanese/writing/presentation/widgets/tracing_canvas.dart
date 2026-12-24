@@ -1,20 +1,25 @@
 import 'package:flutter/material.dart';
 
 import '../../../../../core/widgets/ink_canvas.dart';
+import 'stroke_guide.dart';
 
-/// Drawing surface that shows [glyph] faintly over a centre cross, for the user
-/// to trace. Stroke points are owned by the parent (so it can clear them on
+/// Drawing surface that shows the character faintly over a centre cross, for
+/// the user to trace. The guide comes from [template] when there is stroke
+/// data, so it is exactly what the check compares with, and from the font
+/// otherwise. Stroke points are owned by the parent (so it can clear them on
 /// "Next") and run from 0 to 1.
 class TracingCanvas extends StatelessWidget {
   const TracingCanvas({
     super.key,
     required this.glyph,
+    required this.template,
     required this.strokes,
     required this.onStrokeStart,
     required this.onStrokePoint,
   });
 
   final String glyph;
+  final List<List<Offset>>? template;
 
   /// Completed + in-progress strokes.
   final List<List<Offset>> strokes;
@@ -27,6 +32,7 @@ class TracingCanvas extends StatelessWidget {
     return InkCanvas(
       guide: _GuidePainter(
         glyph: glyph,
+        template: template,
         guideColor: scheme.onSurface.withValues(alpha: 0.12),
         gridColor: scheme.outlineVariant,
       ),
@@ -40,11 +46,13 @@ class TracingCanvas extends StatelessWidget {
 class _GuidePainter extends CustomPainter {
   _GuidePainter({
     required this.glyph,
+    required this.template,
     required this.guideColor,
     required this.gridColor,
   });
 
   final String glyph;
+  final List<List<Offset>>? template;
   final Color guideColor;
   final Color gridColor;
 
@@ -64,6 +72,11 @@ class _GuidePainter extends CustomPainter {
       Offset(size.width, size.height / 2),
       gridPaint,
     );
+
+    if (template case final template?) {
+      paintStrokeGuide(canvas, size, template, guideColor);
+      return;
+    }
 
     // The faint character guide, centered. The locale picks Japanese glyph
     // forms for characters that Chinese fonts draw differently.
@@ -87,6 +100,7 @@ class _GuidePainter extends CustomPainter {
   @override
   bool shouldRepaint(_GuidePainter oldDelegate) =>
       oldDelegate.glyph != glyph ||
+      oldDelegate.template != template ||
       oldDelegate.guideColor != guideColor ||
       oldDelegate.gridColor != gridColor;
 }

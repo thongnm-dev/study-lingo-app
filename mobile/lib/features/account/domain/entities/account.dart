@@ -39,6 +39,9 @@ class Account extends Equatable {
   final String email;
   final String displayName;
 
+  /// Sign-up only asks for an email, so the server starts with its first part.
+  bool get hasName => displayName != email.split('@').first;
+
   /// IANA name; decides when a study day starts.
   final String timezone;
   final AccountSettings settings;

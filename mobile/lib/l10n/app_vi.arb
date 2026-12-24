@@ -102,7 +102,7 @@
   "@settingsSectionOther": {
     "description": "Settings section header grouping privacy/terms/rate tiles"
   },
-  "settingsPrivacyPolicy": "Chính sách bảo mật",
+  "settingsPrivacyPolicy": "Chính sách quyền riêng tư",
   "@settingsPrivacyPolicy": {
     "description": "Tile that opens the privacy-policy page"
   },
@@ -315,7 +315,14 @@
     "description": "Shown when a track has no content yet"
   },
   "registerAgeConfirm": "Tôi đủ 16 tuổi",
-  "registerAcceptTerms": "Tôi đồng ý Điều khoản và Chính sách quyền riêng tư",
+  "registerAcceptTerms": "Tôi đồng ý {terms} và {privacy}",
+  "@registerAcceptTerms": {
+    "description": "Consent at sign-up. Both names are links to their page.",
+    "placeholders": {
+      "terms": {"type": "String"},
+      "privacy": {"type": "String"}
+    }
+  },
   "verifyEmailTitle": "Xác minh email",
   "verifyEmailBody": "Nhập mã 6 số đã gửi tới {email}.",
   "@verifyEmailBody": {
@@ -901,7 +908,7 @@
   "@deviceCurrent": {
     "description": "The device in use"
   },
-  "deviceDates": "Đăng nhập ngày {created}, dùng gần nhất ngày {seen}",
+  "deviceDates": "Đăng nhập {created}\nDùng gần nhất {seen}",
   "@deviceDates": {
     "description": "Dates of a device",
     "placeholders": {
@@ -912,5 +919,216 @@
   "passwordSave": "Đổi mật khẩu",
   "@passwordSave": {
     "description": "Saves the new password"
+  },
+  "loading": "Đang tải",
+  "@loading": {
+    "description": "Read aloud while a page loads"
+  },
+  "writingStrokeCount": "{count} nét",
+  "@writingStrokeCount": {
+    "description": "Number of strokes of a character",
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "writingReplay": "Xem lại",
+  "@writingReplay": {
+    "description": "Replays the stroke order"
+  },
+  "writingNotChecked": "Chữ này chưa có chấm nét, bạn tô theo mẫu nhé.",
+  "@writingNotChecked": {
+    "description": "Shown instead of the check button for a character without stroke data"
+  },
+  "legalPending": "Nội dung đang được soạn và sẽ hiện ở đây trước khi LangLoop mở cho người dùng.",
+  "@legalPending": {
+    "description": "Terms and privacy pages before their text is approved"
+  },
+  "fieldEmail": "Email",
+  "@fieldEmail": {
+    "description": "Email field"
+  },
+  "fieldEmailHint": "vidu@email.com",
+  "@fieldEmailHint": {
+    "description": "Example address in the email field"
+  },
+  "fieldEmailInvalid": "Email chưa đúng, ví dụ: ten@email.com",
+  "@fieldEmailInvalid": {
+    "description": "Email field error"
+  },
+  "fieldPassword": "Mật khẩu",
+  "@fieldPassword": {
+    "description": "Password field"
+  },
+  "fieldPasswordHint": "Nhập mật khẩu",
+  "@fieldPasswordHint": {
+    "description": "Password field hint when signing in"
+  },
+  "fieldPasswordRule": "Ít nhất 8 ký tự",
+  "@fieldPasswordRule": {
+    "description": "Password field hint and error when choosing a password"
+  },
+  "fieldPasswordConfirm": "Xác nhận mật khẩu",
+  "@fieldPasswordConfirm": {
+    "description": "Second password field"
+  },
+  "fieldPasswordConfirmHint": "Nhập lại mật khẩu",
+  "@fieldPasswordConfirmHint": {
+    "description": "Second password field hint"
+  },
+  "fieldPasswordMismatch": "Mật khẩu không khớp",
+  "@fieldPasswordMismatch": {
+    "description": "Second password field error"
+  },
+  "fieldCode": "Mã xác nhận",
+  "@fieldCode": {
+    "description": "6-digit code field"
+  },
+  "authSignIn": "Đăng nhập",
+  "@authSignIn": {
+    "description": "Signs in or opens the sign-in page"
+  },
+  "authSignUp": "Đăng ký",
+  "@authSignUp": {
+    "description": "Opens the sign-up page"
+  },
+  "authCreateAccount": "Tạo tài khoản",
+  "@authCreateAccount": {
+    "description": "Submits the sign-up form"
+  },
+  "authNoAccount": "Chưa có tài khoản?",
+  "@authNoAccount": {
+    "description": "Before the sign-up link"
+  },
+  "authHaveAccount": "Đã có tài khoản?",
+  "@authHaveAccount": {
+    "description": "Before the sign-in link"
+  },
+  "authFailed": "Có lỗi xảy ra, bạn thử lại nhé.",
+  "@authFailed": {
+    "description": "Error without a message from the server"
+  },
+  "forgotLink": "Quên mật khẩu?",
+  "@forgotLink": {
+    "description": "Opens password recovery and heads its first step"
+  },
+  "forgotTitle": "Khôi phục mật khẩu",
+  "@forgotTitle": {
+    "description": "Password recovery page title"
+  },
+  "forgotRequestBody": "Nhập email của bạn. Chúng tôi sẽ gửi một mã gồm 6 chữ số để xác minh đó là bạn.",
+  "@forgotRequestBody": {
+    "description": "Password recovery, step 1"
+  },
+  "forgotSend": "Gửi mã xác nhận",
+  "@forgotSend": {
+    "description": "Password recovery, step 1 button"
+  },
+  "forgotCodeTitle": "Nhập mã xác nhận",
+  "@forgotCodeTitle": {
+    "description": "Password recovery, step 2 heading"
+  },
+  "forgotCodeBody": "Nếu {email} có tài khoản, bạn sẽ nhận được thư chứa mã gồm 6 chữ số.",
+  "@forgotCodeBody": {
+    "description": "Password recovery, step 2",
+    "placeholders": {
+      "email": {"type": "String"}
+    }
+  },
+  "forgotConfirm": "Xác nhận",
+  "@forgotConfirm": {
+    "description": "Password recovery, step 2 button"
+  },
+  "forgotResetTitle": "Đặt lại mật khẩu",
+  "@forgotResetTitle": {
+    "description": "Password recovery, step 3 heading and button"
+  },
+  "forgotResetBody": "Tạo mật khẩu mới cho tài khoản của bạn.",
+  "@forgotResetBody": {
+    "description": "Password recovery, step 3"
+  },
+  "forgotNewPassword": "Mật khẩu mới",
+  "@forgotNewPassword": {
+    "description": "Password recovery, new password field"
+  },
+  "forgotDoneTitle": "Đổi mật khẩu thành công!",
+  "@forgotDoneTitle": {
+    "description": "Password recovery, done"
+  },
+  "forgotDoneBody": "Mật khẩu của bạn đã được cập nhật. Hãy đăng nhập bằng mật khẩu mới.",
+  "@forgotDoneBody": {
+    "description": "Password recovery, done"
+  },
+  "forgotBackToSignIn": "Quay lại đăng nhập",
+  "@forgotBackToSignIn": {
+    "description": "Leaves password recovery"
+  },
+  "goalName": "Mình gọi bạn là gì? (có thể bỏ qua)",
+  "@goalName": {
+    "description": "Name field, shown until the user has a name"
+  },
+  "overviewGreetingNoName": "Chào bạn! Hôm nay mình học {minutes} phút nhé.",
+  "@overviewGreetingNoName": {
+    "description": "Overview greeting before the user has given a name",
+    "placeholders": {
+      "minutes": {"type": "int"}
+    }
+  },
+  "kanjiTitle": "Học Hán tự",
+  "@kanjiTitle": {
+    "description": "Kanji list title"
+  },
+  "kanjiDetailTitle": "Hán tự · {glyph}",
+  "@kanjiDetailTitle": {
+    "description": "Title of one kanji",
+    "placeholders": {
+      "glyph": {"type": "String"}
+    }
+  },
+  "kanjiLoadError": "Không tải được Hán tự.",
+  "@kanjiLoadError": {
+    "description": "Kanji list error"
+  },
+  "kanjiHanViet": "Âm Hán Việt",
+  "@kanjiHanViet": {
+    "description": "Reading label"
+  },
+  "kanjiOnyomi": "Âm On (音読み)",
+  "@kanjiOnyomi": {
+    "description": "Reading label"
+  },
+  "kanjiKunyomi": "Âm Kun (訓読み)",
+  "@kanjiKunyomi": {
+    "description": "Reading label"
+  },
+  "kanjiExample": "Ví dụ",
+  "@kanjiExample": {
+    "description": "Heading of the example word"
+  },
+  "kanjiPractice": "Luyện viết chữ này",
+  "@kanjiPractice": {
+    "description": "Opens the writing practice"
+  },
+  "notFoundTitle": "Không tìm thấy trang này",
+  "@notFoundTitle": {
+    "description": "Broken link"
+  },
+  "notFoundBody": "Trang có thể đã đổi chỗ hoặc liên kết bị sai.",
+  "@notFoundBody": {
+    "description": "Broken link"
+  },
+  "notFoundAction": "Về Tổng quan",
+  "@notFoundAction": {
+    "description": "Leaves the broken link page"
+  },
+  "deviceSignOutTitle": "Đăng xuất thiết bị này?",
+  "@deviceSignOutTitle": {
+    "description": "Confirms signing out another device"
+  },
+  "deviceSignOutBody": "{device} sẽ phải đăng nhập lại để học tiếp.",
+  "@deviceSignOutBody": {
+    "description": "Confirms signing out another device",
+    "placeholders": {
+      "device": {"type": "String"}
+    }
   }
 }

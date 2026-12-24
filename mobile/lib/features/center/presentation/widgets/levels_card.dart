@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../config/di/service_locator.dart';
 import '../../../../core/constants/app_icons.dart';
 import '../../../../core/widgets/error_retry_view.dart';
+import '../../../../core/widgets/skeleton.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../account/domain/entities/enrollment.dart';
 import '../../../account/domain/repositories/account_repository.dart';
@@ -51,12 +52,16 @@ class _LevelsCardState extends State<LevelsCard> {
               builder: (context, snapshot) => switch (snapshot) {
                 AsyncSnapshot(data: final levels?) => _steps(l10n, levels),
                 AsyncSnapshot(:final AuthException error) => ErrorRetryView(
+                  languageCode: widget.menu.lang,
                   message: error.message,
                   onRetry: () => setState(() {
                     _levels = _load();
                   }),
                 ),
-                _ => const Center(child: CircularProgressIndicator()),
+                _ => const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20),
+                  child: SkeletonList(heights: [88]),
+                ),
               },
             ),
           ],

@@ -3,8 +3,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../../config/di/service_locator.dart';
-import '../../../../../core/constants/app_icons.dart';
 import '../../../../../core/widgets/writing_check_area.dart';
+import '../../../../../core/widgets/writing_practice_layout.dart';
 import '../../../../../l10n/app_localizations.dart';
 import '../bloc/chinese_writing_check_cubit.dart';
 import '../bloc/chinese_writing_cubit.dart';
@@ -64,91 +64,50 @@ class _TracingViewState extends State<_TracingView> {
           final character = state.current;
           final template = check.templates[character?.glyph];
           if (character == null || template == null) {
-            return const Center(child: CircularProgressIndicator());
+            return const WritingPracticeLoading();
           }
           final total = state.characters.length;
-          return Column(
-            children: [
-              LinearProgressIndicator(value: (state.index + 1) / total),
-              const SizedBox(height: 16),
-              Text(
-                l10n.writingProgress(state.index + 1, total),
-                style: theme.textTheme.labelMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+          return WritingPracticeLayout(
+            progress: (state.index + 1) / total,
+            isLast: state.isLast,
+            nextIsMain: check.result?.accepted == true,
+            onClear: _clear,
+            onNext: state.isLast
+                ? () => context.pop()
+                : context.read<ChineseWritingCubit>().next,
+            header: Column(
+              children: [
+                Text(
+                  l10n.writingProgress(state.index + 1, total),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 4),
-              Text(character.pinyin, style: theme.textTheme.headlineSmall),
-              Text(
-                character.meaning,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
+                const SizedBox(height: 4),
+                Text(character.pinyin, style: theme.textTheme.headlineSmall),
+                Text(
+                  character.meaning,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 16),
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Center(
-                    child: ChineseTracingCanvas(
-                      template: template,
-                      strokes: _strokes,
-                      onStrokeStart: _startStroke,
-                      onStrokePoint: _appendPoint,
+              ],
+            ),
+            canvas: ChineseTracingCanvas(
+              template: template,
+              strokes: _strokes,
+              onStrokeStart: _startStroke,
+              onStrokePoint: _appendPoint,
+            ),
+            check: WritingCheckArea(
+              state: check,
+              onCheck: _strokes.isEmpty
+                  ? null
+                  : () => context.read<ChineseWritingCheckCubit>().check(
+                      character.glyph,
+                      _strokes,
                     ),
-                  ),
-                ),
-              ),
-              WritingCheckArea(
-                state: check,
-                onCheck: _strokes.isEmpty
-                    ? null
-                    : () => context.read<ChineseWritingCheckCubit>().check(
-                        character.glyph,
-                        _strokes,
-                      ),
-              ),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: OutlinedButton.icon(
-                          onPressed: _clear,
-                          icon: const Icon(AppIcons.refresh),
-                          label: Text(l10n.writingClear),
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size.fromHeight(52),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: FilledButton.icon(
-                          onPressed: state.isLast
-                              ? () => context.pop()
-                              : context.read<ChineseWritingCubit>().next,
-                          icon: Icon(
-                            state.isLast
-                                ? AppIcons.check
-                                : AppIcons.arrowForward,
-                          ),
-                          label: Text(
-                            state.isLast
-                                ? l10n.writingFinish
-                                : l10n.writingNext,
-                          ),
-                          style: FilledButton.styleFrom(
-                            minimumSize: const Size.fromHeight(52),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
+            ),
           );
         },
       ),
